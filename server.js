@@ -28,6 +28,10 @@ const PORT = process.env.PORT || 3000;
 app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
 
+// Procesar solicitudes JSON (por ejemplo, el generador de códigos QR).
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+
 
 // GOOGLE: ROBOTS Y SITEMAP
 const SITE_URL = "https://xn--appix-nta.com";
@@ -51,6 +55,9 @@ app.get("/sitemap.xml", (req, res) => {
   </url>
   <url>
     <loc>${SITE_URL}/unir-pdf</loc>
+  </url>
+  <url>
+    <loc>${SITE_URL}/convertir-imagenes</loc>
   </url>
 </urlset>`);
 });
@@ -704,9 +711,11 @@ app.get("/unir-pdf", (req, res) => {
 </body>
 </html>`);
 });
+
 // ==========================================
 // PÁGINA SEO: CONVERTIR IMÁGENES
 // ==========================================
+
 app.get("/convertir-imagenes", (req, res) => {
   res.send(`<!DOCTYPE html>
 <html lang="es">
@@ -714,101 +723,68 @@ app.get("/convertir-imagenes", (req, res) => {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Convertir imágenes JPG, PNG y WEBP gratis | ÑAPPIX</title>
-  <meta name="description" content="Convierte imágenes JPG, PNG y WEBP gratis y online con ÑAPPIX. Cambia el formato de tus imágenes fácilmente, sin instalar programas.">
+  <meta name="description" content="Convierte imágenes JPG, PNG y WEBP gratis y online con ÑAPPIX. Cambia el formato de tus imágenes desde el navegador, sin instalar programas.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://xn--appix-nta.com/convertir-imagenes">
-  <meta property="og:title" content="Convertir imágenes gratis online | ÑAPPIX">
-  <meta property="og:description" content="Convierte tus imágenes JPG, PNG y WEBP fácilmente con ÑAPPIX.">
-  <meta property="og:url" content="https://xn--appix-nta.com/convertir-imagenes">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="ÑAPPIX">
+  <meta property="og:title" content="Convertir imágenes JPG, PNG y WEBP gratis | ÑAPPIX">
+  <meta property="og:description" content="Cambia el formato de tus imágenes gratis y online con ÑAPPIX.">
+  <meta property="og:url" content="https://xn--appix-nta.com/convertir-imagenes">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Convertir imágenes - ÑAPPIX",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "COP" },
+    "description": "Herramienta online para convertir imágenes entre JPG, PNG y WEBP."
+  }
+  </script>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #172033;
-      line-height: 1.6;
-    }
-    header {
-      background: #101a30;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-    header a {
-      color: white;
-      text-decoration: none;
-      font-size: 25px;
-      font-weight: bold;
-    }
-    main {
-      max-width: 850px;
-      margin: 45px auto;
-      padding: 30px 22px;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.06);
-    }
-    h1 { font-size: 34px; line-height: 1.2; }
-    h2 { margin-top: 30px; }
-    .cta {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 15px 25px;
-      background: #2563eb;
-      color: white;
-      text-decoration: none;
-      border-radius: 9px;
-      font-weight: bold;
-    }
-    .cta:hover { background: #1d4ed8; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #667085;
-    }
-    @media(max-width:600px) {
-      main { margin: 20px 12px; padding: 23px 18px; }
-      h1 { font-size: 28px; }
-    }
+    body{margin:0;padding:30px 20px;font-family:Arial,sans-serif;background:#f4f6fb;color:#20243a;line-height:1.7}
+    main{max-width:850px;margin:40px auto;padding:35px;background:#fff;border-radius:16px;box-shadow:0 5px 25px rgba(0,0,0,.06)}
+    h1,h2{color:#20243a}.boton{display:inline-block;margin:20px 0;padding:14px 25px;background:#6254e8;color:#fff;text-decoration:none;border-radius:9px;font-weight:bold}
+    .boton:hover{background:#493bd0}a{color:#6254e8}
+    @media(max-width:600px){main{padding:22px;margin:10px auto}body{padding:15px}}
   </style>
 </head>
 <body>
-  <header>
-    <a href="/">ÑAPPIX</a>
-  </header>
-
   <main>
     <h1>Convertir imágenes JPG, PNG y WEBP gratis online</h1>
-
-    <p>
-      Con ÑAPPIX puedes convertir tus imágenes a diferentes formatos
-      de manera sencilla y gratuita. Cambia imágenes JPG, PNG o WEBP
-      sin necesidad de instalar programas.
-    </p>
-
+    <p>Con ÑAPPIX puedes cambiar el formato de tus imágenes de manera sencilla y gratuita. Convierte archivos JPG, PNG y WEBP directamente desde tu navegador, sin instalar programas.</p>
     <h2>¿Cómo convertir una imagen?</h2>
     <ol>
-      <li>Selecciona la imagen que deseas convertir.</li>
-      <li>Elige el formato de salida: PNG, JPG o WEBP.</li>
-      <li>Procesa tu imagen y descarga el resultado.</li>
+      <li>Selecciona la imagen JPG, PNG o WEBP que deseas convertir.</li>
+      <li>Elige el formato de salida.</li>
+      <li>Procesa el archivo y descarga la imagen convertida.</li>
     </ol>
-
-    <h2>Convierte tus imágenes fácilmente</h2>
-    <p>
-      Nuestra herramienta de conversión de imágenes está diseñada
-      para ayudarte a cambiar el formato de tus archivos de forma
-      rápida y práctica desde tu navegador.
-    </p>
-
-    <a class="cta" href="/#convertir-imagenes">
-      CONVERTIR MI IMAGEN
-    </a>
+    <h2>Formatos de imagen compatibles</h2>
+    <ul>
+      <li><strong>JPG:</strong> formato habitual para fotografías y uso web.</li>
+      <li><strong>PNG:</strong> útil cuando necesitas conservar transparencias.</li>
+      <li><strong>WEBP:</strong> formato moderno usado en sitios web.</li>
+    </ul>
+    <h2>¿Por qué usar el convertidor de imágenes de ÑAPPIX?</h2>
+    <ul>
+      <li>Acceso gratuito desde el navegador.</li>
+      <li>No necesitas instalar aplicaciones.</li>
+      <li>Funciona desde computadores y celulares.</li>
+      <li>Permite elegir entre JPG, PNG y WEBP.</li>
+    </ul>
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Puedo convertir JPG a PNG?</h3>
+    <p>Sí. Selecciona tu archivo JPG y elige PNG como formato de salida.</p>
+    <h3>¿Puedo convertir PNG a WEBP?</h3>
+    <p>Sí. La herramienta permite seleccionar WEBP como formato de salida.</p>
+    <h3>¿Tengo que instalar un programa?</h3>
+    <p>No. Puedes utilizar el convertidor directamente desde tu navegador.</p>
+    <a class="boton" href="/#convertir-imagenes">CONVERTIR MI IMAGEN</a>
+    <p><a href="/">Volver a ÑAPPIX</a></p>
+    <p><a href="/unir-pdf">También puedes unir archivos PDF gratis</a></p>
   </main>
-
-  <footer>
-    © ÑAPPIX - Herramientas digitales gratis online
-  </footer>
 </body>
 </html>`);
 });
@@ -1226,6 +1202,11 @@ form.addEventListener("submit", async event => {
 // Abrir directamente la herramienta Unir PDF
 if (window.location.hash === "#unir-pdf") {
   openTool("pdf-merge");
+}
+
+// Abrir directamente la herramienta Convertir imágenes
+if (window.location.hash === "#convertir-imagenes") {
+  openTool("image-convert");
 }
 
 </script>
