@@ -674,6 +674,94 @@ app.get("/unir-pdf", (req, res) => {
     a {
       color: #6254e8;
     }
+
+/* ===== MEJORA VISUAL ÑAPPIX ===== */
+
+body {
+  background: #f6f5fc;
+  color: #201b35;
+}
+
+header {
+  box-shadow: 0 4px 20px rgba(40, 20, 90, 0.06);
+}
+
+.nav {
+  min-height: 76px;
+}
+
+.logo {
+  font-size: 31px;
+}
+
+.hero {
+  padding: 65px 15px 35px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.12;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 15px auto;
+  line-height: 1.7;
+}
+
+.search input {
+  box-shadow: 0 8px 28px rgba(50, 30, 100, 0.06);
+}
+
+.tool {
+  min-height: 145px;
+  padding: 23px;
+  border-radius: 19px;
+  box-shadow: 0 5px 18px rgba(50, 30, 100, 0.035);
+}
+
+.tool:hover {
+  transform: translateY(-5px);
+  border-color: #7046e8;
+  box-shadow: 0 12px 28px rgba(112, 70, 232, 0.12);
+}
+
+.tool .emoji {
+  font-size: 29px;
+}
+
+.section {
+  margin: 42px 0;
+}
+
+.section h2 {
+  font-size: 21px;
+  margin-bottom: 19px;
+}
+
+.workspace {
+  box-shadow: 0 12px 35px rgba(50, 30, 100, 0.07);
+}
+
+.primary {
+  background: linear-gradient(120deg, #7046e8, #4321a5);
+}
+
+.primary:hover {
+  background: #4321a5;
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 35px;
+  }
+
+  .tool {
+    min-height: 120px;
+  }
+}
+
+
   </style>
 </head>
 <body>
@@ -877,6 +965,36 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);background:white}
 @media(max-width:850px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tools{grid-template-columns:1fr}.hero{padding-top:20px}main{padding:22px 15px 45px}.workspace{padding:18px}.nav{padding:14px 16px}}
+
+/* ESPACIO PUBLICITARIO ÑAPPIX */
+.ad-container {
+  max-width: 850px;
+  margin: 25px auto 35px;
+  text-align: center;
+}
+
+.ad-container > span {
+  display: block;
+  color: #9993aa;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.ad-placeholder {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0edf7;
+  border: 1px dashed #d5cce9;
+  border-radius: 12px;
+  color: #9993aa;
+  font-size: 13px;
+  padding: 15px;
+}
+
 </style>
 </head>
 <body>
@@ -887,6 +1005,16 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <p>Convierte, comprime, organiza y crea con ÑAPPIX.</p>
 </section>
 <div class="search"><input id="search" type="search" placeholder="¿Qué herramienta estás buscando?"></div>
+
+<!-- ESPACIO RESERVADO PARA PUBLICIDAD -->
+<div class="ad-container">
+  <span>Espacio publicitario</span>
+  <div class="ad-placeholder">
+    Aquí se mostrarán anuncios próximamente
+  </div>
+</div>
+
+
 <section id="catalog">
 
 <div class="section">
