@@ -626,9 +626,9 @@ app.get("/unir-pdf", (req, res) => {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Unir PDF gratis online | ÑAPPIX</title>
+<title>ÑAPPIX | Herramientas digitales gratis online</title>
 
-  <meta name="description" content="Une varios archivos PDF en un solo documento gratis y online con ÑAPPIX. Fácil, rápido y sin instalar programas.">
+<meta name="description" content="ÑAPPIX es una plataforma gratuita de herramientas digitales online. Convierte PDF, comprime imágenes, crea códigos QR y transforma archivos fácilmente.">
 
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://xn--appix-nta.com/unir-pdf">
