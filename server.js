@@ -763,6 +763,17 @@ header {
 
 
   </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ÑAPPIX",
+  "alternateName": "Nappix",
+  "url": "https://xn--appix-nta.com/"
+}
+</script>
+
 </head>
 <body>
   <main>
