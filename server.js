@@ -867,12 +867,12 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <div class="section">
 <h2>🎬 Herramientas de audio y video</h2>
 <div class="tools">
-<button class="tool" data-tool="media-convert"><div class="emoji">🔄</div><strong>Convertir audio y video</strong><small>Convierte MP4, WEBM, MP3, WAV y OGG.</small></button>
-<button class="tool" data-tool="media-cut"><div class="emoji">🎞️</div><strong>Recortar video</strong><small>Extrae un fragmento de un video.</small></button>
-<button class="tool" data-tool="media-audio"><div class="emoji">🎵</div><strong>Extraer audio</strong><small>Obtén el audio de un video.</small></button>
-<button class="tool" data-tool="audio-cut"><div class="emoji">✂️</div><strong>Cortar audio</strong><small>Recorta un fragmento y guárdalo en MP3.</small></button>
-<button class="tool" data-tool="audio-compress"><div class="emoji">📉</div><strong>Comprimir audio</strong><small>Reduce el tamaño de archivos de audio.</small></button>
-<button class="tool" data-tool="video-compress"><div class="emoji">📦</div><strong>Comprimir video</strong><small>Reduce el peso de videos y exporta MP4.</small></button>
+<button class="tool" data-tool="media-convert"><div class="emoji">🔄</div><strong>Convertir audio y video</strong><small>Convierte archivos de audio y video entre formatos MP4, WEBM, MP3, WAV y OGG gratis online.</small>
+<button class="tool" data-tool="media-cut"><div class="emoji">🎞️</div><strong>Recortar video</strong><small>Recorta videos y extrae fácilmente el fragmento que necesitas.</small>
+<button class="tool" data-tool="media-audio"><div class="emoji">🎵</div><strong>Extraer audio</strong><small>Extrae el audio de tus videos y obtén archivos de sonido para guardar o compartir.</small>
+<button class="tool" data-tool="audio-cut"><div class="emoji">✂️</div><strong>Cortar audio</strong><small>Corta archivos de audio y guarda el fragmento seleccionado en formato MP3.</small>
+<button class="tool" data-tool="audio-compress"><div class="emoji">📉</div><strong>Comprimir audio</strong><small>Comprime archivos de audio para reducir su tamaño y facilitar su almacenamiento.</small>
+<button class="tool" data-tool="video-compress"><div class="emoji">📦</div><strong>Comprimir video</strong><small>Comprime videos MP4 para reducir su peso y ahorrar espacio de almacenamiento.</small>
 </div>
 </div>
 <div class="empty" id="empty">No encontramos herramientas con esa búsqueda.</div>
