@@ -839,9 +839,9 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <div class="section">
 <h2>🖼️ Herramientas de imágenes</h2>
 <div class="tools">
-<button class="tool" data-tool="image-convert"><div class="emoji">🔄</div><strong>Convertir imágenes</strong><small>Convierte JPG, PNG y WEBP.</small></button>
-<button class="tool" data-tool="image-compress"><div class="emoji">📉</div><strong>Comprimir imágenes</strong><small>Reduce el peso de tus imágenes.</small></button>
-<button class="tool" data-tool="image-resize"><div class="emoji">📐</div><strong>Cambiar tamaño</strong><small>Ajusta las dimensiones de una imagen.</small></button>
+<button class="tool" data-tool="image-convert"><div class="emoji">🔄</div><strong>Convertir imágenes</strong><small>Convierte imágenes JPG, PNG y WEBP gratis online a otros formatos.</small>
+<button class="tool" data-tool="image-compress"><div class="emoji">📉</div><strong>Comprimir imágenes</strong><small>Comprime imágenes JPG y PNG para reducir su peso y facilitar su envío.</small>
+<button class="tool" data-tool="image-resize"><div class="emoji">📐</div><strong>Cambiar tamaño</strong><small>Cambia el tamaño de tus imágenes ajustando el ancho y alto fácilmente.</small>
 </div>
 </div>
 
