@@ -781,6 +781,65 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .message.success{display:block;background:#eafaf5;color:#087b60}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
 .notice{background:#f0edfc;border-radius:13px;padding:16px;color:#55428c;font-size:12px;line-height:1.6;margin-top:35px}
+
+.faq{
+display:grid;
+gap:12px;
+margin-top:18px;
+}
+
+.faq details{
+background:white;
+border:1px solid var(--border);
+border-radius:12px;
+padding:16px 18px;
+transition:all .2s ease;
+}
+
+.faq details[open]{
+border-color:#8b78d6;
+background:#faf9ff;
+}
+
+.faq summary{
+cursor:pointer;
+font-weight:600;
+font-size:14px;
+color:var(--text);
+list-style:none;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
+.faq summary::-webkit-details-marker{
+display:none;
+}
+
+.faq summary::after{
+content:"+";
+font-size:22px;
+color:#8066c5;
+font-weight:400;
+}
+
+.faq details[open] summary::after{
+content:"−";
+}
+
+.faq p{
+font-size:13px;
+line-height:1.7;
+color:var(--muted);
+margin:12px 0 0;
+}
+
+
+
+
+
+
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);background:white}
 @media(max-width:850px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tools{grid-template-columns:1fr}.hero{padding-top:20px}main{padding:22px 15px 45px}.workspace{padding:18px}.nav{padding:14px 16px}}
@@ -832,7 +891,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
     Aquí se mostrarán anuncios próximamente
   </div>
 </div>
-
 
 <section id="catalog">
 
