@@ -848,13 +848,12 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <div class="section">
 <h2>📄 Herramientas PDF</h2>
 <div class="tools">
-<button class="tool" data-tool="pdf-merge"><div class="emoji">📚</div><strong>Unir PDF</strong><small>Combina varios documentos PDF.</small></button>
-<button class="tool" data-tool="pdf-split"><div class="emoji">✂️</div><strong>Dividir PDF</strong><small>Extrae un rango de páginas.</small></button>
-<button class="tool" data-tool="pdf-delete"><div class="emoji">🗑️</div><strong>Eliminar páginas PDF</strong><small>Quita las páginas que no necesitas.</small></button>
-<button class="tool" data-tool="pdf-rotate"><div class="emoji">🔃</div><strong>Rotar PDF</strong><small>Gira las páginas de tu documento.</small></button>
-<button class="tool" data-tool="pdf-word"><div class="emoji">📝</div><strong>PDF a Word</strong><small>Extrae texto y crea un documento DOCX.</small></button>
-<button class="tool" data-tool="pdf-images"><div class="emoji">🖼️</div><strong>PDF a JPG / PNG</strong><small>Convierte las páginas en imágenes.</small></button>
-</div>
+<button class="tool" data-tool="pdf-merge"><div class="emoji">📚</div><strong>Unir PDF</strong><small>Une varios archivos PDF en un solo documento gratis y online.</small>
+<button class="tool" data-tool="pdf-split"><div class="emoji">✂️</div><strong>Dividir PDF</strong><small>Divide un PDF y extrae las páginas o el rango que necesitas.</small>
+<button class="tool" data-tool="pdf-delete"><div class="emoji">🗑️</div><strong>Eliminar páginas PDF</strong><small>Elimina páginas de un PDF fácilmente y conserva el resto del documento.</small>
+<button class="tool" data-tool="pdf-rotate"><div class="emoji">🔃</div><strong>Rotar PDF</strong><small>Rota páginas de un archivo PDF para corregir su orientación.</small>
+<button class="tool" data-tool="pdf-word"><div class="emoji">📝</div><strong>PDF a Word</strong><small>Convierte PDF a Word y extrae el texto en un documento DOCX editable.</small>
+<button class="tool" data-tool="pdf-images"><div class="emoji">🖼️</div><strong>PDF a JPG / PNG</strong><small>Convierte páginas de PDF a imágenes JPG o PNG fácilmente.</small>
 </div>
 
 <div class="section">
