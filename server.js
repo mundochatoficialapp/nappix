@@ -886,6 +886,9 @@ res.send(`<!DOCTYPE html>
 <html lang="es">
 
 <head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6809874345809793"
+     crossorigin="anonymous"></script>
+     
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="/favicon.png">
