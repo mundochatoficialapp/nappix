@@ -859,8 +859,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <div class="section">
 <h2>🧰 Herramientas adicionales</h2>
 <div class="tools">
-<button class="tool" data-tool="qr"><div class="emoji">🔳</div><strong>Crear código QR</strong><small>Genera un QR para un texto o enlace.</small></button>
-<button class="tool" data-tool="zip"><div class="emoji">🗜️</div><strong>Comprimir archivos ZIP</strong><small>Guarda varios archivos en un ZIP.</small></button>
+<button class="tool" data-tool="qr"><div class="emoji">🔳</div><strong>Crear código QR</strong><small>Crea códigos QR gratis online para enlaces, textos y compartir información fácilmente.</small>
+<button class="tool" data-tool="zip"><div class="emoji">🗜️</div><strong>Comprimir archivos ZIP</strong><small>Comprime varios archivos en un archivo ZIP para almacenarlos y compartirlos fácilmente.</small>
 </div>
 </div>
 
