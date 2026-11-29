@@ -889,6 +889,42 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 </form>
 </section>
 
+<div class="section">
+<h2>❓ Preguntas frecuentes sobre ÑAPPIX</h2>
+
+<div class="faq">
+<details>
+<summary>¿Qué es ÑAPPIX y para qué sirve?</summary>
+<p>ÑAPPIX es una plataforma de herramientas online que permite convertir, comprimir y organizar archivos PDF, imágenes, audio y video sin instalar programas.</p>
+</details>
+
+<details>
+<summary>¿Puedo unir varios archivos PDF?</summary>
+<p>Sí. Puedes seleccionar varios documentos PDF y combinarlos en un solo archivo de forma sencilla.</p>
+</details>
+
+<details>
+<summary>¿Cómo puedo convertir imágenes a otros formatos?</summary>
+<p>Puedes convertir imágenes JPG, PNG y WEBP utilizando la herramienta de conversión de imágenes de ÑAPPIX.</p>
+</details>
+
+<details>
+<summary>¿ÑAPPIX permite comprimir audio y video?</summary>
+<p>Sí. Puedes reducir el tamaño de archivos de audio y video utilizando las herramientas de compresión disponibles.</p>
+</details>
+
+<details>
+<summary>¿Necesito instalar algún programa?</summary>
+<p>No. Puedes utilizar las herramientas de ÑAPPIX directamente desde tu navegador web.</p>
+</details>
+
+<details>
+<summary>¿Mis archivos se almacenan permanentemente?</summary>
+<p>Los archivos se procesan temporalmente para generar el resultado. Por seguridad, evita subir documentos confidenciales o información sensible.</p>
+</details>
+</div>
+</div>
+
 <div class="notice">
 <strong>Uso responsable:</strong> utiliza únicamente archivos propios o aquellos sobre los que tengas autorización. Respeta los derechos de autor, las licencias y la privacidad de terceros. ÑAPPIX no permite ni promueve la distribución no autorizada de contenido protegido.
 <br><br>Los archivos se procesan temporalmente para generar el resultado. No subas documentos confidenciales o información sensible.
