@@ -820,8 +820,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <header><div class="nav"><div class="logo">ÑAPP<span>IX</span></div><small>Herramientas digitales</small></div></header>
 <main>
 <section class="hero">
-<h1>Todo lo que necesitas, <span>en un solo lugar.</span></h1>
-<p>Convierte, comprime, organiza y crea con ÑAPPIX.</p>
+<h1>Herramientas online gratis para <span>PDF, imágenes, audio y video.</span></h1>
+<p>Convierte imágenes, une y comprime archivos PDF, crea códigos QR y transforma audio y video fácilmente con ÑAPPIX, sin instalar programas.</p>
 </section>
 <div class="search"><input id="search" type="search" placeholder="¿Qué herramienta estás buscando?"></div>
 
