@@ -739,7 +739,7 @@ res.send(`<!DOCTYPE html>
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-:root{--purple:#7046e8;--dark:#4321a5;--turquoise:#23c9bb;--ink:#201b35;--muted:#77738a;--bg:#f7f6fb;--white:#fff;--border:#ebe8f4}
+:root{--purple:#7046e8;--dark:#4321a5;--turquoise:#087f78;--ink:#201b35;--muted:#625d73;--bg:#f7f6fb;--white:#fff;--border:#ebe8f4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
 header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
