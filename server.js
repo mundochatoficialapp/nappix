@@ -714,9 +714,9 @@ res.send(`<!DOCTYPE html>
 
 <meta name="theme-color" content="#6428d9">
 
-<title>${isUnirPdfPage ? "Unir PDF gratis online | ÑAPPIX" : "ÑAPPIX | Herramientas gratis para PDF, imágenes y archivos"}</title>
+<title>${isUnirPdfPage ? "Unir PDF gratis online y rápido | ÑAPPIX" : "ÑAPPIX | Herramientas online gratis para PDF, imágenes, audio y video"}</title>
 
-<meta name="description" content="${isUnirPdfPage ? "Une varios archivos PDF gratis y online con ÑAPPIX. Combina tus documentos en un solo PDF desde el navegador, sin instalar programas." : "Convierte y comprime imágenes, edita PDF, crea códigos QR y organiza archivos ZIP, audio y video gratis y online con ÑAPPIX."}">
+<meta name="description" content="${isUnirPdfPage ? "Une varios archivos PDF en un solo documento gratis y online con ÑAPPIX. Combina tus PDF fácilmente desde el navegador, sin instalar programas." : "Utiliza herramientas online gratis para unir y editar PDF, convertir y comprimir imágenes, crear códigos QR, comprimir ZIP y convertir audio y video con ÑAPPIX."}">
 <meta name="robots" content="index, follow">
 
 <link rel="canonical" href="${isUnirPdfPage ? "https://xn--appix-nta.com/unir-pdf" : "https://xn--appix-nta.com/"}">
