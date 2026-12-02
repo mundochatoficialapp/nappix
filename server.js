@@ -1174,6 +1174,22 @@ endpoint:"/api/pdf/to-images",fields:[
   ]
 },
 
+"jpg-pdf": {
+  title: "JPG a PDF",
+  description: "Convierte varias imágenes JPG en un solo archivo PDF.",
+  endpoint: "/api/jpg/to-pdf",
+  fields: [
+    {
+      type: "file",
+      name: "files",
+      label: "Selecciona tus imágenes JPG (máximo 10)",
+      accept: "image/jpeg",
+      multiple: true,
+      required: true
+    }
+  ]
+},
+
 "qr": {
 title:"Crear código QR",description:"Crea un código QR para un enlace o texto.",
 endpoint:"/api/qr",json:true,fields:[
