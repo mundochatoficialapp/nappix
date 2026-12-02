@@ -5,6 +5,7 @@ const sharp = require("sharp");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const { PDFDocument } = require("pdf-lib");
+const { PDFDocument: SecurePDFDocument } = require("@carboneio/pdf-lib");
 const pdfParse = require("pdf-parse");
 const { Document, Paragraph, TextRun, ImageRun, Packer } = require("docx");
 const QRCode = require("qrcode");
