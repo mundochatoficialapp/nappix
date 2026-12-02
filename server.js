@@ -1038,7 +1038,22 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">ÑAPP<span>IX</span></div><small>Herramientas digitales</small></div></header>
+
+<header>
+  <div class="nav">
+    <a href="/" class="logo">ÑAPP<span>IX</span></a>
+
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/convertir-imagenes">Imágenes</a>
+      <a href="/unir-pdf">Unir PDF</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/nosotros.html">Nosotros</a>
+      <a href="/contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
 <main>
 <section class="hero">
 <h1>Herramientas online gratis para <span>PDF, imágenes, audio y video.</span></h1>
