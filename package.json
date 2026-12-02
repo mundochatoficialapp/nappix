@@ -14,6 +14,7 @@
   "dependencies": {
     "@napi-rs/canvas": "^0.1.80",
     "archiver": "^7.0.1",
+    "@carboneio/pdf-lib": "2.11.0",
     "docx": "^9.5.1",
     "express": "^5.1.0",
     "express-rate-limit": "^8.1.0",
