@@ -83,6 +83,14 @@ const imageUpload = multer({
   }
 });
 
+const jpgToPdfUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 15 * 1024 * 1024, files: 10 },
+  fileFilter: (req, file, cb) => {
+    cb(null, ["image/jpeg"].includes(file.mimetype));
+  }
+});
+
 const pdfUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 25 * 1024 * 1024, files: 10 },
