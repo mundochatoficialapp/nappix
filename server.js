@@ -1078,6 +1078,22 @@ endpoint:"/api/pdf/to-images",fields:[
 {type:"file",name:"file",label:"Selecciona un PDF (máximo 30 páginas)",accept:"application/pdf",required:true},
 {type:"select",name:"format",label:"Formato de imagen",options:["jpg","png"]}
 ]},
+
+"pdf-compress": {
+  title: "Comprimir PDF",
+  description: "Intenta reducir el tamaño de tu archivo PDF.",
+  endpoint: "/api/pdf/compress",
+  fields: [
+    {
+      type: "file",
+      name: "file",
+      label: "Selecciona un PDF",
+      accept: "application/pdf",
+      required: true
+    }
+  ]
+},
+
 "qr": {
 title:"Crear código QR",description:"Crea un código QR para un enlace o texto.",
 endpoint:"/api/qr",json:true,fields:[
