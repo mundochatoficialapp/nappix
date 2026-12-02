@@ -1022,7 +1022,9 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <button class="tool" data-tool="pdf-rotate"><div class="emoji">🔃</div><strong>Rotar PDF</strong><small>Rota páginas de un archivo PDF para corregir su orientación.</small>
 <button class="tool" data-tool="pdf-word"><div class="emoji">📝</div><strong>PDF a Word</strong><small>Convierte PDF a Word y extrae el texto en un documento DOCX editable.</small>
 <button class="tool" data-tool="pdf-images"><div class="emoji">🖼️</div><strong>PDF a JPG / PNG</strong><small>Convierte páginas de PDF a imágenes JPG o PNG fácilmente.</small>
+<button class="tool" data-tool="jpg-pdf"><div class="emoji">📸</div><strong>JPG a PDF</strong><small>Convierte varias imágenes JPG en un solo archivo PDF gratis y online.</small>
 <button class="tool" data-tool="pdf-compress"><div class="emoji">🗜️</div><strong>Comprimir PDF</strong><small>Reduce el tamaño de tus archivos PDF gratis y online.</small>
+<button class="tool" data-tool="jpg-pdf"><div class="emoji">📸</div><strong>JPG a PDF</strong><small>Convierte varias imágenes JPG en un solo archivo PDF gratis y online.</small>
 </div>
 
 <div class="section">
