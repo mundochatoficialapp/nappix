@@ -320,6 +320,29 @@ app.post("/api/pdf/rotate", pdfUpload.single("file"), async (req, res) => {
   }
 });
 
+app.post("/api/pdf/compress", pdfUpload.single("file"), async (req, res) => {
+  try {
+    if (!requireFile(req, res)) return;
+
+    const pdf = await PDFDocument.load(req.file.buffer);
+
+    const optimized = await pdf.save({
+      useObjectStreams: true
+    });
+
+    sendBuffer(
+      res,
+      Buffer.from(optimized),
+      "nappix-pdf-comprimido.pdf",
+      "application/pdf"
+    );
+  } catch (e) {
+    res.status(500).json({
+      error: "No se pudo optimizar el PDF. Comprueba que no esté protegido."
+    });
+  }
+});
+
 app.post("/api/pdf/to-word", pdfUpload.single("file"), async (req, res) => {
   try {
     if (!requireFile(req, res)) return;
