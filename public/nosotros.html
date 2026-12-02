@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nosotros | ÑAPPIX</title>
+  <meta name="description" content="Conoce ÑAPPIX, un proyecto creado para ofrecer herramientas digitales gratuitas, sencillas y útiles.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f6fc;
+      color: #25213a;
+      line-height: 1.7;
+    }
+
+    header {
+      background: white;
+      padding: 18px 6%;
+      border-bottom: 1px solid #eeeaf8;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      color: #4321a5;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #23c9bb;
+    }
+
+    .back {
+      color: #7046e8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 20px;
+      background: radial-gradient(circle at top right, #e9e1ff, transparent 45%),
+                  radial-gradient(circle at bottom left, #d9fbf6, transparent 40%);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eee8ff;
+      color: #7046e8;
+      padding: 7px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 5vw, 52px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      color: #7046e8;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #77758b;
+      font-size: 17px;
+    }
+
+    main {
+      max-width: 950px;
+      margin: -20px auto 70px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 38px;
+      border-radius: 24px;
+      box-shadow: 0 15px 50px rgba(65, 35, 140, 0.08);
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      color: #4321a5;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: #666477;
+      margin-bottom: 15px;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .value {
+      background: #faf9fe;
+      border: 1px solid #eeeaf8;
+      padding: 22px;
+      border-radius: 16px;
+    }
+
+    .value h3 {
+      color: #7046e8;
+      margin-bottom: 8px;
+    }
+
+    .value p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .button {
+      display: inline-block;
+      background: #7046e8;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #77758b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 25px;
+      }
+
+      .hero {
+        padding: 55px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="/" class="logo">ÑAPP<span>IX</span></a>
+      <a href="/" class="back">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="tag">Conoce nuestro proyecto</span>
+
+    <h1>¿Qué es <span>ÑAPPIX</span>?</h1>
+
+    <p>
+      Un proyecto creado para hacer que las herramientas digitales
+      sean más fáciles, accesibles y útiles para todos.
+    </p>
+  </section>
+
+  <main>
+
+    <section class="card">
+      <h2>Nuestra historia</h2>
+
+      <p>
+        ÑAPPIX nace con la idea de ofrecer soluciones digitales
+        sencillas para las tareas cotidianas. Queremos que cualquier
+        persona pueda convertir, comprimir y organizar sus archivos
+        de manera fácil y gratuita.
+      </p>
+
+      <p>
+        Nuestro objetivo es construir una plataforma práctica,
+        accesible y en constante evolución, pensada para ayudar
+        a estudiantes, trabajadores, emprendedores y usuarios
+        que necesitan herramientas digitales sin complicaciones.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Lo que nos representa</h2>
+
+      <div class="values">
+        <div class="value">
+          <h3>Accesibilidad</h3>
+          <p>Herramientas disponibles online y fáciles de utilizar.</p>
+        </div>
+
+        <div class="value">
+          <h3>Simplicidad</h3>
+          <p>Una experiencia clara, práctica y sin complicaciones.</p>
+        </div>
+
+        <div class="value">
+          <h3>Mejora continua</h3>
+          <p>Seguimos trabajando para ofrecer nuevas soluciones.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Nuestra misión</h2>
+
+      <p>
+        Facilitar el acceso a herramientas digitales útiles,
+        ayudando a las personas a realizar sus tareas de forma
+        rápida y sencilla desde cualquier dispositivo.
+      </p>
+
+      <a href="/" class="button">Explorar ÑAPPIX →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    © ÑAPPIX – Herramientas digitales gratis.
+  </footer>
+
+</body>
+</html>
