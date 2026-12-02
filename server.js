@@ -908,6 +908,52 @@ header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top
 .nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-size:27px;font-weight:800;letter-spacing:-1.5px;color:var(--purple)}
 .logo span{color:var(--turquoise)}
+/* Encabezado y navegación ÑAPPIX */
+.logo,
+.logo:hover,
+.logo:focus,
+nav a,
+nav a:hover,
+nav a:focus{
+  text-decoration:none !important;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:var(--ink);
+  font-size:14px;
+  font-weight:700;
+  padding:10px 15px;
+  border-radius:12px;
+  transition:background .2s,color .2s;
+}
+
+nav a:hover{
+  background:#f0ebff;
+  color:var(--purple);
+}
+
+@media(max-width:760px){
+  .nav{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  nav{
+    justify-content:center;
+  }
+
+  nav a{
+    padding:9px 12px;
+    font-size:13px;
+  }
+}
 .nav small{color:var(--muted)}
 main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .hero{text-align:center;padding:35px 0 25px}
