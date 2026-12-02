@@ -351,6 +351,54 @@ app.post("/api/pdf/compress", pdfUpload.single("file"), async (req, res) => {
   }
 });
 
+// ==========================================
+// CONVERTIR JPG A PDF
+// ==========================================
+
+app.post("/api/jpg/to-pdf", jpgToPdfUpload.array("files", 10), async (req, res) => {
+  try {
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({
+        error: "Selecciona al menos una imagen JPG."
+      });
+    }
+
+    const pdf = await PDFDocument.create();
+
+    for (const file of req.files) {
+      const image = await pdf.embedJpg(file.buffer);
+
+      const page = pdf.addPage([
+        image.width,
+        image.height
+      ]);
+
+      page.drawImage(image, {
+        x: 0,
+        y: 0,
+        width: image.width,
+        height: image.height
+      });
+    }
+
+    const output = await pdf.save({
+      useObjectStreams: true
+    });
+
+    sendBuffer(
+      res,
+      Buffer.from(output),
+      "nappix-jpg-a-pdf.pdf",
+      "application/pdf"
+    );
+
+  } catch (e) {
+    res.status(500).json({
+      error: "No se pudieron convertir las imágenes. Comprueba que sean archivos JPG válidos."
+    });
+  }
+});
+
 app.post("/api/pdf/to-word", pdfUpload.single("file"), async (req, res) => {
   try {
     if (!requireFile(req, res)) return;
