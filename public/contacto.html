@@ -1,27 +1,352 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-# Contacto – ÑAPPIX
+  <title>Contacto | ÑAPPIX</title>
+  <meta name="description" content="Contacta con ÑAPPIX. Estamos aquí para ayudarte con nuestras herramientas digitales gratuitas.">
 
-## Estamos aquí para ayudarte
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-¿Tienes alguna pregunta, sugerencia o encontraste algún problema al utilizar nuestras herramientas? Nos gustaría escucharte.
+    :root {
+      --purple: #7046e8;
+      --dark: #4321a5;
+      --turquoise: #23c9bb;
+      --text: #25213a;
+      --muted: #77758b;
+      --background: #f7f6fc;
+    }
 
-En ÑAPPIX trabajamos para ofrecerte herramientas digitales gratuitas, sencillas y útiles.
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
 
-## Información de contacto
+    header {
+      background: white;
+      border-bottom: 1px solid #eeeaf8;
+      padding: 18px 6%;
+    }
 
-**Correo electrónico:** refferproduccion@hotmail.com
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-Puedes escribirnos para:
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
 
-- Solicitar ayuda con alguna herramienta.
-- Reportar errores o problemas.
-- Enviar sugerencias para mejorar la plataforma.
-- Consultar sobre nuestros servicios.
+    .logo span {
+      color: var(--turquoise);
+    }
 
-## Nuestro compromiso
+    .back {
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
 
-Nos esforzamos por atender las consultas de nuestros usuarios y mejorar continuamente la experiencia en ÑAPPIX.
+    .hero {
+      text-align: center;
+      padding: 75px 20px 45px;
+      background:
+        radial-gradient(circle at top right, #e9e1ff, transparent 40%),
+        radial-gradient(circle at bottom left, #d9fbf6, transparent 35%);
+    }
 
-**ÑAPPIX – Herramientas digitales gratis.**
+    .tag {
+      display: inline-block;
+      background: #eee8ff;
+      color: var(--purple);
+      padding: 7px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
 
-https://ñappix.com
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -1.5px;
+    }
+
+    h1 span {
+      color: var(--purple);
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .content {
+      max-width: 1000px;
+      margin: -10px auto 70px;
+      padding: 0 20px;
+    }
+
+    .contact-card {
+      background: white;
+      border-radius: 24px;
+      padding: 38px;
+      box-shadow: 0 15px 50px rgba(65, 35, 140, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .card-title {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .email-box {
+      background: #f5f1ff;
+      border: 1px solid #e7ddff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .email-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .email-address {
+      display: block;
+      color: var(--purple);
+      font-weight: bold;
+      font-size: 16px;
+      margin: 8px 0 15px;
+      word-break: break-word;
+      text-decoration: none;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--purple);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    .topics {
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .topic {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #faf9fe;
+      border: 1px solid #f0edf8;
+      border-radius: 13px;
+      padding: 13px 15px;
+      font-size: 14px;
+    }
+
+    .topic-icon {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e9fbf8;
+      border-radius: 10px;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .commitment {
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 35px;
+      background: white;
+      border-radius: 20px;
+      border: 1px solid #eeeaf8;
+    }
+
+    .commitment h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .commitment p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @media (max-width: 700px) {
+      .contact-card {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 25px;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      .email-address {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="/" class="logo">ÑAPP<span>IX</span></a>
+      <a href="/" class="back">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="tag">Estamos para ayudarte</span>
+
+    <h1>Hablemos de <span>ÑAPPIX</span></h1>
+
+    <p>
+      ¿Tienes una pregunta, una sugerencia o encontraste algún problema?
+      Nos encantaría escucharte.
+    </p>
+  </section>
+
+  <main class="content">
+
+    <section class="contact-card">
+
+      <div>
+        <h2 class="card-title">Ponte en contacto</h2>
+
+        <p class="description">
+          En ÑAPPIX queremos ofrecerte herramientas digitales gratuitas,
+          sencillas y útiles. Tu opinión nos ayuda a mejorar.
+        </p>
+
+        <div class="email-box">
+          <span class="email-label">Nuestro correo electrónico</span>
+
+          <a class="email-address"
+             href="mailto:refferproduccion@hotmail.com">
+            refferproduccion@hotmail.com
+          </a>
+
+          <a class="button"
+             href="mailto:refferproduccion@hotmail.com">
+            Enviar un correo →
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="card-title">¿En qué podemos ayudarte?</h2>
+
+        <p class="description">
+          Escríbenos si necesitas:
+        </p>
+
+        <div class="topics">
+
+          <div class="topic">
+            <span class="topic-icon">💡</span>
+            <span>Ayuda con alguna herramienta</span>
+          </div>
+
+          <div class="topic">
+            <span class="topic-icon">🛠️</span>
+            <span>Reportar errores o problemas</span>
+          </div>
+
+          <div class="topic">
+            <span class="topic-icon">✨</span>
+            <span>Enviar ideas y sugerencias</span>
+          </div>
+
+          <div class="topic">
+            <span class="topic-icon">📩</span>
+            <span>Consultar sobre nuestros servicios</span>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <section class="commitment">
+      <h2>Tu experiencia nos importa</h2>
+
+      <p>
+        Trabajamos cada día para que ÑAPPIX sea una plataforma
+        útil, accesible y confiable para todos.
+        Gracias por formar parte de este proyecto.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© ÑAPPIX – Herramientas digitales gratis.</p>
+    <p><a href="/">xn--appix-nta.com</a></p>
+  </footer>
+
+</body>
+</html>
+```
