@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,7 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Nosotros | ÑAPPIX</title>
-  <meta name="description" content="Conoce ÑAPPIX, un proyecto creado para ofrecer herramientas digitales gratuitas, sencillas y útiles.">
+  <meta name="description" content="Conoce la historia de ÑAPPIX, quién lo creó y su misión de ofrecer herramientas digitales gratuitas y útiles.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ÑAPPIX">
+  <meta property="og:title" content="Nosotros | ÑAPPIX">
+  <meta property="og:description" content="Conoce la historia y el propósito de ÑAPPIX, herramientas digitales gratis.">
+  <meta property="og:url" content="https://xn--appix-nta.com/nosotros.html">
 
   <style>
     * {
@@ -14,10 +21,19 @@
       padding: 0;
     }
 
+    :root {
+      --purple: #7046e8;
+      --dark: #4321a5;
+      --turquoise: #23c9bb;
+      --text: #25213a;
+      --muted: #77758b;
+      --background: #f7f6fc;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      background: #f7f6fc;
-      color: #25213a;
+      background: var(--background);
+      color: var(--text);
       line-height: 1.7;
     }
 
@@ -38,31 +54,34 @@
     .logo {
       font-size: 27px;
       font-weight: 900;
-      color: #4321a5;
+      color: var(--dark);
       text-decoration: none;
+      letter-spacing: -1px;
     }
 
     .logo span {
-      color: #23c9bb;
+      color: var(--turquoise);
     }
 
     .back {
-      color: #7046e8;
+      color: var(--purple);
       text-decoration: none;
       font-weight: bold;
+      font-size: 14px;
     }
 
     .hero {
       text-align: center;
-      padding: 75px 20px;
-      background: radial-gradient(circle at top right, #e9e1ff, transparent 45%),
-                  radial-gradient(circle at bottom left, #d9fbf6, transparent 40%);
+      padding: 75px 20px 65px;
+      background:
+        radial-gradient(circle at top right, #e9e1ff, transparent 42%),
+        radial-gradient(circle at bottom left, #d9fbf6, transparent 38%);
     }
 
     .tag {
       display: inline-block;
       background: #eee8ff;
-      color: #7046e8;
+      color: var(--purple);
       padding: 7px 16px;
       border-radius: 30px;
       font-size: 13px;
@@ -71,24 +90,25 @@
     }
 
     h1 {
-      font-size: clamp(35px, 5vw, 52px);
+      font-size: clamp(35px, 5vw, 54px);
       line-height: 1.2;
       margin-bottom: 18px;
+      letter-spacing: -1.5px;
     }
 
     h1 span {
-      color: #7046e8;
+      color: var(--purple);
     }
 
     .hero p {
-      max-width: 650px;
+      max-width: 680px;
       margin: auto;
-      color: #77758b;
+      color: var(--muted);
       font-size: 17px;
     }
 
     main {
-      max-width: 950px;
+      max-width: 1000px;
       margin: -20px auto 70px;
       padding: 0 20px;
     }
@@ -97,19 +117,60 @@
       background: white;
       padding: 38px;
       border-radius: 24px;
-      box-shadow: 0 15px 50px rgba(65, 35, 140, 0.08);
+      box-shadow: 0 15px 50px rgba(65, 35, 140, 0.07);
       margin-bottom: 25px;
+      border: 1px solid #f0edf8;
     }
 
     h2 {
-      color: #4321a5;
+      color: var(--dark);
       font-size: 25px;
-      margin-bottom: 15px;
+      margin-bottom: 17px;
     }
 
     .card p {
       color: #666477;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: var(--purple);
+      font-weight: bold;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .timeline-item {
+      background: #faf9fe;
+      border: 1px solid #eeeaf8;
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .timeline-date {
+      color: var(--purple);
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      font-size: 14px;
+      margin: 0;
     }
 
     .values {
@@ -126,8 +187,14 @@
       border-radius: 16px;
     }
 
+    .value-icon {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
     .value h3 {
-      color: #7046e8;
+      color: var(--purple);
+      font-size: 17px;
       margin-bottom: 8px;
     }
 
@@ -136,25 +203,59 @@
       margin: 0;
     }
 
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, #7046e8, #4321a5);
+      color: white;
+      padding: 40px 25px;
+      border-radius: 24px;
+      margin-top: 30px;
+    }
+
+    .cta h2 {
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: #eee8ff;
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
     .button {
       display: inline-block;
-      background: #7046e8;
-      color: white;
-      padding: 12px 22px;
+      background: white;
+      color: var(--purple);
+      padding: 12px 24px;
       border-radius: 12px;
       text-decoration: none;
       font-weight: bold;
-      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     }
 
     footer {
       text-align: center;
       padding: 30px 20px;
-      color: #77758b;
+      color: var(--muted);
       font-size: 13px;
+      background: white;
+      border-top: 1px solid #eeeaf8;
+    }
+
+    footer a {
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: bold;
     }
 
     @media (max-width: 700px) {
+      .timeline,
       .values {
         grid-template-columns: 1fr;
       }
@@ -165,6 +266,18 @@
 
       .hero {
         padding: 55px 20px;
+      }
+
+      .nav {
+        gap: 12px;
+      }
+
+      .logo {
+        font-size: 24px;
+      }
+
+      .back {
+        font-size: 12px;
       }
     }
   </style>
@@ -182,52 +295,82 @@
   <section class="hero">
     <span class="tag">Conoce nuestro proyecto</span>
 
-    <h1>¿Qué es <span>ÑAPPIX</span>?</h1>
+    <h1>La historia de <span>ÑAPPIX</span></h1>
 
     <p>
-      Un proyecto creado para hacer que las herramientas digitales
-      sean más fáciles, accesibles y útiles para todos.
+      Un proyecto nacido en Cartagena de Indias con una idea clara:
+      hacer que las herramientas digitales sean más accesibles,
+      sencillas y útiles para todos.
     </p>
   </section>
 
   <main>
 
     <section class="card">
-      <h2>Nuestra historia</h2>
+      <h2>¿Qué es ÑAPPIX?</h2>
 
       <p>
-        ÑAPPIX nace con la idea de ofrecer soluciones digitales
-        sencillas para las tareas cotidianas. Queremos que cualquier
-        persona pueda convertir, comprimir y organizar sus archivos
-        de manera fácil y gratuita.
+        ÑAPPIX es una plataforma digital creada para ofrecer
+        <span class="highlight">herramientas gratuitas y online</span>
+        que facilitan el trabajo con archivos y documentos.
       </p>
 
       <p>
-        Nuestro objetivo es construir una plataforma práctica,
-        accesible y en constante evolución, pensada para ayudar
-        a estudiantes, trabajadores, emprendedores y usuarios
-        que necesitan herramientas digitales sin complicaciones.
+        Desde convertir y comprimir imágenes hasta organizar,
+        unir y transformar documentos PDF, buscamos que las
+        tareas digitales cotidianas sean más fáciles de realizar.
+      </p>
+
+      <p>
+        Nuestro propósito es brindar soluciones prácticas
+        a estudiantes, trabajadores, emprendedores y a todas
+        las personas que necesitan herramientas digitales
+        sin complicaciones.
       </p>
     </section>
 
     <section class="card">
-      <h2>Lo que nos representa</h2>
+      <h2>Nuestra historia</h2>
 
-      <div class="values">
-        <div class="value">
-          <h3>Accesibilidad</h3>
-          <p>Herramientas disponibles online y fáciles de utilizar.</p>
+      <p>
+        ÑAPPIX fue creado por
+        <strong>CAMILO ANDRES TORRES MONTESINO</strong>,
+        en <strong>Cartagena de Indias, Colombia</strong>.
+      </p>
+
+      <p>
+        La idea del proyecto surgió con el deseo de construir
+        una plataforma propia que reuniera herramientas digitales
+        útiles, accesibles y fáciles de utilizar desde cualquier
+        dispositivo.
+      </p>
+
+      <p>
+        Con dedicación y trabajo, el proyecto comenzó a tomar
+        forma hasta convertirse en una plataforma disponible
+        para todos a través de internet.
+      </p>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-date">19 de noviembre de 2026</div>
+          <h3>Inicio del proyecto</h3>
+          <p>
+            Comenzó el desarrollo de ÑAPPIX y la construcción
+            de sus primeras herramientas digitales.
+          </p>
         </div>
 
-        <div class="value">
-          <h3>Simplicidad</h3>
-          <p>Una experiencia clara, práctica y sin complicaciones.</p>
+        <div class="timeline-item">
+          <div class="timeline-date">21 de noviembre de 2026</div>
+          <h3>Primera publicación</h3>
+          <p>
+            ÑAPPIX tuvo su primera publicación en internet,
+            dando inicio a su camino como plataforma digital.
+          </p>
         </div>
 
-        <div class="value">
-          <h3>Mejora continua</h3>
-          <p>Seguimos trabajando para ofrecer nuevas soluciones.</p>
-        </div>
       </div>
     </section>
 
@@ -235,19 +378,6 @@
       <h2>Nuestra misión</h2>
 
       <p>
-        Facilitar el acceso a herramientas digitales útiles,
-        ayudando a las personas a realizar sus tareas de forma
-        rápida y sencilla desde cualquier dispositivo.
-      </p>
-
-      <a href="/" class="button">Explorar ÑAPPIX →</a>
-    </section>
-
-  </main>
-
-  <footer>
-    © ÑAPPIX – Herramientas digitales gratis.
-  </footer>
-
-</body>
-</html>
+        Facilitar el acceso a herramientas digitales gratuitas
+        que permitan a las personas realizar sus tareas de forma
+        rápida,
