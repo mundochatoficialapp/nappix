@@ -1076,6 +1076,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <button class="tool" data-tool="pdf-images"><div class="emoji">🖼️</div><strong>PDF a JPG / PNG</strong><small>Convierte páginas de PDF a imágenes JPG o PNG fácilmente.</small>
 <button class="tool" data-tool="pdf-compress"><div class="emoji">🗜️</div><strong>Comprimir PDF</strong><small>Reduce el tamaño de tus archivos PDF gratis y online.</small>
 <button class="tool" data-tool="jpg-pdf"><div class="emoji">📸</div><strong>JPG a PDF</strong><small>Convierte varias imágenes JPG en un solo archivo PDF gratis y online.</small>
+<button class="tool" data-tool="pdf-protect"><div class="emoji">🔒</div><strong>Proteger PDF</strong><small>Protege tus documentos PDF con contraseña.</small></button>
 </div>
 
 <div class="section">
