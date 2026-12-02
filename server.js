@@ -180,13 +180,14 @@ app.get("/api/health", (req, res) => {
     status: "ok",
     app: "ÑAPPIX",
     version: "2.2.0",
-    tools: [
-      "image-convert", "image-compress", "image-resize",
-      "pdf-merge", "pdf-split", "pdf-delete-pages", "pdf-rotate",
-      "pdf-to-word", "pdf-to-images", "qr", "zip",
-      "media-convert", "media-cut", "media-audio",
-      "audio-cut", "audio-compress", "video-compress"
-    ]
+   tools: [
+  "image-convert", "image-compress", "image-resize",
+  "pdf-merge", "pdf-split", "pdf-delete-pages", "pdf-rotate",
+  "pdf-to-word", "pdf-to-images", "pdf-compress", "jpg-pdf",
+  "qr", "zip",
+  "media-convert", "media-cut", "media-audio",
+  "audio-cut", "audio-compress", "video-compress"
+]
   });
 });
 
