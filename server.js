@@ -356,6 +356,37 @@ app.post("/api/pdf/to-images", pdfUpload.single("file"), async (req, res) => {
     if (pdf.numPages > 30)
       return res.status(400).json({ error: "Se admiten hasta 30 páginas por conversión." });
 
+if (pdf.numPages === 1) {
+  const page = await pdf.getPage(1);
+  const viewport = page.getViewport({ scale: 1.5 });
+  const canvas = createCanvas(
+    Math.ceil(viewport.width),
+    Math.ceil(viewport.height)
+  );
+
+  await page.render({
+    canvasContext: canvas.getContext("2d"),
+    viewport
+  }).promise;
+
+  let buffer = canvas.toBuffer("image/png");
+
+  if (format === "jpg") {
+    buffer = await sharp(buffer)
+      .jpeg({ quality: 90 })
+      .toBuffer();
+  }
+
+  sendBuffer(
+    res,
+    buffer,
+    `nappix-pagina.${format}`,
+    format === "jpg" ? "image/jpeg" : "image/png"
+  );
+
+  return;
+}
+ 
     dir = tempDir();
     const zipPath = path.join(dir, "nappix-paginas.zip");
     const output = fs.createWriteStream(zipPath);
