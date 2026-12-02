@@ -353,6 +353,56 @@ app.post("/api/pdf/compress", pdfUpload.single("file"), async (req, res) => {
   }
 });
 
+app.post("/api/pdf/protect", pdfUpload.single("file"), async (req, res) => {
+  try {
+    if (!requireFile(req, res)) return;
+
+    const { password, confirmPassword } = req.body;
+
+    if (!password || password.length < 4) {
+      return res.status(400).json({
+        error: "La contraseña debe tener al menos 4 caracteres."
+      });
+    }
+
+    if (password !== confirmPassword) {
+      return res.status(400).json({
+        error: "Las contraseñas no coinciden."
+      });
+    }
+
+    const pdf = await SecurePDFDocument.load(req.file.buffer);
+
+    await pdf.encrypt({
+      userPassword: password,
+      ownerPassword: crypto.randomBytes(32).toString("hex"),
+      permissions: {
+        printing: "highResolution",
+        modifying: false,
+        copying: false,
+        annotating: false,
+        fillingForms: false,
+        contentAccessibility: true,
+        documentAssembly: false
+      }
+    });
+
+    const protectedPdf = await pdf.save();
+
+    sendBuffer(
+      res,
+      Buffer.from(protectedPdf),
+      "nappix-pdf-protegido.pdf",
+      "application/pdf"
+    );
+  } catch (e) {
+    console.error("Error protegiendo PDF:", e);
+    res.status(500).json({
+      error: "No se pudo proteger el PDF. Comprueba que sea válido y no esté dañado."
+    });
+  }
+});
+
 // ==========================================
 // CONVERTIR JPG A PDF
 // ==========================================
@@ -1175,7 +1225,6 @@ endpoint:"/api/pdf/to-images",fields:[
     }
   ]
 },
-
 "jpg-pdf": {
   title: "JPG a PDF",
   description: "Convierte varias imágenes JPG en un solo archivo PDF.",
@@ -1187,6 +1236,33 @@ endpoint:"/api/pdf/to-images",fields:[
       label: "Selecciona tus imágenes JPG (máximo 10)",
       accept: "image/jpeg",
       multiple: true,
+      required: true
+    }
+  ]
+},
+
+"pdf-protect": {
+  title: "Proteger PDF",
+  description: "Protege tu documento PDF con una contraseña.",
+  endpoint: "/api/pdf/protect",
+  fields: [
+    {
+      type: "file",
+      name: "file",
+      label: "Selecciona un PDF",
+      accept: "application/pdf",
+      required: true
+    },
+    {
+      type: "password",
+      name: "password",
+      label: "Escribe la contraseña",
+      required: true
+    },
+    {
+      type: "password",
+      name: "confirmPassword",
+      label: "Confirma la contraseña",
       required: true
     }
   ]
@@ -1275,7 +1351,7 @@ function openTool(id) {
       });
     } else {
       input = document.createElement("input");
-      input.type = field.type;
+      input.type = field.type === "password" ? "password" : field.type;
       if (field.accept) input.accept = field.accept;
       if (field.multiple) input.multiple = true;
       if (field.placeholder) input.placeholder = field.placeholder;
