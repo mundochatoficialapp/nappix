@@ -1097,14 +1097,64 @@ color:var(--muted);
 margin:12px 0 0;
 }
 
+footer{
+  text-align:center;
+  padding:28px 20px;
+  color:var(--muted);
+  font-size:13px;
+  border-top:1px solid var(--border);
+  background:white;
+}
 
+@media(max-width:850px){
+  .tools{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+  }
+}
 
+@media(max-width:560px){
+  .tools{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
 
+  .tool{
+    min-height:130px;
+    padding:20px;
+  }
 
+  .tool .emoji{
+    width:46px;
+    height:46px;
+    font-size:24px;
+    margin-bottom:12px;
+  }
 
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);background:white}
-@media(max-width:850px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tools{grid-template-columns:1fr}.hero{padding-top:20px}main{padding:22px 15px 45px}.workspace{padding:18px}.nav{padding:14px 16px}}
+  .tool strong{
+    font-size:15px;
+  }
+
+  .tool small{
+    font-size:13px;
+  }
+
+  .hero{
+    padding-top:20px;
+  }
+
+  main{
+    padding:22px 15px 45px;
+  }
+
+  .workspace{
+    padding:18px;
+  }
+
+  .nav{
+    padding:14px 16px;
+  }
+}
 
 /* ESPACIO PUBLICITARIO ÑAPPIX */
 .ad-container {
