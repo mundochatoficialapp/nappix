@@ -1118,47 +1118,145 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-t
 <section id="catalog">
 
 <div class="section">
-<h2>🖼️ Herramientas de imágenes</h2>
-<div class="tools">
-<button class="tool" data-tool="image-convert"><div class="emoji">🔄</div><strong>Convertir imágenes</strong><small>Convierte imágenes JPG, PNG y WEBP gratis online a otros formatos.</small>
-<button class="tool" data-tool="image-compress"><div class="emoji">📉</div><strong>Comprimir imágenes</strong><small>Comprime imágenes JPG y PNG para reducir su peso y facilitar su envío.</small>
-<button class="tool" data-tool="image-resize"><div class="emoji">📐</div><strong>Cambiar tamaño</strong><small>Cambia el tamaño de tus imágenes ajustando el ancho y alto fácilmente.</small>
-</div>
+  <h2>🖼️ Herramientas de imágenes</h2>
+  <div class="tools">
+    <button class="tool" data-tool="image-convert">
+      <div class="emoji">🔄</div>
+      <strong>Convertir imágenes</strong>
+      <small>Convierte imágenes JPG, PNG y WEBP gratis online a otros formatos.</small>
+    </button>
+
+    <button class="tool" data-tool="image-compress">
+      <div class="emoji">📉</div>
+      <strong>Comprimir imágenes</strong>
+      <small>Comprime imágenes JPG y PNG para reducir su peso y facilitar su envío.</small>
+    </button>
+
+    <button class="tool" data-tool="image-resize">
+      <div class="emoji">📐</div>
+      <strong>Cambiar tamaño</strong>
+      <small>Cambia el tamaño de tus imágenes ajustando el ancho y alto fácilmente.</small>
+    </button>
+  </div>
 </div>
 
 <div class="section">
-<h2>📄 Herramientas PDF</h2>
-<div class="tools">
-<button class="tool" data-tool="pdf-merge"><div class="emoji">📚</div><strong>Unir PDF</strong><small>Une varios archivos PDF en un solo documento gratis y online.</small>
-<button class="tool" data-tool="pdf-split"><div class="emoji">✂️</div><strong>Dividir PDF</strong><small>Divide un PDF y extrae las páginas o el rango que necesitas.</small>
-<button class="tool" data-tool="pdf-delete"><div class="emoji">🗑️</div><strong>Eliminar páginas PDF</strong><small>Elimina páginas de un PDF fácilmente y conserva el resto del documento.</small>
-<button class="tool" data-tool="pdf-rotate"><div class="emoji">🔃</div><strong>Rotar PDF</strong><small>Rota páginas de un archivo PDF para corregir su orientación.</small>
-<button class="tool" data-tool="pdf-word"><div class="emoji">📝</div><strong>PDF a Word</strong><small>Convierte PDF a Word y extrae el texto en un documento DOCX editable.</small>
-<button class="tool" data-tool="pdf-images"><div class="emoji">🖼️</div><strong>PDF a JPG / PNG</strong><small>Convierte páginas de PDF a imágenes JPG o PNG fácilmente.</small>
-<button class="tool" data-tool="pdf-compress"><div class="emoji">🗜️</div><strong>Comprimir PDF</strong><small>Reduce el tamaño de tus archivos PDF gratis y online.</small>
-<button class="tool" data-tool="jpg-pdf"><div class="emoji">📸</div><strong>JPG a PDF</strong><small>Convierte varias imágenes JPG en un solo archivo PDF gratis y online.</small>
-<button class="tool" data-tool="pdf-protect"><div class="emoji">🔒</div><strong>Proteger PDF</strong><small>Protege tus documentos PDF con contraseña.</small></button>
+  <h2>📄 Herramientas PDF</h2>
+  <div class="tools">
+    <button class="tool" data-tool="pdf-merge">
+      <div class="emoji">📚</div>
+      <strong>Unir PDF</strong>
+      <small>Une varios archivos PDF en un solo documento gratis y online.</small>
+    </button>
+
+    <button class="tool" data-tool="pdf-split">
+      <div class="emoji">✂️</div>
+      <strong>Dividir PDF</strong>
+      <small>Divide un PDF y extrae las páginas o el rango que necesitas.</small>
+    </button>
+
+    <button class="tool" data-tool="pdf-delete">
+      <div class="emoji">🗑️</div>
+      <strong>Eliminar páginas PDF</strong>
+      <small>Elimina páginas de un PDF fácilmente y conserva el resto del documento.</small>
+    </button>
+
+    <button class="tool" data-tool="pdf-rotate">
+      <div class="emoji">🔃</div>
+      <strong>Rotar PDF</strong>
+      <small>Rota páginas de un archivo PDF para corregir su orientación.</small>
+    </button>
+
+    <button class="tool" data-tool="pdf-word">
+      <div class="emoji">📝</div>
+      <strong>PDF a Word</strong>
+      <small>Convierte PDF a Word y extrae el texto en un documento DOCX editable.</small>
+    </button>
+
+    <button class="tool" data-tool="pdf-images">
+      <div class="emoji">🖼️</div>
+      <strong>PDF a JPG / PNG</strong>
+      <small>Convierte páginas de PDF a imágenes JPG o PNG fácilmente.</small>
+    </button>
+
+    <button class="tool" data-tool="pdf-compress">
+      <div class="emoji">🗜️</div>
+      <strong>Comprimir PDF</strong>
+      <small>Reduce el tamaño de tus archivos PDF gratis y online.</small>
+    </button>
+
+    <button class="tool" data-tool="jpg-pdf">
+      <div class="emoji">📸</div>
+      <strong>JPG a PDF</strong>
+      <small>Convierte varias imágenes JPG en un solo archivo PDF gratis y online.</small>
+    </button>
+
+    <button class="tool" data-tool="pdf-protect">
+      <div class="emoji">🔒</div>
+      <strong>Proteger PDF</strong>
+      <small>Protege tus documentos PDF con contraseña.</small>
+    </button>
+  </div>
 </div>
 
 <div class="section">
-<h2>🧰 Herramientas adicionales</h2>
-<div class="tools">
-<button class="tool" data-tool="qr"><div class="emoji">🔳</div><strong>Crear código QR</strong><small>Crea códigos QR gratis online para enlaces, textos y compartir información fácilmente.</small>
-<button class="tool" data-tool="zip"><div class="emoji">🗜️</div><strong>Comprimir archivos ZIP</strong><small>Comprime varios archivos en un archivo ZIP para almacenarlos y compartirlos fácilmente.</small>
-</div>
+  <h2>🧰 Herramientas adicionales</h2>
+  <div class="tools">
+    <button class="tool" data-tool="qr">
+      <div class="emoji">🔳</div>
+      <strong>Crear código QR</strong>
+      <small>Crea códigos QR gratis online para enlaces, textos y compartir información fácilmente.</small>
+    </button>
+
+    <button class="tool" data-tool="zip">
+      <div class="emoji">🗜️</div>
+      <strong>Comprimir archivos ZIP</strong>
+      <small>Comprime varios archivos en un archivo ZIP para almacenarlos y compartirlos fácilmente.</small>
+    </button>
+  </div>
 </div>
 
 <div class="section">
-<h2>🎬 Herramientas de audio y video</h2>
-<div class="tools">
-<button class="tool" data-tool="media-convert"><div class="emoji">🔄</div><strong>Convertir audio y video</strong><small>Convierte archivos de audio y video entre formatos MP4, WEBM, MP3, WAV y OGG gratis online.</small>
-<button class="tool" data-tool="media-cut"><div class="emoji">🎞️</div><strong>Recortar video</strong><small>Recorta videos y extrae fácilmente el fragmento que necesitas.</small>
-<button class="tool" data-tool="media-audio"><div class="emoji">🎵</div><strong>Extraer audio</strong><small>Extrae el audio de tus videos y obtén archivos de sonido para guardar o compartir.</small>
-<button class="tool" data-tool="audio-cut"><div class="emoji">✂️</div><strong>Cortar audio</strong><small>Corta archivos de audio y guarda el fragmento seleccionado en formato MP3.</small>
-<button class="tool" data-tool="audio-compress"><div class="emoji">📉</div><strong>Comprimir audio</strong><small>Comprime archivos de audio para reducir su tamaño y facilitar su almacenamiento.</small>
-<button class="tool" data-tool="video-compress"><div class="emoji">📦</div><strong>Comprimir video</strong><small>Comprime videos MP4 para reducir su peso y ahorrar espacio de almacenamiento.</small>
+  <h2>🎬 Herramientas de audio y video</h2>
+  <div class="tools">
+    <button class="tool" data-tool="media-convert">
+      <div class="emoji">🔄</div>
+      <strong>Convertir audio y video</strong>
+      <small>Convierte archivos de audio y video entre formatos MP4, WEBM, MP3, WAV y OGG gratis online.</small>
+    </button>
+
+    <button class="tool" data-tool="media-cut">
+      <div class="emoji">🎞️</div>
+      <strong>Recortar video</strong>
+      <small>Recorta videos y extrae fácilmente el fragmento que necesitas.</small>
+    </button>
+
+    <button class="tool" data-tool="media-audio">
+      <div class="emoji">🎵</div>
+      <strong>Extraer audio</strong>
+      <small>Extrae el audio de tus videos y obtén archivos de sonido para guardar o compartir.</small>
+    </button>
+
+    <button class="tool" data-tool="audio-cut">
+      <div class="emoji">✂️</div>
+      <strong>Cortar audio</strong>
+      <small>Corta archivos de audio y guarda el fragmento seleccionado en formato MP3.</small>
+    </button>
+
+    <button class="tool" data-tool="audio-compress">
+      <div class="emoji">📉</div>
+      <strong>Comprimir audio</strong>
+      <small>Comprime archivos de audio para reducir su tamaño y facilitar su almacenamiento.</small>
+    </button>
+
+    <button class="tool" data-tool="video-compress">
+      <div class="emoji">📦</div>
+      <strong>Comprimir video</strong>
+      <small>Comprime videos MP4 para reducir su peso y ahorrar espacio de almacenamiento.</small>
+    </button>
+  </div>
 </div>
-</div>
+
 <div class="empty" id="empty">No encontramos herramientas con esa búsqueda.</div>
 </section>
 
