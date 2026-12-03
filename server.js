@@ -965,12 +965,66 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7046e81a}
 .section{margin:30px 0}
 .section h2{font-size:19px;margin:0 0 15px}
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.tool{background:#fff;border:1px solid var(--border);border-radius:16px;padding:19px;text-align:left;cursor:pointer;transition:.2s;min-height:120px;color:var(--ink);font:inherit}
-.tool:hover{transform:translateY(-3px);border-color:#bcaafa;box-shadow:0 8px 24px #3920780c}
-.tool .emoji{font-size:25px;margin-bottom:10px}
-.tool strong{display:block;font-size:15px;margin-bottom:5px}
-.tool small{color:var(--muted);font-size:12px;line-height:1.5}
+.tools{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+
+.tool{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#ffffff,#faf8ff);
+  border:1px solid #e9e2fa;
+  border-radius:20px;
+  padding:24px;
+  text-align:left;
+  cursor:pointer;
+  transition:all .25s ease;
+  min-height:155px;
+  color:var(--ink);
+  font:inherit;
+  box-shadow:0 4px 14px rgba(67,33,165,.04);
+}
+
+.tool:hover{
+  transform:translateY(-6px);
+  border-color:#bcaafa;
+  box-shadow:0 14px 30px rgba(67,33,165,.12);
+  background:#fff;
+}
+
+.tool .emoji{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  background:#f0ebff;
+  font-size:27px;
+  margin-bottom:16px;
+}
+
+.tool strong{
+  display:block;
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:8px;
+  color:var(--dark);
+}
+
+.tool small{
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.tool:focus-visible{
+  outline:3px solid var(--purple);
+  outline-offset:4px;
+}
 .workspace{display:none;background:white;border:1px solid var(--border);border-radius:20px;padding:25px;max-width:720px;margin:20px auto 40px}
 .workspace.active{display:block}
 .back{border:0;background:#f1edfc;color:var(--purple);font-weight:700;padding:10px 14px;border-radius:10px;cursor:pointer;margin-bottom:20px}
