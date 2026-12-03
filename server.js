@@ -956,10 +956,100 @@ nav a:hover{
 }
 .nav small{color:var(--muted)}
 main{max-width:1150px;margin:auto;padding:35px 22px 65px}
-.hero{text-align:center;padding:35px 0 25px}
-.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;letter-spacing:-1.8px}
-.hero h1 span{color:var(--purple)}
-.hero p{color:var(--muted);margin:0;font-size:16px}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:65px 25px 55px;
+  margin:25px auto 30px;
+  border:1px solid #e8e1fb;
+  border-radius:28px;
+  background:linear-gradient(135deg,#f4efff 0%,#ffffff 55%,#eafffc 100%);
+  text-align:center;
+}
+
+.hero-content{
+  max-width:850px;
+  margin:0 auto;
+}
+
+.hero-tag{
+  display:inline-block;
+  padding:9px 15px;
+  border-radius:999px;
+  background:#fff;
+  color:var(--purple);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.06em;
+  border:1px solid #e7defb;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  max-width:820px;
+  margin:0 auto 18px;
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.08;
+  letter-spacing:-1.8px;
+  color:var(--dark);
+}
+
+.hero h1 span{
+  display:block;
+  color:var(--purple);
+}
+
+.hero p{
+  max-width:690px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.75;
+}
+
+.hero-benefits{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.hero-benefits span{
+  padding:9px 13px;
+  background:rgba(255,255,255,.85);
+  border:1px solid #e8e1fb;
+  border-radius:999px;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+}
+
+@media(max-width:560px){
+  .hero{
+    padding:45px 18px 38px;
+    margin:18px auto 24px;
+    border-radius:22px;
+  }
+
+  .hero h1{
+    font-size:36px;
+    letter-spacing:-1px;
+  }
+
+  .hero p{
+    font-size:14px;
+  }
+
+  .hero-benefits{
+    gap:8px;
+  }
+
+  .hero-benefits span{
+    font-size:12px;
+  }
+}
+
 .search{max-width:600px;margin:28px auto 35px}
 .search input{width:100%;padding:17px 20px;border:1px solid var(--border);border-radius:15px;font:inherit;outline:none;background:white}
 .search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7046e81a}
@@ -1206,9 +1296,24 @@ footer{
 
 <main>
 <section class="hero">
-<h1>Herramientas online gratis para <span>PDF, imágenes, audio y video.</span></h1>
-<p>Convierte imágenes, une y comprime archivos PDF, crea códigos QR y transforma audio y video fácilmente con ÑAPPIX, sin instalar programas.</p>
+  <div class="hero-content">
+    <span class="hero-tag">✨ HERRAMIENTAS DIGITALES GRATIS</span>
+    <h1>
+      Todo lo que necesitas para tus archivos,
+      <span>en un solo lugar.</span>
+    </h1>
+    <p>
+      Convierte imágenes, une y comprime archivos PDF, crea códigos QR
+      y transforma audio y video fácilmente con ÑAPPIX, sin instalar programas.
+    </p>
+    <div class="hero-benefits">
+      <span>✓ Gratis y online</span>
+      <span>✓ Fácil de usar</span>
+      <span>✓ Sin instalar programas</span>
+    </div>
+  </div>
 </section>
+
 <div class="search"><input id="search" type="search" placeholder="¿Qué herramienta estás buscando?"></div>
 
 <!-- ESPACIO RESERVADO PARA PUBLICIDAD -->
