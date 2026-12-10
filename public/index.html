@@ -290,6 +290,15 @@
   </div>
 </footer>
 
+<script type="module">
+  import * as pdfjsLib from 'https://unpkg.com/pdfjs-dist@5.4.394/build/pdf.mjs';
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://unpkg.com/pdfjs-dist@5.4.394/build/pdf.worker.mjs';
+
+  window.pdfjsLib = pdfjsLib;
+</script>
+
 <script src="/app.js"></script>
 </body>
 </html>
