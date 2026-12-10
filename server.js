@@ -1874,12 +1874,11 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   const preview = document.createElement("div");
   preview.id = "pdfPreview";
   preview.className = "pdf-preview";
-
-  preview.innerHTML = `
-    <h3>Vista previa de páginas</h3>
-    <p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>
-    <div id="pdfPreviewContent"></div>
-  `;
+  
+preview.innerHTML =
+  "<h3>Vista previa de páginas</h3>" +
+  '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>' +
+  '<div id="pdfPreviewContent"></div>';
 
   fields.appendChild(preview);
 }
