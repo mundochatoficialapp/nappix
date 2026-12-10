@@ -58,6 +58,70 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   }
 
+// VISTA PREVIA DE PÁGINAS PDF
+async function renderMergePreview(files) {
+  const preview = document.getElementById('mergePreview');
+
+  if (!preview) return;
+
+  preview.innerHTML = '';
+
+  if (!files.length) return;
+
+  if (!window.pdfjsLib) {
+    preview.textContent = 'No se pudo cargar el lector de PDF.';
+    return;
+  }
+
+  for (const file of files) {
+    const section = document.createElement('div');
+    section.className = 'pdf-preview-file';
+
+    const heading = document.createElement('h4');
+    heading.textContent = file.name;
+
+    section.appendChild(heading);
+    preview.appendChild(section);
+
+    try {
+      const data = new Uint8Array(await file.arrayBuffer());
+
+      const pdf = await window.pdfjsLib.getDocument({
+        data
+      }).promise;
+
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 0.35 });
+
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await page.render({
+          canvasContext: context,
+          viewport
+        }).promise;
+
+        const card = document.createElement('div');
+        card.className = 'pdf-page-card';
+
+        const number = document.createElement('span');
+        number.textContent = `Página ${pageNumber}`;
+
+        card.appendChild(canvas);
+        card.appendChild(number);
+        section.appendChild(card);
+      }
+    } catch (error) {
+      console.error('Error al mostrar PDF:', error);
+      heading.textContent += ' (No se pudo mostrar la vista previa)';
+    }
+  }
+}
+ 
   // SELECCIÓN DE ARCHIVOS
   const fileInputs = [
     { input: 'convertFile', output: 'convertFileName', type: 'image' },
