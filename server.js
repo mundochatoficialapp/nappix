@@ -1912,12 +1912,13 @@ async function renderPdfPreview(file, container, fileIndex) {
     card.draggable = true;
 card.dataset.pageNumber = pageNumber;
 card.dataset.fileIndex = fileIndex;
-
 card.addEventListener("dragstart", event => {
-  event.dataTransfer.setData(
-    "text/plain",
-    fileIndex + ":" + pageNumber
-  );
+  event.dataTransfer.setData("text/plain", "");
+  window.draggedPdfPage = card;
+});
+
+card.addEventListener("dragend", () => {
+  window.draggedPdfPage = null;
 });
 
 card.addEventListener("dragover", event => {
@@ -1928,23 +1929,15 @@ card.addEventListener("drop", event => {
   event.preventDefault();
   event.stopPropagation();
 
-  const data = event.dataTransfer.getData("text/plain");
-  const [fileIndex, pageNumber] = data.split(":");
+  const draggedPage = window.draggedPdfPage;
 
-  const draggedPage = Array.from(
-  container.querySelectorAll(".pdf-page")
-).find(page =>
-  page.dataset.fileIndex === fileIndex &&
-  page.dataset.pageNumber === pageNumber
-);
+  if (draggedPage && draggedPage !== card) {
+    card.parentElement.insertBefore(draggedPage, card);
 
-if (draggedPage && draggedPage !== card) {
-  card.parentElement.insertBefore(draggedPage, card);
-
-  container.querySelectorAll(".pdf-page").forEach((page, index) => {
-    page.querySelector("span").textContent = "Página " + (index + 1);
-  });
-}
+    container.querySelectorAll(".pdf-page").forEach((page, index) => {
+      page.querySelector("span").textContent = "Página " + (index + 1);
+    });
+  }
 });
 
     const label = document.createElement("span");
