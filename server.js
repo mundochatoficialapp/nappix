@@ -1938,13 +1938,16 @@ card.addEventListener("drop", event => {
   page.dataset.pageNumber === pageNumber
 );
 
-  if (draggedPage && draggedPage !== card) {
-    card.parentElement.insertBefore(draggedPage, card);
-  }
-});
+if (draggedPage && draggedPage !== card) {
+  card.parentElement.insertBefore(draggedPage, card);
+
+  container.querySelectorAll(".pdf-page").forEach((page, index) => {
+    page.querySelector("span").textContent = "Página " + (index + 1);
+  });
+}
 
     const label = document.createElement("span");
-    label.textContent = "Página " + pageNumber;
+   label.textContent = "Página " + (container.querySelectorAll(".pdf-page").length + 1);
 
     card.appendChild(canvas);
     card.appendChild(label);
