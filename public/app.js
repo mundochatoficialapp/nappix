@@ -180,6 +180,8 @@ async function renderMergePreview(files) {
 
         output.textContent =
           `${files.length} archivos seleccionados · ${formatBytes(totalSize)}`;
+      
+        renderMergePreview(files);
       } else {
         output.textContent =
           `${files[0].name} · ${formatBytes(files[0].size)}`;
