@@ -1300,6 +1300,75 @@ footer{
   padding: 15px;
 }
 
+.pdf-preview {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #e5e1f2;
+  border-radius: 14px;
+  background: #faf9ff;
+}
+
+.pdf-preview h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: #4321a5;
+}
+
+.pdf-file-preview {
+  margin-bottom: 22px;
+}
+
+.pdf-file-preview h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+.pdf-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 14px;
+}
+
+.pdf-page {
+  padding: 8px;
+  border: 2px solid #e5e1f2;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  text-align: center;
+}
+
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 7px #00000018;
+}
+
+.pdf-page span {
+  font-size: 12px;
+  color: #555;
+}
+
+.pdf-page.selected {
+  border-color: #7046e8;
+  background: #eee9ff;
+}
+
+.pdf-page.selected span {
+  color: #4321a5;
+  font-weight: 700;
+}
+
+.pdf-preview-status {
+  margin: 10px 0;
+  font-size: 13px;
+  color: #666;
+}
+
 </style>
 </head>
 <body>
@@ -1548,8 +1617,15 @@ footer{
 </div>
 </main>
 <footer>© 2026 ÑAPPIX · Más herramientas. Más posibilidades.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script>
+
+<script>
+
 const definitions = {
 "image-convert": {
 title:"Convertir imágenes",description:"Transforma tus imágenes a otro formato.",
@@ -1720,6 +1796,55 @@ const search = document.getElementById("search");
 let currentTool = null;
 
 function openTool(id) {
+
+async function renderPdfPreview(file, container) {
+  const status = document.querySelector(".pdf-preview-status");
+  status.textContent = "Cargando: " + file.name;
+
+  const pdfData = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
+
+  const fileSection = document.createElement("div");
+  fileSection.className = "pdf-file-preview";
+
+  const heading = document.createElement("h4");
+  heading.textContent = file.name + " (" + pdf.numPages + " páginas)";
+  fileSection.appendChild(heading);
+
+  const pages = document.createElement("div");
+  pages.className = "pdf-pages";
+  fileSection.appendChild(pages);
+  container.appendChild(fileSection);
+
+  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+    const page = await pdf.getPage(pageNumber);
+    const viewport = page.getViewport({ scale: 0.35 });
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    await page.render({
+      canvasContext: context,
+      viewport: viewport
+    }).promise;
+
+    const card = document.createElement("div");
+    card.className = "pdf-page";
+
+    const label = document.createElement("span");
+    label.textContent = "Página " + pageNumber;
+
+    card.appendChild(canvas);
+    card.appendChild(label);
+    pages.appendChild(card);
+  }
+
+  status.textContent = "Vista previa cargada correctamente.";
+}
+
   const tool = definitions[id];
   if (!tool) return;
   currentTool = tool;
@@ -1743,6 +1868,22 @@ function openTool(id) {
         opt.textContent = option.toUpperCase();
         input.appendChild(opt);
       });
+
+
+if (id === "pdf-merge" || id === "pdf-delete") {
+  const preview = document.createElement("div");
+  preview.id = "pdfPreview";
+  preview.className = "pdf-preview";
+
+  preview.innerHTML = `
+    <h3>Vista previa de páginas</h3>
+    <p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>
+    <div id="pdfPreviewContent"></div>
+  `;
+
+  fields.appendChild(preview);
+}
+ 
     } else {
       input = document.createElement("input");
       input.type = field.type === "password" ? "password" : field.type;
@@ -1756,6 +1897,35 @@ function openTool(id) {
     wrapper.appendChild(input);
     fields.appendChild(wrapper);
   });
+
+if (id === "pdf-merge" || id === "pdf-delete") {
+  const previewContent = document.getElementById("pdfPreviewContent");
+  const status = document.querySelector(".pdf-preview-status");
+
+  fields.querySelectorAll('input[type="file"]').forEach(input => {
+    input.addEventListener("change", async () => {
+      previewContent.innerHTML = "";
+
+      const files = Array.from(input.files || []);
+
+      if (!files.length) {
+        status.textContent = "Selecciona tus archivos PDF.";
+        return;
+      }
+
+      status.textContent = "Preparando vista previa...";
+
+      try {
+        for (const file of files) {
+          await renderPdfPreview(file, previewContent);
+        }
+      } catch (error) {
+        console.error("Error al mostrar PDF:", error);
+        status.textContent = "No se pudo mostrar uno de los PDF. Comprueba que el archivo sea válido.";
+      }
+    });
+  });
+}
 
   message.className = "message";
   message.textContent = "";
