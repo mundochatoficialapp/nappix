@@ -1945,6 +1945,7 @@ if (draggedPage && draggedPage !== card) {
     page.querySelector("span").textContent = "Página " + (index + 1);
   });
 }
+});
 
     const label = document.createElement("span");
    label.textContent = "Página " + (container.querySelectorAll(".pdf-page").length + 1);
