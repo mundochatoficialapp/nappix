@@ -1931,9 +1931,12 @@ card.addEventListener("drop", event => {
   const data = event.dataTransfer.getData("text/plain");
   const [fileIndex, pageNumber] = data.split(":");
 
-  const draggedPage = container.querySelector(
-    `.pdf-page[data-file-index="${fileIndex}"][data-page-number="${pageNumber}"]`
-  );
+  const draggedPage = Array.from(
+  container.querySelectorAll(".pdf-page")
+).find(page =>
+  page.dataset.fileIndex === fileIndex &&
+  page.dataset.pageNumber === pageNumber
+);
 
   if (draggedPage && draggedPage !== card) {
     card.parentElement.insertBefore(draggedPage, card);
@@ -1975,7 +1978,6 @@ card.addEventListener("drop", event => {
         input.appendChild(opt);
       });
 
- 
     } else {
       input = document.createElement("input");
       input.type = field.type === "password" ? "password" : field.type;
