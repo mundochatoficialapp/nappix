@@ -1869,19 +1869,6 @@ async function renderPdfPreview(file, container) {
         input.appendChild(opt);
       });
 
-
-if (id === "pdf-merge" || id === "pdf-delete") {
-  const preview = document.createElement("div");
-  preview.id = "pdfPreview";
-  preview.className = "pdf-preview";
-  
-preview.innerHTML =
-  "<h3>Vista previa de páginas</h3>" +
-  '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>' +
-  '<div id="pdfPreviewContent"></div>';
-
-  fields.appendChild(preview);
-}
  
     } else {
       input = document.createElement("input");
@@ -1924,6 +1911,19 @@ if (id === "pdf-merge" || id === "pdf-delete") {
       }
     });
   });
+}
+
+if (id === "pdf-merge" || id === "pdf-delete") {
+  const preview = document.createElement("div");
+  preview.id = "pdfPreview";
+  preview.className = "pdf-preview";
+  
+preview.innerHTML =
+  "<h3>Vista previa de páginas</h3>" +
+  '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>' +
+  '<div id="pdfPreviewContent"></div>';
+
+  fields.appendChild(preview);
 }
 
   message.className = "message";
