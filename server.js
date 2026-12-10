@@ -265,19 +265,95 @@ app.post("/api/resize/image", imageUpload.single("file"), async (req, res) => {
 
 app.post("/api/pdf/merge", pdfUpload.array("files", 10), async (req, res) => {
   try {
-    if (!req.files || req.files.length < 2)
-      return res.status(400).json({ error: "Selecciona al menos 2 archivos PDF." });
+    if (!req.files || req.files.length < 2) {
+      return res.status(400).json({
+        error: "Selecciona al menos 2 archivos PDF."
+      });
+    }
+
     const merged = await PDFDocument.create();
+    const sourcePdfs = [];
+
     for (const file of req.files) {
       const pdf = await PDFDocument.load(file.buffer);
-      const pages = await merged.copyPages(pdf, pdf.getPageIndices());
-      pages.forEach(page => merged.addPage(page));
+      sourcePdfs.push(pdf);
     }
-    sendBuffer(res, Buffer.from(await merged.save()), "nappix-pdf-unido.pdf", "application/pdf");
+
+    let pageOrder;
+
+    if (req.body.pageOrder) {
+      pageOrder = JSON.parse(req.body.pageOrder);
+    } else {
+      pageOrder = [];
+
+      sourcePdfs.forEach((pdf, fileIndex) => {
+        for (let i = 1; i <= pdf.getPageCount(); i++) {
+          pageOrder.push({
+            fileIndex,
+            pageNumber: i
+          });
+        }
+      });
+    }
+
+    const totalPages = sourcePdfs.reduce(
+      (total, pdf) => total + pdf.getPageCount(),
+      0
+    );
+
+    if (!Array.isArray(pageOrder) || pageOrder.length !== totalPages) {
+      throw new Error("El orden de las páginas no es válido.");
+    }
+
+    const usedPages = new Set();
+
+    for (const item of pageOrder) {
+      const fileIndex = Number(item.fileIndex);
+      const pageNumber = Number(item.pageNumber);
+
+      if (
+        !Number.isInteger(fileIndex) ||
+        !Number.isInteger(pageNumber) ||
+        fileIndex < 0 ||
+        fileIndex >= sourcePdfs.length ||
+        pageNumber < 1 ||
+        pageNumber > sourcePdfs[fileIndex].getPageCount()
+      ) {
+        throw new Error("Página no válida.");
+      }
+
+      const key = fileIndex + ":" + pageNumber;
+
+      if (usedPages.has(key)) {
+        throw new Error("Hay páginas repetidas.");
+      }
+
+      usedPages.add(key);
+
+      const [page] = await merged.copyPages(
+        sourcePdfs[fileIndex],
+        [pageNumber - 1]
+      );
+
+      merged.addPage(page);
+    }
+
+    sendBuffer(
+      res,
+      Buffer.from(await merged.save()),
+      "nappix-pdf-unido.pdf",
+      "application/pdf"
+    );
+
   } catch (e) {
-    res.status(500).json({ error: "No se pudieron unir los PDF. Comprueba que no estén protegidos." });
+    console.error("Error al unir PDF:", e);
+
+    res.status(500).json({
+      error: "No se pudieron unir los PDF. Comprueba que no estén protegidos."
+    });
   }
 });
+
 
 app.post("/api/pdf/split", pdfUpload.single("file"), async (req, res) => {
   try {
@@ -1797,7 +1873,7 @@ let currentTool = null;
 
 function openTool(id) {
 
-async function renderPdfPreview(file, container) {
+async function renderPdfPreview(file, container, fileIndex) {
   const status = document.querySelector(".pdf-preview-status");
   status.textContent = "Cargando: " + file.name;
 
@@ -1833,6 +1909,36 @@ async function renderPdfPreview(file, container) {
 
     const card = document.createElement("div");
     card.className = "pdf-page";
+    card.draggable = true;
+card.dataset.pageNumber = pageNumber;
+card.dataset.fileIndex = fileIndex;
+
+card.addEventListener("dragstart", event => {
+  event.dataTransfer.setData(
+    "text/plain",
+    fileIndex + ":" + pageNumber
+  );
+});
+
+card.addEventListener("dragover", event => {
+  event.preventDefault();
+});
+
+card.addEventListener("drop", event => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  const data = event.dataTransfer.getData("text/plain");
+  const [fileIndex, pageNumber] = data.split(":");
+
+  const draggedPage = container.querySelector(
+    `.pdf-page[data-file-index="${fileIndex}"][data-page-number="${pageNumber}"]`
+  );
+
+  if (draggedPage && draggedPage !== card) {
+    card.parentElement.insertBefore(draggedPage, card);
+  }
+});
 
     const label = document.createElement("span");
     label.textContent = "Página " + pageNumber;
@@ -1915,9 +2021,9 @@ if (id === "pdf-merge" || id === "pdf-delete") {
       status.textContent = "Preparando vista previa...";
 
       try {
-        for (const file of files) {
-          await renderPdfPreview(file, previewContent);
-        }
+      for (let i = 0; i < files.length; i++) {
+  await renderPdfPreview(files[i], previewContent, i);
+}
       } catch (error) {
         console.error("Error al mostrar PDF:", error);
         status.textContent = "No se pudo mostrar uno de los PDF. Comprueba que el archivo sea válido.";
@@ -1986,12 +2092,24 @@ form.addEventListener("submit", async event => {
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify(data)
       });
-    } else {
-      response = await fetch(currentTool.endpoint, {
-        method:"POST",
-        body:new FormData(form)
-      });
-    }
+  } else {
+  const formData = new FormData(form);
+  if (currentTool.endpoint === "/api/pdf/merge") {
+  const pageOrder = Array.from(
+    document.querySelectorAll("#pdfPreviewContent .pdf-page")
+  ).map(card => ({
+    fileIndex: Number(card.dataset.fileIndex),
+    pageNumber: Number(card.dataset.pageNumber)
+  }));
+
+  formData.append("pageOrder", JSON.stringify(pageOrder));
+}
+
+  response = await fetch(currentTool.endpoint, {
+    method:"POST",
+    body:formData
+  });
+}
 
     if (!response.ok) {
       let error = "No se pudo procesar el archivo.";
