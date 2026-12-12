@@ -49,18 +49,20 @@ Sitemap: ${SITE_URL}/sitemap.xml`
 
 app.get("/sitemap.xml", (req, res) => {
   res.set("Cache-Control", "no-store, no-cache, must-revalidate");
-  res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>
+
+  const urls = [
+    `${SITE_URL}/`,
+    ...Object.keys(toolPages).map(path => `${SITE_URL}${path}`)
+  ];
+
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}/</loc>
-  </url>
-  <url>
-    <loc>${SITE_URL}/unir-pdf</loc>
-  </url>
-  <url>
-    <loc>${SITE_URL}/convertir-imagenes</loc>
-  </url>
-</urlset>`);
+${urls.map(url => `  <url>
+    <loc>${url}</loc>
+  </url>`).join("\n")}
+</urlset>`;
+
+  res.type("application/xml").send(sitemap);
 });
 
 app.use(express.static(path.join(__dirname, "public"), { index: false }));
@@ -854,88 +856,206 @@ app.post("/api/media/video-compress", mediaUpload.single("file"), async (req, re
 });
 
 // ==========================================
-// PÁGINA SEO: CONVERTIR IMÁGENES
-// ==========================================
-
-app.get("/convertir-imagenes", (req, res) => {
-  res.send(`<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Convertir imágenes JPG, PNG y WEBP gratis | ÑAPPIX</title>
-  <meta name="description" content="Convierte imágenes JPG, PNG y WEBP gratis y online con ÑAPPIX. Cambia el formato de tus imágenes desde el navegador, sin instalar programas.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://xn--appix-nta.com/convertir-imagenes">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_CO">
-  <meta property="og:site_name" content="ÑAPPIX">
-  <meta property="og:title" content="Convertir imágenes JPG, PNG y WEBP gratis | ÑAPPIX">
-  <meta property="og:description" content="Cambia el formato de tus imágenes gratis y online con ÑAPPIX.">
-  <meta property="og:url" content="https://xn--appix-nta.com/convertir-imagenes">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Convertir imágenes - ÑAPPIX",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "COP" },
-    "description": "Herramienta online para convertir imágenes entre JPG, PNG y WEBP."
-  }
-  </script>
-  <style>
-    body{margin:0;padding:30px 20px;font-family:Arial,sans-serif;background:#f4f6fb;color:#20243a;line-height:1.7}
-    main{max-width:850px;margin:40px auto;padding:35px;background:#fff;border-radius:16px;box-shadow:0 5px 25px rgba(0,0,0,.06)}
-    h1,h2{color:#20243a}.boton{display:inline-block;margin:20px 0;padding:14px 25px;background:#6254e8;color:#fff;text-decoration:none;border-radius:9px;font-weight:bold}
-    .boton:hover{background:#493bd0}a{color:#6254e8}
-    @media(max-width:600px){main{padding:22px;margin:10px auto}body{padding:15px}}
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Convertir imágenes JPG, PNG y WEBP gratis online</h1>
-    <p>Con ÑAPPIX puedes cambiar el formato de tus imágenes de manera sencilla y gratuita. Convierte archivos JPG, PNG y WEBP directamente desde tu navegador, sin instalar programas.</p>
-    <h2>¿Cómo convertir una imagen?</h2>
-    <ol>
-      <li>Selecciona la imagen JPG, PNG o WEBP que deseas convertir.</li>
-      <li>Elige el formato de salida.</li>
-      <li>Procesa el archivo y descarga la imagen convertida.</li>
-    </ol>
-    <h2>Formatos de imagen compatibles</h2>
-    <ul>
-      <li><strong>JPG:</strong> formato habitual para fotografías y uso web.</li>
-      <li><strong>PNG:</strong> útil cuando necesitas conservar transparencias.</li>
-      <li><strong>WEBP:</strong> formato moderno usado en sitios web.</li>
-    </ul>
-    <h2>¿Por qué usar el convertidor de imágenes de ÑAPPIX?</h2>
-    <ul>
-      <li>Acceso gratuito desde el navegador.</li>
-      <li>No necesitas instalar aplicaciones.</li>
-      <li>Funciona desde computadores y celulares.</li>
-      <li>Permite elegir entre JPG, PNG y WEBP.</li>
-    </ul>
-    <h2>Preguntas frecuentes</h2>
-    <h3>¿Puedo convertir JPG a PNG?</h3>
-    <p>Sí. Selecciona tu archivo JPG y elige PNG como formato de salida.</p>
-    <h3>¿Puedo convertir PNG a WEBP?</h3>
-    <p>Sí. La herramienta permite seleccionar WEBP como formato de salida.</p>
-    <h3>¿Tengo que instalar un programa?</h3>
-    <p>No. Puedes utilizar el convertidor directamente desde tu navegador.</p>
-    <a class="boton" href="/#convertir-imagenes">CONVERTIR MI IMAGEN</a>
-    <p><a href="/">Volver a ÑAPPIX</a></p>
-    <p><a href="/unir-pdf">También puedes unir archivos PDF gratis</a></p>
-  </main>
-</body>
-</html>`);
-});
-
-// ==========================================
 // PÁGINA PRINCIPAL
 // ==========================================
 
-app.get(["/", "/unir-pdf"], (req, res) => {
+// ==========================================
+// PÁGINAS INDIVIDUALES DE ÑAPPIX
+// ==========================================
+
+const toolPages = {
+  "/convertir-imagenes": {
+    tool: "image-convert",
+    title: "Convertir imágenes JPG, PNG y WEBP gratis online | ÑAPPIX",
+    description: "Convierte imágenes JPG, PNG y WEBP gratis online."
+  },
+  "/comprimir-imagenes": {
+    tool: "image-compress",
+    title: "Comprimir imágenes gratis online | ÑAPPIX",
+    description: "Reduce el peso de tus imágenes gratis y online."
+  },
+  "/redimensionar-imagenes": {
+    tool: "image-resize",
+    title: "Cambiar tamaño de imágenes online | ÑAPPIX",
+    description: "Ajusta el ancho y alto de tus imágenes fácilmente."
+  },
+  "/unir-pdf": {
+    tool: "pdf-merge",
+    title: "Unir PDF gratis online y rápido | ÑAPPIX",
+    description: "Une varios archivos PDF en un solo documento."
+  },
+  "/dividir-pdf": {
+    tool: "pdf-split",
+    title: "Dividir PDF gratis online | ÑAPPIX",
+    description: "Extrae páginas o rangos de páginas de un PDF."
+  },
+  "/eliminar-paginas-pdf": {
+    tool: "pdf-delete",
+    title: "Eliminar páginas de PDF online | ÑAPPIX",
+    description: "Elimina las páginas que no necesitas de un PDF."
+  },
+  "/rotar-pdf": {
+    tool: "pdf-rotate",
+    title: "Rotar PDF gratis online | ÑAPPIX",
+    description: "Gira las páginas de tus documentos PDF."
+  },
+  "/pdf-a-word": {
+    tool: "pdf-word",
+    title: "Convertir PDF a Word gratis | ÑAPPIX",
+    description: "Convierte documentos PDF a Word DOCX."
+  },
+  "/pdf-a-imagenes": {
+    tool: "pdf-images",
+    title: "Convertir PDF a imágenes | ÑAPPIX",
+    description: "Convierte las páginas de un PDF a JPG o PNG."
+  },
+  "/comprimir-pdf": {
+    tool: "pdf-compress",
+    title: "Comprimir PDF gratis online | ÑAPPIX",
+    description: "Reduce el tamaño de tus documentos PDF."
+  },
+  "/jpg-a-pdf": {
+    tool: "jpg-pdf",
+    title: "Convertir JPG a PDF gratis | ÑAPPIX",
+    description: "Convierte imágenes JPG en un documento PDF."
+  },
+  "/proteger-pdf": {
+    tool: "pdf-protect",
+    title: "Proteger PDF con contraseña | ÑAPPIX",
+    description: "Protege tus documentos PDF con contraseña."
+  },
+  "/crear-codigo-qr": {
+    tool: "qr",
+    title: "Crear código QR gratis online | ÑAPPIX",
+    description: "Genera códigos QR para enlaces y textos."
+  },
+  "/comprimir-archivos-zip": {
+    tool: "zip",
+    title: "Comprimir archivos ZIP online | ÑAPPIX",
+    description: "Agrupa varios archivos en un archivo ZIP."
+  },
+  "/convertir-audio-video": {
+    tool: "media-convert",
+    title: "Convertir audio y video online | ÑAPPIX",
+    description: "Convierte archivos de audio y video a otros formatos."
+  },
+  "/recortar-video": {
+    tool: "media-cut",
+    title: "Recortar video online | ÑAPPIX",
+    description: "Corta tus videos y guarda el fragmento que necesitas."
+  },
+  "/extraer-audio": {
+    tool: "media-audio",
+    title: "Extraer audio de video online | ÑAPPIX",
+    description: "Extrae el audio de tus archivos multimedia."
+  },
+  "/cortar-audio": {
+    tool: "audio-cut",
+    title: "Cortar audio online | ÑAPPIX",
+    description: "Recorta archivos de audio fácilmente."
+  },
+  "/comprimir-audio": {
+    tool: "audio-compress",
+    title: "Comprimir audio online | ÑAPPIX",
+    description: "Reduce el tamaño de tus archivos de audio."
+  },
+  "/comprimir-video": {
+    tool: "video-compress",
+    title: "Comprimir video online | ÑAPPIX",
+    description: "Reduce el tamaño de tus archivos de video."
+  }
+};
+
+// Preguntas frecuentes específicas para cada herramienta
+const toolFaqs = {
+  "image-convert": [
+    ["¿Qué formatos de imagen puedo convertir?", "Puedes convertir imágenes JPG, PNG y WEBP a los formatos disponibles."],
+    ["¿Necesito instalar un programa?", "No. Puedes convertir tus imágenes directamente desde el navegador."]
+  ],
+  "image-compress": [
+    ["¿Cómo reducir el peso de una imagen?", "Selecciona tu imagen y utiliza ÑAPPIX para generar una versión más ligera."],
+    ["¿Se pierde calidad al comprimir?", "La compresión puede modificar ligeramente la calidad según el formato y el procesamiento."]
+  ],
+  "image-resize": [
+    ["¿Puedo cambiar el ancho y alto?", "Sí. Puedes indicar las dimensiones en píxeles para ajustar tu imagen."],
+    ["¿Para qué sirve redimensionar una imagen?", "Permite adaptar las dimensiones de una imagen para páginas web, redes sociales y otros usos."]
+  ],
+  "pdf-merge": [
+    ["¿Puedo unir varios PDF?", "Sí. Selecciona dos o más documentos PDF para combinarlos en uno solo."],
+    ["¿Debo instalar algún programa?", "No. Puedes unir tus documentos directamente desde el navegador."]
+  ],
+  "pdf-split": [
+    ["¿Puedo extraer páginas específicas?", "Sí. Indica la página inicial y final del rango que deseas extraer."],
+    ["¿Puedo dividir un PDF gratis?", "Sí. ÑAPPIX permite utilizar esta herramienta online sin instalar programas."]
+  ],
+  "pdf-delete": [
+    ["¿Cómo elimino páginas de un PDF?", "Selecciona el documento e indica las páginas que deseas quitar, por ejemplo: 2, 4, 6-8."],
+    ["¿Puedo eliminar varias páginas?", "Sí. Puedes indicar páginas individuales y rangos."]
+  ],
+  "pdf-rotate": [
+    ["¿Puedo girar un PDF 90 o 180 grados?", "Sí. Puedes elegir entre rotaciones de 90, 180 y 270 grados."],
+    ["¿Se pueden rotar todas las páginas?", "Sí. Esta herramienta gira las páginas del documento."]
+  ],
+  "pdf-word": [
+    ["¿Cómo convertir PDF a Word?", "Selecciona tu PDF y ÑAPPIX generará un documento DOCX con el texto que pueda extraer."],
+    ["¿Funciona con PDF escaneados?", "Los documentos escaneados pueden necesitar reconocimiento de texto OCR para extraer su contenido."]
+  ],
+  "pdf-images": [
+    ["¿Puedo convertir cada página del PDF en una imagen?", "Sí. Puedes exportar las páginas como JPG o PNG."],
+    ["¿Cómo recibo las imágenes?", "Las imágenes generadas se descargan juntas en un archivo ZIP."]
+  ],
+  "pdf-compress": [
+    ["¿Cómo reducir el tamaño de un PDF?", "Selecciona tu documento y utiliza la herramienta para intentar reducir su peso."],
+    ["¿La compresión siempre reduce el tamaño?", "El resultado depende del contenido y de cómo esté construido el documento PDF."]
+  ],
+  "jpg-pdf": [
+    ["¿Puedo convertir varias imágenes JPG a PDF?", "Sí. Puedes seleccionar varias imágenes JPG para reunirlas en un solo documento."],
+    ["¿Cuántas imágenes puedo seleccionar?", "Puedes seleccionar hasta 10 imágenes JPG."]
+  ],
+  "pdf-protect": [
+    ["¿Cómo proteger un PDF con contraseña?", "Selecciona el documento, escribe una contraseña y confírmala antes de procesarlo."],
+    ["¿Debo confirmar la contraseña?", "Sí. Debes escribir la misma contraseña en los dos campos."]
+  ],
+  "qr": [
+    ["¿Puedo crear un código QR para una página web?", "Sí. Escribe un enlace o texto para generar tu código QR."],
+    ["¿Necesito instalar una aplicación?", "No. Puedes crear tu código QR directamente desde ÑAPPIX."]
+  ],
+  "zip": [
+    ["¿Cómo crear un archivo ZIP?", "Selecciona los archivos que deseas agrupar y ÑAPPIX los reunirá en un ZIP."],
+    ["¿Cuántos archivos puedo comprimir?", "Puedes seleccionar hasta cinco archivos."]
+  ],
+  "media-convert": [
+    ["¿Qué formatos puedo convertir?", "Puedes elegir entre MP4, WEBM, MP3, WAV y OGG como formatos de salida."],
+    ["¿Necesito instalar un convertidor?", "No. Puedes convertir archivos multimedia desde tu navegador."]
+  ],
+  "media-cut": [
+    ["¿Cómo recortar un video?", "Selecciona el video, indica el segundo de inicio y la duración del fragmento."],
+    ["¿En qué formato se guarda?", "El resultado se guarda en formato MP4."]
+  ],
+  "media-audio": [
+    ["¿Cómo extraer audio de un video?", "Selecciona un archivo multimedia y ÑAPPIX extraerá su pista de audio."],
+    ["¿En qué formato se descarga el audio?", "El audio extraído se guarda en formato MP3."]
+  ],
+  "audio-cut": [
+    ["¿Cómo cortar un archivo de audio?", "Selecciona el archivo, indica el segundo de inicio y la duración del fragmento."],
+    ["¿Puedo cortar audio de un video?", "Sí. La herramienta admite archivos de audio o video."]
+  ],
+  "audio-compress": [
+    ["¿Cómo reducir el tamaño de un audio?", "Selecciona el archivo y elige la calidad de salida para generar un MP3 más ligero."],
+    ["¿Qué calidad de audio puedo elegir?", "Puedes seleccionar 64k, 96k, 128k o 192k."]
+  ],
+  "video-compress": [
+    ["¿Cómo comprimir un video?", "Selecciona tu video y elige el nivel de compresión para generar un MP4."],
+    ["¿La compresión afecta la calidad?", "Una compresión mayor puede reducir el tamaño, pero también disminuir la calidad del video."]
+  ]
+};
+
+app.get(["/", ...Object.keys(toolPages)], (req, res) => {
   const isUnirPdfPage = req.path === "/unir-pdf";
+    const currentPage = toolPages[req.path] || null;
+  const currentDefinition = currentPage
+  ? definitions[currentPage.tool]
+  : null;
   
 res.send(`<!DOCTYPE html>
 <html lang="es">
@@ -952,20 +1072,16 @@ res.send(`<!DOCTYPE html>
 
 <meta name="theme-color" content="#6428d9">
 
-<title>${isUnirPdfPage ? "Unir PDF gratis online y rápido | ÑAPPIX" : "ÑAPPIX | Herramientas online gratis para PDF, imágenes, audio y video"}</title>
+<title>${currentPage ? currentPage.title : "ÑAPPIX | Herramientas online gratis para PDF, imágenes, audio y video"}</title>
+<meta name="description" content="${currentPage ? currentPage.description : "Utiliza herramientas online gratis para unir y editar PDF, convertir y comprimir imágenes, crear códigos QR, comprimir ZIP y convertir audio y video con ÑAPPIX."}"><meta name="robots" content="index, follow">
 
-<meta name="description" content="${isUnirPdfPage ? "Une varios archivos PDF en un solo documento gratis y online con ÑAPPIX. Combina tus PDF fácilmente desde el navegador, sin instalar programas." : "Utiliza herramientas online gratis para unir y editar PDF, convertir y comprimir imágenes, crear códigos QR, comprimir ZIP y convertir audio y video con ÑAPPIX."}">
-<meta name="robots" content="index, follow">
-
-<link rel="canonical" href="${isUnirPdfPage ? "https://xn--appix-nta.com/unir-pdf" : "https://xn--appix-nta.com/"}">
+<link rel="canonical" href="https://xn--appix-nta.com${req.path === "/" ? "/" : req.path}">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="ÑAPPIX">
-<meta property="og:title" content="${isUnirPdfPage ? "Unir PDF gratis online | ÑAPPIX" : "ÑAPPIX | Herramientas digitales gratis"}">
-<meta property="og:description" content="${isUnirPdfPage ? "Combina varios archivos PDF en un solo documento gratis con ÑAPPIX." : "Convierte, comprime y organiza archivos gratis y online con ÑAPPIX."}">
-<meta property="og:url" content="${isUnirPdfPage ? "https://xn--appix-nta.com/unir-pdf" : "https://xn--appix-nta.com/"}">
-
+<meta property="og:title" content="${currentPage ? currentPage.title : "ÑAPPIX | Herramientas digitales gratis"}"><meta property="og:description" content="${currentPage ? currentPage.description : "Convierte, comprime y organiza archivos gratis y online con ÑAPPIX."}">
+<meta property="og:url" content="https://xn--appix-nta.com${req.path === "/" ? "/" : req.path}">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFMVQP9L33"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -973,7 +1089,29 @@ res.send(`<!DOCTYPE html>
   gtag('js', new Date());
   gtag('config', 'G-LFMVQP9L33');
 </script>
-
+${currentPage && currentDefinition ? `
+<script type="application/ld+json">
+${JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": currentDefinition.title,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "url": `https://xn--appix-nta.com${req.path}`,
+  "description": currentDefinition.description,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ÑAPPIX",
+    "url": "https://xn--appix-nta.com/"
+  }
+}, null, 2)}
+</script>
+` : ""}
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
@@ -1650,41 +1788,53 @@ footer{
 </form>
 </section>
 
+${currentPage && currentDefinition ? `
+<section class="section seo-content">
+  <h1>${currentDefinition.title}</h1>
+
+  <p>${currentDefinition.description}</p>
+
+  <h2>¿Cómo utilizar ${currentDefinition.title} online?</h2>
+
+  <p>
+    Utiliza esta herramienta de ÑAPPIX directamente desde tu navegador.
+    Selecciona los archivos necesarios, completa las opciones disponibles
+    y pulsa el botón de procesar para obtener el resultado.
+  </p>
+
+  <h2>Opciones disponibles</h2>
+
+  <p>
+    Esta herramienta permite trabajar con las siguientes opciones:
+  </p>
+
+  <ul>
+    ${currentDefinition.fields.map(field => `
+      <li>${field.label}</li>
+    `).join("")}
+  </ul>
+
+  <h2>Trabaja con tus archivos desde ÑAPPIX</h2>
+
+  <p>
+    ÑAPPIX reúne herramientas online para convertir, comprimir y organizar
+    documentos PDF, imágenes, audio y video sin instalar programas.
+  </p>
+</section>
+` : ""}
+${currentPage ? `
 <div class="section">
-<h2>❓ Preguntas frecuentes sobre ÑAPPIX</h2>
-
+<h2>🔗 También puedes utilizar estas herramientas</h2>
 <div class="faq">
-<details>
-<summary>¿Qué es ÑAPPIX y para qué sirve?</summary>
-<p>ÑAPPIX es una plataforma de herramientas online que permite convertir, comprimir y organizar archivos PDF, imágenes, audio y video sin instalar programas.</p>
-</details>
-
-<details>
-<summary>¿Puedo unir varios archivos PDF?</summary>
-<p>Sí. Puedes seleccionar varios documentos PDF y combinarlos en un solo archivo de forma sencilla.</p>
-</details>
-
-<details>
-<summary>¿Cómo puedo convertir imágenes a otros formatos?</summary>
-<p>Puedes convertir imágenes JPG, PNG y WEBP utilizando la herramienta de conversión de imágenes de ÑAPPIX.</p>
-</details>
-
-<details>
-<summary>¿ÑAPPIX permite comprimir audio y video?</summary>
-<p>Sí. Puedes reducir el tamaño de archivos de audio y video utilizando las herramientas de compresión disponibles.</p>
-</details>
-
-<details>
-<summary>¿Necesito instalar algún programa?</summary>
-<p>No. Puedes utilizar las herramientas de ÑAPPIX directamente desde tu navegador web.</p>
-</details>
-
-<details>
-<summary>¿Mis archivos se almacenan permanentemente?</summary>
-<p>Los archivos se procesan temporalmente para generar el resultado. Por seguridad, evita subir documentos confidenciales o información sensible.</p>
-</details>
+<a href="/convertir-imagenes">Convertir imágenes</a> ·
+<a href="/comprimir-imagenes">Comprimir imágenes</a> ·
+<a href="/unir-pdf">Unir PDF</a> ·
+<a href="/dividir-pdf">Dividir PDF</a> ·
+<a href="/crear-codigo-qr">Crear códigos QR</a> ·
+<a href="/comprimir-video">Comprimir video</a>
 </div>
 </div>
+` : ""}
 
 <div class="notice">
 <strong>Uso responsable:</strong> utiliza únicamente archivos propios o aquellos sobre los que tengas autorización. Respeta los derechos de autor, las licencias y la privacidad de terceros. ÑAPPIX no permite ni promueve la distribución no autorizada de contenido protegido.
@@ -2142,12 +2292,24 @@ form.addEventListener("submit", async event => {
   }
 });
 
-// Abrir directamente la herramienta Unir PDF
-if (window.location.pathname === "/unir-pdf" || window.location.hash === "#unir-pdf") {
+// Abrir automáticamente la herramienta según la dirección
+const pageTools = ${JSON.stringify(
+  Object.fromEntries(
+    Object.entries(toolPages).map(([path, page]) => [path, page.tool])
+  )
+)};
+
+const initialTool = pageTools[window.location.pathname];
+
+if (initialTool) {
+  openTool(initialTool);
+}
+
+// Compatibilidad con enlaces antiguos
+if (window.location.hash === "#unir-pdf") {
   openTool("pdf-merge");
 }
 
-// Abrir directamente la herramienta Convertir imágenes
 if (window.location.hash === "#convertir-imagenes") {
   openTool("image-convert");
 }
