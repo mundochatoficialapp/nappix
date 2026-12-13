@@ -50,10 +50,16 @@ Sitemap: ${SITE_URL}/sitemap.xml`
 app.get("/sitemap.xml", (req, res) => {
   res.set("Cache-Control", "no-store, no-cache, must-revalidate");
 
-  const urls = [
-    `${SITE_URL}/`,
-    ...Object.keys(toolPages).map(path => `${SITE_URL}${path}`)
-  ];
+
+const urls = [
+  `${SITE_URL}/`,
+  ...Object.keys(toolPages).map(path => `${SITE_URL}${path}`),
+  `${SITE_URL}/nosotros.html`,
+  `${SITE_URL}/contacto.html`,
+  `${SITE_URL}/privacidad.html`,
+  `${SITE_URL}/blog.html`
+];
+
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
