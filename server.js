@@ -1790,6 +1790,7 @@ footer{
       <a href="/blog.html">Blog</a>
       <a href="/nosotros.html">Nosotros</a>
       <a href="/contacto.html">Contacto</a>
+      <a href="/privacidad.html">Privacidad</a>
     </nav>
   </div>
 </header>
