@@ -1050,11 +1050,15 @@ const toolFaqs = {
   ]
 };
 
-app.get(["/", ...Object.keys(toolPages)], (req, res) => {
-  const isUnirPdfPage = req.path === "/unir-pdf";
-    const currentPage = toolPages[req.path] || null;
-  const currentDefinition = currentPage
-  ? definitions[currentPage.tool]
+const isUnirPdfPage = req.path === "/unir-pdf";
+const currentPage = toolPages[req.path] || null;
+
+const currentDefinition = currentPage
+  ? {
+      title: currentPage.title,
+      description: currentPage.description,
+      fields: []
+    }
   : null;
   
 res.send(`<!DOCTYPE html>
