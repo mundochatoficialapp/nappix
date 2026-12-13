@@ -1049,7 +1049,8 @@ const toolFaqs = {
     ["¿La compresión afecta la calidad?", "Una compresión mayor puede reducir el tamaño, pero también disminuir la calidad del video."]
   ]
 };
-
+app.get(["/", ...Object.keys(toolPages)], (req, res) => {
+  
 const isUnirPdfPage = req.path === "/unir-pdf";
 const currentPage = toolPages[req.path] || null;
 
