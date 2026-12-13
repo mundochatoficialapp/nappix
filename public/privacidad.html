@@ -16,242 +16,268 @@
 
   <style>
     :root {
-      --purple: #7046e8;
-      --dark: #4321a5;
-      --turquoise: #23c9bb;
-      --background: #f7f5ff;
-      --text: #30264a;
-      --muted: #756b8b;
-      --white: #ffffff;
+      --purple:#7046e8;
+      --dark:#4321a5;
+      --turquoise:#087f78;
+      --ink:#201b35;
+      --muted:#625d73;
+      --bg:#f7f6fb;
+      --white:#fff;
+      --border:#ebe8f4;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing:border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior:smooth; }
 
     body {
-      margin: 0;
-      font-family: 'DM Sans', sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.7;
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:'DM Sans',Arial,sans-serif;
+      line-height:1.7;
     }
 
     header {
-      background: linear-gradient(120deg, var(--dark), var(--purple));
-      padding: 20px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      box-shadow: 0 4px 18px rgba(67, 33, 165, .15);
+      background:#fff;
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .nav {
+      max-width:1150px;
+      margin:auto;
+      padding:17px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
     }
 
     .logo {
-      color: white;
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      text-decoration: none;
+      font-size:27px;
+      font-weight:800;
+      letter-spacing:-1.5px;
+      color:var(--purple);
+      text-decoration:none;
     }
 
-    .logo span {
-      color: var(--turquoise);
+    .logo span { color:var(--turquoise); }
+
+    nav {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
     }
 
-    .back {
-      background: rgba(255,255,255,.14);
-      border: 1px solid rgba(255,255,255,.25);
-      color: white;
-      padding: 10px 19px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      transition: .2s;
+    nav a {
+      color:var(--ink);
+      font-size:14px;
+      font-weight:700;
+      padding:10px 15px;
+      border-radius:12px;
+      text-decoration:none;
+      transition:background .2s,color .2s;
     }
 
-    .back:hover {
-      background: var(--turquoise);
-      color: var(--dark);
-    }
-
-    .hero {
-      text-align: center;
-      padding: 55px 20px 35px;
-      background: linear-gradient(180deg, #eee8ff, var(--background));
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: #e2d9ff;
-      color: var(--dark);
-      padding: 7px 17px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .5px;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      color: var(--dark);
-      font-size: clamp(29px, 5vw, 43px);
-      line-height: 1.2;
-      margin: 0 0 12px;
-      font-weight: 800;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: auto;
-      font-size: 15px;
+    nav a:hover {
+      background:#f0ebff;
+      color:var(--purple);
     }
 
     main {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 25px 20px 55px;
+      max-width:1150px;
+      margin:auto;
+      padding:35px 22px 65px;
     }
 
-    .card {
-      background: var(--white);
-      padding: 30px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-      border: 1px solid #eee9fb;
-      box-shadow: 0 6px 25px rgba(67, 33, 165, .055);
+    .hero {
+      position:relative;
+      overflow:hidden;
+      padding:60px 25px 50px;
+      margin:25px auto 30px;
+      border:1px solid #e8e1fb;
+      border-radius:28px;
+      background:linear-gradient(135deg,#f4efff 0%,#fff 55%,#eafffc 100%);
+      text-align:center;
+    }
+
+    .hero-content {
+      max-width:850px;
+      margin:0 auto;
+    }
+
+    .hero-tag {
+      display:inline-block;
+      padding:9px 15px;
+      border-radius:999px;
+      background:#fff;
+      color:var(--purple);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.06em;
+      border:1px solid #e7defb;
+      margin-bottom:20px;
+    }
+
+    .hero h1 {
+      margin:0 auto 18px;
+      font-size:clamp(34px,5vw,52px);
+      line-height:1.12;
+      letter-spacing:-1.8px;
+      color:var(--dark);
+    }
+
+    .hero h1 span {
+      display:block;
+      color:var(--purple);
+    }
+
+    .hero p {
+      max-width:690px;
+      margin:0 auto;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.75;
+    }
+
+    .privacy-card {
+      max-width:950px;
+      margin:0 auto;
+      padding:35px;
+      background:#fff;
+      border:1px solid #e9e2fa;
+      border-radius:22px;
+      box-shadow:0 6px 25px rgba(67,33,165,.055);
     }
 
     .updated {
-      display: inline-block;
-      color: var(--purple);
-      background: #f1edff;
-      padding: 7px 13px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 17px;
+      display:inline-block;
+      color:var(--purple);
+      background:#f1edff;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:20px;
     }
 
     h2 {
-      color: var(--dark);
-      font-size: 20px;
-      font-weight: 800;
-      margin: 25px 0 10px;
+      color:var(--dark);
+      font-size:19px;
+      font-weight:800;
+      margin:30px 0 10px;
+      line-height:1.4;
     }
 
-    h2:first-of-type {
-      margin-top: 0;
-    }
+    h2:first-of-type { margin-top:22px; }
 
     p, li {
-      font-size: 14px;
-      color: #625a76;
+      font-size:14px;
+      color:var(--muted);
     }
 
-    p {
-      margin: 10px 0;
-    }
+    p { margin:10px 0; }
 
     a {
-      color: var(--purple);
-      font-weight: 600;
-      text-decoration: none;
+      color:var(--purple);
+      font-weight:600;
+      text-decoration:none;
     }
 
     a:hover {
-      color: var(--dark);
-      text-decoration: underline;
+      color:var(--dark);
+      text-decoration:underline;
     }
 
     .contact-box {
-      background: #f0fffd;
-      border: 1px solid #c8f4ef;
-      border-left: 5px solid var(--turquoise);
-      padding: 20px;
-      border-radius: 14px;
-      margin-top: 15px;
+      background:#f0fffd;
+      border:1px solid #c8f4ef;
+      border-left:5px solid var(--turquoise);
+      padding:20px;
+      border-radius:14px;
+      margin-top:18px;
     }
 
-    .contact-box p {
-      margin: 5px 0;
-    }
+    .contact-box p { margin:5px 0; }
 
     footer {
-      background: #25164e;
-      color: #ded5f5;
-      text-align: center;
-      padding: 30px 20px;
+      background:#25164e;
+      color:#ded5f5;
+      text-align:center;
+      padding:35px 20px;
     }
 
     footer p {
-      color: #ded5f5;
-      font-size: 13px;
+      color:#ded5f5;
+      font-size:13px;
     }
 
     .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin: 15px 0;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:22px;
+      margin:15px 0;
     }
 
     .footer-links a {
-      color: white;
-      font-size: 13px;
+      color:#fff;
+      font-size:13px;
     }
 
-    .footer-links a:hover {
-      color: var(--turquoise);
-    }
+    .footer-links a:hover { color:#23c9bb; }
 
     .footer-brand {
-      color: white;
-      font-size: 21px;
-      font-weight: 800;
+      color:#fff;
+      font-size:24px;
+      font-weight:800;
+      letter-spacing:-1px;
     }
 
-    .footer-brand span {
-      color: var(--turquoise);
+    .footer-brand span { color:#23c9bb; }
+
+    @media(max-width:760px) {
+      .nav {
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav { justify-content:center; }
+
+      nav a {
+        padding:9px 12px;
+        font-size:13px;
+      }
     }
 
-    @media (max-width: 600px) {
-      header {
-        padding: 17px 20px;
-      }
-
-      .logo {
-        font-size: 24px;
-      }
+    @media(max-width:560px) {
+      main { padding:20px 14px 40px; }
 
       .hero {
-        padding: 40px 18px 25px;
+        padding:45px 18px 38px;
+        margin:18px auto 24px;
+        border-radius:22px;
       }
 
-      main {
-        padding: 20px 14px 40px;
+      .hero h1 {
+        font-size:36px;
+        letter-spacing:-1px;
       }
 
-      .card {
-        padding: 21px;
-        border-radius: 16px;
+      .hero p { font-size:14px; }
+
+      .privacy-card {
+        padding:22px 19px;
+        border-radius:17px;
       }
 
-      h2 {
-        font-size: 18px;
-      }
+      h2 { font-size:18px; }
 
-      p, li {
-        font-size: 13px;
-      }
+      p, li { font-size:13px; }
     }
   </style>
 </head>
@@ -259,22 +285,34 @@
 <body>
 
   <header>
-    <a href="/" class="logo">ÑAPP<span>IX</span></a>
-    <a href="/" class="back">← Volver al inicio</a>
-  </header>
+    <div class="nav">
+      <a href="/" class="logo">ÑAPP<span>IX</span></a>
 
-  <section class="hero">
-    <div class="hero-tag">TRANSPARENCIA Y CONFIANZA</div>
-    <h1>Política de privacidad</h1>
-    <p>
-      Tu privacidad es importante para nosotros.
-      Conoce cómo tratamos la información cuando utilizas ÑAPPIX.
-    </p>
-  </section>
+      <nav>
+        <a href="/">Inicio</a>
+        <a href="/convertir-imagenes">Imágenes</a>
+        <a href="/unir-pdf">Unir PDF</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/nosotros.html">Nosotros</a>
+        <a href="/contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
 
   <main>
 
-    <section class="card">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">TRANSPARENCIA Y CONFIANZA</span>
+        <h1>Política de privacidad</h1>
+        <p>
+          Tu privacidad es importante para nosotros.
+          Conoce cómo tratamos la información cuando utilizas ÑAPPIX.
+        </p>
+      </div>
+    </section>
+
+    <section class="privacy-card">
 
       <div class="updated">Última actualización: 12 de diciembre de 2026</div>
 
