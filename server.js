@@ -2025,6 +2025,66 @@ ${currentPage ? `
 </div>
 ` : ""}
 
+${!currentPage ? `
+<section class="section seo-content">
+  <h2>¿Qué puedes hacer con ÑAPPIX?</h2>
+  <p>
+    ÑAPPIX es una plataforma de herramientas digitales que permite trabajar
+    con imágenes, documentos PDF, archivos comprimidos y contenido multimedia
+    directamente desde el navegador.
+  </p>
+
+  <h2>Herramientas para imágenes</h2>
+  <p>
+    Convierte imágenes entre JPG, PNG y WEBP, reduce el tamaño de tus archivos
+    o ajusta sus dimensiones para utilizarlas en páginas web, documentos y
+    otros proyectos.
+  </p>
+
+  <h2>Herramientas para documentos PDF</h2>
+  <p>
+    Organiza tus documentos uniendo archivos, extrayendo páginas, eliminando
+    páginas innecesarias, girando documentos o convirtiendo PDF a imágenes
+    y Word. Ten presente que los documentos escaneados pueden necesitar OCR
+    para extraer el texto.
+  </p>
+
+  <h2>Herramientas para audio y video</h2>
+  <p>
+    Convierte archivos multimedia, extrae pistas de audio, recorta fragmentos
+    y reduce el tamaño de archivos de audio y video.
+  </p>
+
+  <h2>¿Cómo utilizar las herramientas?</h2>
+  <ol>
+    <li>Busca la herramienta que necesitas en el catálogo.</li>
+    <li>Selecciona el archivo desde tu dispositivo.</li>
+    <li>Completa las opciones disponibles.</li>
+    <li>Pulsa el botón para procesar y descarga el resultado.</li>
+  </ol>
+
+  <h2>Preguntas frecuentes sobre ÑAPPIX</h2>
+  <div class="faq">
+    <details>
+      <summary>¿ÑAPPIX es gratis?</summary>
+      <p>Sí. Puedes utilizar las herramientas disponibles sin pagar ni instalar un programa.</p>
+    </details>
+    <details>
+      <summary>¿Necesito instalar alguna aplicación?</summary>
+      <p>No. Las herramientas funcionan desde el navegador de tu dispositivo.</p>
+    </details>
+    <details>
+      <summary>¿Puedo utilizar ÑAPPIX desde mi celular?</summary>
+      <p>Sí. Puedes acceder desde un navegador en tu celular, tableta o computadora.</p>
+    </details>
+    <details>
+      <summary>¿Qué sucede con los archivos que subo?</summary>
+      <p>Los archivos se procesan temporalmente para generar el resultado. Evita subir documentos confidenciales o información sensible.</p>
+    </details>
+  </div>
+</section>
+` : ""}
+
 <div class="notice">
 <strong>Uso responsable:</strong> utiliza únicamente archivos propios o aquellos sobre los que tengas autorización. Respeta los derechos de autor, las licencias y la privacidad de terceros. ÑAPPIX no permite ni promueve la distribución no autorizada de contenido protegido.
 <br><br>Los archivos se procesan temporalmente para generar el resultado. No subas documentos confidenciales o información sensible.
