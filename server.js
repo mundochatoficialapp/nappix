@@ -1994,14 +1994,9 @@ ${currentPage && currentDefinition ? `
   <h2>Opciones disponibles</h2>
 
   <p>
-    Esta herramienta permite trabajar con las siguientes opciones:
+    Esta herramienta permite trabajar con las opciones disponibles
+    en su panel de procesamiento.
   </p>
-
-  <ul>
-    ${currentDefinition.fields.map(field => `
-      <li>${field.label}</li>
-    `).join("")}
-  </ul>
 
   <h2>Trabaja con tus archivos desde ÑAPPIX</h2>
 
@@ -2009,8 +2004,23 @@ ${currentPage && currentDefinition ? `
     ÑAPPIX reúne herramientas online para convertir, comprimir y organizar
     documentos PDF, imágenes, audio y video sin instalar programas.
   </p>
+
+  ${toolFaqs[currentPage.tool] ? `
+  <div class="faq">
+    <h2>Preguntas frecuentes</h2>
+
+    ${toolFaqs[currentPage.tool].map(([question, answer]) => `
+      <div class="faq-item">
+        <h3>${question}</h3>
+        <p>${answer}</p>
+      </div>
+    `).join("")}
+  </div>
+  ` : ""}
 </section>
 ` : ""}
+
+
 ${currentPage ? `
 <div class="section">
 <h2>🔗 También puedes utilizar estas herramientas</h2>
