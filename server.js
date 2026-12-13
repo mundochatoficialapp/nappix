@@ -1986,26 +1986,39 @@ ${currentPage && currentDefinition ? `
 
   <p>${currentDefinition.description}</p>
 
-  <h2>¿Cómo utilizar ${currentDefinition.title} online?</h2>
+  <h2>¿Para qué sirve esta herramienta?</h2>
 
   <p>
-    Utiliza esta herramienta de ÑAPPIX directamente desde tu navegador.
-    Selecciona los archivos necesarios, completa las opciones disponibles
-    y pulsa el botón de procesar para obtener el resultado.
+    Con esta herramienta de ÑAPPIX puedes trabajar con tus archivos
+    directamente desde el navegador. Está diseñada para facilitar
+    tareas habituales de conversión, edición y organización de archivos,
+    sin necesidad de instalar programas adicionales.
   </p>
 
-  <h2>Opciones disponibles</h2>
+  <h2>¿Cómo utilizar ${currentDefinition.title}?</h2>
+
+  <ol>
+    <li>Abre el panel de la herramienta correspondiente.</li>
+    <li>Selecciona el archivo o los archivos que deseas procesar.</li>
+    <li>Completa las opciones disponibles según el tipo de operación.</li>
+    <li>Inicia el procesamiento y espera a que termine.</li>
+    <li>Descarga el resultado generado.</li>
+  </ol>
+
+  <h2>Recomendaciones antes de procesar tus archivos</h2>
 
   <p>
-    Esta herramienta permite trabajar con las opciones disponibles
-    en su panel de procesamiento.
+    Comprueba que el archivo seleccionado sea compatible con la herramienta.
+    Conserva una copia del documento original y revisa el resultado
+    antes de utilizarlo o compartirlo.
   </p>
 
-  <h2>Trabaja con tus archivos desde ÑAPPIX</h2>
+  <h2>Más herramientas online en ÑAPPIX</h2>
 
   <p>
-    ÑAPPIX reúne herramientas online para convertir, comprimir y organizar
-    documentos PDF, imágenes, audio y video sin instalar programas.
+    Además de esta función, ÑAPPIX ofrece herramientas para trabajar
+    con documentos PDF, imágenes, archivos ZIP, audio y video.
+    Puedes acceder a ellas desde el catálogo principal del sitio.
   </p>
 
   ${toolFaqs[currentPage.tool] ? `
@@ -2022,7 +2035,6 @@ ${currentPage && currentDefinition ? `
   ` : ""}
 </section>
 ` : ""}
-
 
 ${currentPage ? `
 <div class="section">
