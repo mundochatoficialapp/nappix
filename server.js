@@ -1244,7 +1244,8 @@ const currentDefinition = currentPage
   ? {
       title: currentPage.title,
       description: currentPage.description,
-      fields: []
+      fields: [],
+      faqs: toolFaqs[currentPage.tool] || []
     }
   : null;
   
