@@ -530,21 +530,205 @@ app.post("/api/jpg/to-pdf", jpgToPdfUpload.array("files", 10), async (req, res) 
 });
 
 app.post("/api/pdf/to-word", pdfUpload.single("file"), async (req, res) => {
+  let pdf;
+
   try {
     if (!requireFile(req, res)) return;
-    const parsed = await pdfParse(req.file.buffer);
-    const lines = String(parsed.text || "").trim().split(/\n+/).filter(Boolean);
-    if (!lines.length)
-      return res.status(400).json({ error: "No se encontró texto seleccionable. Puede ser un PDF escaneado." });
-    const paragraphs = lines.map(line => new Paragraph({ text: line.trim() }));
-    const doc = new Document({ sections: [{ children: paragraphs }] });
+
+    const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+
+    const task = pdfjs.getDocument({
+      data: new Uint8Array(req.file.buffer),
+      useSystemFonts: true,
+      isEvalSupported: false
+    });
+
+    pdf = await task.promise;
+
+    if (pdf.numPages > 30) {
+      return res.status(400).json({
+        error: "Se admiten hasta 30 páginas por conversión."
+      });
+    }
+
+    const sections = [];
+    let totalTextItems = 0;
+
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale: 1 });
+      const content = await page.getTextContent();
+
+      const items = content.items
+        .filter(item => item.str && item.str.trim())
+        .map(item => {
+          const transform = item.transform;
+          return {
+            text: item.str,
+            x: transform[4],
+            y: transform[5],
+            size: Math.max(6, Math.hypot(transform[0], transform[1])),
+            width: item.width || 0,
+            font: item.fontName || "Arial"
+          };
+        });
+
+      totalTextItems += items.length;
+
+      // Agrupar elementos que pertenecen a la misma línea.
+      items.sort((a, b) => {
+        if (Math.abs(b.y - a.y) > 2) return b.y - a.y;
+        return a.x - b.x;
+      });
+
+      const lines = [];
+
+      for (const item of items) {
+        let line = lines.find(
+          candidate =>
+            Math.abs(candidate.y - item.y) <=
+            Math.max(2, item.size * 0.35)
+        );
+
+        if (!line) {
+          line = {
+            y: item.y,
+            items: []
+          };
+          lines.push(line);
+        }
+
+        line.items.push(item);
+      }
+
+      lines.sort((a, b) => b.y - a.y);
+
+      const paragraphs = [];
+      let previousTop = 0;
+
+      for (const line of lines) {
+        line.items.sort((a, b) => a.x - b.x);
+
+        const first = line.items[0];
+        const currentTop = viewport.height - line.y;
+
+        const spacingBefore = previousTop === 0
+          ? Math.max(0, currentTop - first.size)
+          : Math.max(
+              0,
+              currentTop - previousTop - first.size * 1.2
+            );
+
+        const runs = [];
+        let previousEnd = null;
+
+        for (const item of line.items) {
+          if (previousEnd !== null) {
+            const gap = item.x - previousEnd;
+
+            if (gap > item.size * 0.2) {
+              runs.push(new TextRun({ text: " " }));
+            }
+          }
+
+          const fontName = item.font.toLowerCase();
+
+          runs.push(
+            new TextRun({
+              text: item.text,
+              font: "Arial",
+              size: Math.round(item.size * 2),
+              bold: /bold|black|heavy/.test(fontName),
+              italics: /italic|oblique/.test(fontName)
+            })
+          );
+
+          previousEnd = item.x + item.width;
+        }
+
+        paragraphs.push(
+          new Paragraph({
+            children: runs,
+            indent: {
+              left: Math.max(0, Math.round(first.x * 20))
+            },
+            spacing: {
+              before: Math.round(spacingBefore * 20),
+              after: 0
+            }
+          })
+        );
+
+        previousTop = currentTop;
+      }
+
+      if (paragraphs.length === 0) {
+        paragraphs.push(
+          new Paragraph({
+            children: [
+              new TextRun({
+                text: "Esta página no contiene texto seleccionable."
+              })
+            ]
+          })
+        );
+      }
+
+      sections.push({
+        properties: {
+          page: {
+            size: {
+              width: Math.round(viewport.width * 20),
+              height: Math.round(viewport.height * 20)
+            },
+            margin: {
+              top: 0,
+              bottom: 0,
+              left: 0,
+              right: 0
+            }
+          }
+        },
+        children: paragraphs
+      });
+
+      page.cleanup();
+    }
+
+    if (totalTextItems === 0) {
+      return res.status(400).json({
+        error: "Este PDF parece estar escaneado. Necesita reconocimiento OCR para convertirlo a texto editable."
+      });
+    }
+
+    const doc = new Document({ sections });
     const output = await Packer.toBuffer(doc);
-    sendBuffer(res, output, safeName(req.file.originalname) + ".docx",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+
+    await pdf.destroy();
+    pdf = null;
+
+    sendBuffer(
+      res,
+      output,
+      safeName(req.file.originalname) + ".docx",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    );
+
   } catch (e) {
-    res.status(500).json({ error: "No se pudo convertir el PDF a Word." });
+    console.error("PDF a Word:", e);
+
+    if (!res.headersSent) {
+      res.status(500).json({
+        error: "No se pudo convertir el PDF a Word."
+      });
+    }
+  } finally {
+    if (pdf) {
+      await pdf.destroy().catch(() => {});
+    }
   }
 });
+
 
 app.post("/api/pdf/to-images", pdfUpload.single("file"), async (req, res) => {
   let dir;
