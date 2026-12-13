@@ -1043,6 +1043,7 @@ app.post("/api/media/video-compress", mediaUpload.single("file"), async (req, re
 // PÁGINA PRINCIPAL
 // ==========================================
 
+
 // ==========================================
 // PÁGINAS INDIVIDUALES DE ÑAPPIX
 // ==========================================
@@ -1050,105 +1051,106 @@ app.post("/api/media/video-compress", mediaUpload.single("file"), async (req, re
 const toolPages = {
   "/convertir-imagenes": {
     tool: "image-convert",
-    title: "Convertir imágenes JPG, PNG y WEBP gratis online | ÑAPPIX",
-    description: "Convierte imágenes JPG, PNG y WEBP gratis online."
+    title: "Convertir imágenes JPG, PNG y WEBP online | ÑAPPIX",
+    description: "Convierte imágenes entre formatos JPG, PNG y WEBP con ÑAPPIX. Una herramienta online para adaptar tus imágenes a diferentes usos sin instalar programas."
   },
   "/comprimir-imagenes": {
     tool: "image-compress",
-    title: "Comprimir imágenes gratis online | ÑAPPIX",
-    description: "Reduce el peso de tus imágenes gratis y online."
+    title: "Comprimir imágenes y reducir su peso online | ÑAPPIX",
+    description: "Reduce el tamaño de tus imágenes con ÑAPPIX. Comprime archivos para facilitar su almacenamiento, envío y publicación en páginas web."
   },
   "/redimensionar-imagenes": {
     tool: "image-resize",
-    title: "Cambiar tamaño de imágenes online | ÑAPPIX",
-    description: "Ajusta el ancho y alto de tus imágenes fácilmente."
+    title: "Redimensionar imágenes y cambiar sus dimensiones | ÑAPPIX",
+    description: "Cambia el ancho y alto de tus imágenes en píxeles. Adapta fotografías y gráficos a las dimensiones que necesitas con ÑAPPIX."
   },
   "/unir-pdf": {
     tool: "pdf-merge",
-    title: "Unir PDF gratis online y rápido | ÑAPPIX",
-    description: "Une varios archivos PDF en un solo documento."
+    title: "Unir varios archivos PDF en un solo documento | ÑAPPIX",
+    description: "Combina dos o más documentos PDF en un solo archivo. Organiza tus páginas y reúne documentos con la herramienta para unir PDF de ÑAPPIX."
   },
   "/dividir-pdf": {
     tool: "pdf-split",
-    title: "Dividir PDF gratis online | ÑAPPIX",
-    description: "Extrae páginas o rangos de páginas de un PDF."
+    title: "Dividir PDF y extraer páginas online | ÑAPPIX",
+    description: "Extrae un rango de páginas de un documento PDF indicando dónde comienza y termina. Obtén un archivo independiente con ÑAPPIX."
   },
   "/eliminar-paginas-pdf": {
     tool: "pdf-delete",
-    title: "Eliminar páginas de PDF online | ÑAPPIX",
-    description: "Elimina las páginas que no necesitas de un PDF."
+    title: "Eliminar páginas de un PDF online | ÑAPPIX",
+    description: "Quita páginas específicas de tus documentos PDF. Indica números de página o rangos para conservar únicamente el contenido que necesitas."
   },
   "/rotar-pdf": {
     tool: "pdf-rotate",
-    title: "Rotar PDF gratis online | ÑAPPIX",
-    description: "Gira las páginas de tus documentos PDF."
+    title: "Rotar y girar páginas de un PDF online | ÑAPPIX",
+    description: "Corrige la orientación de tus documentos PDF con giros de 90, 180 o 270 grados. Ajusta las páginas para facilitar su lectura."
   },
   "/pdf-a-word": {
     tool: "pdf-word",
-    title: "Convertir PDF a Word gratis | ÑAPPIX",
-    description: "Convierte documentos PDF a Word DOCX."
+    title: "Convertir PDF a Word DOCX online | ÑAPPIX",
+    description: "Convierte documentos PDF a archivos Word DOCX con ÑAPPIX. Extrae el texto que se pueda procesar y continúa editando tu documento."
   },
   "/pdf-a-imagenes": {
     tool: "pdf-images",
-    title: "Convertir PDF a imágenes | ÑAPPIX",
-    description: "Convierte las páginas de un PDF a JPG o PNG."
+    title: "Convertir páginas PDF a imágenes JPG o PNG | ÑAPPIX",
+    description: "Transforma las páginas de un documento PDF en imágenes JPG o PNG. Descarga los archivos generados juntos en un ZIP."
   },
   "/comprimir-pdf": {
     tool: "pdf-compress",
-    title: "Comprimir PDF gratis online | ÑAPPIX",
-    description: "Reduce el tamaño de tus documentos PDF."
+    title: "Comprimir PDF y reducir el tamaño del archivo | ÑAPPIX",
+    description: "Intenta reducir el peso de tus documentos PDF con ÑAPPIX. El resultado depende del contenido, las imágenes y la estructura del archivo original."
   },
   "/jpg-a-pdf": {
     tool: "jpg-pdf",
-    title: "Convertir JPG a PDF gratis | ÑAPPIX",
-    description: "Convierte imágenes JPG en un documento PDF."
+    title: "Convertir imágenes JPG a PDF online | ÑAPPIX",
+    description: "Convierte una o varias imágenes JPG en un solo documento PDF. Reúne tus fotografías en un archivo fácil de compartir."
   },
   "/proteger-pdf": {
     tool: "pdf-protect",
-    title: "Proteger PDF con contraseña | ÑAPPIX",
-    description: "Protege tus documentos PDF con contraseña."
+    title: "Proteger PDF con contraseña online | ÑAPPIX",
+    description: "Añade una contraseña a tus documentos PDF con ÑAPPIX. Escribe y confirma la clave antes de procesar el archivo."
   },
   "/crear-codigo-qr": {
     tool: "qr",
-    title: "Crear código QR gratis online | ÑAPPIX",
-    description: "Genera códigos QR para enlaces y textos."
+    title: "Crear códigos QR para enlaces y textos | ÑAPPIX",
+    description: "Genera códigos QR a partir de enlaces o textos. Crea un código que permita acceder fácilmente a la información que deseas compartir."
   },
   "/comprimir-archivos-zip": {
     tool: "zip",
-    title: "Comprimir archivos ZIP online | ÑAPPIX",
-    description: "Agrupa varios archivos en un archivo ZIP."
+    title: "Crear archivos ZIP y agrupar documentos | ÑAPPIX",
+    description: "Agrupa varios archivos en un solo documento ZIP. Organiza hasta cinco archivos para facilitar su almacenamiento y distribución."
   },
   "/convertir-audio-video": {
     tool: "media-convert",
-    title: "Convertir audio y video online | ÑAPPIX",
-    description: "Convierte archivos de audio y video a otros formatos."
+    title: "Convertir formatos de audio y video online | ÑAPPIX",
+    description: "Convierte archivos multimedia y selecciona un formato de salida como MP4, WEBM, MP3, WAV u OGG, según el tipo de archivo."
   },
   "/recortar-video": {
     tool: "media-cut",
-    title: "Recortar video online | ÑAPPIX",
-    description: "Corta tus videos y guarda el fragmento que necesitas."
+    title: "Recortar videos y extraer fragmentos online | ÑAPPIX",
+    description: "Selecciona el punto de inicio y la duración para recortar un video. Obtén un fragmento en formato MP4 con ÑAPPIX."
   },
   "/extraer-audio": {
     tool: "media-audio",
-    title: "Extraer audio de video online | ÑAPPIX",
-    description: "Extrae el audio de tus archivos multimedia."
+    title: "Extraer audio de un video y convertirlo a MP3 | ÑAPPIX",
+    description: "Extrae la pista de audio de un archivo multimedia y obtén un archivo MP3 para escuchar o utilizar por separado."
   },
   "/cortar-audio": {
     tool: "audio-cut",
-    title: "Cortar audio online | ÑAPPIX",
-    description: "Recorta archivos de audio fácilmente."
+    title: "Cortar y recortar archivos de audio online | ÑAPPIX",
+    description: "Recorta archivos de audio o video indicando el segundo de inicio y la duración del fragmento que deseas obtener."
   },
   "/comprimir-audio": {
     tool: "audio-compress",
-    title: "Comprimir audio online | ÑAPPIX",
-    description: "Reduce el tamaño de tus archivos de audio."
+    title: "Comprimir audio MP3 y reducir su tamaño | ÑAPPIX",
+    description: "Reduce el tamaño de tus archivos de audio y selecciona una calidad de salida de 64k, 96k, 128k o 192k para generar un MP3."
   },
   "/comprimir-video": {
     tool: "video-compress",
-    title: "Comprimir video online | ÑAPPIX",
-    description: "Reduce el tamaño de tus archivos de video."
+    title: "Comprimir videos MP4 y reducir su tamaño | ÑAPPIX",
+    description: "Reduce el tamaño de tus videos con ÑAPPIX. Selecciona el nivel de compresión para generar un archivo MP4 más ligero."
   }
 };
+
 
 // Preguntas frecuentes específicas para cada herramienta
 const toolFaqs = {
