@@ -2061,51 +2061,25 @@ ${currentPage && currentDefinition ? `
   y del contenido del archivo original.
 </p>
 
-  <h2>Más herramientas online en ÑAPPIX</h2>
+<h2>Recomendaciones para obtener mejores resultados al comprimir un PDF</h2>
 
-  <p>
-    Además de esta función, ÑAPPIX ofrece herramientas para trabajar
-    con documentos PDF, imágenes, archivos ZIP, audio y video.
-    Puedes acceder a ellas desde el catálogo principal del sitio.
-  </p>
+<p>
+  Para aprovechar el compresor PDF online de ÑAPPIX, sigue estas recomendaciones:
+</p>
 
-  ${toolFaqs[currentPage.tool] ? `
-  <div class="faq">
-    <h2>Preguntas frecuentes</h2>
+<ul>
+  <li>Selecciona un documento PDF que puedas abrir correctamente.</li>
+  <li>Si el archivo contiene muchas imágenes, ten presente que la reducción puede ser limitada.</li>
+  <li>Compara el tamaño del documento original con el archivo generado.</li>
+  <li>Revisa que los textos, imágenes y páginas del documento se conserven correctamente.</li>
+  <li>Guarda el archivo original hasta comprobar que el resultado sea adecuado.</li>
+</ul>
 
-    ${toolFaqs[currentPage.tool].map(([question, answer]) => `
-      <div class="faq-item">
-        <h3>${question}</h3>
-        <p>${answer}</p>
-      </div>
-    `).join("")}
-  </div>
-  ` : ""}
-</section>
-` : ""}
-
-${currentPage ? `
-<div class="section">
-<h2>🔗 También puedes utilizar estas herramientas</h2>
-<div class="faq">
-<a href="/convertir-imagenes">Convertir imágenes</a> ·
-<a href="/comprimir-imagenes">Comprimir imágenes</a> ·
-<a href="/unir-pdf">Unir PDF</a> ·
-<a href="/dividir-pdf">Dividir PDF</a> ·
-<a href="/crear-codigo-qr">Crear códigos QR</a> ·
-<a href="/comprimir-video">Comprimir video</a>
-</div>
-</div>
-` : ""}
-
-${!currentPage ? `
-<section class="section seo-content">
-  <h2>¿Qué puedes hacer con ÑAPPIX?</h2>
-  <p>
-    ÑAPPIX es una plataforma de herramientas digitales que permite trabajar
-    con imágenes, documentos PDF, archivos comprimidos y contenido multimedia
-    directamente desde el navegador.
-  </p>
+<p>
+  ÑAPPIX te permite intentar optimizar tus documentos PDF gratis y online,
+  sin instalar programas. Los resultados pueden variar según el contenido
+  y la estructura de cada archivo.
+</p>
 
   <h2>Herramientas para imágenes</h2>
   <p>
