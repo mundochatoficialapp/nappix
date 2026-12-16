@@ -1100,11 +1100,11 @@ const toolPages = {
     title: "Convertir páginas PDF a imágenes JPG o PNG | ÑAPPIX",
     description: "Transforma las páginas de un documento PDF en imágenes JPG o PNG. Descarga los archivos generados juntos en un ZIP."
   },
-  "/comprimir-pdf": {
+ "/comprimir-pdf": {
     tool: "pdf-compress",
-    title: "Comprimir PDF y reducir el tamaño del archivo | ÑAPPIX",
-    description: "Intenta reducir el peso de tus documentos PDF con ÑAPPIX. El resultado depende del contenido, las imágenes y la estructura del archivo original."
-  },
+    title: "Comprimir PDF online gratis y reducir su tamaño | ÑAPPIX",
+    description: "Intenta reducir el tamaño de tus archivos PDF gratis y online con ÑAPPIX. Sube tu documento y descarga el resultado. La reducción depende del contenido original."
+},
   "/jpg-a-pdf": {
     tool: "jpg-pdf",
     title: "Convertir imágenes JPG a PDF online | ÑAPPIX",
