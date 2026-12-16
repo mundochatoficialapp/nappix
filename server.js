@@ -2000,14 +2000,29 @@ ${currentPage && currentDefinition ? `
 
   <p>${currentDefinition.description}</p>
 
-  <h2>¿Para qué sirve esta herramienta?</h2>
 
-  <p>
-    Con esta herramienta de ÑAPPIX puedes trabajar con tus archivos
-    directamente desde el navegador. Está diseñada para facilitar
-    tareas habituales de conversión, edición y organización de archivos,
-    sin necesidad de instalar programas adicionales.
-  </p>
+<h2>¿Para qué sirve comprimir un PDF?</h2>
+
+<p>
+  Comprimir un PDF permite intentar reducir el tamaño del documento
+  para facilitar su envío por correo electrónico, compartirlo por
+  WhatsApp, subirlo a plataformas digitales o ahorrar espacio de
+  almacenamiento. Con el compresor PDF online gratis de ÑAPPIX
+  puedes procesar tu archivo directamente desde el navegador,
+  sin instalar programas adicionales.
+</p>
+
+<h2>Comprime tus documentos PDF online y gratis</h2>
+
+<p>
+  Si tienes un archivo PDF demasiado pesado, puedes utilizar ÑAPPIX
+  para intentar optimizar su estructura y generar una versión
+  que ocupe menos espacio. Solo necesitas seleccionar tu documento,
+  iniciar el procesamiento y descargar el resultado. La reducción
+  del tamaño depende de las características y el contenido del PDF
+  original.
+</p>
+
 
   <h2>¿Cómo utilizar ${currentDefinition.title}?</h2>
 
