@@ -2024,15 +2024,21 @@ ${currentPage && currentDefinition ? `
 </p>
 
 
-  <h2>¿Cómo utilizar ${currentDefinition.title}?</h2>
+ 
+<h2>¿Cómo comprimir un PDF paso a paso con ÑAPPIX?</h2>
 
-  <ol>
-    <li>Abre el panel de la herramienta correspondiente.</li>
-    <li>Selecciona el archivo o los archivos que deseas procesar.</li>
-    <li>Completa las opciones disponibles según el tipo de operación.</li>
-    <li>Inicia el procesamiento y espera a que termine.</li>
-    <li>Descarga el resultado generado.</li>
-  </ol>
+<ol>
+  <li>Entra en la herramienta Comprimir PDF de ÑAPPIX.</li>
+  <li>Haz clic en el botón para seleccionar un archivo PDF desde tu computadora o celular.</li>
+  <li>Elige el documento PDF que deseas reducir de tamaño.</li>
+  <li>Pulsa el botón "Procesar archivo" y espera a que termine la operación.</li>
+  <li>Descarga el PDF generado y comprueba su tamaño y contenido.</li>
+</ol>
+
+<p>
+  El proceso es online y gratuito. No necesitas instalar programas
+  para utilizar el compresor de PDF de ÑAPPIX.
+</p>
 
   <h2>Recomendaciones antes de procesar tus archivos</h2>
 
