@@ -1196,10 +1196,17 @@ const toolFaqs = {
     ["¿Puedo convertir cada página del PDF en una imagen?", "Sí. Puedes exportar las páginas como JPG o PNG."],
     ["¿Cómo recibo las imágenes?", "Las imágenes generadas se descargan juntas en un archivo ZIP."]
   ],
-  "pdf-compress": [
-    ["¿Cómo reducir el tamaño de un PDF?", "Selecciona tu documento y utiliza la herramienta para intentar reducir su peso."],
-    ["¿La compresión siempre reduce el tamaño?", "El resultado depende del contenido y de cómo esté construido el documento PDF."]
-  ],
+ 
+"pdf-compress": [
+  ["¿Cómo comprimir un PDF online gratis?", "Abre ÑAPPIX, selecciona tu documento PDF y pulsa el botón para procesarlo. Cuando termine, podrás descargar el archivo generado."],
+  ["¿Cómo reducir el tamaño de un archivo PDF?", "ÑAPPIX intenta optimizar la estructura interna del documento para reducir su peso. El resultado depende del contenido y de cómo esté creado el PDF."],
+  ["¿La compresión siempre reduce el tamaño del PDF?", "No siempre. Algunos documentos pueden reducir su tamaño, mientras que otros pueden conservar un peso similar o incluso no presentar una reducción."],
+  ["¿Puedo comprimir un PDF sin instalar programas?", "Sí. Puedes utilizar el compresor de PDF de ÑAPPIX directamente desde tu navegador, sin instalar aplicaciones adicionales."],
+  ["¿Puedo comprimir un PDF desde el celular?", "Sí. Puedes acceder a ÑAPPIX desde el navegador de tu celular, seleccionar un archivo PDF y utilizar la herramienta."],
+  ["¿Se pierde calidad al comprimir un PDF?", "La herramienta intenta optimizar el documento sin realizar una conversión de imágenes. Te recomendamos revisar el archivo descargado para comprobar que se conserve correctamente."],
+  ["¿Qué hago si mi PDF sigue pesando mucho?", "Si el documento contiene imágenes de alta resolución o elementos pesados, la reducción puede ser limitada. Puedes utilizar herramientas especializadas para optimizar las imágenes antes de crear el PDF."]
+],
+
   "jpg-pdf": [
     ["¿Puedo convertir varias imágenes JPG a PDF?", "Sí. Puedes seleccionar varias imágenes JPG para reunirlas en un solo documento."],
     ["¿Cuántas imágenes puedo seleccionar?", "Puedes seleccionar hasta 10 imágenes JPG."]
