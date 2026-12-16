@@ -2040,13 +2040,26 @@ ${currentPage && currentDefinition ? `
   para utilizar el compresor de PDF de ÑAPPIX.
 </p>
 
-  <h2>Recomendaciones antes de procesar tus archivos</h2>
 
-  <p>
-    Comprueba que el archivo seleccionado sea compatible con la herramienta.
-    Conserva una copia del documento original y revisa el resultado
-    antes de utilizarlo o compartirlo.
-  </p>
+<h2>Recomendaciones antes de comprimir un PDF</h2>
+
+<p>
+  Antes de comprimir tu documento, ten en cuenta estas recomendaciones:
+</p>
+
+<ul>
+  <li>Verifica que el archivo tenga formato PDF y que se pueda abrir correctamente.</li>
+  <li>Conserva una copia del documento original por seguridad.</li>
+  <li>Si el PDF contiene imágenes de alta resolución, la reducción de tamaño puede ser limitada.</li>
+  <li>Comprueba el peso del archivo original y compáralo con el resultado descargado.</li>
+  <li>Abre el PDF procesado para verificar que su contenido se visualice correctamente antes de compartirlo.</li>
+</ul>
+
+<p>
+  Recuerda que la compresión no garantiza una reducción del tamaño
+  en todos los documentos. El resultado depende de la estructura
+  y del contenido del archivo original.
+</p>
 
   <h2>Más herramientas online en ÑAPPIX</h2>
 
