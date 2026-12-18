@@ -2544,6 +2544,7 @@ if (id === "image-resize") {
   const customHeight = panel.querySelector("#resize-custom-height");
   const backgroundSelect = panel.querySelector("#resize-background");
   const backgroundCustom = panel.querySelector("#resize-background-custom");
+  const backgroundResultCanvas = panel.querySelector(".bg-remove-canvas");
   const presets = {
     photo3x4: [354, 472, 300],
     photo4x4: [472, 472, 300],
@@ -2626,7 +2627,7 @@ if (id === "image-resize") {
       } else {
         if (!transparentBlob) {
           status.textContent = "Detectando a la persona y cambiando el fondo con IA...";
-          transparentBlob = await runBackgroundRemoval(sourceFile, status);
+          transparentBlob = await runBackgroundRemoval(sourceFile, status, backgroundResultCanvas);
         }
         bitmap = await createImageBitmap(transparentBlob);
       }
@@ -3011,7 +3012,7 @@ search.addEventListener("input", () => {
   document.getElementById("empty").style.display = visible ? "none" : "block";
 });
 
-async function runBackgroundRemoval(file, statusElement) {
+async function runBackgroundRemoval(file, statusElement, resultCanvas) {
   const loadRuntime = () => new Promise((resolve, reject) => {
     if (window.ort) return resolve(window.ort);
     const existing = document.querySelector('script[data-onnxruntime]');
@@ -3053,7 +3054,16 @@ async function runBackgroundRemoval(file, statusElement) {
   inputCanvas.width = size;
   inputCanvas.height = size;
   const inputContext = inputCanvas.getContext("2d", {willReadFrequently:true});
-  inputContext.drawImage(bitmap, 0, 0, size, size);
+  // Mantiene la proporción original: deformar retratos a un cuadrado
+  // puede confundir al modelo en los bordes del cabello y los hombros.
+  const inputScale = Math.min(size / bitmap.width, size / bitmap.height);
+  const scaledWidth = bitmap.width * inputScale;
+  const scaledHeight = bitmap.height * inputScale;
+  const inputOffsetX = (size - scaledWidth) / 2;
+  const inputOffsetY = (size - scaledHeight) / 2;
+  inputContext.fillStyle = "#777777";
+  inputContext.fillRect(0, 0, size, size);
+  inputContext.drawImage(bitmap, inputOffsetX, inputOffsetY, scaledWidth, scaledHeight);
   const pixels = inputContext.getImageData(0, 0, size, size).data;
   const input = new Float32Array(3 * size * size);
   const mean = [0.485, 0.456, 0.406];
@@ -3081,8 +3091,10 @@ async function runBackgroundRemoval(file, statusElement) {
   maskCanvas.height = size;
   const maskContext = maskCanvas.getContext("2d");
   const maskImage = maskContext.createImageData(size, size);
-  const lowerCutoff = 0.38;
-  const upperCutoff = 0.68;
+  // Un umbral ligeramente más firme reduce restos del fondo sobre la persona
+  // sin aplicar un recorte duro que elimine cabello o ropa.
+  const lowerCutoff = 0.42;
+  const upperCutoff = 0.70;
   for (let i = 0; i < size * size; i++) {
     const probability = Math.max(0, Math.min(1, output[i]));
     const t = Math.max(0, Math.min(1, (probability - lowerCutoff) / (upperCutoff - lowerCutoff)));
@@ -3096,7 +3108,10 @@ async function runBackgroundRemoval(file, statusElement) {
   }
   maskContext.putImageData(maskImage, 0, 0);
 
-  const resultCanvas = document.querySelector(".bg-remove-canvas");
+  if (!resultCanvas) {
+    bitmap.close();
+    throw new Error("No se encontró el área de vista previa de la imagen.");
+  }
   resultCanvas.width = bitmap.width;
   resultCanvas.height = bitmap.height;
   const resultContext = resultCanvas.getContext("2d", {willReadFrequently:true});
@@ -3105,7 +3120,13 @@ async function runBackgroundRemoval(file, statusElement) {
   maskFull.width = bitmap.width;
   maskFull.height = bitmap.height;
   const maskFullContext = maskFull.getContext("2d", {willReadFrequently:true});
-  maskFullContext.drawImage(maskCanvas, 0, 0, bitmap.width, bitmap.height);
+  // Descarta el relleno añadido para conservar la proporción y ajusta
+  // únicamente la zona de la máscara que corresponde a la fotografía.
+  maskFullContext.drawImage(
+    maskCanvas,
+    inputOffsetX, inputOffsetY, scaledWidth, scaledHeight,
+    0, 0, bitmap.width, bitmap.height
+  );
   const imageData = resultContext.getImageData(0, 0, bitmap.width, bitmap.height);
   const maskData = maskFullContext.getImageData(0, 0, bitmap.width, bitmap.height).data;
   for (let i = 0; i < imageData.data.length; i += 4) {
@@ -3138,7 +3159,7 @@ form.addEventListener("submit", async event => {
       downloadButton._blob = null;
       downloadButton.disabled = true;
       downloadButton.style.display = "none";
-      const blob = await runBackgroundRemoval(file, status);
+      const blob = await runBackgroundRemoval(file, status, canvas);
       const baseName = file.name.replace(/\\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "-") || "imagen";
       downloadButton._blob = blob;
       downloadButton._filename = baseName + "-nappix-sin-fondo.png";
