@@ -300,6 +300,32 @@ app.post("/api/resize/image", imageUpload.single("file"), async (req, res) => {
   }
 });
 
+app.post("/api/resize/crop", imageUpload.single("file"), async (req, res) => {
+  try {
+    if (!requireFile(req, res)) return;
+    const width = Number(req.body.width);
+    const height = Number(req.body.height);
+    const density = Number(req.body.density || 96);
+    if (!Number.isInteger(width) || !Number.isInteger(height) ||
+        width < 1 || height < 1 || width > 3000 || height > 3000 ||
+        width * height > 12000000) {
+      return res.status(400).json({ error: "Las dimensiones elegidas no son válidas. Usa un máximo de 3000 px por lado y 12 megapíxeles." });
+    }
+    if (![96, 300].includes(density)) {
+      return res.status(400).json({ error: "La resolución de salida no es válida." });
+    }
+    const output = await sharp(req.file.buffer, { failOn: "none" })
+      .resize(width, height, { fit: "fill" })
+      .withMetadata({ density })
+      .jpeg({ quality: 92, mozjpeg: true })
+      .toBuffer();
+    sendBuffer(res, output, safeName(req.file.originalname) + "-nappix.jpg", "image/jpeg");
+  } catch (e) {
+    console.error("Recortar y redimensionar imagen:", e.message);
+    res.status(500).json({ error: "No se pudo crear la imagen recortada." });
+  }
+});
+
 // ==========================================
 // PDF
 // ==========================================
@@ -994,8 +1020,8 @@ const toolPages = {
   },
   "/redimensionar-imagenes": {
     tool: "image-resize",
-    title: "Redimensionar imágenes y cambiar sus dimensiones | ÑAPPIX",
-    description: "Cambia el ancho y alto de tus imágenes en píxeles. Adapta fotografías y gráficos a las dimensiones que necesitas con ÑAPPIX."
+    title: "Recortar fotos 3x4, 4x4 y cambiar tamaño online | ÑAPPIX",
+    description: "Recorta fotos en tamaño 3x4, 4x4, pasaporte, visa y redes sociales. Ajusta el encuadre y descarga tu imagen JPG con ÑAPPIX."
   },
   "/unir-pdf": {
     tool: "pdf-merge",
@@ -1106,8 +1132,10 @@ const toolFaqs = {
     ["¿Se pierde calidad al comprimir?", "La compresión puede modificar ligeramente la calidad según el formato y el procesamiento."]
   ],
   "image-resize": [
-    ["¿Puedo cambiar el ancho y alto?", "Sí. Puedes indicar las dimensiones en píxeles para ajustar tu imagen."],
-    ["¿Para qué sirve redimensionar una imagen?", "Permite adaptar las dimensiones de una imagen para páginas web, redes sociales y otros usos."]
+    ["¿Puedo crear una foto 3x4 o 4x4?", "Sí. Elige el tamaño 3 × 4 cm o 4 × 4 cm, ajusta el encuadre y descarga tu foto en JPG."],
+    ["¿Puedo hacer una foto para pasaporte o visa?", "Puedes seleccionar formatos habituales como 35 × 45 mm o 2 × 2 pulgadas. Revisa siempre los requisitos oficiales del trámite."],
+    ["¿Puedo recortar para Instagram o YouTube?", "Sí. Hay tamaños preparados para publicaciones, historias, miniaturas de YouTube y portadas."],
+    ["¿Puedo mover y acercar la foto?", "Sí. Arrastra la imagen dentro del marco y utiliza el control de zoom antes de descargarla."]
   ],
   "pdf-merge": [
     ["¿Puedo unir varios PDF?", "Sí. Selecciona dos o más documentos PDF para combinarlos en uno solo."],
@@ -1545,6 +1573,18 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .resize-help,.resize-original,.resize-ratio-note{font-size:13px;line-height:1.6;color:var(--muted)}
 .resize-original{font-weight:700;color:var(--dark);margin:10px 0 4px}
 .resize-ratio-note{margin:0;color:var(--dark);font-weight:600}
+.resize-editor{margin-top:16px;padding:16px;border:1px solid var(--border);border-radius:14px;background:#faf9ff}
+.resize-preset-label,.resize-zoom-label{display:block;font-size:14px;font-weight:700;color:var(--dark);margin:10px 0 8px}
+.resize-preset{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white}
+.resize-original,.resize-help{font-size:13px;line-height:1.6;color:var(--muted)}
+.resize-original{font-weight:700;color:var(--dark);margin:12px 0}
+.resize-crop-wrap{display:flex;justify-content:center;align-items:center;overflow:hidden;background:#eee;border-radius:10px;padding:10px;min-height:40px}
+.resize-crop-canvas{display:block;width:auto;max-width:100%;max-height:480px;height:auto;object-fit:contain;touch-action:none;cursor:grab;background:#fff}
+.resize-crop-canvas:active{cursor:grabbing}
+.resize-zoom{width:100%;accent-color:var(--purple)}
+.resize-custom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.resize-custom label{font-size:12px;font-weight:700;color:var(--dark)}
+.resize-custom input{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;font:inherit}
 .bg-remove-panel{margin-top:20px;padding:18px;border:1px solid var(--border);border-radius:14px;background:#fbfaff}
 .bg-remove-note,.bg-remove-status{font-size:13px;line-height:1.6;color:var(--muted)}
 .bg-remove-status{font-weight:700;color:var(--dark)}
@@ -1908,7 +1948,7 @@ footer{
     <button class="tool" data-tool="image-resize">
       <div class="emoji">📐</div>
       <strong>Cambiar tamaño</strong>
-      <small>Cambia el tamaño de tus imágenes ajustando el ancho y alto fácilmente.</small>
+      <small>Recorta fotos 3x4, 4x4, pasaporte y redes sociales con medidas listas para usar.</small>
     </button>
   </div>
 </div>
@@ -2145,12 +2185,11 @@ endpoint:"/api/compress/image",fields:[
 {type:"file",name:"file",label:"Selecciona una imagen",accept:"image/jpeg,image/png,image/webp",required:true}
 ]},
 "image-resize": {
-title:"Cambiar tamaño de imagen",description:"Sube una imagen y ajusta su ancho o alto. ÑAPPIX mantendrá las proporciones para evitar que se deforme.",
-endpoint:"/api/resize/image",fields:[
-{type:"file",name:"file",label:"Selecciona una imagen",accept:"image/jpeg,image/png,image/webp",required:true},
-{type:"number",name:"width",label:"Ancho (px)",placeholder:"Se detecta al subir la imagen"},
-{type:"number",name:"height",label:"Alto (px)",placeholder:"Se calcula automáticamente"}
+title:"Recortar y cambiar tamaño de imagen",description:"Recorta tus fotos con medidas exactas para documentos, impresión y redes sociales. Ajusta el encuadre arrastrando la imagen y descarga un JPG listo para usar.",
+endpoint:"/api/resize/crop",cropper:true,fields:[
+{type:"file",name:"file",label:"Selecciona una imagen (JPG, PNG o WEBP; máximo 15 MB)",accept:"image/jpeg,image/png,image/webp",required:true}
 ]},
+
 "pdf-merge": {
 title:"Unir PDF",description:"Selecciona dos o más documentos PDF.",
 endpoint:"/api/pdf/merge",fields:[
@@ -2452,101 +2491,173 @@ card.addEventListener("drop", event => {
 
 if (id === "image-resize") {
   const panel = document.createElement("section");
-  panel.className = "resize-helper";
+  panel.className = "resize-editor";
   panel.innerHTML =
-    '<label class="resize-preset-label" for="resize-preset">¿Para dónde necesitas tu imagen?</label>' +
+    '<label class="resize-preset-label" for="resize-preset">¿Qué tamaño necesitas?</label>' +
     '<select id="resize-preset" class="resize-preset">' +
-      '<option value="original">Conservar tamaño original</option>' +
-      '<option value="profile">Foto de perfil (500 × 500 px)</option>' +
-      '<option value="instagram">Instagram publicación (1080 × 1080 px)</option>' +
-      '<option value="story">Historia / Estado (1080 × 1920 px)</option>' +
-      '<option value="youtube">Miniatura YouTube (1280 × 720 px)</option>' +
-      '<option value="facebook">Portada Facebook (820 × 312 px)</option>' +
+      '<option value="photo3x4">Foto 3 × 4 cm · documento / carnet</option>' +
+      '<option value="photo4x4">Foto 4 × 4 cm · formato cuadrado</option>' +
+      '<option value="passport">Foto 35 × 45 mm · pasaporte / visa</option>' +
+      '<option value="visa2x2">Foto 2 × 2 pulgadas · visa de EE. UU.</option>' +
+      '<option value="print10x15">Impresión 10 × 15 cm · varias fotos</option>' +
+      '<option value="instagram">Instagram · publicación cuadrada</option>' +
+      '<option value="story">Historia / Estado · 9:16</option>' +
+      '<option value="youtube">Miniatura de YouTube · 16:9</option>' +
+      '<option value="facebook">Portada de Facebook</option>' +
+      '<option value="linkedin">Foto de perfil · LinkedIn</option>' +
       '<option value="custom">Tamaño personalizado</option>' +
     '</select>' +
-    '<p class="resize-help">Elige una opción y ÑAPPIX ajustará tu imagen automáticamente.</p>' +
-    '<p class="resize-original" role="status">Primero selecciona tu imagen.</p>' +
-    '<p class="resize-ratio-note">La imagen no se recorta ni se deforma. Se adapta dentro de las medidas elegidas, conservando su forma.</p>';
+    '<div class="resize-custom" style="display:none">' +
+      '<label for="resize-custom-width">Ancho (px)</label><input id="resize-custom-width" type="number" min="1" max="3000" value="600">' +
+      '<label for="resize-custom-height">Alto (px)</label><input id="resize-custom-height" type="number" min="1" max="3000" value="800">' +
+    '</div>' +
+    '<p class="resize-original" role="status">Selecciona una imagen para comenzar.</p>' +
+    '<div class="resize-crop-wrap"><canvas class="resize-crop-canvas" aria-label="Vista previa del recorte. Arrastra la imagen para ajustar el encuadre."></canvas></div>' +
+    '<label class="resize-zoom-label" for="resize-zoom">Acercar o alejar</label>' +
+    '<input id="resize-zoom" class="resize-zoom" type="range" min="1" max="3" step="0.01" value="1" disabled>' +
+    '<p class="resize-help">Arrastra la foto dentro del marco para centrarla. Usa el control para acercar o alejar.</p>' +
+    '<p class="resize-help">Las medidas para documentos se preparan a 300 DPI. Comprueba siempre los requisitos del trámite antes de presentar la foto.</p>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
-  const widthInput = fields.querySelector('input[name="width"]');
-  const heightInput = fields.querySelector('input[name="height"]');
-  const widthField = widthInput.closest(".field");
-  const heightField = heightInput.closest(".field");
   const preset = panel.querySelector("#resize-preset");
-  const original = panel.querySelector(".resize-original");
-  let originalWidth = 0;
-  let originalHeight = 0;
-  let ratio = null;
-  let updating = false;
+  const canvas = panel.querySelector(".resize-crop-canvas");
+  const ctx = canvas.getContext("2d");
+  const status = panel.querySelector(".resize-original");
+  const zoom = panel.querySelector("#resize-zoom");
+  const custom = panel.querySelector(".resize-custom");
+  const customWidth = panel.querySelector("#resize-custom-width");
+  const customHeight = panel.querySelector("#resize-custom-height");
   const presets = {
-    profile: [500, 500],
-    instagram: [1080, 1080],
-    story: [1080, 1920],
-    youtube: [1280, 720],
-    facebook: [820, 312]
+    photo3x4: [354, 472, 300],
+    photo4x4: [472, 472, 300],
+    passport: [413, 531, 300],
+    visa2x2: [600, 600, 300],
+    print10x15: [1181, 1772, 300],
+    instagram: [1080, 1080, 96],
+    story: [1080, 1920, 96],
+    youtube: [1280, 720, 96],
+    facebook: [820, 312, 96],
+    linkedin: [800, 800, 96],
+    custom: [600, 800, 300]
   };
-  [widthInput, heightInput].forEach(input => {
-    input.min = "1";
-    input.max = "5000";
-    input.step = "1";
-    input.inputMode = "numeric";
-  });
-  function applyPreset() {
-    const selected = preset.value;
-    const custom = selected === "custom";
-    widthField.style.display = custom ? "" : "none";
-    heightField.style.display = custom ? "" : "none";
-    if (selected === "original") {
-      if (originalWidth) {
-        widthInput.value = originalWidth;
-        heightInput.value = originalHeight;
-      }
-    } else if (presets[selected]) {
-      widthInput.value = presets[selected][0];
-      heightInput.value = presets[selected][1];
-    } else if (custom && originalWidth && !widthInput.value) {
-      widthInput.value = originalWidth;
-      heightInput.value = originalHeight;
+  let bitmap = null;
+  let outputWidth = 354, outputHeight = 472, density = 300;
+  let baseScale = 1, scale = 1, offsetX = 0, offsetY = 0;
+  let dragging = false, lastX = 0, lastY = 0;
+  function dimensions() {
+    if (preset.value === "custom") {
+      return [Number(customWidth.value), Number(customHeight.value), 300];
     }
+    return presets[preset.value] || presets.photo3x4;
   }
-  preset.addEventListener("change", applyPreset);
+  function draw(reset) {
+    if (!bitmap) return;
+    const values = dimensions();
+    outputWidth = Math.round(values[0]);
+    outputHeight = Math.round(values[1]);
+    density = values[2];
+    if (!Number.isInteger(outputWidth) || !Number.isInteger(outputHeight) ||
+        outputWidth < 1 || outputHeight < 1 || outputWidth > 3000 ||
+        outputHeight > 3000 || outputWidth * outputHeight > 12000000) {
+      status.textContent = "Usa dimensiones de hasta 3000 px por lado y 12 megapíxeles.";
+      return;
+    }
+    canvas.width = outputWidth;
+    canvas.height = outputHeight;
+    const minimumScale = Math.max(outputWidth / bitmap.width, outputHeight / bitmap.height);
+    baseScale = minimumScale;
+    if (reset) {
+      scale = baseScale * Number(zoom.value || 1);
+      offsetX = (outputWidth - bitmap.width * scale) / 2;
+      offsetY = (outputHeight - bitmap.height * scale) / 2;
+    }
+    scale = Math.max(baseScale, scale);
+    const drawnWidth = bitmap.width * scale;
+    const drawnHeight = bitmap.height * scale;
+    offsetX = Math.min(0, Math.max(outputWidth - drawnWidth, offsetX));
+    offsetY = Math.min(0, Math.max(outputHeight - drawnHeight, offsetY));
+    ctx.clearRect(0, 0, outputWidth, outputHeight);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, outputWidth, outputHeight);
+    ctx.drawImage(bitmap, offsetX, offsetY, drawnWidth, drawnHeight);
+    status.textContent = "Vista previa: " + outputWidth + " × " + outputHeight + " px" +
+      (density === 300 ? " · 300 DPI para impresión" : " · tamaño digital") +
+      ". Arrastra la foto para ajustar el encuadre.";
+  }
+  preset.addEventListener("change", () => {
+    custom.style.display = preset.value === "custom" ? "grid" : "none";
+    draw(true);
+  });
+  [customWidth, customHeight].forEach(input => input.addEventListener("change", () => draw(true)));
+  zoom.addEventListener("input", () => {
+    if (!bitmap) return;
+    scale = baseScale * Number(zoom.value);
+    offsetX = (outputWidth - bitmap.width * scale) / 2;
+    offsetY = (outputHeight - bitmap.height * scale) / 2;
+    draw(false);
+  });
+  canvas.addEventListener("pointerdown", event => {
+    if (!bitmap) return;
+    dragging = true;
+    const rect = canvas.getBoundingClientRect();
+    lastX = (event.clientX - rect.left) * (canvas.width / rect.width);
+    lastY = (event.clientY - rect.top) * (canvas.height / rect.height);
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (!dragging || !bitmap) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (event.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (event.clientY - rect.top) * (canvas.height / rect.height);
+    offsetX += x - lastX;
+    offsetY += y - lastY;
+    lastX = x;
+    lastY = y;
+    draw(false);
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(name =>
+    canvas.addEventListener(name, () => { dragging = false; })
+  );
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files && fileInput.files[0];
-    originalWidth = 0;
-    originalHeight = 0;
-    ratio = null;
+    if (bitmap) bitmap.close();
+    bitmap = null;
+    canvas.width = 0;
+    canvas.height = 0;
+    zoom.disabled = true;
     if (!file) {
-      original.textContent = "Primero selecciona tu imagen.";
+      status.textContent = "Selecciona una imagen para comenzar.";
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      fileInput.value = "";
+      status.textContent = "La imagen supera el límite de 15 MB.";
       return;
     }
     try {
-      const bitmap = await createImageBitmap(file);
-      originalWidth = bitmap.width;
-      originalHeight = bitmap.height;
-      ratio = bitmap.width / bitmap.height;
-      original.textContent = "Tu imagen mide " + bitmap.width + " × " + bitmap.height + " px.";
-      bitmap.close();
-      applyPreset();
+      bitmap = await createImageBitmap(file);
+      if (bitmap.width * bitmap.height > 20000000) {
+        bitmap.close();
+        bitmap = null;
+        fileInput.value = "";
+        status.textContent = "La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.";
+        return;
+      }
+      zoom.value = "1";
+      zoom.disabled = false;
+      status.textContent = "Imagen cargada: " + bitmap.width + " × " + bitmap.height + " px.";
+      draw(true);
     } catch (_) {
-      original.textContent = "No se pudieron detectar las medidas de esta imagen.";
+      status.textContent = "No se pudo abrir la imagen. Prueba con un JPG, PNG o WEBP.";
     }
   });
-  widthInput.addEventListener("input", () => {
-    if (preset.value !== "custom" || !ratio || updating || !widthInput.value) return;
-    updating = true;
-    const width = Math.min(5000, Math.max(1, Number(widthInput.value)));
-    heightInput.value = String(Math.max(1, Math.min(5000, Math.round(width / ratio))));
-    updating = false;
-  });
-  heightInput.addEventListener("input", () => {
-    if (preset.value !== "custom" || !ratio || updating || !heightInput.value) return;
-    updating = true;
-    const height = Math.min(5000, Math.max(1, Number(heightInput.value)));
-    widthInput.value = String(Math.max(1, Math.min(5000, Math.round(height * ratio))));
-    updating = false;
-  });
-  applyPreset();
+  window.nappixResizeEditor = {
+    get canvas() { return canvas; },
+    get width() { return outputWidth; },
+    get height() { return outputHeight; },
+    get density() { return density; },
+    get ready() { return Boolean(bitmap && canvas.width && canvas.height); }
+  };
 }
 
 if (id === "remove-bg") {
@@ -2768,7 +2879,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   message.className = "message";
   message.textContent = "";
   document.getElementById("submit").disabled = false;
-  document.getElementById("submit").textContent = currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo";
+  document.getElementById("submit").textContent = currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo");
   catalog.style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.querySelector(".search").style.display = "none";
@@ -2989,7 +3100,20 @@ form.addEventListener("submit", async event => {
 
   try {
     let response;
-    if (currentTool.json) {
+    if (currentTool.cropper) {
+      const editor = window.nappixResizeEditor;
+      if (!editor || !editor.ready) throw new Error("Selecciona una imagen y espera a que aparezca la vista previa.");
+      const croppedBlob = await new Promise((resolve, reject) => {
+        editor.canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo preparar la imagen.")), "image/jpeg", 0.94);
+      });
+      if (croppedBlob.size > 15 * 1024 * 1024) throw new Error("La imagen resultante supera los 15 MB. Prueba con un tamaño menor.");
+      const cropData = new FormData();
+      cropData.append("file", croppedBlob, "foto.jpg");
+      cropData.append("width", String(editor.width));
+      cropData.append("height", String(editor.height));
+      cropData.append("density", String(editor.density));
+      response = await fetch(currentTool.endpoint, { method:"POST", body:cropData });
+    } else if (currentTool.json) {
       const data = {};
       new FormData(form).forEach((value, key) => data[key] = value);
       response = await fetch(currentTool.endpoint, {
