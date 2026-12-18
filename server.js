@@ -403,17 +403,37 @@ app.post("/api/pdf/split", pdfUpload.single("file"), async (req, res) => {
 app.post("/api/pdf/delete-pages", pdfUpload.single("file"), async (req, res) => {
   try {
     if (!requireFile(req, res)) return;
-    const pdf = await PDFDocument.load(req.file.buffer);
-    const total = pdf.getPageCount();
+    const source = await PDFDocument.load(req.file.buffer);
+    const total = source.getPageCount();
     const remove = pageNumbers(req.body.pages, total);
     if (!remove.length)
-      return res.status(400).json({ error: "Indica las páginas que deseas eliminar." });
+      return res.status(400).json({ error: "Selecciona al menos una página que deseas eliminar." });
     if (remove.length >= total)
       return res.status(400).json({ error: "No puedes eliminar todas las páginas." });
-    remove.sort((a, b) => b - a).forEach(index => pdf.removePage(index));
-    sendBuffer(res, Buffer.from(await pdf.save()), "nappix-pdf-sin-paginas.pdf", "application/pdf");
+
+    let order;
+    if (req.body.pageOrder) {
+      order = JSON.parse(req.body.pageOrder);
+    } else {
+      order = Array.from({ length: total }, (_, index) => index + 1);
+    }
+
+    if (!Array.isArray(order) || order.length !== total ||
+        order.some(page => !Number.isInteger(Number(page)) || Number(page) < 1 || Number(page) > total) ||
+        new Set(order.map(Number)).size !== total) {
+      return res.status(400).json({ error: "El nuevo orden de las páginas no es válido." });
+    }
+
+    const removed = new Set(remove);
+    const keptPages = order.map(Number).filter(pageNumber => !removed.has(pageNumber - 1));
+    const output = await PDFDocument.create();
+    const copiedPages = await output.copyPages(source, keptPages.map(pageNumber => pageNumber - 1));
+    copiedPages.forEach(page => output.addPage(page));
+
+    sendBuffer(res, Buffer.from(await output.save()), "nappix-pdf-organizado.pdf", "application/pdf");
   } catch (e) {
-    res.status(500).json({ error: "No se pudieron eliminar las páginas." });
+    console.error("Error al eliminar u ordenar páginas:", e);
+    res.status(500).json({ error: "No se pudieron eliminar u ordenar las páginas del PDF." });
   }
 });
 
@@ -2190,7 +2210,7 @@ async function renderPdfPreview(file, container, fileIndex) {
 
     const card = document.createElement("div");
     card.className = "pdf-page";
-    card.draggable = id === "pdf-merge";
+    card.draggable = id === "pdf-merge" || id === "pdf-delete";
     card.dataset.pageNumber = pageNumber;
     card.dataset.fileIndex = fileIndex;
 
@@ -2237,7 +2257,7 @@ card.addEventListener("drop", event => {
   if (draggedPage && draggedPage !== card) {
     card.parentElement.insertBefore(draggedPage, card);
 
-    container.querySelectorAll(".pdf-page").forEach((page, index) => {
+    card.parentElement.querySelectorAll(".pdf-page").forEach((page, index) => {
       page.querySelector("span").textContent = "Página " + (index + 1);
     });
   }
@@ -2302,7 +2322,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
 preview.innerHTML =
   "<h3>Vista previa de páginas</h3>" +
   (id === "pdf-delete"
-    ? '<p class="pdf-preview-status">Selecciona un PDF y haz clic en las páginas que deseas eliminar.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas</p>'
+    ? '<p class="pdf-preview-status">Arrastra las páginas para cambiar el orden y haz clic en las que deseas eliminar.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas</p>'
     : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>') +
   '<div id="pdfPreviewContent"></div>';
 
@@ -2444,7 +2464,11 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
   if (!selectedPages.length) {
     throw new Error("Selecciona al menos una página que deseas eliminar.");
   }
+  const pageOrder = Array.from(
+    document.querySelectorAll("#pdfPreviewContent .pdf-page")
+  ).map(card => Number(card.dataset.pageNumber));
   formData.append("pages", selectedPages.join(","));
+  formData.append("pageOrder", JSON.stringify(pageOrder));
 }
 
   response = await fetch(currentTool.endpoint, {
