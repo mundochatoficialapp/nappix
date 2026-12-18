@@ -228,7 +228,7 @@ app.get("/api/health", (req, res) => {
   "pdf-to-word", "pdf-to-images", "pdf-compress", "jpg-pdf",
   "qr", "zip",
   "media-convert", "audio-convert", "media-cut", "media-audio",
-  "audio-cut", "audio-compress", "video-compress"
+  "audio-cut", "audio-compress", "video-compress", "video-resize"
 ]
   });
 });
@@ -993,6 +993,42 @@ app.post("/api/media/video-compress", mediaUpload.single("file"), async (req, re
   }
 });
 
+
+
+// ==========================================
+// NUEVO: REDIMENSIONAR VIDEO (GRATIS)
+// ==========================================
+
+app.post("/api/media/video-resize", mediaUpload.single("file"), async (req, res) => {
+  let dir;
+  try {
+    if (!requireFile(req, res)) return;
+    const inputExt = path.extname(req.file.originalname || "").slice(1).toLowerCase();
+    if (!new Set(["mp4", "m4v", "mov", "mkv", "avi", "webm", "wmv", "mpg", "mpeg", "3gp", "ogv"]).has(inputExt))
+      return res.status(400).json({ error: "Selecciona un archivo de video compatible." });
+    const presets = { vertical: [1080,1920], square: [1080,1080], landscape: [1920,1080], portrait: [720,1280], hd: [1280,720], fullhd: [1920,1080] };
+    const dimensions = presets[String(req.body.preset || "vertical")];
+    if (!dimensions) return res.status(400).json({ error: "Selecciona un tamaño de video válido." });
+    const mode = String(req.body.mode || "fit");
+    if (!["fit", "crop"].includes(mode)) return res.status(400).json({ error: "Selecciona un modo de ajuste válido." });
+    const [width, height] = dimensions;
+    const filter = mode === "crop"
+      ? `scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height}`
+      : `scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2:color=black`;
+    dir = tempDir();
+    const input = path.join(dir, "entrada." + inputExt);
+    const output = path.join(dir, "video-redimensionado.mp4");
+    fs.copyFileSync(req.file.path, input);
+    await runFfmpeg(["-y","-i",input,"-map","0:v:0","-map","0:a?","-vf",filter,
+      "-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p",
+      "-c:a","aac","-b:a","128k","-movflags","+faststart",output]);
+    sendBuffer(res, fs.readFileSync(output), safeName(req.file.originalname) + "-redimensionado.mp4", "video/mp4");
+  } catch (e) {
+    console.error("Redimensionar video:", e.message);
+    res.status(500).json({ error: "No se pudo redimensionar el video. Comprueba que tenga una pista de imagen válida." });
+  } finally { if (dir) cleanup(dir); }
+});
+
 // ==========================================
 // PÁGINA PRINCIPAL
 // ==========================================
@@ -1108,6 +1144,11 @@ const toolPages = {
     title: "Comprimir audio MP3 y reducir su tamaño | ÑAPPIX",
     description: "Reduce el tamaño de tus archivos de audio y selecciona una calidad de salida de 64k, 96k, 128k o 192k para generar un MP3."
   },
+  "/redimensionar-video": {
+    tool: "video-resize",
+    title: "Redimensionar videos online gratis para TikTok, Reels y YouTube | ÑAPPIX",
+    description: "Cambia el tamaño de tus videos a formato vertical, cuadrado u horizontal para redes sociales. Conserva las proporciones o recorta el encuadre y descarga en MP4 gratis."
+  },
   "/comprimir-video": {
     tool: "video-compress",
     title: "Comprimir videos MP4 y reducir su tamaño | ÑAPPIX",
@@ -1217,6 +1258,12 @@ const toolFaqs = {
   "video-compress": [
     ["¿Cómo comprimir un video?", "Selecciona tu video y elige el nivel de compresión para generar un MP4."],
     ["¿La compresión afecta la calidad?", "Una compresión mayor puede reducir el tamaño, pero también disminuir la calidad del video."]
+  ],
+  "video-resize": [
+    ["¿Puedo adaptar un video para TikTok o Reels?", "Sí. Selecciona el formato vertical 9:16 para adaptar el video a TikTok, Reels y YouTube Shorts."],
+    ["¿Puedo convertirlo a formato cuadrado u horizontal?", "Sí. Puedes elegir formato cuadrado 1:1 u horizontal 16:9."],
+    ["¿El video se deforma al cambiar de tamaño?", "No. Puedes conservar la imagen completa con bandas de relleno o recortar los bordes para llenar el nuevo formato."],
+    ["¿La herramienta es gratis?", "Sí. Redimensionar videos está disponible gratis en ÑAPPIX."]
   ]
 };
 app.get(["/", ...Object.keys(toolPages)], (req, res) => {
@@ -1237,7 +1284,7 @@ const currentDefinition = currentPage
 const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
-  media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress"],
+  media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize"],
   utilities: ["qr", "zip"]
 };
 
@@ -2073,6 +2120,12 @@ footer{
       <strong>Comprimir video</strong>
       <small>Comprime videos MP4 para reducir su peso y ahorrar espacio de almacenamiento.</small>
     </button>
+
+    <button class="tool" data-tool="video-resize">
+      <div class="emoji">📐</div>
+      <strong>Redimensionar video</strong>
+      <small>Adapta tus videos a formatos verticales, cuadrados y horizontales para redes sociales, gratis.</small>
+    </button>
   </div>
 </div>
 
@@ -2330,6 +2383,14 @@ title:"Comprimir video",description:"Reduce el tamaño del video y lo exporta en
 endpoint:"/api/media/video-compress",fields:[
 {type:"file",name:"file",label:"Selecciona un video",required:true},
 {type:"select",name:"quality",label:"Nivel de compresión",options:["23","28","32"]}
+]}
+,
+"video-resize": {
+title:"Redimensionar video gratis",description:"Adapta tu video a formatos verticales, cuadrados u horizontales para redes sociales. Puedes conservar la imagen completa o recortar los bordes para llenar el formato.",
+endpoint:"/api/media/video-resize",fields:[
+{type:"file",name:"file",label:"Selecciona un video (máximo 50 MB)",accept:"video/*,.mp4,.webm,.mov,.m4v,.avi,.mkv,.mpeg,.mpg,.3gp,.ogv",required:true},
+{type:"select",name:"preset",label:"Formato de salida",options:["vertical","square","landscape","portrait","hd","fullhd"]},
+{type:"select",name:"mode",label:"Cómo ajustar la imagen",options:["fit","crop"]}
 ]}
 };
 
