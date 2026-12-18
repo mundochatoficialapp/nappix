@@ -1017,7 +1017,7 @@ const toolPages = {
   "/recortar-video": {
     tool: "media-cut",
     title: "Recortar videos y extraer fragmentos online | ÑAPPIX",
-    description: "Selecciona el punto de inicio y la duración para recortar un video. Obtén un fragmento en formato MP4 con ÑAPPIX."
+    description: "Carga tu video, visualiza la reproducción y arrastra los controles para elegir el inicio y el final del fragmento que deseas guardar en MP4."
   },
   "/extraer-audio": {
     tool: "media-audio",
@@ -1027,7 +1027,7 @@ const toolPages = {
   "/cortar-audio": {
     tool: "audio-cut",
     title: "Cortar y recortar archivos de audio online | ÑAPPIX",
-    description: "Recorta archivos de audio o video indicando el segundo de inicio y la duración del fragmento que deseas obtener."
+    description: "Escucha tu archivo y selecciona visualmente el inicio y el final del fragmento que deseas guardar en MP3."
   },
   "/comprimir-audio": {
     tool: "audio-compress",
@@ -1112,7 +1112,7 @@ const toolFaqs = {
     ["¿Necesito instalar un convertidor?", "No. Puedes convertir archivos multimedia desde tu navegador."]
   ],
   "media-cut": [
-    ["¿Cómo recortar un video?", "Selecciona el video, indica el segundo de inicio y la duración del fragmento."],
+    ["¿Cómo recortar un video?", "Carga el video, reprodúcelo y arrastra los controles de inicio y final para seleccionar el fragmento."],
     ["¿En qué formato se guarda?", "El resultado se guarda en formato MP4."]
   ],
   "media-audio": [
@@ -1120,7 +1120,7 @@ const toolFaqs = {
     ["¿En qué formato se descarga el audio?", "El audio extraído se guarda en formato MP3."]
   ],
   "audio-cut": [
-    ["¿Cómo cortar un archivo de audio?", "Selecciona el archivo, indica el segundo de inicio y la duración del fragmento."],
+    ["¿Cómo cortar un archivo de audio?", "Carga el archivo, escucha la reproducción y ajusta visualmente los controles de inicio y final."],
     ["¿Puedo cortar audio de un video?", "Sí. La herramienta admite archivos de audio o video."]
   ],
   "audio-compress": [
@@ -2436,8 +2436,8 @@ if (id === "media-cut" || id === "audio-cut") {
             drawWave(peaks); await audioContext.close();
           } catch(error) { status.textContent = "Audio listo. No se pudo generar la onda visual, pero puedes seleccionar y escuchar el fragmento."; }
         } else {
-          drawWave(Array.from({length:600},(_,i)=>0.12+0.35*Math.abs(Math.sin(i*0.11)*Math.cos(i*0.037))));
-          status.textContent = "Audio listo. La onda detallada se genera para archivos de hasta 25 MB.";
+          drawWave(new Array(600).fill(0.035));
+          status.textContent = "Audio listo. No se pudo generar la onda detallada para este archivo, pero puedes seleccionar y escuchar el fragmento.";
         }
       }
     }, {once:true});
