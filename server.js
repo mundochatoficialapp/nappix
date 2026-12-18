@@ -2097,6 +2097,7 @@ ${currentPage && currentDefinition ? `
   </section>
 ` : ""}
 
+<script>
 const catalog = document.getElementById("catalog");
 const workspace = document.getElementById("workspace");
 const fields = document.getElementById("fields");
