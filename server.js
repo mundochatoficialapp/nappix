@@ -2452,13 +2452,32 @@ if (id === "remove-bg") {
   panel.innerHTML =
     '<p class="bg-remove-note">La imagen se procesa en tu dispositivo. La primera vez se descargará un modelo ligero para detectar el sujeto principal.</p>' +
     '<p class="bg-remove-status" role="status">Selecciona una imagen para comenzar.</p>' +
-    '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Vista previa de la imagen sin fondo"></canvas></div>';
+    '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Vista previa de la imagen sin fondo"></canvas></div>' +
+    '<button type="button" class="primary bg-remove-download" disabled style="display:none;margin-top:14px">Descargar PNG</button>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
   const status = panel.querySelector(".bg-remove-status");
+  const canvas = panel.querySelector(".bg-remove-canvas");
+  const downloadButton = panel.querySelector(".bg-remove-download");
+  downloadButton.addEventListener("click", () => {
+    if (!downloadButton._blob) return;
+    const url = URL.createObjectURL(downloadButton._blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = downloadButton._filename || "imagen-nappix-sin-fondo.png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  });
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
-    panel.querySelector(".bg-remove-canvas").width = 0;
+    canvas.width = 0;
+    canvas.height = 0;
+    downloadButton._blob = null;
+    downloadButton._filename = null;
+    downloadButton.disabled = true;
+    downloadButton.style.display = "none";
     if (!file) {
       status.textContent = "Selecciona una imagen para comenzar.";
       return;
@@ -2646,7 +2665,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   message.className = "message";
   message.textContent = "";
   document.getElementById("submit").disabled = false;
-  document.getElementById("submit").textContent = currentTool.clientOnly ? "Quitar fondo y descargar" : "Procesar archivo";
+  document.getElementById("submit").textContent = currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo";
   catalog.style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.querySelector(".search").style.display = "none";
@@ -2838,26 +2857,33 @@ form.addEventListener("submit", async event => {
       const file = fileInput && fileInput.files && fileInput.files[0];
       if (!file) throw new Error("Selecciona una imagen antes de continuar.");
       const status = fields.querySelector(".bg-remove-status");
+      const downloadButton = fields.querySelector(".bg-remove-download");
+      downloadButton._blob = null;
+      downloadButton.disabled = true;
+      downloadButton.style.display = "none";
       const blob = await runBackgroundRemoval(file, status);
       const baseName = file.name.replace(/\\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "-") || "imagen";
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = baseName + "-nappix-sin-fondo.png";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      downloadButton._blob = blob;
+      downloadButton._filename = baseName + "-nappix-sin-fondo.png";
+      downloadButton.disabled = false;
+      downloadButton.style.display = "block";
+      status.textContent = "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
       message.className = "message success";
-      message.textContent = "¡Listo! Tu PNG transparente se ha generado y la descarga ha comenzado.";
+      message.textContent = "¡Listo! Revisa la vista previa y pulsa Descargar PNG cuando quieras.";
     } catch (error) {
       const status = fields.querySelector(".bg-remove-status");
       if (status) status.textContent = error.message || "No se pudo quitar el fondo.";
+      const downloadButton = fields.querySelector(".bg-remove-download");
+      if (downloadButton) {
+        downloadButton._blob = null;
+        downloadButton.disabled = true;
+        downloadButton.style.display = "none";
+      }
       message.className = "message error";
       message.textContent = error.message || "No se pudo quitar el fondo.";
     } finally {
       button.disabled = false;
-      button.textContent = "Quitar fondo y descargar";
+      button.textContent = "Quitar fondo";
     }
     return;
   }
