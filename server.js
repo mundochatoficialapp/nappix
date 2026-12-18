@@ -1824,13 +1824,11 @@ footer{
     <h1>
      Herramientas online gratis para convertir y comprimir archivos
     </h1>
-    <p>
-     <p>
+  <p>
   Convierte imágenes, comprime fotografías, une y divide archivos PDF,
   crea códigos QR y transforma audio y vídeo gratis desde tu navegador,
   sin instalar programas ni registrarte.
 </p>
-    </p>
     <div class="hero-benefits">
       <span>✓ Gratis y online</span>
       <span>✓ Fácil de usar</span>
