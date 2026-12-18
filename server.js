@@ -2441,6 +2441,11 @@ if (id === "media-cut" || id === "audio-cut") {
         }
       }
     }, {once:true});
+    mediaPlayer.addEventListener("play", () => {
+      if (mediaPlayer.currentTime < Number(startRange.value) || mediaPlayer.currentTime >= Number(endRange.value)) {
+        mediaPlayer.currentTime = Number(startRange.value);
+      }
+    });
     mediaPlayer.addEventListener("timeupdate", () => {
       if (mediaPlayer && mediaPlayer.currentTime >= Number(endRange.value)) { mediaPlayer.pause(); mediaPlayer.currentTime = Number(startRange.value); }
     });
