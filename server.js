@@ -83,6 +83,12 @@ ${urls.map(url => `  <url>
   res.type("application/xml").send(sitemap);
 });
 
+// Servir PDF.js al navegador para generar las miniaturas de los documentos.
+app.use("/pdfjs", express.static(
+  path.join(__dirname, "node_modules", "pdfjs-dist", "build"),
+  { maxAge: "1d" }
+));
+
 app.use(express.static(path.join(__dirname, "public"), { index: false }));
 
 app.use("/api", rateLimit({
@@ -1025,7 +1031,7 @@ const toolFaqs = {
   ],
   "pdf-delete": [
     ["¿Cómo elimino páginas de un PDF?", "Selecciona el documento y haz clic en las miniaturas de las páginas que deseas quitar."],
-    ["¿Puedo eliminar varias páginas?", "Sí. Puedes indicar páginas individuales y rangos."]
+    ["¿Puedo eliminar varias páginas?", "Sí. Puedes seleccionar varias miniaturas antes de procesar el documento."]
   ],
   "pdf-rotate": [
     ["¿Puedo girar un PDF 90 o 180 grados?", "Sí. Puedes elegir entre rotaciones de 90, 180 y 270 grados."],
@@ -2147,7 +2153,13 @@ async function renderPdfPreview(file, container, fileIndex) {
   status.textContent = "Cargando: " + file.name;
 
   const pdfData = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
+  // Cargar la versión local de PDF.js; no depender de una variable global inexistente.
+  const pdfjsLib = await import("/pdfjs/pdf.mjs");
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.mjs";
+  const pdf = await pdfjsLib.getDocument({
+    data: pdfData,
+    isEvalSupported: false
+  }).promise;
 
   const fileSection = document.createElement("div");
   fileSection.className = "pdf-file-preview";
