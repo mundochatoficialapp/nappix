@@ -566,6 +566,81 @@ app.post("/api/pdf/to-word", pdfUpload.single("file"), async (req, res) => {
       });
     }
 
+    // Modo visual: cada página se renderiza como imagen para conservar
+    // su apariencia, incluso cuando el PDF contiene páginas escaneadas.
+    if (req.body.mode === "visual") {
+      const visualSections = [];
+      let totalRenderedPixels = 0;
+
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const basePixels = baseViewport.width * baseViewport.height;
+        const scale = Math.min(1.25, Math.sqrt(4500000 / basePixels));
+        const viewport = page.getViewport({ scale });
+        const pixelWidth = Math.ceil(viewport.width);
+        const pixelHeight = Math.ceil(viewport.height);
+
+        totalRenderedPixels += pixelWidth * pixelHeight;
+        if (totalRenderedPixels > 60000000) {
+          return res.status(400).json({
+            error: "El documento es demasiado grande para conservar su diseño en una sola conversión. Prueba con menos páginas."
+          });
+        }
+
+        const canvas = createCanvas(pixelWidth, pixelHeight);
+        const context = canvas.getContext("2d");
+
+        await page.render({
+          canvasContext: context,
+          viewport
+        }).promise;
+
+        const imageBuffer = canvas.toBuffer("image/png");
+
+        visualSections.push({
+          properties: {
+            page: {
+              size: {
+                width: Math.round(viewport.width * 15),
+                height: Math.round(viewport.height * 15)
+              },
+              margin: { top: 0, bottom: 0, left: 0, right: 0 }
+            }
+          },
+          children: [
+            new Paragraph({
+              children: [
+                new ImageRun({
+                  data: imageBuffer,
+                  transformation: {
+                    width: pixelWidth,
+                    height: pixelHeight
+                  }
+                })
+              ],
+              spacing: { before: 0, after: 0 }
+            })
+          ]
+        });
+
+        page.cleanup();
+      }
+
+      const visualDoc = new Document({ sections: visualSections });
+      const visualOutput = await Packer.toBuffer(visualDoc);
+
+      await pdf.destroy();
+      pdf = null;
+
+      return sendBuffer(
+        res,
+        visualOutput,
+        safeName(req.file.originalname) + "-diseno-original.docx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      );
+    }
+
     const sections = [];
     let totalTextItems = 0;
 
@@ -1102,7 +1177,7 @@ const toolPages = {
   "/pdf-a-word": {
     tool: "pdf-word",
     title: "Convertir PDF a Word DOCX online | ÑAPPIX",
-    description: "Convierte documentos PDF a archivos Word DOCX con ÑAPPIX. Extrae el texto que se pueda procesar y continúa editando tu documento."
+    description: "Convierte PDF a Word con un modo editable para trabajar el texto y otro visual para conservar la apariencia de cada página."
   },
   "/pdf-a-imagenes": {
     tool: "pdf-images",
@@ -1941,7 +2016,7 @@ footer{
     <button class="tool" data-tool="pdf-word">
       <div class="emoji">📝</div>
       <strong>PDF a Word</strong>
-      <small>Convierte PDF a Word y extrae el texto en un documento DOCX editable.</small>
+      <small>Convierte PDF a Word en modo editable o conserva la apariencia original de sus páginas.</small>
     </button>
 
     <button class="tool" data-tool="pdf-images">
@@ -2163,9 +2238,10 @@ endpoint:"/api/pdf/rotate",fields:[
 {type:"select",name:"degrees",label:"Rotación",options:["90","180","270"]}
 ]},
 "pdf-word": {
-title:"Convertir PDF a Word",description:"Extrae texto seleccionable y crea un documento DOCX. Los PDF escaneados pueden necesitar OCR.",
+title:"Convertir PDF a Word",description:"Elige si necesitas editar el texto o conservar la apariencia original de cada página.",
 endpoint:"/api/pdf/to-word",fields:[
-{type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true}
+{type:"file",name:"file",label:"Selecciona un PDF (máximo 30 páginas)",accept:"application/pdf",required:true},
+{type:"select",name:"mode",label:"Tipo de conversión",options:["editable","visual"]}
 ]},
 "pdf-images": {
 title:"Convertir PDF a imágenes",description:"Convierte cada página en JPG o PNG y las descarga juntas en un ZIP.",
