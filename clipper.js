@@ -27,7 +27,7 @@ const upload = multer({
   limits: { fileSize: MAX_BYTES, files: 1 },
   fileFilter: (_req, file, cb) => {
     const ext = path.extname(file.originalname || "").toLowerCase();
-    cb(null, new Set([".mp4", ".mov", ".m4v", ".webm", ".mpeg", ".mpg", ".3gp", ".mkv", ".avi"]).has(ext));
+    cb(null, new Set([".mp4", ".mov", ".m4v", ".webm", ".mpeg", ".mpg", ".3gp", ".wmv"]).has(ext));
   }
 });
 
@@ -114,7 +114,7 @@ async function analyzeJob(job) {
   const mime = ({
     ".mp4": "video/mp4", ".m4v": "video/mp4", ".mov": "video/quicktime",
     ".webm": "video/webm", ".mpeg": "video/mpeg", ".mpg": "video/mpeg",
-    ".3gp": "video/3gpp", ".mkv": "video/x-matroska", ".avi": "video/x-msvideo"
+    ".3gp": "video/3gpp", ".wmv": "video/wmv"
   })[ext] || "video/mp4";
   const file = await uploadToGemini(job.input, mime, key, "nappix-" + job.id);
   job.geminiFileName = file.name;
