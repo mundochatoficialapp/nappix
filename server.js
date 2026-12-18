@@ -1168,10 +1168,10 @@ const toolPages = {
 app.get(["/en", "/en/"], (req, res) => {
   const groups = [
     { title: "Image tools", items: [
-      ["Remove image background", "/quitar-fondo-imagen", "Create transparent PNG images."],
-      ["Convert images", "/convertir-imagenes", "Convert JPG, PNG and WEBP files."],
-      ["Compress images", "/comprimir-imagenes", "Reduce image file sizes."],
-      ["Resize and crop images", "/redimensionar-imagenes", "Prepare photos for documents and social media."]
+      ["Remove image background", "/en/remove-background", "Create transparent PNG images."],
+      ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files."],
+      ["Compress images", "/en/compress-images", "Reduce image file sizes."],
+      ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media."]
     ]},
     { title: "PDF tools", items: [
       ["Merge PDF files", "/unir-pdf", "Combine multiple PDF documents."],
