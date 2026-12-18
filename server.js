@@ -2754,15 +2754,10 @@ async function runBackgroundRemoval(file, statusElement) {
     ort.env.wasm.numThreads = 1;
     const modelUrl = "https://huggingface.co/edgetools/u2netp/resolve/main/u2netp.onnx";
     statusElement.textContent = "Descargando el modelo de detección (solo la primera vez)...";
-    try {
-      window.nappixBgSession = await ort.InferenceSession.create(modelUrl, {
-        executionProviders: ["webgpu", "wasm"]
-      });
-    } catch (webgpuError) {
-      window.nappixBgSession = await ort.InferenceSession.create(modelUrl, {
-        executionProviders: ["wasm"]
-      });
-    }
+    // WASM evita la ruta WebGPU, que no admite MaxPool con ceil_mode en este modelo.
+    window.nappixBgSession = await ort.InferenceSession.create(modelUrl, {
+      executionProviders: ["wasm"]
+    });
   }
 
   statusElement.textContent = "Analizando la imagen...";
