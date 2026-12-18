@@ -64,7 +64,12 @@ async function geminiRequest(url, key, options = {}) {
   let data;
   try { data = body ? JSON.parse(body) : {}; } catch { data = {}; }
   if (!response.ok) {
-    const message = data.error && data.error.message ? data.error.message : "El servicio de IA no pudo completar la solicitud.";
+    const rawMessage = data.error && data.error.message ? data.error.message : "";
+    const combined = (rawMessage + " " + body).toLowerCase();
+    if (response.status === 429 || /too many requests|rate.?limit|resource_exhausted|quota/.test(combined)) {
+      throw new Error("El servicio de inteligencia artificial está recibiendo demasiadas solicitudes. Espera unos minutos e inténtalo nuevamente.");
+    }
+    const message = rawMessage || "El servicio de IA no pudo completar la solicitud.";
     throw new Error(message.slice(0, 500));
   }
   return data;
@@ -84,7 +89,13 @@ async function uploadToGemini(filePath, mimeType, key, displayName) {
     },
     body: JSON.stringify({ file: { display_name: displayName } })
   });
-  if (!start.ok) throw new Error("Gemini no pudo iniciar la carga del video.");
+  if (!start.ok) {
+    const errorText = (await start.text().catch(() => "")).toLowerCase();
+    if (start.status === 429 || /too many requests|rate.?limit|resource_exhausted|quota/.test(errorText)) {
+      throw new Error("El servicio de inteligencia artificial está ocupado por alta demanda. Espera unos minutos e inténtalo nuevamente.");
+    }
+    throw new Error("Gemini no pudo iniciar la carga del video. Inténtalo nuevamente más tarde.");
+  }
   const uploadUrl = start.headers.get("x-goog-upload-url");
   if (!uploadUrl) throw new Error("Gemini no devolvió la dirección de carga.");
   const uploaded = await fetch(uploadUrl, {
