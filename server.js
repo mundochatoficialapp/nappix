@@ -1027,7 +1027,7 @@ const toolPages = {
   "/cortar-audio": {
     tool: "audio-cut",
     title: "Cortar y recortar archivos de audio online | ÑAPPIX",
-    description: "Escucha tu archivo y selecciona visualmente el inicio y el final del fragmento que deseas guardar en MP3."
+    description: "Visualiza la onda del audio y arrastra sobre ella los marcadores de inicio y final para elegir con precisión el fragmento que deseas guardar en MP3."
   },
   "/comprimir-audio": {
     tool: "audio-compress",
@@ -1120,7 +1120,7 @@ const toolFaqs = {
     ["¿En qué formato se descarga el audio?", "El audio extraído se guarda en formato MP3."]
   ],
   "audio-cut": [
-    ["¿Cómo cortar un archivo de audio?", "Carga el archivo, escucha la reproducción y ajusta visualmente los controles de inicio y final."],
+    ["¿Cómo cortar un archivo de audio?", "Carga el archivo, visualiza su onda sonora y arrastra los marcadores de inicio y final directamente sobre ella. Puedes escuchar el fragmento antes de descargarlo."],
     ["¿Puedo cortar audio de un video?", "Sí. La herramienta admite archivos de audio o video."]
   ],
   "audio-compress": [
@@ -2185,7 +2185,7 @@ endpoint:"/api/media/audio",fields:[
 {type:"file",name:"file",label:"Selecciona un archivo multimedia",required:true}
 ]},
 "audio-cut": {
-title:"Cortar audio",description:"Escucha el archivo y selecciona visualmente el fragmento que deseas conservar. El resultado será MP3.",
+title:"Cortar audio",description:"Visualiza la onda sonora y arrastra los marcadores de inicio y final directamente sobre ella. Escucha el fragmento antes de descargarlo en MP3.",
 endpoint:"/api/media/audio-cut",fields:[
 {type:"file",name:"file",label:"Selecciona un archivo de audio o video",accept:"audio/*,video/*",required:true}
 ]},
@@ -2380,9 +2380,8 @@ if (id === "media-cut" || id === "audio-cut") {
   panel.className = "media-trim";
   panel.innerHTML =
     "<h3>" + (isVideo ? "Vista previa del video" : "Vista previa del audio") + "</h3>" +
-    '<p class="media-trim-help">Arrastra los controles de inicio y final para seleccionar el fragmento. Puedes reproducir el archivo y revisar tu selección antes de procesarlo.</p>' +
+    '<p class="media-trim-help">' + (isVideo ? "Arrastra los marcadores de inicio y final sobre la línea de tiempo para elegir el fragmento." : "La onda sonora muestra el audio completo. Arrastra los marcadores directamente sobre ella para elegir el inicio y el final; puedes escuchar tu selección antes de descargarla.") + '</p>' +
     '<div class="media-trim-player-wrap"></div>' +
-    (isVideo ? "" : "") +
     (isVideo
       ? '<div class="video-timeline-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="video-timeline" role="group" aria-label="Línea de tiempo para seleccionar el fragmento"><div class="video-timeline-ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="video-timeline-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.1" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.1" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">Arrastra los dos marcadores sobre la línea para elegir qué parte conservar.</p></div>'
       : '<div class="audio-wave-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="audio-wave-timeline" role="group" aria-label="Onda de audio y selección del fragmento"><canvas class="media-trim-wave" height="110" aria-label="Forma de onda del audio"></canvas><div class="audio-wave-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.01" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.01" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">Arrastra los marcadores directamente sobre la onda para elegir el fragmento que deseas conservar.</p></div>') +
@@ -2450,7 +2449,7 @@ if (id === "media-cut" || id === "audio-cut") {
       startRange.disabled = false; endRange.disabled = false;
       panel.querySelector(".trim-total").textContent = "Duración total: " + formatTime(total);
       updateSelection();
-      status.textContent = isVideo ? "Video listo. Arrastra los marcadores de la línea de tiempo para elegir el fragmento." : "Vista previa lista. Ajusta los controles para elegir el fragmento.";
+      status.textContent = isVideo ? "Video listo. Arrastra los marcadores de la línea de tiempo para elegir el fragmento." : "Audio listo. Arrastra los marcadores sobre la onda y reproduce para escuchar el fragmento seleccionado.";
       if (!isVideo) {
         const canvas = panel.querySelector(".media-trim-wave"), ctx = canvas.getContext("2d");
         const drawWave = peaks => {
