@@ -223,7 +223,7 @@ app.get("/api/health", (req, res) => {
     app: "ÑAPPIX",
     version: "2.2.0",
    tools: [
-  "image-convert", "image-compress", "image-resize",
+  "remove-bg", "image-convert", "image-compress", "image-resize",
   "pdf-merge", "pdf-split", "pdf-delete-pages", "pdf-rotate",
   "pdf-to-word", "pdf-to-images", "pdf-compress", "jpg-pdf",
   "qr", "zip",
@@ -982,6 +982,11 @@ const toolPages = {
     title: "Convertir imágenes JPG, PNG y WEBP online | ÑAPPIX",
     description: "Convierte imágenes entre formatos JPG, PNG y WEBP con ÑAPPIX. Una herramienta online para adaptar tus imágenes a diferentes usos sin instalar programas."
   },
+  "/quitar-fondo-imagen": {
+    tool: "remove-bg",
+    title: "Quitar fondo de imagen online gratis | ÑAPPIX",
+    description: "Elimina el fondo de una imagen desde tu navegador y descarga el resultado en PNG transparente. Tus fotos se procesan localmente en tu dispositivo."
+  },
   "/comprimir-imagenes": {
     tool: "image-compress",
     title: "Comprimir imágenes y reducir su peso online | ÑAPPIX",
@@ -1087,6 +1092,11 @@ const toolPages = {
 
 // Preguntas frecuentes específicas para cada herramienta
 const toolFaqs = {
+  "remove-bg": [
+    ["¿Cómo quitar el fondo de una imagen?", "Selecciona una imagen y pulsa Quitar fondo. ÑAPPIX detectará el objeto o sujeto principal y generará un PNG con transparencia."],
+    ["¿La imagen se sube a un servidor?", "No. El procesamiento se realiza en tu navegador; la imagen permanece en tu dispositivo."],
+    ["¿Qué formato tiene la descarga?", "El resultado se descarga en PNG para conservar el fondo transparente."]
+  ],
   "image-convert": [
     ["¿Qué formatos de imagen puedo convertir?", "Puedes convertir imágenes JPG, PNG y WEBP a los formatos disponibles."],
     ["¿Necesito instalar un programa?", "No. Puedes convertir tus imágenes directamente desde el navegador."]
@@ -1197,7 +1207,7 @@ const currentDefinition = currentPage
 
 // Agrupación de herramientas para crear enlaces internos relevantes.
 const toolGroups = {
-  images: ["image-convert", "image-compress", "image-resize", "jpg-pdf"],
+  images: ["remove-bg", "image-convert", "image-compress", "image-resize", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress"],
   utilities: ["qr", "zip"]
@@ -1531,6 +1541,11 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .message.success{display:block;background:#eafaf5;color:#087b60}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
 .notice{background:#f0edfc;border-radius:13px;padding:16px;color:#55428c;font-size:12px;line-height:1.6;margin-top:35px}
+.bg-remove-panel{margin-top:20px;padding:18px;border:1px solid var(--border);border-radius:14px;background:#fbfaff}
+.bg-remove-note,.bg-remove-status{font-size:13px;line-height:1.6;color:var(--muted)}
+.bg-remove-status{font-weight:700;color:var(--dark)}
+.bg-remove-preview{margin-top:14px;min-height:30px;display:flex;justify-content:center;align-items:center;border-radius:10px;background-color:#fff;background-image:linear-gradient(45deg,#eee 25%,transparent 25%),linear-gradient(-45deg,#eee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eee 75%),linear-gradient(-45deg,transparent 75%,#eee 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.bg-remove-canvas{display:block;max-width:100%;height:auto;border-radius:8px}
 
 .seo-content{
   margin:32px 0;
@@ -1868,6 +1883,12 @@ footer{
 <div class="section">
   <h2>🖼️ Herramientas de imágenes</h2>
   <div class="tools">
+    <button class="tool" data-tool="remove-bg">
+      <div class="emoji">✂️</div>
+      <strong>Quitar fondo de imagen</strong>
+      <small>Elimina el fondo de tus fotos y descarga una imagen PNG transparente.</small>
+    </button>
+
     <button class="tool" data-tool="image-convert">
       <div class="emoji">🔄</div>
       <strong>Convertir imágenes</strong>
@@ -2103,6 +2124,11 @@ ${!currentPage ? `
 ` : ""}
 <script>
 const definitions = {
+"remove-bg": {
+title:"Quitar fondo de imagen",description:"Elimina el fondo de una imagen y descarga un PNG transparente. El procesamiento se realiza directamente en tu navegador, sin subir la foto a ÑAPPIX.",
+clientOnly:true,fields:[
+{type:"file",name:"file",label:"Selecciona una imagen (JPG, PNG o WEBP; máximo 15 MB)",accept:"image/jpeg,image/png,image/webp",required:true}
+]},
 "image-convert": {
 title:"Convertir imágenes",description:"Transforma tus imágenes a otro formato.",
 endpoint:"/api/convert/image",fields:[
@@ -2420,6 +2446,32 @@ card.addEventListener("drop", event => {
     fields.appendChild(wrapper);
   });
 
+if (id === "remove-bg") {
+  const panel = document.createElement("section");
+  panel.className = "bg-remove-panel";
+  panel.innerHTML =
+    '<p class="bg-remove-note">La imagen se procesa en tu dispositivo. La primera vez se descargará un modelo ligero para detectar el sujeto principal.</p>' +
+    '<p class="bg-remove-status" role="status">Selecciona una imagen para comenzar.</p>' +
+    '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Vista previa de la imagen sin fondo"></canvas></div>';
+  fields.appendChild(panel);
+  const fileInput = fields.querySelector('input[type="file"][name="file"]');
+  const status = panel.querySelector(".bg-remove-status");
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    panel.querySelector(".bg-remove-canvas").width = 0;
+    if (!file) {
+      status.textContent = "Selecciona una imagen para comenzar.";
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      fileInput.value = "";
+      status.textContent = "La imagen supera el límite de 15 MB.";
+      return;
+    }
+    status.textContent = "Imagen seleccionada: " + file.name + ". Pulsa Quitar fondo para procesarla.";
+  });
+}
+
 if (id === "pdf-merge" || id === "pdf-delete") {
   const preview = document.createElement("div");
   preview.id = "pdfPreview";
@@ -2594,7 +2646,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   message.className = "message";
   message.textContent = "";
   document.getElementById("submit").disabled = false;
-  document.getElementById("submit").textContent = "Procesar archivo";
+  document.getElementById("submit").textContent = currentTool.clientOnly ? "Quitar fondo y descargar" : "Procesar archivo";
   catalog.style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.querySelector(".search").style.display = "none";
@@ -2659,6 +2711,118 @@ search.addEventListener("input", () => {
   document.getElementById("empty").style.display = visible ? "none" : "block";
 });
 
+async function runBackgroundRemoval(file, statusElement) {
+  const loadRuntime = () => new Promise((resolve, reject) => {
+    if (window.ort) return resolve(window.ort);
+    const existing = document.querySelector('script[data-onnxruntime]');
+    if (existing) {
+      existing.addEventListener("load", () => resolve(window.ort), {once:true});
+      existing.addEventListener("error", () => reject(new Error("No se pudo cargar el motor de procesamiento.")), {once:true});
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js";
+    script.dataset.onnxruntime = "true";
+    script.onload = () => resolve(window.ort);
+    script.onerror = () => reject(new Error("No se pudo cargar el motor de procesamiento. Comprueba tu conexión."));
+    document.head.appendChild(script);
+  });
+
+  if (!window.nappixBgSession) {
+    statusElement.textContent = "Preparando el motor de inteligencia artificial...";
+    const ort = await loadRuntime();
+    ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+    ort.env.wasm.numThreads = 1;
+    const modelUrl = "https://huggingface.co/edgetools/u2netp/resolve/main/u2netp.onnx";
+    statusElement.textContent = "Descargando el modelo de detección (solo la primera vez)...";
+    try {
+      window.nappixBgSession = await ort.InferenceSession.create(modelUrl, {
+        executionProviders: ["webgpu", "wasm"]
+      });
+    } catch (webgpuError) {
+      window.nappixBgSession = await ort.InferenceSession.create(modelUrl, {
+        executionProviders: ["wasm"]
+      });
+    }
+  }
+
+  statusElement.textContent = "Analizando la imagen...";
+  const bitmap = await createImageBitmap(file);
+  if (bitmap.width * bitmap.height > 20000000) {
+    bitmap.close();
+    throw new Error("La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.");
+  }
+
+  const size = 320;
+  const inputCanvas = document.createElement("canvas");
+  inputCanvas.width = size;
+  inputCanvas.height = size;
+  const inputContext = inputCanvas.getContext("2d", {willReadFrequently:true});
+  inputContext.drawImage(bitmap, 0, 0, size, size);
+  const pixels = inputContext.getImageData(0, 0, size, size).data;
+  const input = new Float32Array(3 * size * size);
+  const mean = [0.485, 0.456, 0.406];
+  const std = [0.229, 0.224, 0.225];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const p = (y * size + x) * 4;
+      const i = y * size + x;
+      input[i] = (pixels[p] / 255 - mean[0]) / std[0];
+      input[size * size + i] = (pixels[p + 1] / 255 - mean[1]) / std[1];
+      input[2 * size * size + i] = (pixels[p + 2] / 255 - mean[2]) / std[2];
+    }
+  }
+
+  statusElement.textContent = "Quitando el fondo. Esto puede tardar unos segundos...";
+  const ort = window.ort;
+  const session = window.nappixBgSession;
+  const tensor = new ort.Tensor("float32", input, [1, 3, size, size]);
+  const outputMap = await session.run({[session.inputNames[0]]: tensor});
+  const output = outputMap[session.outputNames[0]].data;
+  let min = Infinity, max = -Infinity;
+  for (let i = 0; i < output.length; i++) {
+    if (output[i] < min) min = output[i];
+    if (output[i] > max) max = output[i];
+  }
+  const range = Math.max(0.000001, max - min);
+  const maskCanvas = document.createElement("canvas");
+  maskCanvas.width = size;
+  maskCanvas.height = size;
+  const maskContext = maskCanvas.getContext("2d");
+  const maskImage = maskContext.createImageData(size, size);
+  for (let i = 0; i < size * size; i++) {
+    const alpha = Math.max(0, Math.min(255, Math.round(((output[i] - min) / range) * 255)));
+    const p = i * 4;
+    maskImage.data[p] = 255;
+    maskImage.data[p + 1] = 255;
+    maskImage.data[p + 2] = 255;
+    maskImage.data[p + 3] = alpha;
+  }
+  maskContext.putImageData(maskImage, 0, 0);
+
+  const resultCanvas = document.querySelector(".bg-remove-canvas");
+  resultCanvas.width = bitmap.width;
+  resultCanvas.height = bitmap.height;
+  const resultContext = resultCanvas.getContext("2d", {willReadFrequently:true});
+  resultContext.drawImage(bitmap, 0, 0);
+  const maskFull = document.createElement("canvas");
+  maskFull.width = bitmap.width;
+  maskFull.height = bitmap.height;
+  const maskFullContext = maskFull.getContext("2d", {willReadFrequently:true});
+  maskFullContext.drawImage(maskCanvas, 0, 0, bitmap.width, bitmap.height);
+  const imageData = resultContext.getImageData(0, 0, bitmap.width, bitmap.height);
+  const maskData = maskFullContext.getImageData(0, 0, bitmap.width, bitmap.height).data;
+  for (let i = 0; i < imageData.data.length; i += 4) {
+    imageData.data[i + 3] = Math.round(imageData.data[i + 3] * maskData[i + 3] / 255);
+  }
+  resultContext.putImageData(imageData, 0, 0);
+  bitmap.close();
+  statusElement.textContent = "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
+  return new Promise((resolve, reject) => {
+    resultCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo crear la imagen PNG.")), "image/png");
+  });
+}
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (!currentTool) return;
@@ -2667,6 +2831,36 @@ form.addEventListener("submit", async event => {
   button.textContent = "Procesando...";
   message.className = "message";
   message.textContent = "";
+
+  if (currentTool.clientOnly) {
+    try {
+      const fileInput = form.querySelector('input[type="file"][name="file"]');
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) throw new Error("Selecciona una imagen antes de continuar.");
+      const status = fields.querySelector(".bg-remove-status");
+      const blob = await runBackgroundRemoval(file, status);
+      const baseName = file.name.replace(/\\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "-") || "imagen";
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = baseName + "-nappix-sin-fondo.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      message.className = "message success";
+      message.textContent = "¡Listo! Tu PNG transparente se ha generado y la descarga ha comenzado.";
+    } catch (error) {
+      const status = fields.querySelector(".bg-remove-status");
+      if (status) status.textContent = error.message || "No se pudo quitar el fondo.";
+      message.className = "message error";
+      message.textContent = error.message || "No se pudo quitar el fondo.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Quitar fondo y descargar";
+    }
+    return;
+  }
 
   try {
     let response;
