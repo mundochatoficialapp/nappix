@@ -1174,21 +1174,30 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media."]
     ]},
     { title: "PDF tools", items: [
-      ["Merge PDF files", "/unir-pdf", "Combine multiple PDF documents."],
-      ["Split PDF", "/dividir-pdf", "Extract the pages you need."],
-      ["Compress PDF", "/comprimir-pdf", "Try to reduce PDF file size."],
-      ["PDF to Word", "/pdf-a-word", "Convert PDF documents to DOCX."]
+      ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents."],
+      ["Split PDF", "/en/split-pdf", "Extract the pages you need."],
+      ["Delete PDF pages", "/en/delete-pdf-pages", "Remove or rearrange PDF pages."],
+      ["Rotate PDF", "/en/rotate-pdf", "Rotate PDF pages."],
+      ["Compress PDF", "/en/compress-pdf", "Try to reduce PDF file size."],
+      ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX."],
+      ["PDF to images", "/en/pdf-to-images", "Convert PDF pages to JPG or PNG."],
+      ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into one PDF."],
+      ["Protect PDF", "/en/protect-pdf", "Add password protection to a PDF."]
     ]},
     { title: "Audio and video tools", items: [
-      ["Convert audio", "/convertir-audio", "Convert MP3, WAV, OGG and more."],
-      ["Trim video", "/recortar-video", "Save only the video segment you need."],
-      ["Extract audio", "/extraer-audio", "Get an MP3 audio track from a video."],
-      ["Resize video", "/redimensionar-video", "Prepare videos for Reels, TikTok and YouTube."],
-      ["AI video clipper", "/recortador-ia", "Find highlights and create short clips."]
+      ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and more."],
+      ["Convert audio and video", "/en/convert-media", "Convert media files to supported formats."],
+      ["Trim video", "/en/trim-video", "Save only the video segment you need."],
+      ["Extract audio", "/en/extract-audio", "Get an MP3 audio track from a video."],
+      ["Trim audio", "/en/trim-audio", "Select and save an audio segment."],
+      ["Compress audio", "/en/compress-audio", "Reduce the size of audio files."],
+      ["Compress video", "/en/compress-video", "Reduce the size of video files."],
+      ["Resize video", "/en/resize-video", "Prepare videos for Reels, TikTok and YouTube."],
+      ["AI video clipper", "/en/ai-video-clipper", "Find highlights and create short clips."]
     ]},
     { title: "Other free tools", items: [
-      ["Create a QR code", "/crear-codigo-qr", "Generate QR codes from links and text."],
-      ["Create ZIP files", "/comprimir-archivos-zip", "Bundle files into one ZIP archive."]
+      ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text."],
+      ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive."]
     ]}
   ];
   const cards = groups.map(group => `
@@ -1227,7 +1236,7 @@ app.get(["/en", "/en/"], (req, res) => {
 <main>
 <section class="hero"><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
 ${cards}
-<div class="note"><strong>Language availability:</strong> This is the first English release of ÑAPPIX. The tool descriptions are available in English; the individual tool workspaces are being translated and may currently open in Spanish. Your original Spanish tools remain available at any time.</div>
+<div class="note"><strong>English version:</strong> Use ÑAPPIX tools in English. You can switch to the Spanish version at any time.</div>
 </main>
 <footer>© ${new Date().getFullYear()} ÑAPPIX · <a href="/">Spanish version</a></footer>
 </body></html>`);
@@ -1344,10 +1353,15 @@ const toolFaqs = {
   "ai-clipper": [["¿Qué hace el recortador inteligente?", "Analiza tu video y propone momentos destacados para convertirlos en clips."], ["¿Qué videos puedo subir?", "La primera versión admite videos de hasta 50 MB y 10 minutos."], ["¿Puedo ajustar los tiempos?", "Sí. Puedes cambiar el inicio y el final antes de exportar cada clip en MP4."]]
 };
 const englishToolRoutes = {
-  "/en/remove-background": "/quitar-fondo-imagen",
-  "/en/convert-images": "/convertir-imagenes",
-  "/en/compress-images": "/comprimir-imagenes",
-  "/en/resize-images": "/redimensionar-imagenes"
+  "/en/remove-background": "/quitar-fondo-imagen", "/en/convert-images": "/convertir-imagenes",
+  "/en/compress-images": "/comprimir-imagenes", "/en/resize-images": "/redimensionar-imagenes",
+  "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
+  "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
+  "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
+  "/en/convert-audio": "/convertir-audio", "/en/convert-media": "/convertir-audio-video", "/en/trim-video": "/recortar-video",
+  "/en/extract-audio": "/extraer-audio", "/en/trim-audio": "/cortar-audio", "/en/compress-audio": "/comprimir-audio",
+  "/en/compress-video": "/comprimir-video", "/en/resize-video": "/redimensionar-video", "/en/ai-video-clipper": "/recortador-ia",
+  "/en/create-qr-code": "/crear-codigo-qr", "/en/create-zip": "/comprimir-archivos-zip"
 };
 
 app.get(["/", ...Object.keys(toolPages), ...Object.keys(englishToolRoutes)], (req, res) => {
@@ -3239,7 +3253,7 @@ const pageTools = ${JSON.stringify(
 const toolPaths = Object.fromEntries(
   Object.entries(pageTools).map(([path, tool]) => [tool, path])
 );
-if (isEnglish) Object.assign(toolPaths, { "remove-bg": "/en/remove-background", "image-convert": "/en/convert-images", "image-compress": "/en/compress-images", "image-resize": "/en/resize-images" });
+if (isEnglish) Object.assign(toolPaths, Object.fromEntries(Object.entries(englishToolRoutes).map(([path, source]) => [toolPages[source]?.tool, path])));
 
 document.querySelectorAll(".tool").forEach(button => {
   button.addEventListener("click", () => {
@@ -3540,12 +3554,7 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
 // Abrir automáticamente la herramienta según la dirección
 
 
-const englishPageTools = {
-  "/en/remove-background": "remove-bg",
-  "/en/convert-images": "image-convert",
-  "/en/compress-images": "image-compress",
-  "/en/resize-images": "image-resize"
-};
+const englishPageTools = Object.fromEntries(Object.entries(englishToolRoutes).map(([path, source]) => [path, toolPages[source]?.tool]).filter(([, tool]) => Boolean(tool)));
 const initialTool = pageTools[window.location.pathname] || englishPageTools[window.location.pathname];
 
 if (initialTool) {
