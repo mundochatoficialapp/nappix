@@ -1750,10 +1750,16 @@ footer{
 .media-trim h3{margin:0 0 8px;color:#4321a5;font-size:17px}
 .media-trim-help{margin:0 0 14px;color:#666;font-size:13px;line-height:1.5}
 .media-trim-player{display:block;width:100%;max-height:360px;border-radius:11px;background:#171321;margin:12px 0}
-.media-trim-wave{display:block;width:100%;height:100px;margin:12px 0;background:#f0ecfb;border-radius:10px}
-.media-trim-ranges{display:grid;gap:12px;margin:14px 0}
-.media-trim-range label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:5px}
-.media-trim-range input{width:100%;accent-color:#7046e8}
+.audio-wave-wrap{margin:20px 0 14px;padding:14px 12px 10px;background:#f3f0fb;border:1px solid #e5e1f2;border-radius:13px}
+.audio-wave-timeline{position:relative;height:110px;border-radius:9px;background:#f0ecfb;overflow:hidden;touch-action:pan-y}
+.media-trim-wave{position:absolute;inset:0;display:block;width:100%;height:110px;margin:0;background:transparent;border-radius:9px;pointer-events:none}
+.audio-wave-selection{position:absolute;top:0;bottom:0;left:0;width:100%;background:#7046e822;border-top:2px solid #7046e8;border-bottom:2px solid #7046e8;pointer-events:none}
+.audio-wave-timeline input[type=range]{position:absolute;inset:0;width:100%;height:110px;margin:0;padding:0;background:transparent;appearance:none;-webkit-appearance:none;pointer-events:none;outline:none}
+.audio-wave-timeline input[type=range]::-webkit-slider-runnable-track{height:110px;background:transparent}
+.audio-wave-timeline input[type=range]::-moz-range-track{height:110px;background:transparent}
+.audio-wave-timeline input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:110px;border:3px solid white;border-radius:7px;background:#7046e8;box-shadow:0 1px 5px #24134b55;cursor:ew-resize;pointer-events:auto}
+.audio-wave-timeline input[type=range]::-moz-range-thumb{width:12px;height:104px;border:3px solid white;border-radius:7px;background:#7046e8;box-shadow:0 1px 5px #24134b55;cursor:ew-resize;pointer-events:auto}
+.audio-wave-timeline input:disabled{opacity:.45}
 .media-trim-times{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#55428c;font-size:13px;font-weight:700}
 .media-trim-status{font-size:12px;color:#666;margin-top:10px}
 @media(max-width:520px){.media-trim{padding:13px}.media-trim-player{max-height:240px}}
@@ -2376,10 +2382,10 @@ if (id === "media-cut" || id === "audio-cut") {
     "<h3>" + (isVideo ? "Vista previa del video" : "Vista previa del audio") + "</h3>" +
     '<p class="media-trim-help">Arrastra los controles de inicio y final para seleccionar el fragmento. Puedes reproducir el archivo y revisar tu selección antes de procesarlo.</p>' +
     '<div class="media-trim-player-wrap"></div>' +
-    (isVideo ? "" : '<canvas class="media-trim-wave" height="100" aria-label="Forma de onda del audio"></canvas>') +
+    (isVideo ? "" : "") +
     (isVideo
       ? '<div class="video-timeline-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="video-timeline" role="group" aria-label="Línea de tiempo para seleccionar el fragmento"><div class="video-timeline-ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="video-timeline-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.1" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.1" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">Arrastra los dos marcadores sobre la línea para elegir qué parte conservar.</p></div>'
-      : '<div class="media-trim-ranges"><div class="media-trim-range"><label><span>Inicio</span><output class="trim-start-label">0:00</output></label><input class="trim-start" type="range" min="0" max="1" step="0.1" value="0" disabled></div><div class="media-trim-range"><label><span>Final</span><output class="trim-end-label">0:00</output></label><input class="trim-end" type="range" min="0" max="1" step="0.1" value="1" disabled></div></div>') +
+      : '<div class="audio-wave-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="audio-wave-timeline" role="group" aria-label="Onda de audio y selección del fragmento"><canvas class="media-trim-wave" height="110" aria-label="Forma de onda del audio"></canvas><div class="audio-wave-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.01" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.01" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">Arrastra los marcadores directamente sobre la onda para elegir el fragmento que deseas conservar.</p></div>') +
     '<div class="media-trim-times"><span class="trim-duration">Fragmento: 0:00</span><span class="trim-total">Duración total: --:--</span></div>' +
     '<p class="media-trim-status">Selecciona un archivo para cargar la vista previa.</p>';
   fields.appendChild(panel);
@@ -2407,12 +2413,10 @@ if (id === "media-cut" || id === "audio-cut") {
     panel.querySelector(".trim-start-label").textContent = formatTime(start);
     panel.querySelector(".trim-end-label").textContent = formatTime(end);
     panel.querySelector(".trim-duration").textContent = "Fragmento: " + formatTime(end - start);
-    if (isVideo) {
-      const selection = panel.querySelector(".video-timeline-selection");
-      if (selection) {
-        selection.style.left = (start / Number(startRange.max) * 100) + "%";
-        selection.style.width = ((end - start) / Number(endRange.max) * 100) + "%";
-      }
+    const selection = panel.querySelector(isVideo ? ".video-timeline-selection" : ".audio-wave-selection");
+    if (selection) {
+      selection.style.left = (start / Number(startRange.max) * 100) + "%";
+      selection.style.width = ((end - start) / Number(endRange.max) * 100) + "%";
     }
     if (mediaPlayer && mediaPlayer.currentTime >= end) mediaPlayer.pause();
   };
@@ -2451,9 +2455,19 @@ if (id === "media-cut" || id === "audio-cut") {
         const canvas = panel.querySelector(".media-trim-wave"), ctx = canvas.getContext("2d");
         const drawWave = peaks => {
           const width = Math.max(320, canvas.clientWidth || 600);
-          canvas.width = width; canvas.height = 100; ctx.clearRect(0,0,width,100); ctx.fillStyle = "#7046e8";
+          const height = 110, middle = height / 2;
+          const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
+          canvas.width = Math.round(width * pixelRatio);
+          canvas.height = Math.round(height * pixelRatio);
+          ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = "#7046e8";
           const count = Math.min(width, peaks.length), step = peaks.length / count;
-          for (let i=0;i<count;i++) { const amp=peaks[Math.floor(i*step)]||0.04, bar=Math.max(3,amp*78); ctx.fillRect(i,(100-bar)/2,1.4,bar); }
+          for (let i = 0; i < count; i++) {
+            const amp = peaks[Math.floor(i * step)] || 0.025;
+            const bar = Math.max(3, amp * 92);
+            ctx.fillRect(i, middle - bar / 2, Math.max(1, width / count * 0.68), bar);
+          }
         };
         if (file.size <= 25000000 && window.AudioContext) {
           try {
