@@ -128,12 +128,17 @@ const pdfUpload = multer({
 });
 
 function safeName(name) {
-  return String(name || "archivo")
+  const cleaned = String(name || "archivo")
     .replace(/\.[^.]+$/, "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zA-Z0-9_-]/g, "_")
-    .slice(0, 60) || "archivo";
+    .replace(/[^a-zA-Z0-9 -]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/-+$/g, "");
+
+  return cleaned.slice(0, 60).trim().replace(/-+$/g, "") || "archivo";
 }
 
 function sendBuffer(res, buffer, filename, type) {
