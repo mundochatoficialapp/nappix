@@ -227,7 +227,7 @@ app.get("/api/health", (req, res) => {
   "pdf-merge", "pdf-split", "pdf-delete-pages", "pdf-rotate",
   "pdf-to-word", "pdf-to-images", "pdf-compress", "jpg-pdf",
   "qr", "zip",
-  "media-convert", "media-cut", "media-audio",
+  "media-convert", "audio-convert", "media-cut", "media-audio",
   "audio-cut", "audio-compress", "video-compress"
 ]
   });
@@ -754,6 +754,44 @@ app.post("/api/zip", zipUpload.array("files", 5), async (req, res) => {
 // AUDIO Y VIDEO: HERRAMIENTAS EXISTENTES
 // ==========================================
 
+app.post("/api/media/audio-convert", mediaUpload.single("file"), async (req, res) => {
+  let dir;
+  try {
+    if (!requireFile(req, res)) return;
+
+    const inputExt = path.extname(req.file.originalname || "").slice(1).toLowerCase();
+    const audioExtensions = new Set(["mp3", "m4a", "aac", "wav", "ogg", "oga", "opus", "flac", "wma"]);
+    if (!audioExtensions.has(inputExt) || String(req.file.mimetype || "").startsWith("video/")) {
+      return res.status(400).json({ error: "Selecciona un archivo de audio válido: MP3, WAV, OGG, M4A, AAC, OPUS, WMA o FLAC." });
+    }
+
+    const format = String(req.body.format || "mp3").toLowerCase();
+    const formats = {
+      mp3: { args: ["-c:a", "libmp3lame", "-q:a", "2"], mime: "audio/mpeg" },
+      wav: { args: ["-c:a", "pcm_s16le"], mime: "audio/wav" },
+      ogg: { args: ["-c:a", "libvorbis", "-q:a", "5"], mime: "audio/ogg" },
+      aac: { args: ["-c:a", "aac", "-b:a", "192k", "-f", "adts"], mime: "audio/aac" },
+      m4a: { args: ["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"], mime: "audio/mp4" },
+      flac: { args: ["-c:a", "flac"], mime: "audio/flac" }
+    };
+    if (!formats[format]) {
+      return res.status(400).json({ error: "Elige MP3, WAV, OGG, AAC, M4A o FLAC como formato de salida." });
+    }
+
+    dir = tempDir();
+    const input = path.join(dir, "entrada." + inputExt);
+    const output = path.join(dir, "audio-convertido." + format);
+    fs.copyFileSync(req.file.path, input);
+    await runFfmpeg(["-y", "-i", input, "-map", "0:a:0", "-vn", ...formats[format].args, output]);
+    sendBuffer(res, fs.readFileSync(output), safeName(req.file.originalname) + "." + format, formats[format].mime);
+  } catch (e) {
+    console.error("Conversión de audio:", e.message);
+    res.status(500).json({ error: "No se pudo convertir el audio. Comprueba que el archivo contenga una pista de sonido válida." });
+  } finally {
+    if (dir) cleanup(dir);
+  }
+});
+
 app.post("/api/media/convert", mediaUpload.single("file"), async (req, res) => {
   let dir;
   try {
@@ -1009,6 +1047,11 @@ const toolPages = {
     title: "Crear archivos ZIP y agrupar documentos | ÑAPPIX",
     description: "Agrupa varios archivos en un solo documento ZIP. Organiza hasta cinco archivos para facilitar su almacenamiento y distribución."
   },
+  "/convertir-audio": {
+    tool: "audio-convert",
+    title: "Convertir audio a MP3, WAV, OGG, AAC, M4A y FLAC online | ÑAPPIX",
+    description: "Convierte archivos de audio entre MP3, WAV, OGG, AAC, M4A y FLAC gratis online. Cambia el formato de tus canciones y grabaciones con ÑAPPIX."
+  },
   "/convertir-audio-video": {
     tool: "media-convert",
     title: "Convertir formatos de audio y video online | ÑAPPIX",
@@ -1107,6 +1150,12 @@ const toolFaqs = {
     ["¿Cómo crear un archivo ZIP?", "Selecciona los archivos que deseas agrupar y ÑAPPIX los reunirá en un ZIP."],
     ["¿Cuántos archivos puedo comprimir?", "Puedes seleccionar hasta cinco archivos."]
   ],
+  "audio-convert": [
+    ["¿Qué formatos de audio puedo convertir?", "Puedes convertir audio a MP3, WAV, OGG, AAC, M4A o FLAC."],
+    ["¿Qué archivos puedo subir?", "La herramienta admite archivos MP3, WAV, OGG, M4A, AAC, OPUS, WMA y FLAC de hasta 50 MB."],
+    ["¿Puedo convertir WAV a MP3 o MP3 a WAV?", "Sí. Selecciona el archivo y elige el formato de salida que necesitas."],
+    ["¿Necesito instalar un programa?", "No. Puedes convertir tus archivos de audio directamente desde el navegador."]
+  ],
   "media-convert": [
     ["¿Qué formatos puedo convertir?", "Puedes elegir entre MP4, WEBM, MP3, WAV y OGG como formatos de salida."],
     ["¿Necesito instalar un convertidor?", "No. Puedes convertir archivos multimedia desde tu navegador."]
@@ -1150,7 +1199,7 @@ const currentDefinition = currentPage
 const toolGroups = {
   images: ["image-convert", "image-compress", "image-resize", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
-  media: ["media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress"],
+  media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress"],
   utilities: ["qr", "zip"]
 };
 
@@ -1918,6 +1967,12 @@ footer{
 <div class="section">
   <h2>🎬 Herramientas de audio y video</h2>
   <div class="tools">
+    <button class="tool" data-tool="audio-convert">
+      <div class="emoji">🎧</div>
+      <strong>Convertir audio</strong>
+      <small>Convierte MP3, WAV, OGG, AAC, M4A y FLAC gratis online. Cambia el formato de tus archivos de sonido fácilmente.</small>
+    </button>
+
     <button class="tool" data-tool="media-convert">
       <div class="emoji">🔄</div>
       <strong>Convertir audio y video</strong>
@@ -2167,6 +2222,12 @@ endpoint:"/api/qr",json:true,fields:[
 title:"Comprimir archivos ZIP",description:"Agrupa hasta cinco archivos en un solo ZIP.",
 endpoint:"/api/zip",fields:[
 {type:"file",name:"files",label:"Selecciona tus archivos",multiple:true,required:true}
+]},
+"audio-convert": {
+title:"Convertir audio",description:"Convierte archivos de audio entre MP3, WAV, OGG, AAC, M4A y FLAC.",
+endpoint:"/api/media/audio-convert",fields:[
+{type:"file",name:"file",label:"Selecciona un archivo de audio (máximo 50 MB)",accept:"audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.wma,.flac",required:true},
+{type:"select",name:"format",label:"Formato de salida",options:["mp3","wav","ogg","aac","m4a","flac"]}
 ]},
 "media-convert": {
 title:"Convertir audio y video",description:"Convierte archivos multimedia a formatos compatibles.",
