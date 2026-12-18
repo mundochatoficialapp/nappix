@@ -2420,6 +2420,11 @@ if (id === "media-cut" || id === "audio-cut") {
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
+    if (isVideo && !file.type.startsWith("video/")) {
+      fileInput.value = "";
+      status.textContent = "Selecciona un archivo de video para utilizar esta herramienta.";
+      return;
+    }
     if (mediaUrl) URL.revokeObjectURL(mediaUrl);
     mediaUrl = URL.createObjectURL(file);
     playerWrap.innerHTML = "";
