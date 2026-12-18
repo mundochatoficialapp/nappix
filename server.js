@@ -96,7 +96,10 @@ app.use("/api", rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 60,
   standardHeaders: "draft-8",
-  legacyHeaders: false
+  legacyHeaders: false,
+  handler: (_req, res) => res.status(429).json({
+    error: "Has realizado varias solicitudes en poco tiempo. Espera unos minutos e inténtalo nuevamente."
+  })
 }));
 
 // Audio y video: borrar subidas al terminar, rechazar si hay mucha cola y límite estricto
@@ -1620,6 +1623,14 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .message.success{display:block;background:#eafaf5;color:#087b60}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
 .notice{background:#f0edfc;border-radius:13px;padding:16px;color:#55428c;font-size:12px;line-height:1.6;margin-top:35px}
+.video-resize-panel{margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:15px;background:#faf9ff}
+.video-resize-preview{display:flex;justify-content:center;align-items:center;min-height:220px;padding:14px;background:#211d2d;border-radius:12px;overflow:hidden}
+.video-resize-frame{width:min(100%,420px);aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;background:#080808;overflow:hidden;border:1px solid #ffffff33;border-radius:8px;transition:aspect-ratio .2s}
+.video-resize-frame video{width:100%;height:100%;object-fit:contain;background:#080808}
+.video-resize-frame.is-crop video{object-fit:cover}
+.video-resize-meta{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.video-resize-placeholder{color:#d8d2e8;text-align:center;font-size:13px}
+.video-resize-tip{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0}
 .resize-helper{margin-top:16px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#faf9ff}\n.resize-preset-label{display:block;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px}\n.resize-preset{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white}\n.resize-helper .resize-help{margin:10px 0}
 .resize-help,.resize-original,.resize-ratio-note{font-size:13px;line-height:1.6;color:var(--muted)}
 .resize-original{font-weight:700;color:var(--dark);margin:10px 0 4px}
@@ -2392,11 +2403,11 @@ endpoint:"/api/media/video-compress",fields:[
 ]}
 ,
 "video-resize": {
-title:"Redimensionar video gratis",description:"Adapta tu video a formatos verticales, cuadrados u horizontales para redes sociales. Puedes conservar la imagen completa o recortar los bordes para llenar el formato.",
+title:"Redimensionar video para redes sociales",description:"Previsualiza tu video y adáptalo a TikTok, Reels, Shorts, Instagram, Facebook o YouTube. Elige la proporción y revisa el encuadre antes de exportar.",
 endpoint:"/api/media/video-resize",fields:[
 {type:"file",name:"file",label:"Selecciona un video (máximo 50 MB)",accept:"video/*,.mp4,.webm,.mov,.m4v,.avi,.mkv,.mpeg,.mpg,.3gp,.ogv",required:true},
-{type:"select",name:"preset",label:"Formato de salida",options:["vertical","square","landscape","portrait","hd","fullhd"]},
-{type:"select",name:"mode",label:"Cómo ajustar la imagen",options:["fit","crop"]}
+{type:"select",name:"preset",label:"Plataforma y formato",options:["vertical","square","landscape","portrait","hd","fullhd"]},
+{type:"select",name:"mode",label:"Ajuste del encuadre",options:["fit","crop"]}
 ]},
 "ai-clipper": {title:"Recortador inteligente con IA",description:"La IA encuentra momentos destacados en tu video. Revisa, ajusta los tiempos y exporta clips MP4.",aiClipper:true,fields:[{type:"file",name:"file",label:"Video (máximo 50 MB y 10 minutos)",accept:"video/mp4,video/quicktime,video/webm,video/mpeg,video/3gpp,.mp4,.mov,.m4v,.webm,.mpeg,.mpg,.3gp",required:true}]}
 };
@@ -2537,9 +2548,21 @@ card.addEventListener("drop", event => {
       field.options.forEach(option => {
         const opt = document.createElement("option");
         opt.value = option;
-        opt.textContent = field.name === "mode"
-          ? (option === "editable" ? "Texto editable" : "Conservar diseño")
-          : option.toUpperCase();
+        const videoLabels = {
+          vertical: "TikTok · Reels · Shorts (9:16 · 1080 × 1920)",
+          square: "Instagram · Facebook (1:1 · 1080 × 1080)",
+          landscape: "YouTube · horizontal (16:9 · 1920 × 1080)",
+          portrait: "Vertical compacto (9:16 · 720 × 1280)",
+          hd: "Horizontal HD (16:9 · 1280 × 720)",
+          fullhd: "Horizontal Full HD (16:9 · 1920 × 1080)"
+        };
+        opt.textContent = id === "video-resize" && field.name === "preset"
+          ? videoLabels[option]
+          : id === "video-resize" && field.name === "mode"
+            ? (option === "fit" ? "Mostrar video completo (puede dejar bandas)" : "Llenar el marco (recorta los bordes)")
+            : field.name === "mode"
+              ? (option === "editable" ? "Texto editable" : "Conservar diseño")
+              : option.toUpperCase();
         input.appendChild(opt);
       });
 
@@ -2556,6 +2579,66 @@ card.addEventListener("drop", event => {
     wrapper.appendChild(input);
     fields.appendChild(wrapper);
   });
+
+if (id === "video-resize") {
+  const panel = document.createElement("section");
+  panel.className = "video-resize-panel";
+  panel.innerHTML = '<strong>Vista previa del resultado</strong><p class="video-resize-tip">Sube tu video y cambia el formato para comprobar cómo quedará antes de descargarlo.</p><div class="video-resize-preview"><div class="video-resize-frame"><div class="video-resize-placeholder">La vista previa aparecerá aquí cuando selecciones un video.</div><video controls playsinline muted style="display:none"></video></div></div><p class="video-resize-meta" role="status">Elige un video para comenzar. La exportación será MP4.</p><p class="video-resize-tip">“Mostrar video completo” conserva toda la imagen y añade bandas si hacen falta. “Llenar el marco” ocupa todo el formato, pero puede cortar los bordes.</p>';
+  fields.appendChild(panel);
+  const fileInput = fields.querySelector('input[type="file"][name="file"]');
+  const presetInput = fields.querySelector('select[name="preset"]');
+  const modeInput = fields.querySelector('select[name="mode"]');
+  const preview = panel.querySelector("video");
+  const frame = panel.querySelector(".video-resize-frame");
+  const placeholder = panel.querySelector(".video-resize-placeholder");
+  const meta = panel.querySelector(".video-resize-meta");
+  let previewUrl = null;
+  const ratios = {
+    vertical: ["9 / 16", "1080 × 1920 px"],
+    square: ["1 / 1", "1080 × 1080 px"],
+    landscape: ["16 / 9", "1920 × 1080 px"],
+    portrait: ["9 / 16", "720 × 1280 px"],
+    hd: ["16 / 9", "1280 × 720 px"],
+    fullhd: ["16 / 9", "1920 × 1080 px"]
+  };
+  function updateVideoPreview() {
+    const selected = ratios[presetInput.value] || ratios.vertical;
+    frame.style.aspectRatio = selected[0];
+    frame.classList.toggle("is-crop", modeInput.value === "crop");
+    meta.textContent = selected[1] + (modeInput.value === "crop"
+      ? " · El encuadre llena el marco y recorta los bordes."
+      : " · Se conserva el video completo con bandas si son necesarias.");
+  }
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    preview.pause();
+    preview.removeAttribute("src");
+    preview.load();
+    if (!file) {
+      preview.style.display = "none";
+      placeholder.style.display = "block";
+      meta.textContent = "Elige un video para comenzar. La exportación será MP4.";
+      return;
+    }
+    if (file.size > 50 * 1024 * 1024) {
+      fileInput.value = "";
+      preview.style.display = "none";
+      placeholder.style.display = "block";
+      meta.textContent = "El video supera el límite de 50 MB.";
+      return;
+    }
+    previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl;
+    preview.style.display = "block";
+    placeholder.style.display = "none";
+    preview.load();
+    updateVideoPreview();
+  });
+  presetInput.addEventListener("change", updateVideoPreview);
+  modeInput.addEventListener("change", updateVideoPreview);
+  updateVideoPreview();
+}
 
 if (id === "ai-clipper") {
  const p=document.createElement("section");p.className="ai-clipper-panel";p.innerHTML='<p class="ai-clipper-note">La IA analiza el video y su audio para proponer de 5 a 10 momentos destacados. Ajusta los tiempos y exporta cada clip.</p><p class="ai-clipper-status" role="status">Selecciona un video de hasta 50 MB y 10 minutos.</p><div class="ai-clipper-progress" hidden><div class="ai-clipper-progress-head"><strong class="ai-clipper-progress-label">Preparando el análisis…</strong><span class="ai-clipper-progress-value">0%</span></div><div class="ai-clipper-progress-track" role="progressbar" aria-label="Progreso estimado del análisis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><small>El tiempo depende de la duración del video y de la disponibilidad de la IA. Puedes dejar esta pestaña abierta; te mostraremos aquí cuando esté listo.</small></div><video class="ai-clipper-player" controls playsinline style="display:none"></video><div class="ai-clipper-results"></div>';fields.appendChild(p);
