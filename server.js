@@ -66,6 +66,7 @@ app.get("/sitemap.xml", (req, res) => {
 
 const urls = [
   `${SITE_URL}/`,
+  `${SITE_URL}/en/`,
   ...Object.keys(toolPages).map(path => `${SITE_URL}${path}`),
   `${SITE_URL}/nosotros.html`,
   `${SITE_URL}/contacto.html`,
@@ -1163,6 +1164,75 @@ const toolPages = {
 };
 
 
+// ENGLISH LANDING PAGE — first international release
+app.get(["/en", "/en/"], (req, res) => {
+  const groups = [
+    { title: "Image tools", items: [
+      ["Remove image background", "/quitar-fondo-imagen", "Create transparent PNG images."],
+      ["Convert images", "/convertir-imagenes", "Convert JPG, PNG and WEBP files."],
+      ["Compress images", "/comprimir-imagenes", "Reduce image file sizes."],
+      ["Resize and crop images", "/redimensionar-imagenes", "Prepare photos for documents and social media."]
+    ]},
+    { title: "PDF tools", items: [
+      ["Merge PDF files", "/unir-pdf", "Combine multiple PDF documents."],
+      ["Split PDF", "/dividir-pdf", "Extract the pages you need."],
+      ["Compress PDF", "/comprimir-pdf", "Try to reduce PDF file size."],
+      ["PDF to Word", "/pdf-a-word", "Convert PDF documents to DOCX."]
+    ]},
+    { title: "Audio and video tools", items: [
+      ["Convert audio", "/convertir-audio", "Convert MP3, WAV, OGG and more."],
+      ["Trim video", "/recortar-video", "Save only the video segment you need."],
+      ["Extract audio", "/extraer-audio", "Get an MP3 audio track from a video."],
+      ["Resize video", "/redimensionar-video", "Prepare videos for Reels, TikTok and YouTube."],
+      ["AI video clipper", "/recortador-ia", "Find highlights and create short clips."]
+    ]},
+    { title: "Other free tools", items: [
+      ["Create a QR code", "/crear-codigo-qr", "Generate QR codes from links and text."],
+      ["Create ZIP files", "/comprimir-archivos-zip", "Bundle files into one ZIP archive."]
+    ]}
+  ];
+  const cards = groups.map(group => `
+    <section class="group">
+      <h2>${group.title}</h2>
+      <div class="grid">${group.items.map(([name, href, desc]) => `
+        <a class="card" href="${href}"><strong>${name}</strong><span>${desc}</span><small>Open tool →</small></a>
+      `).join("")}</div>
+    </section>
+  `).join("");
+  res.set("Content-Language", "en");
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Online Tools for Images, PDF, Audio and Video | ÑAPPIX</title>
+<meta name="description" content="Use free online tools to convert and compress images, edit PDF files, create QR codes and process audio and video with ÑAPPIX.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="${SITE_URL}/en/">
+<link rel="alternate" hreflang="es" href="${SITE_URL}/">
+<link rel="alternate" hreflang="en" href="${SITE_URL}/en/">
+<link rel="alternate" hreflang="x-default" href="${SITE_URL}/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="ÑAPPIX">
+<meta property="og:title" content="Free Online Tools | ÑAPPIX">
+<meta property="og:description" content="Convert, compress and organize your files online for free.">
+<meta property="og:url" content="${SITE_URL}/en/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:#201b35;font-family:Arial,sans-serif}header{background:#fff;border-bottom:1px solid #ebe8f4}.nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:27px;font-weight:800;color:#7046e8;text-decoration:none}.logo span{color:#087f78}.lang{color:#7046e8;font-weight:700;text-decoration:none}main{max-width:1100px;margin:auto;padding:35px 22px 70px}.hero{text-align:center;padding:58px 22px;background:linear-gradient(135deg,#f1ebff,#fff 55%,#eafffc);border:1px solid #e8e1fb;border-radius:25px}.tag{color:#7046e8;font-size:12px;font-weight:800;letter-spacing:.08em}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;color:#4321a5;margin:18px auto;max-width:800px}.hero p{max-width:720px;margin:auto;color:#625d73;line-height:1.7}.benefits{margin-top:22px;color:#4321a5;font-weight:700}.group{margin-top:38px}.group h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{display:flex;flex-direction:column;gap:9px;padding:21px;background:#fff;border:1px solid #ebe8f4;border-radius:16px;text-decoration:none;color:#201b35;min-height:130px}.card:hover{border-color:#bcaafa;transform:translateY(-2px)}.card strong{color:#4321a5}.card span{font-size:13px;line-height:1.5;color:#625d73}.card small{margin-top:auto;color:#7046e8;font-weight:700}.note{margin-top:35px;padding:18px;background:#fff;border:1px solid #ebe8f4;border-radius:14px;color:#625d73;line-height:1.6;font-size:13px}footer{text-align:center;padding:25px;color:#625d73;font-size:13px}@media(max-width:600px){.nav{padding:15px}.hero{padding:40px 17px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="/en/">ÑAPP<span>IX</span></a><a class="lang" href="/">Español · ES</a></div></header>
+<main>
+<section class="hero"><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
+${cards}
+<div class="note"><strong>Language availability:</strong> This is the first English release of ÑAPPIX. The tool descriptions are available in English; the individual tool workspaces are being translated and may currently open in Spanish. Your original Spanish tools remain available at any time.</div>
+</main>
+<footer>© ${new Date().getFullYear()} ÑAPPIX · <a href="/">Spanish version</a></footer>
+</body></html>`);
+});
+
 // Preguntas frecuentes específicas para cada herramienta
 const toolFaqs = {
   "remove-bg": [
@@ -1327,6 +1397,9 @@ res.send(`<!DOCTYPE html>
 <meta name="description" content="${currentPage ? currentPage.description : "Utiliza herramientas online gratis para unir y editar PDF, convertir y comprimir imágenes, crear códigos QR, comprimir ZIP y convertir audio y video con ÑAPPIX."}"><meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://xn--appix-nta.com${req.path === "/" ? "/" : req.path}">
+<link rel="alternate" hreflang="es" href="https://xn--appix-nta.com/">
+<link rel="alternate" hreflang="en" href="https://xn--appix-nta.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://xn--appix-nta.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
@@ -1951,6 +2024,7 @@ footer{
       <a href="/nosotros.html">Nosotros</a>
       <a href="/contacto.html">Contacto</a>
       <a href="/privacidad.html">Privacidad</a>
+      <a href="/en/">English</a>
     </nav>
   </div>
 </header>
