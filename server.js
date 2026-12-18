@@ -926,7 +926,7 @@ const toolPages = {
   "/eliminar-paginas-pdf": {
     tool: "pdf-delete",
     title: "Eliminar páginas de un PDF online | ÑAPPIX",
-    description: "Quita páginas específicas de tus documentos PDF. Indica números de página o rangos para conservar únicamente el contenido que necesitas."
+    description: "Quita páginas específicas de tus documentos PDF seleccionándolas visualmente en las miniaturas."
   },
   "/rotar-pdf": {
     tool: "pdf-rotate",
@@ -1024,7 +1024,7 @@ const toolFaqs = {
     ["¿Puedo dividir un PDF gratis?", "Sí. ÑAPPIX permite utilizar esta herramienta online sin instalar programas."]
   ],
   "pdf-delete": [
-    ["¿Cómo elimino páginas de un PDF?", "Selecciona el documento e indica las páginas que deseas quitar, por ejemplo: 2, 4, 6-8."],
+    ["¿Cómo elimino páginas de un PDF?", "Selecciona el documento y haz clic en las miniaturas de las páginas que deseas quitar."],
     ["¿Puedo eliminar varias páginas?", "Sí. Puedes indicar páginas individuales y rangos."]
   ],
   "pdf-rotate": [
@@ -1657,6 +1657,25 @@ footer{
 .pdf-page.selected {
   border-color: #7046e8;
   background: #eee9ff;
+  box-shadow: 0 0 0 2px #7046e833;
+}
+
+.pdf-page[role="button"] {
+  user-select: none;
+}
+
+.pdf-page[role="button"]:focus-visible {
+  outline: 3px solid #23c9bb;
+  outline-offset: 3px;
+}
+
+.pdf-page.selected::after {
+  content: "✓ Se eliminará";
+  display: block;
+  margin-top: 6px;
+  color: #4321a5;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .pdf-page.selected span {
@@ -1985,10 +2004,9 @@ endpoint:"/api/pdf/split",fields:[
 {type:"number",name:"end",label:"Página final",value:2}
 ]},
 "pdf-delete": {
-title:"Eliminar páginas PDF",description:"Indica las páginas que deseas quitar. Puedes escribir 2, 4 o 6-8.",
+title:"Eliminar páginas PDF",description:"Selecciona en las miniaturas las páginas que deseas eliminar.",
 endpoint:"/api/pdf/delete-pages",fields:[
-{type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true},
-{type:"text",name:"pages",label:"Páginas que deseas eliminar",placeholder:"Ejemplo: 2, 4, 6-8",required:true}
+{type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true}
 ]},
 "pdf-rotate": {
 title:"Rotar PDF",description:"Gira todas las páginas del documento.",
@@ -2160,9 +2178,31 @@ async function renderPdfPreview(file, container, fileIndex) {
 
     const card = document.createElement("div");
     card.className = "pdf-page";
-    card.draggable = true;
-card.dataset.pageNumber = pageNumber;
-card.dataset.fileIndex = fileIndex;
+    card.draggable = id === "pdf-merge";
+    card.dataset.pageNumber = pageNumber;
+    card.dataset.fileIndex = fileIndex;
+
+    if (id === "pdf-delete") {
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-pressed", "false");
+      const toggleSelection = () => {
+        card.classList.toggle("selected");
+        const selected = card.classList.contains("selected");
+        card.setAttribute("aria-pressed", String(selected));
+        const count = document.querySelectorAll("#pdfPreviewContent .pdf-page.selected").length;
+        const counter = document.getElementById("pdfSelectedCount");
+        if (counter) counter.textContent = count + (count === 1 ? " página seleccionada" : " páginas seleccionadas");
+      };
+      card.addEventListener("click", toggleSelection);
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleSelection();
+        }
+      });
+    }
+
 card.addEventListener("dragstart", event => {
   event.dataTransfer.setData("text/plain", "");
   window.draggedPdfPage = card;
@@ -2249,7 +2289,9 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   
 preview.innerHTML =
   "<h3>Vista previa de páginas</h3>" +
-  '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>' +
+  (id === "pdf-delete"
+    ? '<p class="pdf-preview-status">Selecciona un PDF y haz clic en las páginas que deseas eliminar.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas</p>'
+    : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>') +
   '<div id="pdfPreviewContent"></div>';
 
   fields.appendChild(preview);
@@ -2382,6 +2424,15 @@ form.addEventListener("submit", async event => {
   }));
 
   formData.append("pageOrder", JSON.stringify(pageOrder));
+}
+if (currentTool.endpoint === "/api/pdf/delete-pages") {
+  const selectedPages = Array.from(
+    document.querySelectorAll("#pdfPreviewContent .pdf-page.selected")
+  ).map(card => Number(card.dataset.pageNumber));
+  if (!selectedPages.length) {
+    throw new Error("Selecciona al menos una página que deseas eliminar.");
+  }
+  formData.append("pages", selectedPages.join(","));
 }
 
   response = await fetch(currentTool.endpoint, {
