@@ -1343,10 +1343,27 @@ const toolFaqs = {
   ],
   "ai-clipper": [["¿Qué hace el recortador inteligente?", "Analiza tu video y propone momentos destacados para convertirlos en clips."], ["¿Qué videos puedo subir?", "La primera versión admite videos de hasta 50 MB y 10 minutos."], ["¿Puedo ajustar los tiempos?", "Sí. Puedes cambiar el inicio y el final antes de exportar cada clip en MP4."]]
 };
-app.get(["/", ...Object.keys(toolPages)], (req, res) => {
+const englishToolRoutes = {
+  "/en/remove-background": "/quitar-fondo-imagen",
+  "/en/convert-images": "/convertir-imagenes",
+  "/en/compress-images": "/comprimir-imagenes",
+  "/en/resize-images": "/redimensionar-imagenes"
+};
+
+app.get(["/", ...Object.keys(toolPages), ...Object.keys(englishToolRoutes)], (req, res) => {
   
-const isUnirPdfPage = req.path === "/unir-pdf";
-const currentPage = toolPages[req.path] || null;
+const isEnglishPage = Boolean(englishToolRoutes[req.path]);
+const sourcePath = englishToolRoutes[req.path] || req.path;
+const isUnirPdfPage = sourcePath === "/unir-pdf";
+const currentPage = toolPages[sourcePath] || null;
+const englishPageMeta = {
+  "remove-bg": { title: "Remove Image Background Online Free | ÑAPPIX", description: "Remove the background from an image and download a transparent PNG. Processing runs directly in your browser." },
+  "image-convert": { title: "Convert Images Online: JPG, PNG and WEBP | ÑAPPIX", description: "Convert images between JPG, PNG and WEBP formats online with ÑAPPIX." },
+  "image-compress": { title: "Compress Images Online Free | ÑAPPIX", description: "Reduce the file size of JPG, PNG and WEBP images with ÑAPPIX." },
+  "image-resize": { title: "Resize and Crop Images Online | ÑAPPIX", description: "Crop and resize photos for documents, printing and social media." }
+};
+const pageTitle = isEnglishPage ? englishPageMeta[currentPage?.tool]?.title : currentPage?.title;
+const pageDescription = isEnglishPage ? englishPageMeta[currentPage?.tool]?.description : currentPage?.description;
 
 const currentDefinition = currentPage
   ? {
@@ -1379,7 +1396,7 @@ const relatedTools = currentPage
   : [];
   
 res.send(`<!DOCTYPE html>
-<html lang="es">
+<html lang="${isEnglishPage ? "en" : "es"}">
 
 <head>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6809874345809793"
@@ -1393,8 +1410,8 @@ res.send(`<!DOCTYPE html>
 
 <meta name="theme-color" content="#6428d9">
 
-<title>${currentPage ? currentPage.title : "ÑAPPIX | Herramientas online gratis para PDF, imágenes, audio y video"}</title>
-<meta name="description" content="${currentPage ? currentPage.description : "Utiliza herramientas online gratis para unir y editar PDF, convertir y comprimir imágenes, crear códigos QR, comprimir ZIP y convertir audio y video con ÑAPPIX."}"><meta name="robots" content="index, follow">
+<title>${currentPage ? (pageTitle || currentPage.title) : "ÑAPPIX | Herramientas online gratis para PDF, imágenes, audio y video"}</title>
+<meta name="description" content="${currentPage ? (pageDescription || currentPage.description) : "Utiliza herramientas online gratis para unir y editar PDF, convertir y comprimir imágenes, crear códigos QR, comprimir ZIP y convertir audio y video con ÑAPPIX."}"><meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://xn--appix-nta.com${req.path === "/" ? "/" : req.path}">
 <link rel="alternate" hreflang="es" href="https://xn--appix-nta.com/">
@@ -1402,9 +1419,9 @@ res.send(`<!DOCTYPE html>
 <link rel="alternate" hreflang="x-default" href="https://xn--appix-nta.com/">
 
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_CO">
+<meta property="og:locale" content="${isEnglishPage ? "en_US" : "es_CO"}">
 <meta property="og:site_name" content="ÑAPPIX">
-<meta property="og:title" content="${currentPage ? currentPage.title : "ÑAPPIX | Herramientas digitales gratis"}"><meta property="og:description" content="${currentPage ? currentPage.description : "Convierte, comprime y organiza archivos gratis y online con ÑAPPIX."}">
+<meta property="og:title" content="${currentPage ? (pageTitle || currentPage.title) : "ÑAPPIX | Herramientas digitales gratis"}"><meta property="og:description" content="${currentPage ? (pageDescription || currentPage.description) : "Convierte, comprime y organiza archivos gratis y online con ÑAPPIX."}">
 <meta property="og:url" content="https://xn--appix-nta.com${req.path === "/" ? "/" : req.path}">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFMVQP9L33"></script>
 <script>
@@ -2224,12 +2241,12 @@ footer{
 </section>
 
 <section class="workspace" id="workspace">
-<button class="back" id="back">← Volver a las herramientas</button>
+<button class="back" id="back">${isEnglishPage ? "← Back to image tools" : "← Volver a las herramientas"}</button>
 <h2 id="toolTitle"></h2>
 <p class="description" id="toolDescription"></p>
 <form id="toolForm">
 <div id="fields"></div>
-<button class="primary" id="submit" type="submit">Procesar archivo</button>
+<button class="primary" id="submit" type="submit">${isEnglishPage ? "Process file" : "Procesar archivo"}</button>
 <div class="message" id="message"></div>
 </form>
 </section>
@@ -2311,6 +2328,7 @@ ${!currentPage ? `
 </section>
 ` : ""}
 <script>
+const isEnglish = ${isEnglishPage};
 const definitions = {
 "remove-bg": {
 title:"Quitar fondo de imagen",description:"Elimina el fondo de una imagen y descarga un PNG transparente. El procesamiento se realiza directamente en tu navegador, sin subir la foto a ÑAPPIX.",
@@ -2485,6 +2503,15 @@ endpoint:"/api/media/video-resize",fields:[
 ]},
 "ai-clipper": {title:"Recortador inteligente con IA",description:"La IA encuentra momentos destacados en tu video. Revisa, ajusta los tiempos y exporta clips MP4.",aiClipper:true,fields:[{type:"file",name:"file",label:"Video (máximo 50 MB y 10 minutos)",accept:"video/mp4,video/quicktime,video/webm,video/mpeg,video/3gpp,.mp4,.mov,.m4v,.webm,.mpeg,.mpg,.3gp",required:true}]}
 };
+
+if (isEnglish) {
+  Object.assign(definitions, {
+    "remove-bg": { title: "Remove image background", description: "Remove an image background and download a transparent PNG. Processing runs in your browser.", clientOnly: true, fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }] },
+    "image-convert": { title: "Convert images", description: "Convert your images to another file format.", endpoint: "/api/convert/image", fields: [{ type: "file", name: "file", label: "Choose an image", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "format", label: "Output format", options: ["png", "jpg", "webp"] }] },
+    "image-compress": { title: "Compress images", description: "Reduce the size of your image files.", endpoint: "/api/compress/image", fields: [{ type: "file", name: "file", label: "Choose an image", accept: "image/jpeg,image/png,image/webp", required: true }] },
+    "image-resize": { title: "Resize and crop images", description: "Crop photos to exact dimensions for documents, printing and social media. Drag the image to adjust the frame and download a JPG.", endpoint: "/api/resize/crop", cropper: true, fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }] }
+  });
+}
 
 const catalog = document.getElementById("catalog");
 const workspace = document.getElementById("workspace");
@@ -3179,7 +3206,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   message.className = "message";
   message.textContent = "";
   document.getElementById("submit").disabled = false;
-  document.getElementById("submit").textContent = currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo"));
+  document.getElementById("submit").textContent = isEnglish ? (currentTool.cropper ? "Crop and download JPG" : (currentTool.clientOnly ? "Remove background" : "Process file")) : (currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo"));
   catalog.style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.querySelector(".search").style.display = "none";
@@ -3190,7 +3217,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
 function backToCatalog() {
   // Desde una página individual, volver al catálogo principal.
   if (window.location.pathname !== "/") {
-    window.location.href = "/";
+    window.location.href = isEnglish ? "/en/" : "/";
     return;
   }
 
@@ -3212,6 +3239,7 @@ const pageTools = ${JSON.stringify(
 const toolPaths = Object.fromEntries(
   Object.entries(pageTools).map(([path, tool]) => [tool, path])
 );
+if (isEnglish) Object.assign(toolPaths, { "remove-bg": "/en/remove-background", "image-convert": "/en/convert-images", "image-compress": "/en/compress-images", "image-resize": "/en/resize-images" });
 
 document.querySelectorAll(".tool").forEach(button => {
   button.addEventListener("click", () => {
@@ -3377,7 +3405,7 @@ form.addEventListener("submit", async event => {
   if (!currentTool) return;
   const button = document.getElementById("submit");
   button.disabled = true;
-  button.textContent = "Procesando...";
+  button.textContent = isEnglish ? "Processing..." : "Procesando...";
   message.className = "message";
   message.textContent = "";
 
