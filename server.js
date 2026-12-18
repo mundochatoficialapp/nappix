@@ -1376,8 +1376,8 @@ const englishPageMeta = {
   "image-compress": { title: "Compress Images Online Free | ÑAPPIX", description: "Reduce the file size of JPG, PNG and WEBP images with ÑAPPIX." },
   "image-resize": { title: "Resize and Crop Images Online | ÑAPPIX", description: "Crop and resize photos for documents, printing and social media." }
 };
-const pageTitle = isEnglishPage ? englishPageMeta[currentPage?.tool]?.title : currentPage?.title;
-const pageDescription = isEnglishPage ? englishPageMeta[currentPage?.tool]?.description : currentPage?.description;
+const pageTitle = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.title || "Free Online Tool | ÑAPPIX") : currentPage?.title;
+const pageDescription = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.description || "Use this free online tool with ÑAPPIX.") : currentPage?.description;
 
 const currentDefinition = currentPage
   ? {
@@ -2698,7 +2698,14 @@ card.addEventListener("drop", event => {
       field.options.forEach(option => {
         const opt = document.createElement("option");
         opt.value = option;
-        const videoLabels = {
+        const videoLabels = isEnglish ? {
+          vertical: "TikTok · Reels · Shorts (9:16 · 1080 × 1920)",
+          square: "Instagram · Facebook (1:1 · 1080 × 1080)",
+          landscape: "YouTube · landscape (16:9 · 1920 × 1080)",
+          portrait: "Compact vertical (9:16 · 720 × 1280)",
+          hd: "HD landscape (16:9 · 1280 × 720)",
+          fullhd: "Full HD landscape (16:9 · 1920 × 1080)"
+        } : {
           vertical: "TikTok · Reels · Shorts (9:16 · 1080 × 1920)",
           square: "Instagram · Facebook (1:1 · 1080 × 1080)",
           landscape: "YouTube · horizontal (16:9 · 1920 × 1080)",
@@ -2709,9 +2716,9 @@ card.addEventListener("drop", event => {
         opt.textContent = id === "video-resize" && field.name === "preset"
           ? videoLabels[option]
           : id === "video-resize" && field.name === "mode"
-            ? (option === "fit" ? "Mostrar video completo (puede dejar bandas)" : "Llenar el marco (recorta los bordes)")
+            ? (isEnglish ? (option === "fit" ? "Fit entire video (may add bars)" : "Fill frame (crops edges)") : (option === "fit" ? "Mostrar video completo (puede dejar bandas)" : "Llenar el marco (recorta los bordes)"))
             : field.name === "mode"
-              ? (option === "editable" ? "Texto editable" : "Conservar diseño")
+              ? (option === "editable" ? (isEnglish ? "Editable text" : "Texto editable") : (isEnglish ? "Keep layout" : "Conservar diseño"))
               : option.toUpperCase();
         input.appendChild(opt);
       });
