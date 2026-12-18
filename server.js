@@ -2559,6 +2559,7 @@ if (id === "image-resize") {
   };
   let bitmap = null;
   let sourceFile = null;
+  let transparentBlob = null;
   let backgroundColor = "#ffffff";
   let backgroundMode = "original";
   let outputWidth = 354, outputHeight = 472, density = 300;
@@ -2623,9 +2624,11 @@ if (id === "image-resize") {
       if (selected === "original") {
         bitmap = await createImageBitmap(sourceFile);
       } else {
-        status.textContent = "Detectando a la persona y cambiando el fondo con IA...";
-        const transparent = await runBackgroundRemoval(sourceFile, status);
-        bitmap = await createImageBitmap(transparent);
+        if (!transparentBlob) {
+          status.textContent = "Detectando a la persona y cambiando el fondo con IA...";
+          transparentBlob = await runBackgroundRemoval(sourceFile, status);
+        }
+        bitmap = await createImageBitmap(transparentBlob);
       }
       draw(true);
       status.textContent = selected === "original"
@@ -2681,6 +2684,7 @@ if (id === "image-resize") {
     if (bitmap) bitmap.close();
     bitmap = null;
     sourceFile = file || null;
+    transparentBlob = null;
     backgroundSelect.value = "original";
     backgroundCustom.style.display = "none";
     backgroundMode = "original";
