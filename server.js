@@ -2094,6 +2094,8 @@ ${currentPage && currentDefinition ? `
     o ajusta sus dimensiones para utilizarlas en páginas web, documentos y
     otros proyectos.
   </p>
+  </section>
+` : ""}
 
 const catalog = document.getElementById("catalog");
 const workspace = document.getElementById("workspace");
