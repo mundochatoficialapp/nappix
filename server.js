@@ -14,6 +14,9 @@ const fs = require("fs");
 const os = require("os");
 const crypto = require("crypto");
 const { createCanvas } = require("@napi-rs/canvas");
+const { execFile } = require("child_process");
+const { promisify } = require("util");
+const execFileAsync = promisify(execFile);
 const {
   runFfmpeg,
   busyGuard,
@@ -546,279 +549,35 @@ app.post("/api/jpg/to-pdf", jpgToPdfUpload.array("files", 10), async (req, res) 
 
 app.post("/api/pdf/to-word", pdfUpload.single("file"), async (req, res) => {
   let pdf;
-
+  let tempDir;
   try {
     if (!requireFile(req, res)) return;
-
     const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-
-    const task = pdfjs.getDocument({
-      data: new Uint8Array(req.file.buffer),
-      useSystemFonts: true,
-      isEvalSupported: false
-    });
-
+    const task = pdfjs.getDocument({ data: new Uint8Array(req.file.buffer), useSystemFonts: true, isEvalSupported: false });
     pdf = await task.promise;
-
-    if (pdf.numPages > 30) {
-      return res.status(400).json({
-        error: "Se admiten hasta 30 páginas por conversión."
-      });
-    }
-
-    // Modo visual: cada página se renderiza como imagen para conservar
-    // su apariencia, incluso cuando el PDF contiene páginas escaneadas.
-    if (req.body.mode === "visual") {
-      const visualSections = [];
-      let totalRenderedPixels = 0;
-
-      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
-        const page = await pdf.getPage(pageNumber);
-        const baseViewport = page.getViewport({ scale: 1 });
-        const basePixels = baseViewport.width * baseViewport.height;
-        const scale = Math.min(1.25, Math.sqrt(4500000 / basePixels));
-        const viewport = page.getViewport({ scale });
-        const pixelWidth = Math.ceil(viewport.width);
-        const pixelHeight = Math.ceil(viewport.height);
-
-        totalRenderedPixels += pixelWidth * pixelHeight;
-        if (totalRenderedPixels > 60000000) {
-          return res.status(400).json({
-            error: "El documento es demasiado grande para conservar su diseño en una sola conversión. Prueba con menos páginas."
-          });
-        }
-
-        const canvas = createCanvas(pixelWidth, pixelHeight);
-        const context = canvas.getContext("2d");
-
-        await page.render({
-          canvasContext: context,
-          viewport
-        }).promise;
-
-        const imageBuffer = canvas.toBuffer("image/png");
-
-        visualSections.push({
-          properties: {
-            page: {
-              size: {
-                width: Math.round(viewport.width * 15),
-                height: Math.round(viewport.height * 15)
-              },
-              margin: { top: 0, bottom: 0, left: 0, right: 0 }
-            }
-          },
-          children: [
-            new Paragraph({
-              children: [
-                new ImageRun({
-                  data: imageBuffer,
-                  transformation: {
-                    width: pixelWidth,
-                    height: pixelHeight
-                  }
-                })
-              ],
-              spacing: { before: 0, after: 0 }
-            })
-          ]
-        });
-
-        page.cleanup();
-      }
-
-      const visualDoc = new Document({ sections: visualSections });
-      const visualOutput = await Packer.toBuffer(visualDoc);
-
-      await pdf.destroy();
-      pdf = null;
-
-      return sendBuffer(
-        res,
-        visualOutput,
-        safeName(req.file.originalname) + "-diseno-original.docx",
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-      );
-    }
-
-    const sections = [];
-    let totalTextItems = 0;
-
-    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
-      const page = await pdf.getPage(pageNumber);
-      const viewport = page.getViewport({ scale: 1 });
-      const content = await page.getTextContent();
-
-      const items = content.items
-        .filter(item => item.str && item.str.trim())
-        .map(item => {
-          const transform = item.transform;
-          return {
-            text: item.str,
-            x: transform[4],
-            y: transform[5],
-            size: Math.max(6, Math.hypot(transform[0], transform[1])),
-            width: item.width || 0,
-            font: item.fontName || "Arial"
-          };
-        });
-
-      totalTextItems += items.length;
-
-      // Agrupar elementos que pertenecen a la misma línea.
-      items.sort((a, b) => {
-        if (Math.abs(b.y - a.y) > 2) return b.y - a.y;
-        return a.x - b.x;
-      });
-
-      const lines = [];
-
-      for (const item of items) {
-        let line = lines.find(
-          candidate =>
-            Math.abs(candidate.y - item.y) <=
-            Math.max(2, item.size * 0.35)
-        );
-
-        if (!line) {
-          line = {
-            y: item.y,
-            items: []
-          };
-          lines.push(line);
-        }
-
-        line.items.push(item);
-      }
-
-      lines.sort((a, b) => b.y - a.y);
-
-      const paragraphs = [];
-      let previousTop = 0;
-
-      for (const line of lines) {
-        line.items.sort((a, b) => a.x - b.x);
-
-        const first = line.items[0];
-        const currentTop = viewport.height - line.y;
-
-        const spacingBefore = previousTop === 0
-          ? Math.max(0, currentTop - first.size)
-          : Math.max(
-              0,
-              currentTop - previousTop - first.size * 1.2
-            );
-
-        const runs = [];
-        let previousEnd = null;
-
-        for (const item of line.items) {
-          if (previousEnd !== null) {
-            const gap = item.x - previousEnd;
-
-            if (gap > item.size * 0.2) {
-              runs.push(new TextRun({ text: " " }));
-            }
-          }
-
-          const fontName = item.font.toLowerCase();
-
-          runs.push(
-            new TextRun({
-              text: item.text,
-              font: "Arial",
-              size: Math.round(item.size * 2),
-              bold: /bold|black|heavy/.test(fontName),
-              italics: /italic|oblique/.test(fontName)
-            })
-          );
-
-          previousEnd = item.x + item.width;
-        }
-
-        paragraphs.push(
-          new Paragraph({
-            children: runs,
-            indent: {
-              left: Math.max(0, Math.round(first.x * 20))
-            },
-            spacing: {
-              before: Math.round(spacingBefore * 20),
-              after: 0
-            }
-          })
-        );
-
-        previousTop = currentTop;
-      }
-
-      if (paragraphs.length === 0) {
-        paragraphs.push(
-          new Paragraph({
-            children: [
-              new TextRun({
-                text: "Esta página no contiene texto seleccionable."
-              })
-            ]
-          })
-        );
-      }
-
-      sections.push({
-        properties: {
-          page: {
-            size: {
-              width: Math.round(viewport.width * 20),
-              height: Math.round(viewport.height * 20)
-            },
-            margin: {
-              top: 0,
-              bottom: 0,
-              left: 0,
-              right: 0
-            }
-          }
-        },
-        children: paragraphs
-      });
-
-      page.cleanup();
-    }
-
-    if (totalTextItems === 0) {
-      return res.status(400).json({
-        error: "Este PDF parece estar escaneado. Necesita reconocimiento OCR para convertirlo a texto editable."
-      });
-    }
-
-    const doc = new Document({ sections });
-    const output = await Packer.toBuffer(doc);
-
+    if (pdf.numPages > 30) return res.status(400).json({ error: "Se admiten hasta 30 páginas por conversión." });
     await pdf.destroy();
     pdf = null;
-
-    sendBuffer(
-      res,
-      output,
-      safeName(req.file.originalname) + ".docx",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    );
-
+    tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), "nappix-pdf-word-"));
+    const inputPath = path.join(tempDir, "documento.pdf");
+    const outputPath = path.join(tempDir, "documento.docx");
+    await fs.promises.writeFile(inputPath, req.file.buffer);
+    await execFileAsync("python3", [path.join(__dirname, "pdf_to_word.py"), inputPath, outputPath], { timeout: 120000, maxBuffer: 1024 * 1024 });
+    const stat = await fs.promises.stat(outputPath);
+    if (!stat.isFile() || stat.size < 100) throw new Error("DOCX inválido.");
+    const output = await fs.promises.readFile(outputPath);
+    return sendBuffer(res, output, safeName(req.file.originalname) + ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
   } catch (e) {
-    console.error("PDF a Word:", e);
-
+    console.error("PDF a Word avanzado:", e);
     if (!res.headersSent) {
-      res.status(500).json({
-        error: "No se pudo convertir el PDF a Word."
-      });
+      const timedOut = e.killed || e.signal === "SIGTERM";
+      res.status(timedOut ? 504 : 500).json({ error: timedOut ? "La conversión tardó demasiado. Prueba con un PDF más pequeño." : "No se pudo reconstruir el PDF en Word. Comprueba que el archivo no esté dañado o protegido." });
     }
   } finally {
-    if (pdf) {
-      await pdf.destroy().catch(() => {});
-    }
+    if (pdf) await pdf.destroy().catch(() => {});
+    if (tempDir) await fs.promises.rm(tempDir, { recursive: true, force: true }).catch(() => {});
   }
 });
-
 
 app.post("/api/pdf/to-images", pdfUpload.single("file"), async (req, res) => {
   let dir;
@@ -1177,7 +936,7 @@ const toolPages = {
   "/pdf-a-word": {
     tool: "pdf-word",
     title: "Convertir PDF a Word DOCX online | ÑAPPIX",
-    description: "Convierte PDF a Word con un modo editable para trabajar el texto y otro visual para conservar la apariencia de cada página."
+    description: "Convierte PDF a Word editable y conserva lo mejor posible el texto, las tablas, las imágenes y la distribución del documento."
   },
   "/pdf-a-imagenes": {
     tool: "pdf-images",
@@ -2016,7 +1775,7 @@ footer{
     <button class="tool" data-tool="pdf-word">
       <div class="emoji">📝</div>
       <strong>PDF a Word</strong>
-      <small>Convierte PDF a Word en modo editable o conserva la apariencia original de sus páginas.</small>
+      <small>Convierte documentos PDF a Word editable conservando su estructura y elementos.</small>
     </button>
 
     <button class="tool" data-tool="pdf-images">
@@ -2238,10 +1997,9 @@ endpoint:"/api/pdf/rotate",fields:[
 {type:"select",name:"degrees",label:"Rotación",options:["90","180","270"]}
 ]},
 "pdf-word": {
-title:"Convertir PDF a Word",description:"Elige si necesitas editar el texto o conservar la apariencia original de cada página.",
+title:"Convertir PDF a Word",description:"Convierte PDF a Word editable, conservando lo mejor posible textos, tablas, imágenes y distribución.",
 endpoint:"/api/pdf/to-word",fields:[
 {type:"file",name:"file",label:"Selecciona un PDF (máximo 30 páginas)",accept:"application/pdf",required:true},
-{type:"select",name:"mode",label:"Tipo de conversión",options:["editable","visual"]}
 ]},
 "pdf-images": {
 title:"Convertir PDF a imágenes",description:"Convierte cada página en JPG o PNG y las descarga juntas en un ZIP.",
