@@ -440,7 +440,7 @@ app.post("/api/pdf/delete-pages", pdfUpload.single("file"), async (req, res) => 
     const copiedPages = await output.copyPages(source, keptPages.map(pageNumber => pageNumber - 1));
     copiedPages.forEach(page => output.addPage(page));
 
-    sendBuffer(res, Buffer.from(await output.save()), "nappix-pdf-organizado.pdf", "application/pdf");
+    sendBuffer(res, Buffer.from(await output.save()), safeName(req.file.originalname) + "-organizado.pdf", "application/pdf");
   } catch (e) {
     console.error("Error al eliminar u ordenar páginas:", e);
     res.status(500).json({ error: "No se pudieron eliminar u ordenar las páginas del PDF." });
