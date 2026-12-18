@@ -1,1 +1,1 @@
-pdf2docx==0.5.8
+pdf2docx==0.5.13
