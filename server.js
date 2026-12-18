@@ -1730,6 +1730,19 @@ footer{
   color: #666;
 }
 
+
+.media-trim{margin-top:20px;padding:18px;border:1px solid #e5e1f2;border-radius:15px;background:#faf9ff}
+.media-trim h3{margin:0 0 8px;color:#4321a5;font-size:17px}
+.media-trim-help{margin:0 0 14px;color:#666;font-size:13px;line-height:1.5}
+.media-trim-player{display:block;width:100%;max-height:360px;border-radius:11px;background:#171321;margin:12px 0}
+.media-trim-wave{display:block;width:100%;height:100px;margin:12px 0;background:#f0ecfb;border-radius:10px}
+.media-trim-ranges{display:grid;gap:12px;margin:14px 0}
+.media-trim-range label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:5px}
+.media-trim-range input{width:100%;accent-color:#7046e8}
+.media-trim-times{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#55428c;font-size:13px;font-weight:700}
+.media-trim-status{font-size:12px;color:#666;margin-top:10px}
+@media(max-width:520px){.media-trim{padding:13px}.media-trim-player{max-height:240px}}
+
 </style>
 </head>
 <body>
@@ -2141,11 +2154,9 @@ endpoint:"/api/media/convert",fields:[
 {type:"select",name:"format",label:"Formato de salida",options:["mp4","webm","mp3","wav","ogg"]}
 ]},
 "media-cut": {
-title:"Recortar video",description:"Extrae un fragmento de tu video. El resultado se guarda en MP4.",
+title:"Recortar video",description:"Visualiza tu video y arrastra los controles para elegir el fragmento que deseas conservar. El resultado se guarda en MP4.",
 endpoint:"/api/media/cut",fields:[
-{type:"file",name:"file",label:"Selecciona un video",required:true},
-{type:"number",name:"start",label:"Inicio en segundos",value:0},
-{type:"number",name:"duration",label:"Duración en segundos",value:10}
+{type:"file",name:"file",label:"Selecciona un video",accept:"video/*",required:true}
 ]},
 "media-audio": {
 title:"Extraer audio",description:"Extrae la pista de audio de un archivo multimedia y guárdala en MP3.",
@@ -2153,11 +2164,9 @@ endpoint:"/api/media/audio",fields:[
 {type:"file",name:"file",label:"Selecciona un archivo multimedia",required:true}
 ]},
 "audio-cut": {
-title:"Cortar audio",description:"Indica desde qué segundo comienza el corte y cuánto debe durar. El resultado será MP3.",
+title:"Cortar audio",description:"Escucha el archivo y selecciona visualmente el fragmento que deseas conservar. El resultado será MP3.",
 endpoint:"/api/media/audio-cut",fields:[
-{type:"file",name:"file",label:"Selecciona un archivo de audio o video",required:true},
-{type:"number",name:"start",label:"Inicio en segundos",value:0},
-{type:"number",name:"duration",label:"Duración en segundos",value:10}
+{type:"file",name:"file",label:"Selecciona un archivo de audio o video",accept:"audio/*,video/*",required:true}
 ]},
 "audio-compress": {
 title:"Comprimir audio",description:"Reduce el peso del audio convirtiéndolo a MP3. Una tasa menor suele generar un archivo más pequeño.",
@@ -2342,6 +2351,108 @@ preview.innerHTML =
   '<div id="pdfPreviewContent"></div>';
 
   fields.appendChild(preview);
+}
+
+if (id === "media-cut" || id === "audio-cut") {
+  const isVideo = id === "media-cut";
+  const panel = document.createElement("section");
+  panel.className = "media-trim";
+  panel.innerHTML =
+    "<h3>" + (isVideo ? "Vista previa del video" : "Vista previa del audio") + "</h3>" +
+    '<p class="media-trim-help">Arrastra los controles de inicio y final para seleccionar el fragmento. Puedes reproducir el archivo y revisar tu selección antes de procesarlo.</p>' +
+    '<div class="media-trim-player-wrap"></div>' +
+    (isVideo ? "" : '<canvas class="media-trim-wave" height="100" aria-label="Forma de onda del audio"></canvas>') +
+    '<div class="media-trim-ranges">' +
+      '<div class="media-trim-range"><label><span>Inicio</span><output class="trim-start-label">0:00</output></label><input class="trim-start" type="range" min="0" max="1" step="0.1" value="0" disabled></div>' +
+      '<div class="media-trim-range"><label><span>Final</span><output class="trim-end-label">0:00</output></label><input class="trim-end" type="range" min="0" max="1" step="0.1" value="1" disabled></div>' +
+    '</div>' +
+    '<div class="media-trim-times"><span class="trim-duration">Fragmento: 0:00</span><span class="trim-total">Duración total: --:--</span></div>' +
+    '<p class="media-trim-status">Selecciona un archivo para cargar la vista previa.</p>';
+  fields.appendChild(panel);
+
+  const startField = document.createElement("input");
+  startField.type = "hidden"; startField.name = "start"; startField.value = "0";
+  const durationField = document.createElement("input");
+  durationField.type = "hidden"; durationField.name = "duration"; durationField.value = "1";
+  fields.appendChild(startField); fields.appendChild(durationField);
+
+  const playerWrap = panel.querySelector(".media-trim-player-wrap");
+  const startRange = panel.querySelector(".trim-start");
+  const endRange = panel.querySelector(".trim-end");
+  const status = panel.querySelector(".media-trim-status");
+  const formatTime = seconds => {
+    seconds = Math.max(0, Math.floor(Number(seconds) || 0));
+    const mins = Math.floor(seconds / 60), secs = seconds % 60, hrs = Math.floor(mins / 60);
+    return hrs ? hrs + ":" + String(mins % 60).padStart(2,"0") + ":" + String(secs).padStart(2,"0") : mins + ":" + String(secs).padStart(2,"0");
+  };
+  let mediaPlayer = null, mediaUrl = null;
+  const updateSelection = () => {
+    const start = Number(startRange.value), end = Number(endRange.value);
+    startField.value = String(start);
+    durationField.value = String(Math.max(0.1, end - start));
+    panel.querySelector(".trim-start-label").textContent = formatTime(start);
+    panel.querySelector(".trim-end-label").textContent = formatTime(end);
+    panel.querySelector(".trim-duration").textContent = "Fragmento: " + formatTime(end - start);
+    if (mediaPlayer && mediaPlayer.currentTime >= end) mediaPlayer.pause();
+  };
+  const fileInput = fields.querySelector('input[type="file"][name="file"]');
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (mediaUrl) URL.revokeObjectURL(mediaUrl);
+    mediaUrl = URL.createObjectURL(file);
+    playerWrap.innerHTML = "";
+    mediaPlayer = document.createElement(isVideo ? "video" : "audio");
+    mediaPlayer.className = "media-trim-player";
+    mediaPlayer.controls = true; mediaPlayer.preload = "metadata"; mediaPlayer.src = mediaUrl;
+    if (isVideo) mediaPlayer.playsInline = true;
+    playerWrap.appendChild(mediaPlayer);
+    status.textContent = "Cargando información del archivo...";
+    startRange.disabled = true; endRange.disabled = true;
+    mediaPlayer.addEventListener("loadedmetadata", async () => {
+      const total = mediaPlayer.duration;
+      if (!Number.isFinite(total) || total <= 0) { status.textContent = "No se pudo determinar la duración de este archivo."; return; }
+      if (total > 3600) { status.textContent = "Este editor admite archivos de hasta 60 minutos."; return; }
+      startRange.max = String(total); endRange.max = String(total);
+      startRange.value = "0"; endRange.value = String(total);
+      startRange.disabled = false; endRange.disabled = false;
+      panel.querySelector(".trim-total").textContent = "Duración total: " + formatTime(total);
+      updateSelection();
+      status.textContent = "Vista previa lista. Ajusta los controles para elegir el fragmento.";
+      if (!isVideo) {
+        const canvas = panel.querySelector(".media-trim-wave"), ctx = canvas.getContext("2d");
+        const drawWave = peaks => {
+          const width = Math.max(320, canvas.clientWidth || 600);
+          canvas.width = width; canvas.height = 100; ctx.clearRect(0,0,width,100); ctx.fillStyle = "#7046e8";
+          const count = Math.min(width, peaks.length), step = peaks.length / count;
+          for (let i=0;i<count;i++) { const amp=peaks[Math.floor(i*step)]||0.04, bar=Math.max(3,amp*78); ctx.fillRect(i,(100-bar)/2,1.4,bar); }
+        };
+        if (file.size <= 25000000 && window.AudioContext) {
+          try {
+            const audioContext = new AudioContext();
+            const decoded = await audioContext.decodeAudioData(await file.arrayBuffer());
+            const channel = decoded.getChannelData(0), peaks=[], bucket=Math.max(1,Math.floor(channel.length/1800));
+            for(let i=0;i<channel.length;i+=bucket){let peak=0;for(let j=i;j<Math.min(i+bucket,channel.length);j++)peak=Math.max(peak,Math.abs(channel[j]));peaks.push(peak);}
+            drawWave(peaks); await audioContext.close();
+          } catch(error) { status.textContent = "Audio listo. No se pudo generar la onda visual, pero puedes seleccionar y escuchar el fragmento."; }
+        } else {
+          drawWave(Array.from({length:600},(_,i)=>0.12+0.35*Math.abs(Math.sin(i*0.11)*Math.cos(i*0.037))));
+          status.textContent = "Audio listo. La onda detallada se genera para archivos de hasta 25 MB.";
+        }
+      }
+    }, {once:true});
+    mediaPlayer.addEventListener("timeupdate", () => {
+      if (mediaPlayer && mediaPlayer.currentTime >= Number(endRange.value)) { mediaPlayer.pause(); mediaPlayer.currentTime = Number(startRange.value); }
+    });
+  });
+  startRange.addEventListener("input", () => {
+    if (Number(startRange.value) >= Number(endRange.value)) startRange.value = String(Math.max(0,Number(endRange.value)-0.1));
+    updateSelection();
+  });
+  endRange.addEventListener("input", () => {
+    if (Number(endRange.value) <= Number(startRange.value)) endRange.value = String(Math.min(Number(endRange.max),Number(startRange.value)+0.1));
+    updateSelection();
+  });
 }
 
 if (id === "pdf-merge" || id === "pdf-delete") {
