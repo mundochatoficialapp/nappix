@@ -2464,7 +2464,9 @@ card.addEventListener("drop", event => {
       field.options.forEach(option => {
         const opt = document.createElement("option");
         opt.value = option;
-        opt.textContent = option.toUpperCase();
+        opt.textContent = field.name === "mode"
+          ? (option === "editable" ? "Texto editable" : "Conservar diseño")
+          : option.toUpperCase();
         input.appendChild(opt);
       });
 
