@@ -2032,8 +2032,6 @@ ${currentPage && currentDefinition ? `
   original.
 </p>
 
-
- 
 <h2>¿Cómo comprimir un PDF paso a paso con ÑAPPIX?</h2>
 
 <ol>
@@ -2097,7 +2095,6 @@ ${currentPage && currentDefinition ? `
     otros proyectos.
   </p>
 
-${currentPage && currentDefinition ? `
 const catalog = document.getElementById("catalog");
 const workspace = document.getElementById("workspace");
 const fields = document.getElementById("fields");
