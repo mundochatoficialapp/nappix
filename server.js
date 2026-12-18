@@ -1541,6 +1541,10 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .message.success{display:block;background:#eafaf5;color:#087b60}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
 .notice{background:#f0edfc;border-radius:13px;padding:16px;color:#55428c;font-size:12px;line-height:1.6;margin-top:35px}
+.resize-helper{margin-top:16px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#faf9ff}
+.resize-help,.resize-original,.resize-ratio-note{font-size:13px;line-height:1.6;color:var(--muted)}
+.resize-original{font-weight:700;color:var(--dark);margin:10px 0 4px}
+.resize-ratio-note{margin:0;color:var(--dark);font-weight:600}
 .bg-remove-panel{margin-top:20px;padding:18px;border:1px solid var(--border);border-radius:14px;background:#fbfaff}
 .bg-remove-note,.bg-remove-status{font-size:13px;line-height:1.6;color:var(--muted)}
 .bg-remove-status{font-weight:700;color:var(--dark)}
@@ -2141,11 +2145,11 @@ endpoint:"/api/compress/image",fields:[
 {type:"file",name:"file",label:"Selecciona una imagen",accept:"image/jpeg,image/png,image/webp",required:true}
 ]},
 "image-resize": {
-title:"Cambiar tamaño de imagen",description:"Ajusta las dimensiones de tu imagen.",
+title:"Cambiar tamaño de imagen",description:"Sube una imagen y ajusta su ancho o alto. ÑAPPIX mantendrá las proporciones para evitar que se deforme.",
 endpoint:"/api/resize/image",fields:[
 {type:"file",name:"file",label:"Selecciona una imagen",accept:"image/jpeg,image/png,image/webp",required:true},
-{type:"number",name:"width",label:"Ancho en píxeles",value:800},
-{type:"number",name:"height",label:"Alto en píxeles",value:800}
+{type:"number",name:"width",label:"Ancho (px)",placeholder:"Se detecta al subir la imagen"},
+{type:"number",name:"height",label:"Alto (px)",placeholder:"Se calcula automáticamente"}
 ]},
 "pdf-merge": {
 title:"Unir PDF",description:"Selecciona dos o más documentos PDF.",
@@ -2445,6 +2449,62 @@ card.addEventListener("drop", event => {
     wrapper.appendChild(input);
     fields.appendChild(wrapper);
   });
+
+if (id === "image-resize") {
+  const panel = document.createElement("section");
+  panel.className = "resize-helper";
+  panel.innerHTML =
+    '<p class="resize-help">Sube tu imagen. Detectaremos sus medidas originales. Cambia el ancho o el alto y el otro valor se ajustará automáticamente para evitar deformaciones.</p>' +
+    '<p class="resize-original" role="status">Esperando imagen para detectar sus dimensiones.</p>' +
+    '<p class="resize-ratio-note">🔒 Proporciones bloqueadas: tu imagen conservará su forma original.</p>';
+  fields.appendChild(panel);
+  const fileInput = fields.querySelector('input[type="file"][name="file"]');
+  const widthInput = fields.querySelector('input[name="width"]');
+  const heightInput = fields.querySelector('input[name="height"]');
+  const original = panel.querySelector(".resize-original");
+  let ratio = null;
+  let updating = false;
+  [widthInput, heightInput].forEach(input => {
+    input.min = "1";
+    input.max = "5000";
+    input.step = "1";
+    input.inputMode = "numeric";
+  });
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files && fileInput.files[0];
+    ratio = null;
+    widthInput.value = "";
+    heightInput.value = "";
+    if (!file) {
+      original.textContent = "Esperando imagen para detectar sus dimensiones.";
+      return;
+    }
+    try {
+      const bitmap = await createImageBitmap(file);
+      ratio = bitmap.width / bitmap.height;
+      widthInput.value = bitmap.width;
+      heightInput.value = bitmap.height;
+      original.textContent = "Tamaño original: " + bitmap.width + " × " + bitmap.height + " px.";
+      bitmap.close();
+    } catch (_) {
+      original.textContent = "No se pudieron detectar las dimensiones de esta imagen.";
+    }
+  });
+  widthInput.addEventListener("input", () => {
+    if (!ratio || updating || !widthInput.value) return;
+    updating = true;
+    const width = Math.min(5000, Math.max(1, Number(widthInput.value)));
+    heightInput.value = String(Math.max(1, Math.min(5000, Math.round(width / ratio))));
+    updating = false;
+  });
+  heightInput.addEventListener("input", () => {
+    if (!ratio || updating || !heightInput.value) return;
+    updating = true;
+    const height = Math.min(5000, Math.max(1, Number(heightInput.value)));
+    widthInput.value = String(Math.max(1, Math.min(5000, Math.round(height * ratio))));
+    updating = false;
+  });
+}
 
 if (id === "remove-bg") {
   const panel = document.createElement("section");
