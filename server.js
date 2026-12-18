@@ -2171,7 +2171,7 @@ endpoint:"/api/media/convert",fields:[
 "media-cut": {
 title:"Recortar video",description:"Visualiza tu video y arrastra los controles para elegir el fragmento que deseas conservar. El resultado se guarda en MP4.",
 endpoint:"/api/media/cut",fields:[
-{type:"file",name:"file",label:"Selecciona un video",accept:"video/*",required:true}
+{type:"file",name:"file",label:"Selecciona únicamente un video",accept:"video/*,.mp4,.webm,.mov,.m4v,.avi,.mkv,.mpeg,.mpg,.3gp,.ogv",required:true}
 ]},
 "media-audio": {
 title:"Extraer audio",description:"Extrae la pista de audio de un archivo multimedia y guárdala en MP3.",
@@ -2420,9 +2420,11 @@ if (id === "media-cut" || id === "audio-cut") {
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
-    if (isVideo && !file.type.startsWith("video/")) {
+    const videoExtensions = /\.(mp4|webm|mov|m4v|avi|mkv|mpeg|mpg|3gp|ogv)$/i;
+    const isValidVideo = file.type.startsWith("video/") || videoExtensions.test(file.name);
+    if (isVideo && !isValidVideo) {
       fileInput.value = "";
-      status.textContent = "Selecciona un archivo de video para utilizar esta herramienta.";
+      status.textContent = "Este espacio es solo para videos. Selecciona un archivo MP4, MOV, WEBM u otro formato de video compatible.";
       return;
     }
     if (mediaUrl) URL.revokeObjectURL(mediaUrl);
