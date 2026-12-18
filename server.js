@@ -137,9 +137,18 @@ function safeName(name) {
 }
 
 function sendBuffer(res, buffer, filename, type) {
+  const safeFilename = String(filename || "archivo")
+    .replace(/["\\\\]/g, "_");
+  const extensionIndex = safeFilename.lastIndexOf(".");
+  const hasExtension = extensionIndex > 0;
+  const name = hasExtension ? safeFilename.slice(0, extensionIndex) : safeFilename;
+  const extension = hasExtension ? safeFilename.slice(extensionIndex) : "";
+  const brandedName = /-nappix$/i.test(name) ? name : name + "-nappix";
+  const downloadName = brandedName + extension;
+
   res.setHeader("Content-Type", type || "application/octet-stream");
   res.setHeader("Content-Disposition",
-    `attachment; filename="${filename.replace(/["\\]/g, "_")}"`);
+    `attachment; filename="${downloadName}"`);
   res.setHeader("Content-Length", buffer.length);
   res.send(buffer);
 }
@@ -2489,7 +2498,7 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
     const blob = await response.blob();
     const disposition = response.headers.get("Content-Disposition") || "";
     const match = disposition.match(/filename="?([^";]+)"?/i);
-    const filename = match ? match[1] : "nappix-archivo";
+    const filename = match ? match[1] : "archivo-nappix";
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
