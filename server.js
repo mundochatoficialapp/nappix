@@ -2527,6 +2527,41 @@ if (isEnglish) {
   });
 }
 
+const englishToolCopy = {
+  "remove-bg": ["Remove image background", "Remove an image background and download a transparent PNG.", ["Choose an image (JPG, PNG or WEBP; up to 15 MB)"]],
+  "image-convert": ["Convert images", "Convert your images to another file format.", ["Choose an image", "Output format"]],
+  "image-compress": ["Compress images", "Reduce the size of your image files.", ["Choose an image"]],
+  "image-resize": ["Resize and crop images", "Crop photos to exact dimensions for documents, printing and social media.", ["Choose an image (JPG, PNG or WEBP; up to 15 MB)"]],
+  "pdf-merge": ["Merge PDF files", "Combine two or more PDF documents into a single file.", ["Choose PDF files"]],
+  "pdf-split": ["Split PDF", "Extract a page range from a PDF document.", ["Choose a PDF file", "First page", "Last page"]],
+  "pdf-delete": ["Delete and rearrange PDF pages", "Remove pages and rearrange your PDF using page previews.", ["Choose a PDF file"]],
+  "pdf-rotate": ["Rotate PDF", "Rotate all pages in your PDF document.", ["Choose a PDF file", "Rotation"]],
+  "pdf-word": ["Convert PDF to Word", "Convert PDF files into editable Word documents.", ["Choose a PDF (up to 30 pages)"]],
+  "pdf-images": ["Convert PDF to images", "Convert each PDF page to JPG or PNG and download them in a ZIP file.", ["Choose a PDF (up to 30 pages)", "Image format"]],
+  "pdf-compress": ["Compress PDF", "Try to reduce the size of your PDF file.", ["Choose a PDF file"]],
+  "jpg-pdf": ["JPG to PDF", "Convert multiple JPG images into a single PDF file.", ["Choose JPG images (up to 10)"]],
+  "pdf-protect": ["Protect PDF", "Protect your PDF document with a password.", ["Choose a PDF file", "Enter password", "Confirm password"]],
+  "qr": ["Create a QR code", "Generate a QR code from a link or text.", ["Enter a link or text"]],
+  "zip": ["Create ZIP files", "Bundle up to five files into a single ZIP archive.", ["Choose your files"]],
+  "audio-convert": ["Convert audio", "Convert audio files between MP3, WAV, OGG, AAC, M4A and FLAC.", ["Choose an audio file (up to 50 MB)", "Output format"]],
+  "media-convert": ["Convert audio and video", "Convert media files to supported formats.", ["Choose a media file", "Output format"]],
+  "media-cut": ["Trim video", "Preview your video and select the segment you want to keep. The result is saved as MP4.", ["Choose a video file"]],
+  "media-audio": ["Extract audio", "Extract the audio track from a media file and save it as MP3.", ["Choose a media file"]],
+  "audio-cut": ["Trim audio", "View the audio waveform and select the segment you want to save as MP3.", ["Choose an audio or video file"]],
+  "audio-compress": ["Compress audio", "Reduce audio file size by converting it to MP3.", ["Choose an audio file", "Audio quality"]],
+  "video-compress": ["Compress video", "Reduce video file size and export it as MP4.", ["Choose a video file", "Compression level"]],
+  "video-resize": ["Resize video for social media", "Prepare your video for TikTok, Reels, Shorts, Instagram, Facebook or YouTube.", ["Choose a video (up to 50 MB)", "Platform and format", "Frame adjustment"]],
+  "ai-clipper": ["AI video clipper", "AI finds highlights in your video. Review, adjust and export MP4 clips.", ["Video (up to 50 MB and 10 minutes)"]]
+};
+if (isEnglish) {
+  Object.entries(englishToolCopy).forEach(([id, copy]) => {
+    const tool = definitions[id];
+    if (!tool) return;
+    tool.title = copy[0];
+    tool.description = copy[1];
+    tool.fields = tool.fields.map((field, index) => ({ ...field, label: copy[2][index] || field.label }));
+  });
+}
 const catalog = document.getElementById("catalog");
 const workspace = document.getElementById("workspace");
 const fields = document.getElementById("fields");
