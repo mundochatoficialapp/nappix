@@ -2460,6 +2460,12 @@ if (id === "pdf-merge" || id === "pdf-delete") {
 }
 
 function backToCatalog() {
+  // Desde una página individual, volver al catálogo principal.
+  if (window.location.pathname !== "/") {
+    window.location.href = "/";
+    return;
+  }
+
   workspace.classList.remove("active");
   catalog.style.display = "";
   document.querySelector(".hero").style.display = "";
@@ -2468,9 +2474,24 @@ function backToCatalog() {
   window.scrollTo({ top:0, behavior:"smooth" });
 }
 
+// Cada herramienta abre su página SEO individual y conserva una URL propia.
+const toolPaths = Object.fromEntries(
+  Object.entries(pageTools).map(([path, tool]) => [tool, path])
+);
+
 document.querySelectorAll(".tool").forEach(button => {
-  button.addEventListener("click", () => openTool(button.dataset.tool));
+  button.addEventListener("click", () => {
+    const toolPath = toolPaths[button.dataset.tool];
+
+    if (toolPath && window.location.pathname !== toolPath) {
+      window.location.href = toolPath;
+      return;
+    }
+
+    openTool(button.dataset.tool);
+  });
 });
+
 document.getElementById("back").addEventListener("click", backToCatalog);
 
 search.addEventListener("input", () => {
