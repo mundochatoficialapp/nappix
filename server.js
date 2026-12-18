@@ -1999,7 +1999,7 @@ endpoint:"/api/pdf/rotate",fields:[
 "pdf-word": {
 title:"Convertir PDF a Word",description:"Convierte PDF a Word editable, conservando lo mejor posible textos, tablas, imágenes y distribución.",
 endpoint:"/api/pdf/to-word",fields:[
-{type:"file",name:"file",label:"Selecciona un PDF (máximo 30 páginas)",accept:"application/pdf",required:true},
+{type:"file",name:"file",label:"Selecciona un PDF (máximo 30 páginas)",accept:"application/pdf",required:true}
 ]},
 "pdf-images": {
 title:"Convertir PDF a imágenes",description:"Convierte cada página en JPG o PNG y las descarga juntas en un ZIP.",
