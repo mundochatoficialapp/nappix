@@ -2512,6 +2512,20 @@ if (id === "image-resize") {
       '<label for="resize-custom-width">Ancho (px)</label><input id="resize-custom-width" type="number" min="1" max="3000" value="600">' +
       '<label for="resize-custom-height">Alto (px)</label><input id="resize-custom-height" type="number" min="1" max="3000" value="800">' +
     '</div>' +
+    '<label class="resize-background-label" for="resize-background">Fondo de la foto</label>' +
+    '<div class="resize-background-controls">' +
+      '<select id="resize-background" class="resize-background">' +
+        '<option value="original">Conservar fondo original</option>' +
+        '<option value="#ffffff">Blanco</option>' +
+        '<option value="#2b65c8">Azul</option>' +
+        '<option value="#d92535">Rojo</option>' +
+        '<option value="#808080">Gris</option>' +
+        '<option value="custom">Elegir otro color</option>' +
+      '</select>' +
+      '<input id="resize-background-custom" type="color" value="#ffffff" aria-label="Elegir color de fondo" style="display:none">' +
+    '</div>' +
+    '<p class="resize-background-help">Al elegir un color, ÑAPPIX detectará a la persona con IA y sustituirá el fondo. El procesamiento se realiza en tu navegador.</p>' +
+    '<canvas class="bg-remove-canvas" aria-hidden="true" style="display:none"></canvas>' +
     '<p class="resize-original" role="status">Selecciona una imagen para comenzar.</p>' +
     '<div class="resize-crop-wrap"><canvas class="resize-crop-canvas" aria-label="Vista previa del recorte. Arrastra la imagen para ajustar el encuadre."></canvas></div>' +
     '<label class="resize-zoom-label" for="resize-zoom">Acercar o alejar</label>' +
@@ -2528,6 +2542,8 @@ if (id === "image-resize") {
   const custom = panel.querySelector(".resize-custom");
   const customWidth = panel.querySelector("#resize-custom-width");
   const customHeight = panel.querySelector("#resize-custom-height");
+  const backgroundSelect = panel.querySelector("#resize-background");
+  const backgroundCustom = panel.querySelector("#resize-background-custom");
   const presets = {
     photo3x4: [354, 472, 300],
     photo4x4: [472, 472, 300],
@@ -2542,6 +2558,9 @@ if (id === "image-resize") {
     custom: [600, 800, 300]
   };
   let bitmap = null;
+  let sourceFile = null;
+  let backgroundColor = "#ffffff";
+  let backgroundMode = "original";
   let outputWidth = 354, outputHeight = 472, density = 300;
   let baseScale = 1, scale = 1, offsetX = 0, offsetY = 0;
   let dragging = false, lastX = 0, lastY = 0;
@@ -2582,7 +2601,7 @@ if (id === "image-resize") {
     offsetX = Math.min(0, Math.max(outputWidth - drawnWidth, offsetX));
     offsetY = Math.min(0, Math.max(outputHeight - drawnHeight, offsetY));
     ctx.clearRect(0, 0, outputWidth, outputHeight);
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = backgroundMode === "original" ? "#ffffff" : backgroundColor;
     ctx.fillRect(0, 0, outputWidth, outputHeight);
     ctx.drawImage(bitmap, offsetX, offsetY, drawnWidth, drawnHeight);
     status.textContent = "Vista previa: " + outputWidth + " × " + outputHeight + " px" +
@@ -2594,6 +2613,40 @@ if (id === "image-resize") {
     draw(true);
   });
   [customWidth, customHeight].forEach(input => input.addEventListener("change", () => draw(true)));
+  async function applyBackground() {
+    if (!sourceFile) return;
+    const selected = backgroundSelect.value;
+    backgroundMode = selected;
+    backgroundColor = selected === "custom" ? backgroundCustom.value : selected;
+    try {
+      if (bitmap) bitmap.close();
+      if (selected === "original") {
+        bitmap = await createImageBitmap(sourceFile);
+      } else {
+        status.textContent = "Detectando a la persona y cambiando el fondo con IA...";
+        const transparent = await runBackgroundRemoval(sourceFile, status);
+        bitmap = await createImageBitmap(transparent);
+      }
+      draw(true);
+      status.textContent = selected === "original"
+        ? "Fondo original conservado. " + outputWidth + " × " + outputHeight + " px."
+        : "Fondo actualizado. Puedes ajustar el encuadre y descargar la foto.";
+    } catch (error) {
+      backgroundSelect.value = "original";
+      backgroundMode = "original";
+      backgroundColor = "#ffffff";
+      bitmap = await createImageBitmap(sourceFile);
+      draw(true);
+      status.textContent = error.message || "No se pudo cambiar el fondo. Se conservó la foto original.";
+    }
+  }
+  backgroundSelect.addEventListener("change", () => {
+    backgroundCustom.style.display = backgroundSelect.value === "custom" ? "block" : "none";
+    applyBackground();
+  });
+  backgroundCustom.addEventListener("input", () => {
+    if (backgroundSelect.value === "custom") applyBackground();
+  });
   zoom.addEventListener("input", () => {
     if (!bitmap) return;
     scale = baseScale * Number(zoom.value);
@@ -2627,6 +2680,11 @@ if (id === "image-resize") {
     const file = fileInput.files && fileInput.files[0];
     if (bitmap) bitmap.close();
     bitmap = null;
+    sourceFile = file || null;
+    backgroundSelect.value = "original";
+    backgroundCustom.style.display = "none";
+    backgroundMode = "original";
+    backgroundColor = "#ffffff";
     canvas.width = 0;
     canvas.height = 0;
     zoom.disabled = true;
