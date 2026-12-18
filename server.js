@@ -1541,7 +1541,7 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .message.success{display:block;background:#eafaf5;color:#087b60}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
 .notice{background:#f0edfc;border-radius:13px;padding:16px;color:#55428c;font-size:12px;line-height:1.6;margin-top:35px}
-.resize-helper{margin-top:16px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#faf9ff}
+.resize-helper{margin-top:16px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#faf9ff}\n.resize-preset-label{display:block;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px}\n.resize-preset{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white}\n.resize-helper .resize-help{margin:10px 0}
 .resize-help,.resize-original,.resize-ratio-note{font-size:13px;line-height:1.6;color:var(--muted)}
 .resize-original{font-weight:700;color:var(--dark);margin:10px 0 4px}
 .resize-ratio-note{margin:0;color:var(--dark);font-weight:600}
@@ -2454,56 +2454,99 @@ if (id === "image-resize") {
   const panel = document.createElement("section");
   panel.className = "resize-helper";
   panel.innerHTML =
-    '<p class="resize-help">Sube tu imagen. Detectaremos sus medidas originales. Cambia el ancho o el alto y el otro valor se ajustará automáticamente para evitar deformaciones.</p>' +
-    '<p class="resize-original" role="status">Esperando imagen para detectar sus dimensiones.</p>' +
-    '<p class="resize-ratio-note">🔒 Proporciones bloqueadas: tu imagen conservará su forma original.</p>';
+    '<label class="resize-preset-label" for="resize-preset">¿Para dónde necesitas tu imagen?</label>' +
+    '<select id="resize-preset" class="resize-preset">' +
+      '<option value="original">Conservar tamaño original</option>' +
+      '<option value="profile">Foto de perfil (500 × 500 px)</option>' +
+      '<option value="instagram">Instagram publicación (1080 × 1080 px)</option>' +
+      '<option value="story">Historia / Estado (1080 × 1920 px)</option>' +
+      '<option value="youtube">Miniatura YouTube (1280 × 720 px)</option>' +
+      '<option value="facebook">Portada Facebook (820 × 312 px)</option>' +
+      '<option value="custom">Tamaño personalizado</option>' +
+    '</select>' +
+    '<p class="resize-help">Elige una opción y ÑAPPIX ajustará tu imagen automáticamente.</p>' +
+    '<p class="resize-original" role="status">Primero selecciona tu imagen.</p>' +
+    '<p class="resize-ratio-note">La imagen no se recorta ni se deforma. Se adapta dentro de las medidas elegidas, conservando su forma.</p>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
   const widthInput = fields.querySelector('input[name="width"]');
   const heightInput = fields.querySelector('input[name="height"]');
+  const widthField = widthInput.closest(".field");
+  const heightField = heightInput.closest(".field");
+  const preset = panel.querySelector("#resize-preset");
   const original = panel.querySelector(".resize-original");
+  let originalWidth = 0;
+  let originalHeight = 0;
   let ratio = null;
   let updating = false;
+  const presets = {
+    profile: [500, 500],
+    instagram: [1080, 1080],
+    story: [1080, 1920],
+    youtube: [1280, 720],
+    facebook: [820, 312]
+  };
   [widthInput, heightInput].forEach(input => {
     input.min = "1";
     input.max = "5000";
     input.step = "1";
     input.inputMode = "numeric";
   });
+  function applyPreset() {
+    const selected = preset.value;
+    const custom = selected === "custom";
+    widthField.style.display = custom ? "" : "none";
+    heightField.style.display = custom ? "" : "none";
+    if (selected === "original") {
+      if (originalWidth) {
+        widthInput.value = originalWidth;
+        heightInput.value = originalHeight;
+      }
+    } else if (presets[selected]) {
+      widthInput.value = presets[selected][0];
+      heightInput.value = presets[selected][1];
+    } else if (custom && originalWidth && !widthInput.value) {
+      widthInput.value = originalWidth;
+      heightInput.value = originalHeight;
+    }
+  }
+  preset.addEventListener("change", applyPreset);
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files && fileInput.files[0];
+    originalWidth = 0;
+    originalHeight = 0;
     ratio = null;
-    widthInput.value = "";
-    heightInput.value = "";
     if (!file) {
-      original.textContent = "Esperando imagen para detectar sus dimensiones.";
+      original.textContent = "Primero selecciona tu imagen.";
       return;
     }
     try {
       const bitmap = await createImageBitmap(file);
+      originalWidth = bitmap.width;
+      originalHeight = bitmap.height;
       ratio = bitmap.width / bitmap.height;
-      widthInput.value = bitmap.width;
-      heightInput.value = bitmap.height;
-      original.textContent = "Tamaño original: " + bitmap.width + " × " + bitmap.height + " px.";
+      original.textContent = "Tu imagen mide " + bitmap.width + " × " + bitmap.height + " px.";
       bitmap.close();
+      applyPreset();
     } catch (_) {
-      original.textContent = "No se pudieron detectar las dimensiones de esta imagen.";
+      original.textContent = "No se pudieron detectar las medidas de esta imagen.";
     }
   });
   widthInput.addEventListener("input", () => {
-    if (!ratio || updating || !widthInput.value) return;
+    if (preset.value !== "custom" || !ratio || updating || !widthInput.value) return;
     updating = true;
     const width = Math.min(5000, Math.max(1, Number(widthInput.value)));
     heightInput.value = String(Math.max(1, Math.min(5000, Math.round(width / ratio))));
     updating = false;
   });
   heightInput.addEventListener("input", () => {
-    if (!ratio || updating || !heightInput.value) return;
+    if (preset.value !== "custom" || !ratio || updating || !heightInput.value) return;
     updating = true;
     const height = Math.min(5000, Math.max(1, Number(heightInput.value)));
     widthInput.value = String(Math.max(1, Math.min(5000, Math.round(height * ratio))));
     updating = false;
   });
+  applyPreset();
 }
 
 if (id === "remove-bg") {
