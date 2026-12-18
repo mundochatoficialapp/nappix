@@ -143,7 +143,8 @@ function sendBuffer(res, buffer, filename, type) {
   const hasExtension = extensionIndex > 0;
   const name = hasExtension ? safeFilename.slice(0, extensionIndex) : safeFilename;
   const extension = hasExtension ? safeFilename.slice(extensionIndex) : "";
-  const brandedName = /-nappix$/i.test(name) ? name : name + "-nappix";
+  const cleanName = name.replace(/^nappix-/i, "");
+  const brandedName = /-nappix$/i.test(cleanName) ? cleanName : cleanName + "-nappix";
   const downloadName = brandedName + extension;
 
   res.setHeader("Content-Type", type || "application/octet-stream");
