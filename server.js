@@ -2475,6 +2475,12 @@ function backToCatalog() {
 }
 
 // Cada herramienta abre su página SEO individual y conserva una URL propia.
+const pageTools = ${JSON.stringify(
+  Object.fromEntries(
+    Object.entries(toolPages).map(([path, page]) => [path, page.tool])
+  )
+)};
+
 const toolPaths = Object.fromEntries(
   Object.entries(pageTools).map(([path, tool]) => [tool, path])
 );
@@ -2581,11 +2587,7 @@ form.addEventListener("submit", async event => {
 });
 
 // Abrir automáticamente la herramienta según la dirección
-const pageTools = ${JSON.stringify(
-  Object.fromEntries(
-    Object.entries(toolPages).map(([path, page]) => [path, page.tool])
-  )
-)};
+
 
 const initialTool = pageTools[window.location.pathname];
 
