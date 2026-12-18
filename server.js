@@ -2097,7 +2097,191 @@ ${currentPage && currentDefinition ? `
   </section>
 ` : ""}
 
+${!currentPage ? `
+<section class="seo-content">
+  <h2>Preguntas frecuentes sobre ÑAPPIX</h2>
+  <div class="faq">
+    <details>
+      <summary>¿ÑAPPIX es gratis?</summary>
+      <p>Sí. Puedes utilizar las herramientas disponibles sin pagar ni instalar un programa.</p>
+    </details>
+    <details>
+      <summary>¿Necesito instalar alguna aplicación?</summary>
+      <p>No. Las herramientas funcionan desde el navegador de tu dispositivo.</p>
+    </details>
+    <details>
+      <summary>¿Puedo utilizar ÑAPPIX desde mi celular?</summary>
+      <p>Sí. Puedes acceder desde un navegador en tu celular, tableta o computadora.</p>
+    </details>
+    <details>
+      <summary>¿Qué sucede con los archivos que subo?</summary>
+      <p>Los archivos se procesan temporalmente para generar el resultado. Evita subir documentos confidenciales o información sensible.</p>
+    </details>
+  </div>
+</section>
+` : ""}
 <script>
+const definitions = {
+"image-convert": {
+title:"Convertir imágenes",description:"Transforma tus imágenes a otro formato.",
+endpoint:"/api/convert/image",fields:[
+{type:"file",name:"file",label:"Selecciona una imagen",accept:"image/jpeg,image/png,image/webp",required:true},
+{type:"select",name:"format",label:"Formato de salida",options:["png","jpg","webp"]}
+]},
+"image-compress": {
+title:"Comprimir imágenes",description:"Reduce el tamaño del archivo de imagen.",
+endpoint:"/api/compress/image",fields:[
+{type:"file",name:"file",label:"Selecciona una imagen",accept:"image/jpeg,image/png,image/webp",required:true}
+]},
+"image-resize": {
+title:"Cambiar tamaño de imagen",description:"Ajusta las dimensiones de tu imagen.",
+endpoint:"/api/resize/image",fields:[
+{type:"file",name:"file",label:"Selecciona una imagen",accept:"image/jpeg,image/png,image/webp",required:true},
+{type:"number",name:"width",label:"Ancho en píxeles",value:800},
+{type:"number",name:"height",label:"Alto en píxeles",value:800}
+]},
+"pdf-merge": {
+title:"Unir PDF",description:"Selecciona dos o más documentos PDF.",
+endpoint:"/api/pdf/merge",fields:[
+{type:"file",name:"files",label:"Selecciona los PDF",accept:"application/pdf",multiple:true,required:true}
+]},
+"pdf-split": {
+title:"Dividir PDF",description:"Extrae un rango de páginas de un documento.",
+endpoint:"/api/pdf/split",fields:[
+{type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true},
+{type:"number",name:"start",label:"Página inicial",value:1},
+{type:"number",name:"end",label:"Página final",value:2}
+]},
+"pdf-delete": {
+title:"Eliminar páginas PDF",description:"Indica las páginas que deseas quitar. Puedes escribir 2, 4 o 6-8.",
+endpoint:"/api/pdf/delete-pages",fields:[
+{type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true},
+{type:"text",name:"pages",label:"Páginas que deseas eliminar",placeholder:"Ejemplo: 2, 4, 6-8",required:true}
+]},
+"pdf-rotate": {
+title:"Rotar PDF",description:"Gira todas las páginas del documento.",
+endpoint:"/api/pdf/rotate",fields:[
+{type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true},
+{type:"select",name:"degrees",label:"Rotación",options:["90","180","270"]}
+]},
+"pdf-word": {
+title:"Convertir PDF a Word",description:"Extrae texto seleccionable y crea un documento DOCX. Los PDF escaneados pueden necesitar OCR.",
+endpoint:"/api/pdf/to-word",fields:[
+{type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true}
+]},
+"pdf-images": {
+title:"Convertir PDF a imágenes",description:"Convierte cada página en JPG o PNG y las descarga juntas en un ZIP.",
+endpoint:"/api/pdf/to-images",fields:[
+{type:"file",name:"file",label:"Selecciona un PDF (máximo 30 páginas)",accept:"application/pdf",required:true},
+{type:"select",name:"format",label:"Formato de imagen",options:["jpg","png"]}
+]},
+
+"pdf-compress": {
+  title: "Comprimir PDF",
+  description: "Intenta reducir el tamaño de tu archivo PDF.",
+  endpoint: "/api/pdf/compress",
+  fields: [
+    {
+      type: "file",
+      name: "file",
+      label: "Selecciona un PDF",
+      accept: "application/pdf",
+      required: true
+    }
+  ]
+},
+"jpg-pdf": {
+  title: "JPG a PDF",
+  description: "Convierte varias imágenes JPG en un solo archivo PDF.",
+  endpoint: "/api/jpg/to-pdf",
+  fields: [
+    {
+      type: "file",
+      name: "files",
+      label: "Selecciona tus imágenes JPG (máximo 10)",
+      accept: "image/jpeg",
+      multiple: true,
+      required: true
+    }
+  ]
+},
+
+"pdf-protect": {
+  title: "Proteger PDF",
+  description: "Protege tu documento PDF con una contraseña.",
+  endpoint: "/api/pdf/protect",
+  fields: [
+    {
+      type: "file",
+      name: "file",
+      label: "Selecciona un PDF",
+      accept: "application/pdf",
+      required: true
+    },
+    {
+      type: "password",
+      name: "password",
+      label: "Escribe la contraseña",
+      required: true
+    },
+    {
+      type: "password",
+      name: "confirmPassword",
+      label: "Confirma la contraseña",
+      required: true
+    }
+  ]
+},
+
+"qr": {
+title:"Crear código QR",description:"Crea un código QR para un enlace o texto.",
+endpoint:"/api/qr",json:true,fields:[
+{type:"text",name:"text",label:"Escribe un enlace o texto",placeholder:"https://ejemplo.com",required:true}
+]},
+"zip": {
+title:"Comprimir archivos ZIP",description:"Agrupa hasta cinco archivos en un solo ZIP.",
+endpoint:"/api/zip",fields:[
+{type:"file",name:"files",label:"Selecciona tus archivos",multiple:true,required:true}
+]},
+"media-convert": {
+title:"Convertir audio y video",description:"Convierte archivos multimedia a formatos compatibles.",
+endpoint:"/api/media/convert",fields:[
+{type:"file",name:"file",label:"Selecciona un archivo multimedia",required:true},
+{type:"select",name:"format",label:"Formato de salida",options:["mp4","webm","mp3","wav","ogg"]}
+]},
+"media-cut": {
+title:"Recortar video",description:"Extrae un fragmento de tu video. El resultado se guarda en MP4.",
+endpoint:"/api/media/cut",fields:[
+{type:"file",name:"file",label:"Selecciona un video",required:true},
+{type:"number",name:"start",label:"Inicio en segundos",value:0},
+{type:"number",name:"duration",label:"Duración en segundos",value:10}
+]},
+"media-audio": {
+title:"Extraer audio",description:"Extrae la pista de audio de un archivo multimedia y guárdala en MP3.",
+endpoint:"/api/media/audio",fields:[
+{type:"file",name:"file",label:"Selecciona un archivo multimedia",required:true}
+]},
+"audio-cut": {
+title:"Cortar audio",description:"Indica desde qué segundo comienza el corte y cuánto debe durar. El resultado será MP3.",
+endpoint:"/api/media/audio-cut",fields:[
+{type:"file",name:"file",label:"Selecciona un archivo de audio o video",required:true},
+{type:"number",name:"start",label:"Inicio en segundos",value:0},
+{type:"number",name:"duration",label:"Duración en segundos",value:10}
+]},
+"audio-compress": {
+title:"Comprimir audio",description:"Reduce el peso del audio convirtiéndolo a MP3. Una tasa menor suele generar un archivo más pequeño.",
+endpoint:"/api/media/audio-compress",fields:[
+{type:"file",name:"file",label:"Selecciona un archivo de audio",required:true},
+{type:"select",name:"bitrate",label:"Calidad de audio",options:["64k","96k","128k","192k"]}
+]},
+"video-compress": {
+title:"Comprimir video",description:"Reduce el tamaño del video y lo exporta en MP4. Una compresión mayor puede reducir la calidad.",
+endpoint:"/api/media/video-compress",fields:[
+{type:"file",name:"file",label:"Selecciona un video",required:true},
+{type:"select",name:"quality",label:"Nivel de compresión",options:["23","28","32"]}
+]}
+};
+
 const catalog = document.getElementById("catalog");
 const workspace = document.getElementById("workspace");
 const fields = document.getElementById("fields");
