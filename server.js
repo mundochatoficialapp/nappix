@@ -2495,11 +2495,12 @@ if (id === "image-resize") {
   panel.innerHTML =
     '<label class="resize-preset-label" for="resize-preset">¿Qué tamaño necesitas?</label>' +
     '<select id="resize-preset" class="resize-preset">' +
+      '<option value="original">Mantener foto completa · sin recortar</option>' +
       '<option value="photo3x4">Foto 3 × 4 cm · documento / carnet</option>' +
       '<option value="photo4x4">Foto 4 × 4 cm · formato cuadrado</option>' +
       '<option value="passport">Foto 35 × 45 mm · pasaporte / visa</option>' +
       '<option value="visa2x2">Foto 2 × 2 pulgadas · visa de EE. UU.</option>' +
-      '<option value="print10x15">Impresión 10 × 15 cm · varias fotos</option>' +
+      '<option value="print10x15">Foto 10 × 15 cm · impresión</option>' +
       '<option value="instagram">Instagram · publicación cuadrada</option>' +
       '<option value="story">Historia / Estado · 9:16</option>' +
       '<option value="youtube">Miniatura de YouTube · 16:9</option>' +
@@ -2547,6 +2548,10 @@ if (id === "image-resize") {
   function dimensions() {
     if (preset.value === "custom") {
       return [Number(customWidth.value), Number(customHeight.value), 300];
+    }
+    if (preset.value === "original" && bitmap) {
+      const width = Math.min(1200, bitmap.width);
+      return [width, Math.max(1, Math.round(width * bitmap.height / bitmap.width)), 96];
     }
     return presets[preset.value] || presets.photo3x4;
   }
