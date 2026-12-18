@@ -25,6 +25,7 @@ const {
   cleanupUploads,
   mediaLimiter
 } = require("./media-utils");
+const { registerClipperRoutes } = require("./clipper");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -101,6 +102,7 @@ app.use("/api", rateLimit({
 // Audio y video: borrar subidas al terminar, rechazar si hay mucha cola y límite estricto
 app.use("/api", cleanupUploads);
 app.use("/api/media", busyGuard, mediaLimiter);
+registerClipperRoutes(app);
 
 const imageUpload = multer({
   storage: multer.memoryStorage(),
@@ -1153,7 +1155,8 @@ const toolPages = {
     tool: "video-compress",
     title: "Comprimir videos MP4 y reducir su tamaño | ÑAPPIX",
     description: "Reduce el tamaño de tus videos con ÑAPPIX. Selecciona el nivel de compresión para generar un archivo MP4 más ligero."
-  }
+  },
+  "/recortador-ia": { tool: "ai-clipper", title: "Recortador inteligente de videos con IA | ÑAPPIX", description: "Analiza tus videos con inteligencia artificial, encuentra momentos destacados y crea clips para redes sociales con ÑAPPIX." }
 };
 
 
@@ -1264,7 +1267,8 @@ const toolFaqs = {
     ["¿Puedo convertirlo a formato cuadrado u horizontal?", "Sí. Puedes elegir formato cuadrado 1:1 u horizontal 16:9."],
     ["¿El video se deforma al cambiar de tamaño?", "No. Puedes conservar la imagen completa con bandas de relleno o recortar los bordes para llenar el nuevo formato."],
     ["¿La herramienta es gratis?", "Sí. Redimensionar videos está disponible gratis en ÑAPPIX."]
-  ]
+  ],
+  "ai-clipper": [["¿Qué hace el recortador inteligente?", "Analiza tu video y propone momentos destacados para convertirlos en clips."], ["¿Qué videos puedo subir?", "La primera versión admite videos de hasta 50 MB y 10 minutos."], ["¿Puedo ajustar los tiempos?", "Sí. Puedes cambiar el inicio y el final antes de exportar cada clip en MP4."]]
 };
 app.get(["/", ...Object.keys(toolPages)], (req, res) => {
   
@@ -1284,7 +1288,7 @@ const currentDefinition = currentPage
 const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
-  media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize"],
+  media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "ai-clipper"],
   utilities: ["qr", "zip"]
 };
 
@@ -1901,6 +1905,7 @@ footer{
 .video-timeline input[type=range]::-moz-range-thumb{width:12px;height:48px;border:3px solid white;border-radius:7px;background:#7046e8;box-shadow:0 1px 5px #24134b55;cursor:ew-resize;pointer-events:auto}
 .video-timeline input:disabled{opacity:.45}
 .video-timeline-hint{margin:10px 0 0;color:#6d6680;font-size:12px}
+.ai-clipper-panel{margin-top:18px;padding:18px;border:1px solid #e5e1f2;border-radius:15px;background:#faf9ff}.ai-clipper-note{font-size:13px;line-height:1.55;color:#625a75}.ai-clipper-status{font-size:13px;color:#55428c;font-weight:600;margin:12px 0}.ai-clipper-player{width:100%;max-height:360px;background:#171321;border-radius:12px;margin:14px 0}.ai-clip-card{padding:15px;margin:14px 0;border:1px solid #e5e1f2;border-radius:12px;background:white}.ai-clip-card h4{margin:0 0 8px;color:#4321a5}.ai-clip-card p{font-size:13px;color:#625a75}.ai-clip-times{display:flex;gap:12px;flex-wrap:wrap}.ai-clip-times label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#55428c}.ai-clip-times input{width:130px;padding:9px;border:1px solid #d8d2e8;border-radius:8px}.ai-clip-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.ai-clip-actions button{padding:10px 14px;border:0;border-radius:8px;cursor:pointer}.ai-clip-actions .primary{background:#7046e8;color:white}.ai-clip-actions .secondary{background:#eee9fa;color:#4321a5}
 .media-trim{margin-top:20px;padding:18px;border:1px solid #e5e1f2;border-radius:15px;background:#faf9ff}
 .media-trim h3{margin:0 0 8px;color:#4321a5;font-size:17px}
 .media-trim-help{margin:0 0 14px;color:#666;font-size:13px;line-height:1.5}
@@ -2128,6 +2133,7 @@ footer{
     </button>
   </div>
 </div>
+<div class="section"><h2>🤖 Herramientas de video con IA</h2><div class="tools"><button class="tool" data-tool="ai-clipper"><div class="emoji">✨</div><strong>Recortador inteligente con IA</strong><small>Encuentra automáticamente los mejores momentos de tu video y conviértelos en clips.</small></button></div></div>
 
 <div class="empty" id="empty">No encontramos herramientas con esa búsqueda.</div>
 </section>
@@ -2391,7 +2397,8 @@ endpoint:"/api/media/video-resize",fields:[
 {type:"file",name:"file",label:"Selecciona un video (máximo 50 MB)",accept:"video/*,.mp4,.webm,.mov,.m4v,.avi,.mkv,.mpeg,.mpg,.3gp,.ogv",required:true},
 {type:"select",name:"preset",label:"Formato de salida",options:["vertical","square","landscape","portrait","hd","fullhd"]},
 {type:"select",name:"mode",label:"Cómo ajustar la imagen",options:["fit","crop"]}
-]}
+]},
+"ai-clipper": {title:"Recortador inteligente con IA",description:"La IA encuentra momentos destacados en tu video. Revisa, ajusta los tiempos y exporta clips MP4.",aiClipper:true,fields:[{type:"file",name:"file",label:"Video (máximo 50 MB y 10 minutos)",accept:"video/mp4,video/quicktime,video/webm,video/mpeg,video/3gpp,.mp4,.mov,.m4v,.webm,.mpeg,.mpg,.3gp",required:true}]}
 };
 
 const catalog = document.getElementById("catalog");
@@ -2549,6 +2556,13 @@ card.addEventListener("drop", event => {
     wrapper.appendChild(input);
     fields.appendChild(wrapper);
   });
+
+if (id === "ai-clipper") {
+ const p=document.createElement("section");p.className="ai-clipper-panel";p.innerHTML='<p class="ai-clipper-note">La IA analiza el video y su audio para proponer de 5 a 10 momentos destacados. Ajusta los tiempos y exporta cada clip.</p><p class="ai-clipper-status" role="status">Selecciona un video de hasta 50 MB y 10 minutos.</p><video class="ai-clipper-player" controls playsinline style="display:none"></video><div class="ai-clipper-results"></div>';fields.appendChild(p);
+ const fi=fields.querySelector('input[type="file"][name="file"]'),st=p.querySelector(".ai-clipper-status"),player=p.querySelector("video"),out=p.querySelector(".ai-clipper-results");let objectUrl=null;
+ fi.addEventListener("change",()=>{out.innerHTML="";const f=fi.files&&fi.files[0];if(objectUrl)URL.revokeObjectURL(objectUrl);if(!f){st.textContent="Selecciona un video de hasta 50 MB y 10 minutos.";return;}if(f.size>50*1024*1024){fi.value="";st.textContent="El video supera los 50 MB.";return;}objectUrl=URL.createObjectURL(f);player.src=objectUrl;player.style.display="block";player.onloadedmetadata=()=>{if(!Number.isFinite(player.duration)||player.duration>600){fi.value="";player.removeAttribute("src");player.load();player.style.display="none";st.textContent="El video debe durar 10 minutos o menos.";}else st.textContent="Video listo. Pulsa Analizar video con IA.";};});
+ p._status=t=>st.textContent=t;p._results=(clips,id)=>{out.innerHTML="";clips.forEach((c,i)=>{const card=document.createElement("article");card.className="ai-clip-card";const h=document.createElement("h4");h.textContent=(i+1)+". "+c.title;const desc=document.createElement("p");desc.textContent=c.reason||c.hook||"Momento destacado";const a=document.createElement("input"),b=document.createElement("input");for(const x of [a,b]){x.type="number";x.step="0.1";x.min="0";}a.value=Number(c.start).toFixed(1);b.value=Number(c.end).toFixed(1);const times=document.createElement("div");times.className="ai-clip-times";const la=document.createElement("label"),lb=document.createElement("label");la.textContent="Inicio (segundos)";lb.textContent="Final (segundos)";la.appendChild(a);lb.appendChild(b);times.append(la,lb);const actions=document.createElement("div");actions.className="ai-clip-actions";const view=document.createElement("button");view.type="button";view.className="secondary";view.textContent="Ver momento";view.onclick=()=>{const start=Number(a.value),end=Number(b.value);if(end<=start){st.textContent="Revisa los tiempos del clip.";return;}player.currentTime=start;player.play();const stop=()=>{if(player.currentTime>=end){player.pause();player.removeEventListener("timeupdate",stop);}};player.addEventListener("timeupdate",stop);player.scrollIntoView({behavior:"smooth",block:"center"});};const dl=document.createElement("button");dl.type="button";dl.className="primary";dl.textContent="Exportar MP4";dl.onclick=async()=>{const start=Number(a.value),end=Number(b.value);if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end-start<3||end-start>90){st.textContent="El clip debe durar entre 3 y 90 segundos.";return;}dl.disabled=true;dl.textContent="Exportando…";try{const r=await fetch("/api/ai/clipper/render/"+encodeURIComponent(id)+"/"+i,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({start,end})});if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||"No se pudo exportar.");}const blob=await r.blob(),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="clip-"+(i+1)+"-nappix.mp4";link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){st.textContent=e.message;}finally{dl.disabled=false;dl.textContent="Exportar MP4";}};actions.append(view,dl);card.append(h,desc,times,actions);out.appendChild(card);});st.textContent="¡Listo! Se encontraron "+clips.length+" momentos destacados."};
+}
 
 if (id === "image-resize") {
   const panel = document.createElement("section");
@@ -3008,7 +3022,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   message.className = "message";
   message.textContent = "";
   document.getElementById("submit").disabled = false;
-  document.getElementById("submit").textContent = currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo");
+  document.getElementById("submit").textContent = currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo"));
   catalog.style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.querySelector(".search").style.display = "none";
@@ -3209,6 +3223,10 @@ form.addEventListener("submit", async event => {
   button.textContent = "Procesando...";
   message.className = "message";
   message.textContent = "";
+
+  if (currentTool.aiClipper) {
+    try {const fi=form.querySelector('input[type="file"][name="file"]'),file=fi&&fi.files&&fi.files[0];if(!file)throw Error("Selecciona un video.");if(file.size>50*1024*1024)throw Error("El video supera los 50 MB.");const panel=fields.querySelector(".ai-clipper-panel");panel._status("Preparando el video para el análisis…");const fd=new FormData();fd.append("file",file);const start=await fetch("/api/ai/clipper/analyze",{method:"POST",body:fd}),created=await start.json();if(!start.ok)throw Error(created.error||"No se pudo iniciar el análisis.");let done=null;const deadline=Date.now()+9*60*1000;while(Date.now()<deadline){await new Promise(r=>setTimeout(r,2500));const check=await fetch("/api/ai/clipper/status/"+encodeURIComponent(created.jobId)),state=await check.json();if(!check.ok)throw Error(state.error||"El análisis ya no está disponible.");panel._status(state.progress||"La IA está analizando…");if(state.status==="completed"){done=state;break;}if(state.status==="failed")throw Error(state.progress||"No se pudo analizar el video.");}if(!done)throw Error("El análisis tardó demasiado. Prueba con un video más corto.");panel._results(done.clips||[],created.jobId);message.className="message success";message.textContent="Análisis terminado. Revisa y exporta los clips sugeridos.";}catch(e){const p=fields.querySelector(".ai-clipper-panel");if(p&&p._status)p._status(e.message);message.className="message error";message.textContent=e.message||"No se pudo analizar el video.";}finally{button.disabled=false;button.textContent="Analizar video con IA";}return;
+  }
 
   if (currentTool.clientOnly) {
     try {
