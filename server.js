@@ -3540,7 +3540,13 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
 // Abrir automáticamente la herramienta según la dirección
 
 
-const initialTool = pageTools[window.location.pathname];
+const englishPageTools = {
+  "/en/remove-background": "remove-bg",
+  "/en/convert-images": "image-convert",
+  "/en/compress-images": "image-compress",
+  "/en/resize-images": "image-resize"
+};
+const initialTool = pageTools[window.location.pathname] || englishPageTools[window.location.pathname];
 
 if (initialTool) {
   openTool(initialTool);
