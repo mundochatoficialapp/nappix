@@ -952,7 +952,7 @@ const toolPages = {
   "/eliminar-paginas-pdf": {
     tool: "pdf-delete",
     title: "Eliminar páginas de un PDF online | ÑAPPIX",
-    description: "Quita páginas específicas de tus documentos PDF seleccionándolas visualmente en las miniaturas."
+    description: "Elimina páginas de un PDF y cambia su orden fácilmente: selecciona las páginas que deseas quitar y arrastra las demás para organizarlas antes de descargar el documento."
   },
   "/rotar-pdf": {
     tool: "pdf-rotate",
@@ -1050,8 +1050,8 @@ const toolFaqs = {
     ["¿Puedo dividir un PDF gratis?", "Sí. ÑAPPIX permite utilizar esta herramienta online sin instalar programas."]
   ],
   "pdf-delete": [
-    ["¿Cómo elimino páginas de un PDF?", "Selecciona el documento y haz clic en las miniaturas de las páginas que deseas quitar."],
-    ["¿Puedo eliminar varias páginas?", "Sí. Puedes seleccionar varias miniaturas antes de procesar el documento."]
+    ["¿Cómo elimino páginas de un PDF?", "Carga tu documento y haz clic en las miniaturas de las páginas que deseas quitar. Las páginas seleccionadas aparecerán marcadas."],
+    ["¿También puedo ordenar las páginas?", "Sí. Arrastra las miniaturas para cambiar su posición. ÑAPPIX aplicará el nuevo orden y eliminará las páginas marcadas al generar el PDF."]
   ],
   "pdf-rotate": [
     ["¿Puedo girar un PDF 90 o 180 grados?", "Sí. Puedes elegir entre rotaciones de 90, 180 y 270 grados."],
@@ -1808,7 +1808,7 @@ footer{
     <button class="tool" data-tool="pdf-delete">
       <div class="emoji">🗑️</div>
       <strong>Eliminar páginas PDF</strong>
-      <small>Elimina páginas de un PDF fácilmente y conserva el resto del documento.</small>
+      <small>Elimina páginas y reorganiza el orden del PDF arrastrando sus miniaturas.</small>
     </button>
 
     <button class="tool" data-tool="pdf-rotate">
@@ -2030,7 +2030,7 @@ endpoint:"/api/pdf/split",fields:[
 {type:"number",name:"end",label:"Página final",value:2}
 ]},
 "pdf-delete": {
-title:"Eliminar páginas PDF",description:"Selecciona en las miniaturas las páginas que deseas eliminar.",
+title:"Eliminar y ordenar páginas PDF",description:"Elimina páginas y reorganiza tu PDF desde las miniaturas. Haz clic para marcar las páginas que deseas quitar y arrastra para cambiar el orden de las demás.",
 endpoint:"/api/pdf/delete-pages",fields:[
 {type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true}
 ]},
@@ -2322,7 +2322,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
 preview.innerHTML =
   "<h3>Vista previa de páginas</h3>" +
   (id === "pdf-delete"
-    ? '<p class="pdf-preview-status">Arrastra las páginas para cambiar el orden y haz clic en las que deseas eliminar.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas</p>'
+    ? '<p class="pdf-preview-status">Para ordenar: arrastra las miniaturas a la posición que quieras. Para eliminar: haz clic en una página para marcarla; puedes seleccionar varias.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas para eliminar</p>'
     : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>') +
   '<div id="pdfPreviewContent"></div>';
 
