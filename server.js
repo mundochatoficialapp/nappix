@@ -27,6 +27,15 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.set("trust proxy", 1);
+
+// REDIRECCIÓN PERMANENTE DE WWW AL DOMINIO PRINCIPAL
+app.use((req, res, next) => {
+  if (req.hostname === "www.xn--appix-nta.com") {
+    return res.redirect(301, `https://xn--appix-nta.com${req.originalUrl}`);
+  }
+  next();
+});
+
 app.use(helmet({ contentSecurityPolicy: false }));
 
 // Procesar solicitudes JSON (por ejemplo, el generador de códigos QR).
