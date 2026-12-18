@@ -2793,19 +2793,20 @@ async function runBackgroundRemoval(file, statusElement) {
   const tensor = new ort.Tensor("float32", input, [1, 3, size, size]);
   const outputMap = await session.run({[session.inputNames[0]]: tensor});
   const output = outputMap[session.outputNames[0]].data;
-  let min = Infinity, max = -Infinity;
-  for (let i = 0; i < output.length; i++) {
-    if (output[i] < min) min = output[i];
-    if (output[i] > max) max = output[i];
-  }
-  const range = Math.max(0.000001, max - min);
+  // Conserva la probabilidad original del modelo: normalizar por min/max
+  // vuelve visibles sombras débiles del fondo como si fueran parte del sujeto.
   const maskCanvas = document.createElement("canvas");
   maskCanvas.width = size;
   maskCanvas.height = size;
   const maskContext = maskCanvas.getContext("2d");
   const maskImage = maskContext.createImageData(size, size);
+  const lowerCutoff = 0.38;
+  const upperCutoff = 0.68;
   for (let i = 0; i < size * size; i++) {
-    const alpha = Math.max(0, Math.min(255, Math.round(((output[i] - min) / range) * 255)));
+    const probability = Math.max(0, Math.min(1, output[i]));
+    const t = Math.max(0, Math.min(1, (probability - lowerCutoff) / (upperCutoff - lowerCutoff)));
+    // Curva suave: elimina respuestas tenues del fondo y mantiene bordes naturales.
+    const alpha = Math.round((t * t * (3 - 2 * t)) * 255);
     const p = i * 4;
     maskImage.data[p] = 255;
     maskImage.data[p + 1] = 255;
