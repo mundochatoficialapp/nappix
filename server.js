@@ -1270,6 +1270,27 @@ const currentDefinition = currentPage
       faqs: toolFaqs[currentPage.tool] || []
     }
   : null;
+
+// Agrupación de herramientas para crear enlaces internos relevantes.
+const toolGroups = {
+  images: ["image-convert", "image-compress", "image-resize", "jpg-pdf"],
+  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
+  media: ["media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress"],
+  utilities: ["qr", "zip"]
+};
+
+const currentToolGroup = currentPage
+  ? Object.keys(toolGroups).find(group => toolGroups[group].includes(currentPage.tool))
+  : null;
+
+const relatedTools = currentPage
+  ? Object.entries(toolPages)
+      .filter(([path, page]) =>
+        page.tool !== currentPage.tool &&
+        toolGroups[currentToolGroup]?.includes(page.tool)
+      )
+      .slice(0, 4)
+  : [];
   
 res.send(`<!DOCTYPE html>
 <html lang="es">
@@ -1586,6 +1607,24 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .message.success{display:block;background:#eafaf5;color:#087b60}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
 .notice{background:#f0edfc;border-radius:13px;padding:16px;color:#55428c;font-size:12px;line-height:1.6;margin-top:35px}
+
+.seo-content{
+  margin:32px 0;
+  padding:26px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  line-height:1.75;
+}
+.seo-content h1,.seo-content h2{color:var(--dark);line-height:1.3}
+.seo-content h1{font-size:clamp(23px,3vw,30px);margin:0 0 16px}
+.seo-content h2{font-size:19px;margin:26px 0 10px}
+.seo-content p,.seo-content li{color:var(--muted);font-size:14px}
+.seo-content li{margin:8px 0}
+.related-tools{padding-left:22px}
+.related-tools a{color:var(--purple);font-weight:700;text-decoration:none}
+.related-tools a:hover{text-decoration:underline}
+.related-tools p{margin:4px 0 14px}
 
 .faq{
 display:grid;
@@ -2005,98 +2044,44 @@ footer{
 
 ${currentPage && currentDefinition ? `
 <section class="section seo-content">
-  <h1>${currentDefinition.title}</h1>
-
+  <h1>${currentPage.title.replace(/\s*\|\s*ÑAPPIX$/, "")}</h1>
   <p>${currentDefinition.description}</p>
 
+  <h2>¿Para qué sirve esta herramienta?</h2>
+  <p>${currentDefinition.description} Puedes utilizarla directamente desde ÑAPPIX, sin instalar un programa. Selecciona el archivo o introduce los datos solicitados en el formulario y sigue las indicaciones que aparecen en pantalla.</p>
 
-<h2>¿Para qué sirve comprimir un PDF?</h2>
+  <h2>¿Cómo utilizar ${currentPage.title.replace(/\s*\|\s*ÑAPPIX$/, "")}?</h2>
+  <ol>
+    <li>Selecciona el archivo compatible o completa los campos solicitados.</li>
+    <li>Revisa las opciones disponibles antes de iniciar el proceso.</li>
+    <li>Pulsa el botón para procesar el archivo y espera a que termine.</li>
+    <li>Descarga el resultado y ábrelo para comprobar que sea correcto.</li>
+  </ol>
 
-<p>
-  Comprimir un PDF permite intentar reducir el tamaño del documento
-  para facilitar su envío por correo electrónico, compartirlo por
-  WhatsApp, subirlo a plataformas digitales o ahorrar espacio de
-  almacenamiento. Con el compresor PDF online gratis de ÑAPPIX
-  puedes procesar tu archivo directamente desde el navegador,
-  sin instalar programas adicionales.
-</p>
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    ${(currentDefinition.faqs || []).map(([question, answer]) => `
+      <details>
+        <summary>${question}</summary>
+        <p>${answer}</p>
+      </details>
+    `).join("")}
+  </div>
 
-<h2>Comprime tus documentos PDF online y gratis</h2>
-
-<p>
-  Si tienes un archivo PDF demasiado pesado, puedes utilizar ÑAPPIX
-  para intentar optimizar su estructura y generar una versión
-  que ocupe menos espacio. Solo necesitas seleccionar tu documento,
-  iniciar el procesamiento y descargar el resultado. La reducción
-  del tamaño depende de las características y el contenido del PDF
-  original.
-</p>
-
-<h2>¿Cómo comprimir un PDF paso a paso con ÑAPPIX?</h2>
-
-<ol>
-  <li>Entra en la herramienta Comprimir PDF de ÑAPPIX.</li>
-  <li>Haz clic en el botón para seleccionar un archivo PDF desde tu computadora o celular.</li>
-  <li>Elige el documento PDF que deseas reducir de tamaño.</li>
-  <li>Pulsa el botón "Procesar archivo" y espera a que termine la operación.</li>
-  <li>Descarga el PDF generado y comprueba su tamaño y contenido.</li>
-</ol>
-
-<p>
-  El proceso es online y gratuito. No necesitas instalar programas
-  para utilizar el compresor de PDF de ÑAPPIX.
-</p>
-
-
-<h2>Recomendaciones antes de comprimir un PDF</h2>
-
-<p>
-  Antes de comprimir tu documento, ten en cuenta estas recomendaciones:
-</p>
-
-<ul>
-  <li>Verifica que el archivo tenga formato PDF y que se pueda abrir correctamente.</li>
-  <li>Conserva una copia del documento original por seguridad.</li>
-  <li>Si el PDF contiene imágenes de alta resolución, la reducción de tamaño puede ser limitada.</li>
-  <li>Comprueba el peso del archivo original y compáralo con el resultado descargado.</li>
-  <li>Abre el PDF procesado para verificar que su contenido se visualice correctamente antes de compartirlo.</li>
-</ul>
-
-<p>
-  Recuerda que la compresión no garantiza una reducción del tamaño
-  en todos los documentos. El resultado depende de la estructura
-  y del contenido del archivo original.
-</p>
-
-<h2>Recomendaciones para obtener mejores resultados al comprimir un PDF</h2>
-
-<p>
-  Para aprovechar el compresor PDF online de ÑAPPIX, sigue estas recomendaciones:
-</p>
-
-<ul>
-  <li>Selecciona un documento PDF que puedas abrir correctamente.</li>
-  <li>Si el archivo contiene muchas imágenes, ten presente que la reducción puede ser limitada.</li>
-  <li>Compara el tamaño del documento original con el archivo generado.</li>
-  <li>Revisa que los textos, imágenes y páginas del documento se conserven correctamente.</li>
-  <li>Guarda el archivo original hasta comprobar que el resultado sea adecuado.</li>
-</ul>
-
-<p>
-  ÑAPPIX te permite intentar optimizar tus documentos PDF gratis y online,
-  sin instalar programas. Los resultados pueden variar según el contenido
-  y la estructura de cada archivo.
-</p>
-
-  <h2>Herramientas para imágenes</h2>
-  <p>
-    Convierte imágenes entre JPG, PNG y WEBP, reduce el tamaño de tus archivos
-    o ajusta sus dimensiones para utilizarlas en páginas web, documentos y
-    otros proyectos.
-  </p>
-  </section>
+  ${relatedTools.length ? `
+    <h2>También te puede interesar</h2>
+    <ul class="related-tools">
+      ${relatedTools.map(([path, page]) => `
+        <li>
+          <a href="${path}">${page.title.replace(/\s*\|\s*ÑAPPIX$/, "")}</a>
+          <p>${page.description}</p>
+        </li>
+      `).join("")}
+    </ul>
+  ` : ""}
+  <p>ÑAPPIX ofrece herramientas digitales online para ayudarte a organizar y procesar tus archivos. Conserva siempre una copia del original y comprueba el resultado antes de compartirlo o eliminar el archivo inicial.</p>
+</section>
 ` : ""}
-
 ${!currentPage ? `
 <section class="seo-content">
   <h2>Preguntas frecuentes sobre ÑAPPIX</h2>
@@ -2118,6 +2103,19 @@ ${!currentPage ? `
       <p>Los archivos se procesan temporalmente para generar el resultado. Evita subir documentos confidenciales o información sensible.</p>
     </details>
   </div>
+</section>
+` : ""}
+
+${!currentPage ? `
+<section class="seo-content">
+  <h2>Uso responsable de ÑAPPIX</h2>
+  <p>Utiliza las herramientas de ÑAPPIX únicamente con archivos que tengas derecho a modificar y compartir. Antes de procesar un documento, conserva una copia del original y verifica que el archivo seleccionado sea el correcto.</p>
+  <ul>
+    <li>No subas contraseñas, datos bancarios ni documentos confidenciales si no es necesario.</li>
+    <li>Revisa los archivos descargados para comprobar que se abran y conserven la información esperada.</li>
+    <li>Respeta los derechos de autor y la privacidad de las personas al utilizar imágenes, audio, video y documentos.</li>
+    <li>El resultado puede variar según el formato, el tamaño y la estructura del archivo original.</li>
+  </ul>
 </section>
 ` : ""}
 <script>
