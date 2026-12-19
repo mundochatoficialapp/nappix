@@ -1518,14 +1518,19 @@ const toolFaqs = {
   ],
  
 "pdf-compress": [
-  ["¿Cómo comprimir un PDF online gratis?", "Abre ÑAPPIX, selecciona tu documento PDF y pulsa el botón para procesarlo. Cuando termine, podrás descargar el archivo generado."],
-  ["¿Cómo reducir el tamaño de un archivo PDF?", "ÑAPPIX intenta optimizar la estructura interna del documento para reducir su peso. El resultado depende del contenido y de cómo esté creado el PDF."],
-  ["¿La compresión siempre reduce el tamaño del PDF?", "No siempre. Algunos documentos pueden reducir su tamaño, mientras que otros pueden conservar un peso similar o incluso no presentar una reducción."],
-  ["¿Puedo comprimir un PDF sin instalar programas?", "Sí. Puedes utilizar el compresor de PDF de ÑAPPIX directamente desde tu navegador, sin instalar aplicaciones adicionales."],
-  ["¿Puedo comprimir un PDF desde el celular?", "Sí. Puedes acceder a ÑAPPIX desde el navegador de tu celular, seleccionar un archivo PDF y utilizar la herramienta."],
-  ["¿Se pierde calidad al comprimir un PDF?", "La herramienta intenta optimizar el documento sin realizar una conversión de imágenes. Te recomendamos revisar el archivo descargado para comprobar que se conserve correctamente."],
-  ["¿Qué hago si mi PDF sigue pesando mucho?", "Si el documento contiene imágenes de alta resolución o elementos pesados, la reducción puede ser limitada. Puedes utilizar herramientas especializadas para optimizar las imágenes antes de crear el PDF."]
-],
+  ["¿Cómo comprimir un PDF online con ÑAPPIX?", "Abre la herramienta Comprimir PDF, selecciona un documento PDF y pulsa Procesar archivo. Cuando termine, descarga el nuevo documento optimizado."],
+  ["¿Cómo intenta reducir el tamaño de un PDF esta herramienta?", "ÑAPPIX vuelve a guardar el documento utilizando flujos de objetos para optimizar su estructura interna. No aplica un proceso de recompresión de imágenes ni ofrece un nivel de compresión ajustable."],
+  ["¿La compresión garantiza que el PDF quede más pequeño?", "No. El resultado depende de la estructura y el contenido del archivo original. Algunos PDF pueden reducir su tamaño, mientras que otros pueden quedar prácticamente iguales o incluso aumentar ligeramente."],
+  ["¿Puedo comprimir un PDF que contiene fotografías?", "Sí, puedes procesarlo, pero la herramienta no recomprime las fotografías ni reduce su resolución. Si las imágenes son la parte más pesada del documento, la reducción puede ser limitada."],
+  ["¿Se pierde calidad en el texto o las imágenes?", "La herramienta optimiza la estructura del PDF y no convierte sus imágenes a otra calidad. Aun así, revisa el archivo descargado para comprobar que se visualice correctamente."],
+  ["¿Puedo elegir el nivel o la calidad de compresión?", "No. La herramienta realiza una optimización automática y no incluye controles para elegir calidad, resolución o intensidad de compresión."],
+  ["¿Qué tamaño máximo de archivo admite?", "Puedes seleccionar un archivo PDF de hasta 25 MB por operación."],
+  ["¿Puedo comprimir varios PDF al mismo tiempo?", "No. Se procesa un documento PDF por operación. Para comprimir otro archivo, inicia un nuevo proceso."],
+  ["¿El archivo original se modifica?", "No. ÑAPPIX genera un nuevo archivo llamado nappix-pdf-comprimido.pdf. El documento original que seleccionaste no se sobrescribe."],
+  ["¿Puedo comprimir un PDF protegido con contraseña?", "Los documentos cifrados o protegidos pueden no abrirse correctamente. Si aparece un error, comprueba que puedas abrir el PDF y que no tenga restricciones de contraseña."],
+  ["¿Puedo utilizar el compresor desde mi celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona el PDF y pulsa Procesar archivo. La descarga dependerá de las opciones de tu navegador."],
+  ["¿Qué hago si el archivo no reduce su tamaño?", "Es posible que el PDF ya esté optimizado o que su peso provenga principalmente de imágenes y otros elementos que esta herramienta no recomprime. Puedes reducir el tamaño de las imágenes antes de crear el PDF y volver a intentarlo."]
+ ],
 
   "jpg-pdf": [
     ["¿Puedo convertir varias imágenes JPG a PDF?", "Sí. Puedes seleccionar varias imágenes JPG para reunirlas en un solo documento."],
@@ -1754,7 +1759,20 @@ const currentDefinition = currentPage
         ],
         "pdf-word": [["Can I convert a PDF to Word?", "Yes. The tool creates an editable DOCX file. Results may vary with the original layout."]],
         "pdf-images": [["Can I convert PDF pages to images?", "Yes. Export pages as JPG or PNG images in a ZIP file."]],
-        "pdf-compress": [["Will a compressed PDF always be smaller?", "Not always. The result depends on the original document."]],
+        "pdf-compress": [
+           ["How do I compress a PDF online with ÑAPPIX?", "Open the Compress PDF tool, choose a PDF document and click Process file. When processing is complete, download the newly optimized document."],
+           ["How does this tool try to reduce PDF file size?", "ÑAPPIX saves the document again using object streams to optimize its internal structure. It does not recompress images or offer adjustable compression levels."],
+           ["Will compression always make my PDF smaller?", "No. The result depends on the structure and content of the original file. Some PDFs may become smaller, while others may remain almost the same size or even increase slightly."],
+           ["Can I compress a PDF that contains photos?", "Yes, but the tool does not recompress photos or reduce their resolution. If images account for most of the document size, the reduction may be limited."],
+           ["Will text or image quality be lost?", "The tool optimizes the PDF structure and does not convert its images to another quality setting. Review the downloaded file to make sure it displays correctly."],
+           ["Can I choose the compression level or quality?", "No. The tool performs automatic optimization and does not include controls for quality, resolution or compression intensity."],
+           ["What is the maximum file size?", "You can select one PDF file up to 25 MB per operation."],
+           ["Can I compress multiple PDFs at once?", "No. The tool processes one PDF document per operation. Start a new process to compress another file."],
+           ["Will my original PDF be changed?", "No. ÑAPPIX creates a new file named nappix-pdf-comprimido.pdf. The original document you selected is not overwritten."],
+           ["Can I compress a password-protected PDF?", "Encrypted or protected documents may not open correctly. If an error appears, check that you can open the PDF and that it has no password restrictions."],
+           ["Can I use the PDF compressor on my phone?", "Yes. Open ÑAPPIX in your phone's browser, select the PDF and click Process file. The download will depend on your browser settings."],
+           ["What if the file does not become smaller?", "The PDF may already be optimized, or its size may mainly come from images and other elements that this tool does not recompress. You can reduce image sizes before creating the PDF and try again."]
+         ],
         "jpg-pdf": [["Can I combine JPG images into one PDF?", "Yes. Select multiple JPG images to create a single PDF document."]],
         "pdf-protect": [["Can I password-protect a PDF?", "Yes. Enter and confirm a password to create a protected PDF."]],
         "qr": [["How do I create a QR code?", "Enter a link or text and generate a QR code to download."]],
