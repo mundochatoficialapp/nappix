@@ -1481,8 +1481,18 @@ const toolFaqs = {
     ["¿La herramienta es gratis?", "Sí. Puedes utilizar la herramienta para dividir PDF de ÑAPPIX gratis y descargar el nuevo documento."]
   ],
   "pdf-delete": [
-    ["¿Cómo elimino páginas de un PDF?", "Carga tu documento y haz clic en las miniaturas de las páginas que deseas quitar. Las páginas seleccionadas aparecerán marcadas."],
-    ["¿También puedo ordenar las páginas?", "Sí. Arrastra las miniaturas para cambiar su posición. ÑAPPIX aplicará el nuevo orden y eliminará las páginas marcadas al generar el PDF."]
+    ["¿Cómo elimino páginas de un PDF?", "Selecciona tu documento PDF y espera a que aparezcan las miniaturas. Haz clic en cada página que quieras quitar; las páginas seleccionadas quedarán marcadas. Después pulsa Procesar archivo para descargar el documento actualizado."],
+    ["¿Puedo eliminar varias páginas a la vez?", "Sí. Puedes marcar varias miniaturas en una misma operación. Revisa cuáles están seleccionadas antes de procesar el documento."],
+    ["¿También puedo cambiar el orden de las páginas?", "Sí. Arrastra las miniaturas para organizar las páginas que vas a conservar. ÑAPPIX aplica el nuevo orden y excluye las páginas marcadas para eliminar."],
+    ["¿Puedo eliminar una sola página?", "Sí. Marca la miniatura de la página que deseas quitar y procesa el documento. El PDF descargado conservará las demás páginas."],
+    ["¿Puedo eliminar todas las páginas del PDF?", "No. Debes conservar al menos una página para generar el nuevo documento."],
+    ["¿Puedo eliminar páginas no consecutivas?", "Sí. Selecciona individualmente las miniaturas que quieras quitar, aunque estén separadas dentro del documento."],
+    ["¿Se modifica el archivo PDF original?", "No se sobrescribe el archivo que seleccionaste. ÑAPPIX genera y descarga un nuevo PDF con las páginas restantes y el orden elegido."],
+    ["¿Qué tamaño máximo admite?", "Puedes cargar un archivo PDF de hasta 25 MB por operación."],
+    ["¿Puedo procesar varios PDF al mismo tiempo?", "No. La herramienta trabaja con un documento PDF por operación. Para editar otro archivo, inicia un nuevo proceso."],
+    ["¿Qué ocurre si no selecciono ninguna página?", "La herramienta te pedirá que selecciones al menos una página para eliminar antes de continuar."],
+    ["¿Puedo usar la herramienta desde el celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona el PDF y toca las miniaturas para marcar las páginas que deseas quitar. Arrastrar y ordenar puede resultar más cómodo en una pantalla grande."],
+    ["¿Puedo eliminar páginas de un PDF protegido con contraseña?", "Los PDF cifrados o protegidos pueden no abrirse para su edición. Si el documento no se puede procesar, comprueba sus permisos y utiliza una copia que puedas abrir y editar."]
   ],
   "pdf-rotate": [
     ["¿Puedo girar un PDF 90 o 180 grados?", "Sí. Puedes elegir entre rotaciones de 90, 180 y 270 grados."],
@@ -1704,7 +1714,20 @@ const currentDefinition = currentPage
           ["Do I need to install software?", "No. You can extract a page range directly in your browser without installing a PDF editor."],
           ["Is the PDF splitter free?", "Yes. You can use ÑAPPIX's PDF splitter for free and download the new document."]
         ],
-        "pdf-delete": [["Can I remove specific PDF pages?", "Yes. Select the page previews you want to remove."], ["Can I rearrange pages?", "Yes. Drag the previews into the desired order."]],
+        "pdf-delete": [
+          ["How do I delete pages from a PDF?", "Choose your PDF and wait for the page previews to appear. Click each page you want to remove; selected pages will be marked. Then click Process file to download the updated document."],
+          ["Can I delete several pages at once?", "Yes. Select multiple page previews in the same operation. Review your selections before processing the document."],
+          ["Can I change the page order too?", "Yes. Drag the previews to arrange the pages you want to keep. ÑAPPIX applies the new order and excludes the pages marked for deletion."],
+          ["Can I delete just one page?", "Yes. Select the preview of the page you want to remove and process the document. The downloaded PDF will keep the remaining pages."],
+          ["Can I delete every page in a PDF?", "No. You must keep at least one page to create the new document."],
+          ["Can I delete non-consecutive pages?", "Yes. Select individual page previews, even when the pages are not next to each other."],
+          ["Will the original PDF be changed?", "No. The selected file is not overwritten. ÑAPPIX creates and downloads a new PDF with the remaining pages in the order you chose."],
+          ["What is the maximum file size?", "You can upload one PDF file up to 25 MB per operation."],
+          ["Can I process multiple PDFs at once?", "No. The tool works with one PDF document per operation. Start a new process to edit another file."],
+          ["What if I do not select any pages?", "The tool will ask you to select at least one page to remove before continuing."],
+          ["Can I use the tool on my phone?", "Yes. Open ÑAPPIX in your phone browser, select the PDF and tap the previews of the pages you want to remove. Dragging and rearranging pages may be easier on a larger screen."],
+          ["Can I delete pages from a password-protected PDF?", "Encrypted or protected PDFs may not open for editing. If the document cannot be processed, check its permissions and use a copy that you are allowed to open and edit."]
+        ],
         "pdf-rotate": [["Can I rotate PDF pages?", "Yes. Rotate pages by 90, 180 or 270 degrees."]],
         "pdf-word": [["Can I convert a PDF to Word?", "Yes. The tool creates an editable DOCX file. Results may vary with the original layout."]],
         "pdf-images": [["Can I convert PDF pages to images?", "Yes. Export pages as JPG or PNG images in a ZIP file."]],
