@@ -1495,8 +1495,18 @@ const toolFaqs = {
     ["¿Puedo eliminar páginas de un PDF protegido con contraseña?", "Los PDF cifrados o protegidos pueden no abrirse para su edición. Si el documento no se puede procesar, comprueba sus permisos y utiliza una copia que puedas abrir y editar."]
   ],
   "pdf-rotate": [
-    ["¿Puedo girar un PDF 90 o 180 grados?", "Sí. Puedes elegir entre rotaciones de 90, 180 y 270 grados."],
-    ["¿Se pueden rotar todas las páginas?", "Sí. Esta herramienta gira las páginas del documento."]
+    ["¿Cómo puedo girar un PDF online?", "Selecciona tu documento PDF, elige el ángulo de giro disponible y pulsa Procesar archivo. Cuando termine, podrás descargar una copia con la orientación corregida."],
+    ["¿Qué ángulos de rotación puedo elegir?", "Puedes girar el documento 90, 180 o 270 grados. Estas opciones permiten corregir páginas que aparecen de lado o al revés."],
+    ["¿Se giran todas las páginas del PDF?", "Sí. La herramienta aplica el giro elegido a todas las páginas del documento, no permite seleccionar páginas individuales."],
+    ["¿Puedo girar un PDF que está de lado?", "Sí. Si las páginas aparecen en orientación horizontal o vertical incorrecta, elige 90 o 270 grados según la dirección que necesites."],
+    ["¿Cómo pongo un PDF que está al revés en su posición correcta?", "Selecciona la rotación de 180 grados. Esta opción invierte la orientación de cada página para dejarla boca arriba."],
+    ["¿Puedo girar solo una página del documento?", "No. Actualmente el giro se aplica a todas las páginas del PDF. Si necesitas modificar una sola página, puedes separar primero el documento con la herramienta Dividir PDF y luego girar el archivo resultante."],
+    ["¿Se cambia el archivo original?", "No. ÑAPPIX genera un nuevo PDF rotado para descargar; el archivo que seleccionaste no se sobrescribe."],
+    ["¿Qué tamaño máximo de PDF puedo subir?", "La herramienta permite cargar archivos PDF de hasta 25 MB por operación."],
+    ["¿Puedo girar varios PDF al mismo tiempo?", "No. Se procesa un documento PDF por operación. Para girar otro archivo, inicia un nuevo proceso."],
+    ["¿Puedo utilizarla desde mi celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona el PDF y elige el ángulo de rotación antes de procesarlo."],
+    ["¿Se modifica el contenido del PDF al girarlo?", "La herramienta cambia la orientación de las páginas. No está diseñada para editar el texto, las imágenes ni otros elementos del documento."],
+    ["¿Qué hago si el PDF no se puede procesar?", "Comprueba que el archivo sea un PDF válido, que no esté dañado y que no tenga restricciones de cifrado que impidan abrirlo. También verifica que no supere los 25 MB."]
   ],
   "pdf-word": [
     ["¿Cómo convertir PDF a Word?", "Selecciona tu PDF y ÑAPPIX generará un documento DOCX con el texto que pueda extraer."],
@@ -1728,7 +1738,20 @@ const currentDefinition = currentPage
           ["Can I use the tool on my phone?", "Yes. Open ÑAPPIX in your phone browser, select the PDF and tap the previews of the pages you want to remove. Dragging and rearranging pages may be easier on a larger screen."],
           ["Can I delete pages from a password-protected PDF?", "Encrypted or protected PDFs may not open for editing. If the document cannot be processed, check its permissions and use a copy that you are allowed to open and edit."]
         ],
-        "pdf-rotate": [["Can I rotate PDF pages?", "Yes. Rotate pages by 90, 180 or 270 degrees."]],
+        "pdf-rotate": [
+          ["How do I rotate a PDF online?", "Choose your PDF document, select an available rotation angle and click Process file. When processing is complete, download a copy with the corrected orientation."],
+          ["Which rotation angles are available?", "You can rotate the document by 90, 180 or 270 degrees. These options help correct pages that appear sideways or upside down."],
+          ["Are all PDF pages rotated?", "Yes. The selected rotation is applied to every page in the document. You cannot select individual pages to rotate."],
+          ["Can I rotate a PDF that is sideways?", "Yes. If the pages have the wrong landscape or portrait orientation, choose 90 or 270 degrees depending on the direction you need."],
+          ["How do I turn an upside-down PDF the right way up?", "Choose the 180-degree rotation. This reverses the orientation of every page."],
+          ["Can I rotate just one page?", "No. The rotation currently applies to every page in the PDF. To change only one page, first extract it with the Split PDF tool, then rotate the resulting file."],
+          ["Will the original PDF be changed?", "No. ÑAPPIX creates a new rotated PDF for download; the file you selected is not overwritten."],
+          ["What is the maximum PDF file size?", "You can upload PDF files up to 25 MB per operation."],
+          ["Can I rotate several PDFs at once?", "No. The tool processes one PDF document per operation. Start a new process to rotate another file."],
+          ["Can I use the tool on my phone?", "Yes. Open ÑAPPIX in your phone browser, select the PDF and choose the rotation angle before processing."],
+          ["Does rotating a PDF change its content?", "The tool changes page orientation. It is not designed to edit the document's text, images or other elements."],
+          ["What if my PDF cannot be processed?", "Check that the file is a valid PDF, is not damaged and has no encryption restrictions that prevent it from opening. Also make sure it is no larger than 25 MB."]
+        ],
         "pdf-word": [["Can I convert a PDF to Word?", "Yes. The tool creates an editable DOCX file. Results may vary with the original layout."]],
         "pdf-images": [["Can I convert PDF pages to images?", "Yes. Export pages as JPG or PNG images in a ZIP file."]],
         "pdf-compress": [["Will a compressed PDF always be smaller?", "Not always. The result depends on the original document."]],
