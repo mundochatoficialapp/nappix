@@ -1382,9 +1382,13 @@ ${cards}
 // Preguntas frecuentes específicas para cada herramienta
 const toolFaqs = {
   "remove-bg": [
-    ["¿Cómo quitar el fondo de una imagen?", "Selecciona una imagen y pulsa Quitar fondo. ÑAPPIX detectará el objeto o sujeto principal y generará un PNG con transparencia."],
-    ["¿La imagen se sube a un servidor?", "No. El procesamiento se realiza en tu navegador; la imagen permanece en tu dispositivo."],
-    ["¿Qué formato tiene la descarga?", "El resultado se descarga en PNG para conservar el fondo transparente."]
+    ["¿Cómo quitar el fondo de una imagen?", "Selecciona una imagen JPG, PNG o WEBP de hasta 15 MB y pulsa Quitar fondo. El navegador prepara el modelo de detección, analiza la imagen y genera una vista previa con transparencia para descargarla en PNG."],
+    ["¿La imagen se sube a un servidor de ÑAPPIX?", "No. La fotografía se procesa en tu navegador y no se envía a los servidores de ÑAPPIX. Para utilizar la función, el navegador descarga los componentes necesarios del motor de procesamiento y el modelo desde servicios externos."],
+    ["¿Qué formato tiene la descarga?", "El resultado se descarga en PNG, un formato que admite transparencia. JPG no conserva un fondo transparente."],
+    ["¿Qué tipo de fotografías dan mejores resultados?", "Suelen funcionar mejor las imágenes nítidas en las que la persona u objeto principal se distingue claramente del fondo y tiene buena iluminación."],
+    ["¿Puedo quitar el fondo de cualquier imagen?", "El resultado depende de la imagen y del modelo de detección. Fondos complejos, objetos pequeños, cabello fino, transparencias o sujetos poco definidos pueden producir bordes imperfectos."],
+    ["¿Por qué tarda más la primera vez?", "En el primer uso se cargan el motor y el modelo de detección. El tiempo depende de tu conexión, el dispositivo y el tamaño de la imagen."],
+    ["¿Qué tamaño máximo admite?", "Puedes seleccionar imágenes JPG, PNG o WEBP de hasta 15 MB. Si la imagen es demasiado grande o supera el límite de procesamiento, reduce sus dimensiones e inténtalo de nuevo."]
   ],
   "image-convert": [
     ["¿Qué formatos de imagen puedo convertir?", "Puedes convertir imágenes JPG, PNG y WEBP a los formatos disponibles."],
@@ -1567,7 +1571,7 @@ const currentDefinition = currentPage
       description: isEnglishPage ? (pageDescription || currentPage.description) : currentPage.description,
       fields: [],
       faqs: isEnglishPage ? ({
-        "remove-bg": [["How do I remove an image background?", "Choose an image and select Remove background. ÑAPPIX creates a transparent PNG."], ["Is my image uploaded?", "No. Background removal runs in your browser; the image stays on your device."]],
+        "remove-bg": [["How do I remove an image background?", "Choose a JPG, PNG or WEBP image up to 15 MB and select Remove background. Your browser loads the detection model, analyzes the image and creates a transparent preview that you can download as a PNG."], ["Is my image uploaded to ÑAPPIX servers?", "No. Your photo is processed in your browser and is not sent to ÑAPPIX servers. The browser does download the processing engine and detection model from external services."], ["Which images work best?", "Clear, well-lit images where the main person or object stands out from the background usually produce better results."], ["Can every background be removed perfectly?", "Results depend on the image and detection model. Complex backgrounds, fine hair, transparent objects and poorly defined subjects may leave imperfect edges."], ["Why can the first use take longer?", "The processing engine and detection model must load the first time. Loading time depends on your connection, device and image size."]],
         "image-convert": [["Which formats can I convert?", "Convert JPG, PNG and WEBP images to the available output formats."], ["Do I need to install software?", "No. Use the tool directly in your browser."]],
         "image-compress": [["How can I reduce an image file size?", "Choose an image to create a lighter version."], ["Will compression affect quality?", "Compression may slightly affect quality depending on the format and settings."]],
         "image-resize": [["Can I resize photos for documents?", "Yes. Prepare photos for documents, printing and social media."], ["Can I adjust the crop?", "Yes. Drag the image to position it inside the frame."]],
@@ -2536,6 +2540,30 @@ ${currentPage && currentDefinition ? `
       </details>
     `).join("")}
   </div>
+
+  ${currentPage.tool === "remove-bg" ? `
+    <h2>${isEnglishPage ? "How background removal works" : "Cómo funciona la eliminación del fondo"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX uses an image-detection model that runs in your browser to estimate which parts belong to the main subject and which belong to the background. It then applies a transparency mask and prepares a PNG preview. The photo itself is not uploaded to ÑAPPIX." : "ÑAPPIX utiliza un modelo de detección que se ejecuta en tu navegador para estimar qué partes pertenecen al sujeto principal y cuáles al fondo. Después aplica una máscara de transparencia y prepara una vista previa en PNG. La fotografía no se carga en los servidores de ÑAPPIX."}</p>
+
+    <h2>${isEnglishPage ? "Step-by-step instructions" : "Instrucciones paso a paso"}</h2>
+    <ol>
+      <li>${isEnglishPage ? "Choose a JPG, PNG or WEBP image. The maximum file size is 15 MB." : "Selecciona una imagen JPG, PNG o WEBP. El tamaño máximo del archivo es de 15 MB."}</li>
+      <li>${isEnglishPage ? "Select Remove background and wait while the detection model analyzes the image." : "Pulsa Quitar fondo y espera mientras el modelo de detección analiza la imagen."}</li>
+      <li>${isEnglishPage ? "Review the preview. Check the outline around hair, clothing and other fine details." : "Revisa la vista previa. Comprueba especialmente los bordes del cabello, la ropa y otros detalles finos."}</li>
+      <li>${isEnglishPage ? "When the result is ready, select Download PNG to save the transparent image." : "Cuando el resultado esté listo, pulsa Descargar PNG para guardar la imagen con transparencia."}</li>
+    </ol>
+
+    <h2>${isEnglishPage ? "Tips for a cleaner result" : "Consejos para obtener un mejor resultado"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Use a sharp image with good lighting and a clearly visible subject." : "Utiliza una fotografía nítida, bien iluminada y con el sujeto claramente visible."}</li>
+      <li>${isEnglishPage ? "Choose an image where the subject contrasts with the background." : "Prefiere imágenes en las que el sujeto tenga contraste con el fondo."}</li>
+      <li>${isEnglishPage ? "Avoid very small, blurry or heavily compressed images." : "Evita fotografías demasiado pequeñas, borrosas o muy comprimidas."}</li>
+      <li>${isEnglishPage ? "Inspect fine edges before using the PNG in a design or publication." : "Inspecciona los bordes antes de utilizar el PNG en un diseño o publicación."}</li>
+    </ul>
+
+    <h2>${isEnglishPage ? "What to expect and current limitations" : "Qué puedes esperar y cuáles son sus limitaciones"}</h2>
+    <p>${isEnglishPage ? "Automatic background removal is an estimate, not a manual editing service. Hair strands, transparent materials, shadows, similar colors between subject and background, and crowded scenes can affect the result. The first use may take longer because the browser needs to load the processing engine and model. A compatible, up-to-date browser and a stable internet connection are recommended." : "La eliminación automática del fondo es una estimación, no un servicio de edición manual. Los cabellos sueltos, materiales transparentes, sombras, colores similares entre el sujeto y el fondo y escenas con muchos elementos pueden afectar el resultado. El primer uso puede tardar más porque el navegador necesita cargar el motor de procesamiento y el modelo. Se recomienda utilizar un navegador actualizado y una conexión estable a internet."}</p>
+  ` : ""}
 
   ${relatedTools.length ? `
     <h2>${isEnglishPage ? "You may also like" : "También te puede interesar"}</h2>
