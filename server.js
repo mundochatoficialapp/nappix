@@ -227,7 +227,7 @@ app.get("/api/health", (req, res) => {
     app: "ÑAPPIX",
     version: "2.2.0",
    tools: [
-  "remove-bg", "image-convert", "image-compress", "image-resize",
+  "remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform",
   "pdf-merge", "pdf-split", "pdf-delete-pages", "pdf-rotate",
   "pdf-to-word", "pdf-to-images", "pdf-compress", "jpg-pdf",
   "qr", "zip",
@@ -301,6 +301,55 @@ app.post("/api/resize/image", imageUpload.single("file"), async (req, res) => {
     sendBuffer(res, output, safeName(req.file.originalname) + "-redimensionada.png", "image/png");
   } catch (e) {
     res.status(500).json({ error: "No se pudo cambiar el tamaño de la imagen." });
+  }
+});
+
+app.post("/api/image/crop", imageUpload.single("file"), async (req, res) => {
+  try {
+    if (!requireFile(req, res)) return;
+    const ratios = {
+      "1:1": { width: 1200, height: 1200 },
+      "4:5": { width: 1200, height: 1500 },
+      "16:9": { width: 1920, height: 1080 },
+      "9:16": { width: 1080, height: 1920 },
+      "3:2": { width: 1200, height: 800 }
+    };
+    const positions = ["centre", "north", "south", "east", "west"];
+    const size = ratios[String(req.body.ratio || "1:1")];
+    const position = String(req.body.position || "centre");
+    if (!size || !positions.includes(position)) {
+      return res.status(400).json({ error: "Elige una proporción y una posición válidas." });
+    }
+    const output = await sharp(req.file.buffer, { failOn: "none" })
+      .rotate()
+      .resize(size.width, size.height, { fit: "cover", position })
+      .png()
+      .toBuffer();
+    sendBuffer(res, output, safeName(req.file.originalname) + "-recortada.png", "image/png");
+  } catch (e) {
+    console.error("Recortar imagen:", e.message);
+    res.status(500).json({ error: "No se pudo recortar la imagen." });
+  }
+});
+
+app.post("/api/image/transform", imageUpload.single("file"), async (req, res) => {
+  try {
+    if (!requireFile(req, res)) return;
+    const degrees = Number(req.body.degrees || 0);
+    const flip = String(req.body.flip || "none");
+    if (![0, 90, 180, 270].includes(degrees) ||
+        !["none", "horizontal", "vertical", "both"].includes(flip)) {
+      return res.status(400).json({ error: "La rotación o el volteo seleccionado no es válido." });
+    }
+    let image = sharp(req.file.buffer, { failOn: "none" });
+    image = degrees === 0 ? image.rotate() : image.rotate(degrees);
+    if (flip === "horizontal" || flip === "both") image = image.flop();
+    if (flip === "vertical" || flip === "both") image = image.flip();
+    const output = await image.png().toBuffer();
+    sendBuffer(res, output, safeName(req.file.originalname) + "-ajustada.png", "image/png");
+  } catch (e) {
+    console.error("Girar o voltear imagen:", e.message);
+    res.status(500).json({ error: "No se pudo girar o voltear la imagen." });
   }
 });
 
