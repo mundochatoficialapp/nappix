@@ -71,6 +71,24 @@ footer p{color:#77758b;margin:8px 0}
 footer a{color:#7046e8;font-weight:700;text-decoration:none}
 @media(max-width:700px){.contact-card{grid-template-columns:1fr;padding:25px;gap:25px}.hero{padding-top:55px}.email-address{font-size:14px}}
 
+
+/* Homepage visual alignment: English contact */
+body{background:#fff!important;color:#201b35!important}
+header.site-header{height:78px!important;background:rgba(255,255,255,.94)!important;border-bottom:1px solid #f0eef5!important;box-shadow:none!important}
+header.site-header .site-nav{width:min(1160px,calc(100% - 44px))!important;height:100%!important;margin:0 auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+header.site-header .site-logo{font-family:'DM Sans',Arial,sans-serif!important;font-size:25px!important;font-weight:800!important;letter-spacing:-1.5px!important;color:#4321a5!important}
+header.site-header .site-logo span{color:#23c9bb!important}
+header.site-header nav.site-links{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(5px,1vw,15px)!important;flex-wrap:wrap!important}
+header.site-header nav.site-links a{padding:10px 9px!important;border-radius:10px!important;color:#666276!important;font-size:12px!important;font-weight:600!important;text-decoration:none!important;transition:background .2s,color .2s!important}
+header.site-header nav.site-links a:hover,header.site-header nav.site-links a[aria-current="page"]{background:#f1edff!important;color:#7046e8!important}
+header.site-header nav.site-links a.language-link{background:#f1edff!important;color:#4321a5!important;font-weight:700!important}
+.hero{background:radial-gradient(ellipse at 50% 5%,#f3efff 0%,transparent 55%),linear-gradient(180deg,#fff 0%,#faf9ff 100%)!important;padding:75px 20px 55px!important}
+.hero h1{font-size:clamp(38px,5.5vw,58px)!important;letter-spacing:-2px!important;font-weight:800!important;color:#201b35!important}
+.hero h1 span{background:linear-gradient(100deg,#7046e8,#26c8b8)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.contact-card{border-radius:19px!important;border-color:#eeebf5!important;box-shadow:0 20px 55px rgba(49,32,96,.07)!important}
+.commitment{border-radius:17px!important;border-color:#eeebf5!important;background:#faf9ff!important}
+@media(max-width:760px){header.site-header{height:auto!important;min-height:68px!important}header.site-header .site-nav{width:calc(100% - 30px)!important;min-height:68px!important;padding:12px 0!important;align-items:flex-start!important;flex-direction:column!important;gap:8px!important}header.site-header .site-logo{font-size:23px!important}header.site-header nav.site-links{width:100%!important;justify-content:flex-start!important;gap:4px 7px!important}header.site-header nav.site-links a{padding:8px 9px!important;font-size:11px!important}.hero{padding:55px 18px 42px!important}.hero h1{font-size:clamp(34px,9vw,44px)!important;letter-spacing:-1.5px!important}}
+
 </style></head>
 <body><header class="site-header">
   <div class="site-nav">
