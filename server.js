@@ -1430,8 +1430,17 @@ const toolFaqs = {
     ["¿La herramienta es gratuita y requiere instalación?", "Puedes utilizar el recortador online desde el navegador sin instalar un programa. Selecciona tu imagen, configura el recorte y descarga el resultado."]
   ],
   "image-transform": [
-    ["¿Puedo girar una imagen 90 grados?", "Sí. Puedes girarla 90, 180 o 270 grados."],
-    ["¿Qué significa voltear horizontal o verticalmente?", "El volteo horizontal refleja la imagen de izquierda a derecha y el vertical invierte su orientación de arriba abajo."]
+    ["¿Cómo girar una imagen online?", "Selecciona una imagen JPG, PNG o WEBP, elige el ángulo de giro y pulsa Procesar archivo. ÑAPPIX genera una copia ajustada en formato PNG para descargar."],
+    ["¿Puedo girar una imagen 90, 180 o 270 grados?", "Sí. Puedes elegir 90 grados hacia la derecha, 180 grados para invertir la orientación o 270 grados para girarla 90 grados hacia la izquierda."],
+    ["¿Qué diferencia hay entre girar y voltear una imagen?", "Girar cambia la orientación de la imagen en un ángulo. Voltear crea un reflejo horizontal, vertical o en ambos sentidos."],
+    ["¿Qué significa voltear horizontalmente?", "La imagen se refleja de izquierda a derecha, como si la observaras en un espejo. Puede servir para corregir una foto reflejada."],
+    ["¿Qué significa voltear verticalmente?", "La imagen se invierte de arriba abajo. La parte superior pasa a quedar abajo y viceversa."],
+    ["¿Puedo girar y voltear la misma imagen?", "Sí. Puedes seleccionar un ángulo de giro y, además, aplicar un volteo horizontal, vertical o ambos antes de procesar el archivo."],
+    ["¿Qué formatos de imagen acepta la herramienta?", "Puedes cargar imágenes JPG, PNG y WEBP. El archivo resultante se descarga en formato PNG."],
+    ["¿Cuál es el tamaño máximo de imagen?", "La herramienta admite un archivo de hasta 15 MB por operación. Si supera ese límite, reduce el tamaño del archivo e inténtalo de nuevo."],
+    ["¿Girar o voltear reduce la calidad de la imagen?", "La herramienta genera un nuevo archivo PNG. El resultado depende de la imagen original y de su contenido; revisa la descarga antes de utilizarla."],
+    ["¿Puedo usar la herramienta desde el celular?", "Sí. Abre ÑAPPIX desde el navegador de tu celular, selecciona una imagen compatible y elige los ajustes de giro o volteo."],
+    ["¿Necesito instalar un programa para girar una foto?", "No. Puedes utilizar la herramienta desde el navegador, sin instalar un editor de imágenes."]
   ],
   "pdf-merge": [
     ["¿Puedo unir varios PDF?", "Sí. Selecciona dos o más documentos PDF para combinarlos en uno solo."],
@@ -1610,7 +1619,19 @@ const currentDefinition = currentPage
           ["Does cropping always make an image file smaller?", "Not necessarily. Cropping changes the dimensions and creates a PNG file, but the final file size depends on the image content and original file."],
           ["Is the image cropper free and does it require installation?", "You can use the online cropper in your browser without installing software. Select an image, set the crop options and download the result."]
         ],
-        "image-transform": [["Can I rotate an image?", "Yes. Rotate images by 90, 180 or 270 degrees."], ["Can I flip an image?", "Yes. Flip it horizontally, vertically or both ways."]],
+        "image-transform": [
+          ["How do I rotate an image online?", "Choose a JPG, PNG or WEBP image, select a rotation angle and click Process file. ÑAPPIX creates an adjusted PNG copy for download."],
+          ["Can I rotate an image by 90, 180 or 270 degrees?", "Yes. Choose 90 degrees clockwise, 180 degrees to turn it upside down, or 270 degrees to rotate it 90 degrees counterclockwise."],
+          ["What is the difference between rotating and flipping an image?", "Rotation changes the image orientation by an angle. Flipping creates a horizontal, vertical or combined mirror reflection."],
+          ["What does horizontal flip mean?", "The image is mirrored from left to right, as if viewed in a mirror. This can help correct a mirrored photo."],
+          ["What does vertical flip mean?", "The image is inverted from top to bottom, so the top and bottom are exchanged."],
+          ["Can I rotate and flip the same image?", "Yes. Select a rotation angle and also apply a horizontal flip, vertical flip or both before processing the file."],
+          ["Which image formats are supported?", "You can upload JPG, PNG and WEBP images. The processed file is downloaded as a PNG."],
+          ["What is the maximum image size?", "The tool accepts one file up to 15 MB per operation. If your image is larger, reduce its file size and try again."],
+          ["Will rotating or flipping reduce image quality?", "The tool creates a new PNG file. The result depends on the original image and its content; check the downloaded copy before using it."],
+          ["Can I use the tool on my phone?", "Yes. Open ÑAPPIX in your phone's browser, choose a supported image and select the rotation or flip settings."],
+          ["Do I need to install software to rotate a photo?", "No. You can use the tool in your browser without installing an image editor."]
+        ],
         "percentage-calculator": [["How do I calculate a percentage?", "Choose a calculation type, enter the numbers and select Calculate."], ["Can I calculate discounts and increases?", "Yes. The calculator supports percentages, increases and decreases."]],
         "pdf-merge": [["How do I merge PDF files?", "Select two or more PDF files, arrange pages if needed and select Process file."], ["Can I change the page order?", "Yes. Drag the page previews into the order you want."]],
         "pdf-split": [["How do I split a PDF?", "Choose a PDF and enter the first and last page you want to extract."]],
@@ -2641,6 +2662,27 @@ ${currentPage && currentDefinition ? `
     </ul>
     <h2>${isEnglishPage ? "Dimensions and print resolution" : "Dimensiones y resolución de impresión"}</h2>
     <p>${isEnglishPage ? "The editor uses pixel dimensions for the generated image and stores print-oriented presets at 300 DPI. Social media presets use 96 DPI. Pixel dimensions determine the image detail; DPI is print metadata and does not by itself increase the source photo's sharpness. Always follow the receiving institution's exact specifications." : "El editor utiliza dimensiones en píxeles para generar la imagen y guarda las medidas orientadas a impresión a 300 DPI. Los formatos para redes sociales utilizan 96 DPI. Los píxeles determinan el detalle de la imagen; los DPI son metadatos de impresión y por sí solos no aumentan la nitidez de la fotografía original. Sigue siempre las especificaciones exactas de la entidad que recibirá la imagen."}</p>
+  ` : ""}
+  ${currentPage.tool === "image-transform" ? `
+    <h2>${isEnglishPage ? "Rotate and flip images to correct their orientation" : "Girar y voltear imágenes para corregir su orientación"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX lets you adjust the orientation of a JPG, PNG or WEBP image. You can rotate it by 90, 180 or 270 degrees, or mirror it horizontally, vertically or in both directions. The tool creates a PNG copy and does not overwrite your original file." : "ÑAPPIX te permite corregir la orientación de una imagen JPG, PNG o WEBP. Puedes girarla 90, 180 o 270 grados, o reflejarla horizontalmente, verticalmente o en ambos sentidos. La herramienta crea una copia en PNG y no modifica el archivo original."}</p>
+    <h2>${isEnglishPage ? "How to rotate or flip an image step by step" : "Cómo girar o voltear una imagen paso a paso"}</h2>
+    <ol>
+      <li>${isEnglishPage ? "Select one JPG, PNG or WEBP image up to 15 MB." : "Selecciona una imagen JPG, PNG o WEBP de hasta 15 MB."}</li>
+      <li>${isEnglishPage ? "Under Rotate image, choose no rotation, 90° clockwise, 180° or 90° counterclockwise." : "En Girar imagen, elige sin giro, 90° a la derecha, 180° o 90° a la izquierda."}</li>
+      <li>${isEnglishPage ? "Under Flip image, keep the original orientation or choose horizontal, vertical or both." : "En Voltear imagen, conserva la orientación original o selecciona horizontal, vertical o ambos."}</li>
+      <li>${isEnglishPage ? "Click Process file and wait for ÑAPPIX to prepare the adjusted image." : "Pulsa Procesar archivo y espera a que ÑAPPIX prepare la imagen ajustada."}</li>
+      <li>${isEnglishPage ? "Open the downloaded PNG and check that the orientation is correct." : "Abre el PNG descargado y comprueba que la orientación sea la que necesitas."}</li>
+    </ol>
+    <h2>${isEnglishPage ? "When should you rotate or flip a photo?" : "Cuándo conviene girar o voltear una fotografía"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Rotate a photo when it appears sideways or upside down." : "Gira una fotografía cuando aparece de lado o está al revés."}</li>
+      <li>${isEnglishPage ? "Use a horizontal flip to mirror a selfie or correct a reversed image." : "Utiliza el volteo horizontal para reflejar una selfie o corregir una imagen invertida."}</li>
+      <li>${isEnglishPage ? "Use a vertical flip only when you need to reverse the image from top to bottom." : "Aplica el volteo vertical cuando necesites invertir la imagen de arriba abajo."}</li>
+      <li>${isEnglishPage ? "Keep a copy of the original so you can compare the result or try another orientation." : "Conserva una copia del original para comparar el resultado o probar otra orientación."}</li>
+    </ul>
+    <h2>${isEnglishPage ? "Supported formats and output" : "Formatos compatibles y archivo de salida"}</h2>
+    <p>${isEnglishPage ? "The tool accepts one JPG, PNG or WEBP image up to 15 MB. The processed image is exported as PNG, regardless of the input format. Rotation and flipping change the image orientation; they are not intended as a compression method and do not guarantee a smaller file." : "La herramienta acepta una imagen JPG, PNG o WEBP de hasta 15 MB. El resultado se exporta como PNG, sin importar el formato de origen. Girar y voltear cambia la orientación de la imagen; no es un método de compresión ni garantiza que el archivo pese menos."}</p>
   ` : ""}
   ${relatedTools.length ? `
     <h2>${isEnglishPage ? "You may also like" : "También te puede interesar"}</h2>
