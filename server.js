@@ -68,6 +68,7 @@ const urls = [
   `${SITE_URL}/`,
   `${SITE_URL}/en/`,
   ...Object.keys(toolPages).map(path => `${SITE_URL}${path}`),
+  ...Object.keys(englishToolRoutes).map(path => `${SITE_URL}${path}`),
   `${SITE_URL}/nosotros.html`,
   `${SITE_URL}/contacto.html`,
   `${SITE_URL}/privacidad.html`,
@@ -2482,7 +2483,7 @@ footer{
 </section>
 
 <section class="workspace${currentPage ? " active" : ""}" id="workspace">
-<button class="back" id="back">${isEnglishPage ? "← Back to image tools" : "← Volver a las herramientas"}</button>
+<button class="back" id="back">${isEnglishPage ? "← Back to all tools" : "← Volver a las herramientas"}</button>
 <h2 id="toolTitle"></h2>
 <p class="description" id="toolDescription"></p>
 <form id="toolForm">
