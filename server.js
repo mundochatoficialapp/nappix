@@ -1541,7 +1541,35 @@ const currentDefinition = currentPage
       title: currentPage.title,
       description: currentPage.description,
       fields: [],
-      faqs: toolFaqs[currentPage.tool] || []
+      faqs: isEnglishPage ? ({
+        "remove-bg": [["How do I remove an image background?", "Choose an image and select Remove background. ÑAPPIX creates a transparent PNG."], ["Is my image uploaded?", "No. Background removal runs in your browser; the image stays on your device."]],
+        "image-convert": [["Which formats can I convert?", "Convert JPG, PNG and WEBP images to the available output formats."], ["Do I need to install software?", "No. Use the tool directly in your browser."]],
+        "image-compress": [["How can I reduce an image file size?", "Choose an image to create a lighter version."], ["Will compression affect quality?", "Compression may slightly affect quality depending on the format and settings."]],
+        "image-resize": [["Can I resize photos for documents?", "Yes. Prepare photos for documents, printing and social media."], ["Can I adjust the crop?", "Yes. Drag the image to position it inside the frame."]],
+        "image-crop": [["Which crop ratios are available?", "Choose square, portrait and landscape ratios such as 1:1, 4:5, 9:16 and 16:9."], ["Can I choose which area to keep?", "Yes. Select the crop position before processing."]],
+        "image-transform": [["Can I rotate an image?", "Yes. Rotate images by 90, 180 or 270 degrees."], ["Can I flip an image?", "Yes. Flip it horizontally, vertically or both ways."]],
+        "percentage-calculator": [["How do I calculate a percentage?", "Choose a calculation type, enter the numbers and select Calculate."], ["Can I calculate discounts and increases?", "Yes. The calculator supports percentages, increases and decreases."]],
+        "pdf-merge": [["How do I merge PDF files?", "Select two or more PDF files, arrange pages if needed and select Process file."], ["Can I change the page order?", "Yes. Drag the page previews into the order you want."]],
+        "pdf-split": [["How do I split a PDF?", "Choose a PDF and enter the first and last page you want to extract."]],
+        "pdf-delete": [["Can I remove specific PDF pages?", "Yes. Select the page previews you want to remove."], ["Can I rearrange pages?", "Yes. Drag the previews into the desired order."]],
+        "pdf-rotate": [["Can I rotate PDF pages?", "Yes. Rotate pages by 90, 180 or 270 degrees."]],
+        "pdf-word": [["Can I convert a PDF to Word?", "Yes. The tool creates an editable DOCX file. Results may vary with the original layout."]],
+        "pdf-images": [["Can I convert PDF pages to images?", "Yes. Export pages as JPG or PNG images in a ZIP file."]],
+        "pdf-compress": [["Will a compressed PDF always be smaller?", "Not always. The result depends on the original document."]],
+        "jpg-pdf": [["Can I combine JPG images into one PDF?", "Yes. Select multiple JPG images to create a single PDF document."]],
+        "pdf-protect": [["Can I password-protect a PDF?", "Yes. Enter and confirm a password to create a protected PDF."]],
+        "qr": [["How do I create a QR code?", "Enter a link or text and generate a QR code to download."]],
+        "zip": [["How many files can I add to a ZIP?", "You can bundle up to five files into one ZIP archive."]],
+        "audio-convert": [["Which audio formats are supported?", "The tool supports MP3, WAV, OGG, AAC, M4A and FLAC."]],
+        "media-convert": [["Can I convert audio and video?", "Yes. Choose a supported media file and an available output format."]],
+        "media-cut": [["How do I trim a video?", "Choose a video, preview it and select the start and end of the segment to keep."]],
+        "media-audio": [["Can I extract audio from a video?", "Yes. Extract the audio track and save it as an MP3 file."]],
+        "audio-cut": [["Can I trim part of an audio file?", "Yes. Use the waveform to select the segment you want to save."]],
+        "audio-compress": [["How can I reduce an audio file size?", "Choose an audio file and select an output quality to create a smaller MP3."]],
+        "video-compress": [["How do I compress a video?", "Choose a video and select a compression level to create an MP4 file."]],
+        "video-resize": [["Can I resize a video for social media?", "Yes. Choose a vertical, square or landscape format for social platforms."]],
+        "video-merge": [["How do I merge multiple videos?", "Select two to five videos and choose Process file. ÑAPPIX combines them into one MP4 in the selected order."], ["Which formats can I merge?", "Supported formats include MP4, MOV, WEBM, MKV and AVI."], ["How many videos can I combine?", "You can merge two to five videos, up to 50 MB per file."]]
+      })[currentPage.tool] || [["How do I use this tool?", "Choose a supported file, review the available options and select Process file to download your result."]]) : (toolFaqs[currentPage.tool] || [])
     }
   : null;
 
@@ -2466,7 +2494,7 @@ footer{
 
 ${currentPage && currentDefinition ? `
 <section class="section seo-content">
-  <h1>${currentPage.title.replace(/\s*\|\s*ÑAPPIX$/, "")}</h1>
+  <h1>${(isEnglishPage ? (pageTitle || currentPage.title) : currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "")}</h1>
   <p>${currentDefinition.description}</p>
 
   <h2>¿Para qué sirve esta herramienta?</h2>
