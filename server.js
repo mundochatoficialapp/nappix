@@ -1234,7 +1234,7 @@ app.get(["/en", "/en/"], (req, res) => {
 <body>
 <header><div class="nav"><a class="logo" href="/en/">ÑAPP<span>IX</span></a><a class="lang" href="/">Español · ES</a></div></header>
 <main>
-<section class="hero"><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
+<section class="hero" ${currentPage ? 'style="display:none"' : ""}><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
 ${cards}
 <div class="note"><strong>English version:</strong> Use ÑAPPIX tools in English. You can switch to the Spanish version at any time.</div>
 </main>
@@ -2080,17 +2080,17 @@ footer{
   </div>
 </section>
 
-<div class="search"><input id="search" type="search" placeholder="¿Qué herramienta estás buscando?"></div>
+<div class="search" ${currentPage ? 'style="display:none"' : ""}><input id="search" type="search" placeholder="¿Qué herramienta estás buscando?"></div>
 
 <!-- ESPACIO RESERVADO PARA PUBLICIDAD -->
-<div class="ad-container">
+<div class="ad-container" ${currentPage ? 'style="display:none"' : ""}>
   <span>Espacio publicitario</span>
   <div class="ad-placeholder">
     Aquí se mostrarán anuncios próximamente
   </div>
 </div>
 
-<section id="catalog">
+<section id="catalog" ${currentPage ? 'style="display:none"' : ""}>
 
 <div class="section">
   <h2>🖼️ Herramientas de imágenes</h2>
@@ -2254,7 +2254,7 @@ footer{
 <div class="empty" id="empty">No encontramos herramientas con esa búsqueda.</div>
 </section>
 
-<section class="workspace" id="workspace">
+<section class="workspace${currentPage ? " active" : ""}" id="workspace">
 <button class="back" id="back">${isEnglishPage ? "← Back to image tools" : "← Volver a las herramientas"}</button>
 <h2 id="toolTitle"></h2>
 <p class="description" id="toolDescription"></p>
