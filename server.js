@@ -1529,7 +1529,8 @@ const englishPageMeta = {
   "image-resize": { title: "Resize and Crop Images Online | ÑAPPIX", description: "Crop and resize photos for documents, printing and social media." },
   "image-crop": { title: "Crop Images Online Free | ÑAPPIX", description: "Crop JPG, PNG and WEBP images into square, portrait and landscape formats." },
   "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically." },
-  "percentage-calculator": { title: "Percentage Calculator Online Free | ÑAPPIX", description: "Calculate percentages, discounts, increases and decreases with this free online percentage calculator." }
+  "percentage-calculator": { title: "Percentage Calculator Online Free | ÑAPPIX", description: "Calculate percentages, discounts, increases and decreases with this free online percentage calculator." },
+  "video-merge": { title: "Merge Videos Online Free: Combine Video Clips | ÑAPPIX", description: "Combine two to five video clips into one MP4 file online for free. Merge videos without installing software with ÑAPPIX." }
 };
 const pageTitle = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.title || "Free Online Tool | ÑAPPIX") : currentPage?.title;
 const pageDescription = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.description || "Use this free online tool with ÑAPPIX.") : currentPage?.description;
