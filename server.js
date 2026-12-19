@@ -1553,8 +1553,18 @@ const toolFaqs = {
  ],
 
   "jpg-pdf": [
-    ["¿Puedo convertir varias imágenes JPG a PDF?", "Sí. Puedes seleccionar varias imágenes JPG para reunirlas en un solo documento."],
-    ["¿Cuántas imágenes puedo seleccionar?", "Puedes seleccionar hasta 10 imágenes JPG."]
+    ["¿Cómo convertir imágenes JPG a PDF con ÑAPPIX?", "Abre la herramienta JPG a PDF, selecciona una o varias imágenes JPG y pulsa Procesar archivo. ÑAPPIX las reúne en un solo documento PDF para descargar."],
+    ["¿Cuántas imágenes JPG puedo convertir?", "Puedes seleccionar hasta 10 imágenes JPG en una misma operación."],
+    ["¿Qué formatos de imagen admite?", "La herramienta admite imágenes JPG o JPEG. No permite seleccionar PNG o WEBP en esta conversión."],
+    ["¿Cuál es el tamaño máximo de cada imagen?", "Cada imagen puede pesar hasta 15 MB. El límite se aplica a cada archivo seleccionado."],
+    ["¿Puedo convertir una sola imagen JPG?", "Sí. Puedes seleccionar una sola imagen o reunir varias en un único documento PDF."],
+    ["¿En qué orden aparecen las imágenes en el PDF?", "Las imágenes se incorporan siguiendo el orden en que aparecen en la selección de archivos. Organízalas antes de procesar el documento."],
+    ["¿Cada imagen ocupa una página del PDF?", "Sí. La herramienta crea una página para cada imagen y utiliza las dimensiones de esa imagen para definir el tamaño de la página."],
+    ["¿Se recortan o estiran las fotografías?", "La herramienta coloca cada imagen en una página con sus dimensiones originales, sin aplicar controles adicionales de recorte o ajuste."],
+    ["¿Puedo cambiar el tamaño de página a A4?", "No hay una opción para elegir un tamaño de papel como A4. El tamaño de cada página se basa en las dimensiones de la imagen correspondiente."],
+    ["¿Se modifica la calidad de las imágenes?", "Las imágenes JPG se incorporan al PDF sin ofrecer un control para ajustar la calidad o la compresión. El resultado depende de los archivos originales."],
+    ["¿Puedo convertir imágenes desde el celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona las imágenes JPG y procesa el archivo. La descarga dependerá de las opciones del navegador."],
+    ["¿Qué hago si una imagen no se puede convertir?", "Comprueba que el archivo sea un JPG válido, que no esté dañado y que no supere los 15 MB. También puedes probar con otra copia de la imagen."]
   ],
   "pdf-protect": [
     ["¿Cómo proteger un PDF con contraseña?", "Selecciona el documento, escribe una contraseña y confírmala antes de procesarlo."],
@@ -1819,7 +1829,20 @@ const currentDefinition = currentPage
            ["Can I use the PDF compressor on my phone?", "Yes. Open ÑAPPIX in your phone's browser, select the PDF and click Process file. The download will depend on your browser settings."],
            ["What if the file does not become smaller?", "The PDF may already be optimized, or its size may mainly come from images and other elements that this tool does not recompress. You can reduce image sizes before creating the PDF and try again."]
          ],
-        "jpg-pdf": [["Can I combine JPG images into one PDF?", "Yes. Select multiple JPG images to create a single PDF document."]],
+        "jpg-pdf": [
+          ["How do I convert JPG images to PDF with ÑAPPIX?", "Open the JPG to PDF tool, select one or more JPG images and click Process file. ÑAPPIX combines them into one PDF document for download."],
+          ["How many JPG images can I convert?", "You can select up to 10 JPG images in one operation."],
+          ["Which image formats are supported?", "The tool accepts JPG or JPEG images. PNG and WEBP files are not supported by this conversion."],
+          ["What is the maximum size for each image?", "Each image can be up to 15 MB. The limit applies to every selected file."],
+          ["Can I convert just one JPG image?", "Yes. Select a single image or combine multiple images into one PDF document."],
+          ["In what order will the images appear in the PDF?", "Images are added in the order they appear in the file selection. Arrange them before processing the document."],
+          ["Does each image become a separate PDF page?", "Yes. The tool creates one page for each image and uses that image's dimensions to set the page size."],
+          ["Are photos cropped or stretched?", "The tool places each image on a page using its original dimensions. It does not provide additional cropping or fitting controls."],
+          ["Can I set the PDF page size to A4?", "There is no option to choose a paper size such as A4. Each page is based on the dimensions of its corresponding image."],
+          ["Does the tool change image quality?", "The JPG images are embedded in the PDF without a control to adjust quality or compression. The result depends on the original files."],
+          ["Can I convert images from my phone?", "Yes. Open ÑAPPIX in your phone's browser, select the JPG images and process the file. The download depends on your browser settings."],
+          ["What if an image cannot be converted?", "Check that the file is a valid JPG, is not damaged and does not exceed 15 MB. You can also try another copy of the image."]
+        ],
         "pdf-protect": [["Can I password-protect a PDF?", "Yes. Enter and confirm a password to create a protected PDF."]],
         "qr": [["How do I create a QR code?", "Enter a link or text and generate a QR code to download."]],
         "zip": [["How many files can I add to a ZIP?", "You can bundle up to five files into one ZIP archive."]],
