@@ -1884,6 +1884,26 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .empty{text-align:center;color:var(--muted);padding:30px;display:none}
 .notice{background:#f0edfc;border-radius:13px;padding:16px;color:#55428c;font-size:12px;line-height:1.6;margin-top:35px}
 .video-resize-panel{margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:15px;background:#faf9ff}
+.video-merge-panel{margin:18px 0;padding:18px;border:1px solid var(--border);border-radius:16px;background:#faf9ff}
+.video-merge-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:20px;border:2px dashed #b9a8ee;border-radius:14px;background:#fff;text-align:center;cursor:pointer;transition:.18s}
+.video-merge-drop.is-over{border-color:var(--purple);background:#f0ebff;transform:scale(1.005)}
+.video-merge-drop-icon{font-size:32px}
+.video-merge-drop strong{font-size:15px;color:var(--dark)}
+.video-merge-drop span{font-size:12px;color:var(--muted)}
+.video-merge-add{margin-top:12px;border:1px solid #d8cff4;background:#f1edfc;color:var(--dark);padding:10px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.video-merge-list{display:grid;gap:10px;margin-top:16px}
+.video-merge-item{display:grid;grid-template-columns:28px 92px minmax(0,1fr) 38px;align-items:center;gap:12px;padding:10px;background:#fff;border:1px solid var(--border);border-radius:12px;cursor:grab}
+.video-merge-item.is-dragging{opacity:.45;border-color:var(--purple)}
+.video-merge-handle{font-size:20px;color:#8b80a7;text-align:center;cursor:grab;user-select:none}
+.video-merge-thumb{width:92px;height:62px;object-fit:cover;background:#211d2d;border-radius:8px}
+.video-merge-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.video-merge-size{font-size:11px;color:var(--muted);margin-top:4px}
+.video-merge-remove{width:34px;height:34px;border:0;border-radius:9px;background:#fff0f0;color:#a32323;font-size:19px;cursor:pointer}
+.video-merge-count{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.video-merge-order-help{font-size:12px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+.video-merge-source{display:none!important}
+@media(max-width:480px){.video-merge-item{grid-template-columns:22px 72px minmax(0,1fr) 34px;gap:8px;padding:8px}.video-merge-thumb{width:72px;height:54px}}
+
 .video-resize-preview{display:flex;justify-content:center;align-items:center;min-height:220px;padding:14px;background:#211d2d;border-radius:12px;overflow:hidden}
 .video-resize-frame{width:min(100%,420px);aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;background:#080808;overflow:hidden;border:1px solid #ffffff33;border-radius:8px;transition:aspect-ratio .2s}
 .video-resize-frame video{width:100%;height:100%;object-fit:contain;background:#080808}
@@ -2953,10 +2973,170 @@ card.addEventListener("drop", event => {
       if (field.value !== undefined) input.value = field.value;
     }
     input.name = field.name;
-    input.required = Boolean(field.required);
+    input.required = Boolean(field.required) && id !== "video-merge";
     wrapper.appendChild(input);
     fields.appendChild(wrapper);
   });
+
+
+if (id === "video-merge") {
+  const sourceInput = fields.querySelector('input[type="file"][name="files"]');
+  const sourceWrapper = sourceInput.closest(".field");
+  sourceWrapper.classList.add("video-merge-source");
+  sourceInput.required = false;
+
+  const panel = document.createElement("section");
+  panel.className = "video-merge-panel";
+  panel.innerHTML =
+    '<div class="video-merge-drop" tabindex="0" role="button" aria-label="Seleccionar o arrastrar videos">' +
+      '<div class="video-merge-drop-icon">🎬</div>' +
+      '<strong>' + (isEnglish ? "Drag your videos here" : "Arrastra tus videos aquí") + '</strong>' +
+      '<span>' + (isEnglish ? "Or click to browse · 2 to 5 videos · up to 50 MB each" : "O haz clic para buscarlos · de 2 a 5 videos · máximo 50 MB cada uno") + '</span>' +
+    '</div>' +
+    '<button type="button" class="video-merge-add">' + (isEnglish ? "+ Add videos" : "+ Agregar videos") + '</button>' +
+    '<div class="video-merge-list" aria-live="polite"></div>' +
+    '<p class="video-merge-count">' + (isEnglish ? "No videos selected." : "Aún no has seleccionado videos.") + '</p>' +
+    '<p class="video-merge-order-help">' + (isEnglish ? "Drag each clip by its handle to set the final order. The first clip will appear first in the merged video." : "Arrastra cada clip desde el símbolo de puntos para organizar el orden. El primer video de la lista aparecerá primero en el resultado.") + '</p>';
+  fields.appendChild(panel);
+
+  const dropZone = panel.querySelector(".video-merge-drop");
+  const addButton = panel.querySelector(".video-merge-add");
+  const list = panel.querySelector(".video-merge-list");
+  const count = panel.querySelector(".video-merge-count");
+  let orderedVideos = [];
+  let previewUrls = [];
+  let draggedIndex = -1;
+  const maxVideoBytes = 50 * 1024 * 1024;
+  const validVideo = file => {
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    return file.type.startsWith("video/") || ["mp4","m4v","mov","mkv","avi","webm","wmv","mpg","mpeg","3gp","ogv"].includes(ext);
+  };
+  function syncVideoFiles() {
+    const transfer = new DataTransfer();
+    orderedVideos.forEach(file => transfer.items.add(file));
+    sourceInput.files = transfer.files;
+  }
+  function renderVideoList() {
+    previewUrls.forEach(url => URL.revokeObjectURL(url));
+    previewUrls = [];
+    list.innerHTML = "";
+    orderedVideos.forEach((file, index) => {
+      const item = document.createElement("div");
+      item.className = "video-merge-item";
+      item.draggable = true;
+      item.dataset.index = String(index);
+      const handle = document.createElement("div");
+      handle.className = "video-merge-handle";
+      handle.textContent = "⠿";
+      handle.title = isEnglish ? "Drag to reorder" : "Arrastra para ordenar";
+      const video = document.createElement("video");
+      video.className = "video-merge-thumb";
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      const url = URL.createObjectURL(file);
+      previewUrls.push(url);
+      video.src = url;
+      const details = document.createElement("div");
+      const name = document.createElement("div");
+      name.className = "video-merge-name";
+      name.textContent = (index + 1) + ". " + file.name;
+      const size = document.createElement("div");
+      size.className = "video-merge-size";
+      size.textContent = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+      details.append(name, size);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "video-merge-remove";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", (isEnglish ? "Remove " : "Quitar ") + file.name);
+      remove.addEventListener("click", () => {
+        orderedVideos.splice(index, 1);
+        syncVideoFiles();
+        renderVideoList();
+      });
+      item.append(handle, video, details, remove);
+      item.addEventListener("dragstart", event => {
+        draggedIndex = index;
+        item.classList.add("is-dragging");
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", String(index));
+      });
+      item.addEventListener("dragend", () => {
+        draggedIndex = -1;
+        item.classList.remove("is-dragging");
+      });
+      item.addEventListener("dragover", event => {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+      });
+      item.addEventListener("drop", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const from = draggedIndex;
+        const to = index;
+        if (from < 0 || from === to) return;
+        const moved = orderedVideos.splice(from, 1)[0];
+        orderedVideos.splice(to, 0, moved);
+        syncVideoFiles();
+        renderVideoList();
+      });
+      list.appendChild(item);
+    });
+    count.textContent = orderedVideos.length + (isEnglish ? " of 5 videos selected" : " de 5 videos seleccionados") +
+      (orderedVideos.length < 2 ? (isEnglish ? " · Select at least 2." : " · Selecciona al menos 2.") : "");
+    syncVideoFiles();
+  }
+  function addVideoFiles(files) {
+    const incoming = Array.from(files || []);
+    const accepted = [];
+    for (const file of incoming) {
+      if (!validVideo(file)) {
+        message.className = "message error";
+        message.textContent = (isEnglish ? "Unsupported video format: " : "Formato de video no compatible: ") + file.name;
+        continue;
+      }
+      if (file.size > maxVideoBytes) {
+        message.className = "message error";
+        message.textContent = (isEnglish ? "This video exceeds 50 MB: " : "Este video supera los 50 MB: ") + file.name;
+        continue;
+      }
+      if (orderedVideos.length + accepted.length >= 5) {
+        message.className = "message error";
+        message.textContent = isEnglish ? "You can select up to 5 videos." : "Puedes seleccionar máximo 5 videos.";
+        break;
+      }
+      if (!orderedVideos.some(existing => existing.name === file.name && existing.size === file.size && existing.lastModified === file.lastModified)) accepted.push(file);
+    }
+    orderedVideos = orderedVideos.concat(accepted);
+    renderVideoList();
+    if (accepted.length) {
+      message.className = "message";
+      message.textContent = "";
+    }
+  }
+  sourceInput.addEventListener("change", () => {
+    addVideoFiles(sourceInput.files);
+  });
+  dropZone.addEventListener("click", () => sourceInput.click());
+  dropZone.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      sourceInput.click();
+    }
+  });
+  addButton.addEventListener("click", () => sourceInput.click());
+  ["dragenter","dragover"].forEach(type => dropZone.addEventListener(type, event => {
+    event.preventDefault();
+    dropZone.classList.add("is-over");
+  }));
+  ["dragleave","drop"].forEach(type => dropZone.addEventListener(type, event => {
+    event.preventDefault();
+    dropZone.classList.remove("is-over");
+  }));
+  dropZone.addEventListener("drop", event => addVideoFiles(event.dataTransfer.files));
+  renderVideoList();
+}
 
 if (id === "percentage-calculator") {
   const panel = document.createElement("section");
@@ -3716,6 +3896,14 @@ async function runBackgroundRemoval(file, statusElement, resultCanvas) {
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (!currentTool) return;
+  if (currentTool.endpoint === "/api/media/video-merge") {
+    const selected = form.querySelector('input[type="file"][name="files"]').files;
+    if (!selected || selected.length < 2) {
+      message.className = "message error";
+      message.textContent = isEnglish ? "Select at least 2 videos before merging." : "Selecciona al menos 2 videos antes de unirlos.";
+      return;
+    }
+  }
   const button = document.getElementById("submit");
   button.disabled = true;
   button.textContent = isEnglish ? "Processing..." : "Procesando...";
