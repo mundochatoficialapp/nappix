@@ -1453,8 +1453,18 @@ const toolFaqs = {
     ["¿Necesito instalar un programa para girar una foto?", "No. Puedes utilizar la herramienta desde el navegador, sin instalar un editor de imágenes."]
   ],
   "pdf-merge": [
-    ["¿Puedo unir varios PDF?", "Sí. Selecciona dos o más documentos PDF para combinarlos en uno solo."],
-    ["¿Debo instalar algún programa?", "No. Puedes unir tus documentos directamente desde el navegador."]
+    ["¿Cómo unir varios archivos PDF en uno solo?", "Selecciona al menos dos documentos PDF, revisa las miniaturas de sus páginas y pulsa Procesar archivo. ÑAPPIX generará un único PDF con el contenido seleccionado."],
+    ["¿Cuántos archivos PDF puedo unir?", "Puedes seleccionar entre dos y diez archivos PDF en una sola operación."],
+    ["¿Cuál es el tamaño máximo de cada PDF?", "Cada documento puede pesar hasta 25 MB. El límite se aplica a cada archivo individual."],
+    ["¿Puedo cambiar el orden de los documentos?", "Sí. Antes de procesar, arrastra las miniaturas de las páginas para colocarlas en el orden en que deben aparecer en el PDF final."],
+    ["¿Puedo cambiar el orden de páginas de distintos archivos?", "Sí. La vista previa reúne las páginas de los documentos seleccionados y puedes reorganizarlas para crear una secuencia personalizada."],
+    ["¿Se mantienen todas las páginas?", "La herramienta incorpora las páginas de los archivos seleccionados. No está diseñada para eliminar páginas durante la unión; utiliza la herramienta para eliminar páginas si necesitas excluir alguna."],
+    ["¿Puedo unir PDF protegidos con contraseña?", "Los documentos que requieren una contraseña para abrirse pueden no procesarse correctamente. Utiliza archivos que puedas abrir sin introducir una clave."],
+    ["¿Puedo unir archivos PDF desde el celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona al menos dos PDF y organiza sus páginas antes de procesarlos."],
+    ["¿Necesito instalar un programa?", "No. Puedes combinar tus documentos directamente desde el navegador, sin instalar un editor de PDF."],
+    ["¿La herramienta es gratis?", "Sí. Puedes utilizar la herramienta de unión de PDF de ÑAPPIX gratis y descargar el documento resultante."],
+    ["¿La unión modifica el contenido de los documentos?", "La herramienta combina las páginas en un nuevo archivo PDF. Revisa el documento descargado para confirmar que el orden y el contenido sean los esperados."],
+    ["¿Qué hago si no se puede unir un archivo?", "Comprueba que el documento se abra correctamente, que no esté dañado ni protegido con contraseña y que no supere los 25 MB. Después, vuelve a intentarlo."]
   ],
   "pdf-split": [
     ["¿Puedo extraer páginas específicas?", "Sí. Indica la página inicial y final del rango que deseas extraer."],
@@ -1656,7 +1666,20 @@ const currentDefinition = currentPage
           ["Do I need to install software to rotate a photo?", "No. You can use the tool in your browser without installing an image editor."]
         ],
         "percentage-calculator": [["How do I calculate a percentage?", "Choose a calculation type, enter the numbers and select Calculate."], ["Can I calculate discounts and increases?", "Yes. The calculator supports percentages, increases and decreases."]],
-        "pdf-merge": [["How do I merge PDF files?", "Select two or more PDF files, arrange pages if needed and select Process file."], ["Can I change the page order?", "Yes. Drag the page previews into the order you want."]],
+        "pdf-merge": [
+          ["How do I merge multiple PDF files into one?", "Select at least two PDF documents, review the page previews and choose Process file. ÑAPPIX creates one PDF containing the selected pages."],
+          ["How many PDF files can I merge?", "You can select between two and ten PDF files in one operation."],
+          ["What is the maximum size for each PDF?", "Each document can be up to 25 MB. The limit applies to each individual file."],
+          ["Can I change the order of the documents?", "Yes. Drag the page previews before processing to arrange the pages in the order you want in the final PDF."],
+          ["Can I rearrange pages from different files?", "Yes. The preview brings together the pages from your selected documents, and you can arrange them into a custom sequence."],
+          ["Are all pages included?", "The tool adds the pages from the selected files. It does not remove pages during merging; use the PDF page deletion tool if you need to exclude any."],
+          ["Can I merge password-protected PDFs?", "Documents that require a password to open may not process correctly. Use files that you can open without entering a password."],
+          ["Can I merge PDFs on my phone?", "Yes. Open ÑAPPIX in your phone's browser, select at least two PDFs and arrange their pages before processing."],
+          ["Do I need to install software?", "No. You can combine your documents directly in your browser without installing a PDF editor."],
+          ["Is the PDF merger free?", "Yes. You can use ÑAPPIX's PDF merger for free and download the resulting document."],
+          ["Does merging change the document content?", "The tool combines the pages into a new PDF file. Review the downloaded document to confirm that the order and content are correct."],
+          ["What if a file cannot be merged?", "Check that the document opens correctly, is not damaged or password-protected, and does not exceed 25 MB. Then try again."]
+        ],
         "pdf-split": [["How do I split a PDF?", "Choose a PDF and enter the first and last page you want to extract."]],
         "pdf-delete": [["Can I remove specific PDF pages?", "Yes. Select the page previews you want to remove."], ["Can I rearrange pages?", "Yes. Drag the previews into the desired order."]],
         "pdf-rotate": [["Can I rotate PDF pages?", "Yes. Rotate pages by 90, 180 or 270 degrees."]],
