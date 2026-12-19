@@ -1301,7 +1301,9 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Remove image background", "/en/remove-background", "Create transparent PNG images."],
       ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files."],
       ["Compress images", "/en/compress-images", "Reduce image file sizes."],
-      ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media."]
+      ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media."],
+      ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats."],
+      ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos."]
     ]},
     { title: "PDF tools", items: [
       ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents."],
@@ -1328,9 +1330,7 @@ app.get(["/en", "/en/"], (req, res) => {
     { title: "Other free tools", items: [
       ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text."],
       ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive."],
-      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."],
-      ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats."],
-      ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos."]
+      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."]
     ]}
   ];
   const cards = groups.map(group => `
@@ -1532,6 +1532,26 @@ const englishPageMeta = {
   "image-crop": { title: "Crop Images Online Free | ÑAPPIX", description: "Crop JPG, PNG and WEBP images into square, portrait and landscape formats." },
   "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically." },
   "percentage-calculator": { title: "Percentage Calculator Online Free | ÑAPPIX", description: "Calculate percentages, discounts, increases and decreases with this free online percentage calculator." },
+  "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate and flip JPG, PNG and WEBP images online." },
+  "pdf-merge": { title: "Merge PDF Files Online Free | ÑAPPIX", description: "Combine multiple PDF documents into one file online." },
+  "pdf-split": { title: "Split PDF Online and Extract Pages | ÑAPPIX", description: "Extract the page range you need from a PDF document." },
+  "pdf-delete": { title: "Delete and Rearrange PDF Pages Online | ÑAPPIX", description: "Remove PDF pages and rearrange the remaining pages." },
+  "pdf-rotate": { title: "Rotate PDF Pages Online | ÑAPPIX", description: "Rotate PDF pages to correct their orientation." },
+  "pdf-word": { title: "Convert PDF to Word Online | ÑAPPIX", description: "Convert PDF documents into editable Word files." },
+  "pdf-images": { title: "Convert PDF to JPG or PNG Images | ÑAPPIX", description: "Export PDF pages as JPG or PNG images in a ZIP file." },
+  "pdf-compress": { title: "Compress PDF Online Free | ÑAPPIX", description: "Try to reduce the file size of your PDF documents." },
+  "jpg-pdf": { title: "Convert JPG Images to PDF Online | ÑAPPIX", description: "Combine multiple JPG images into a single PDF document." },
+  "pdf-protect": { title: "Protect PDF with a Password Online | ÑAPPIX", description: "Add password protection to your PDF documents." },
+  "qr": { title: "Create QR Codes Online Free | ÑAPPIX", description: "Generate QR codes from links and text online." },
+  "zip": { title: "Create ZIP Files Online | ÑAPPIX", description: "Bundle multiple files into one ZIP archive." },
+  "audio-convert": { title: "Convert Audio Online: MP3, WAV, OGG and More | ÑAPPIX", description: "Convert audio files between popular formats online." },
+  "media-convert": { title: "Convert Audio and Video Online | ÑAPPIX", description: "Convert audio and video files to supported formats." },
+  "media-cut": { title: "Trim Videos Online Free | ÑAPPIX", description: "Cut a video and save only the segment you need." },
+  "media-audio": { title: "Extract Audio from Video Online | ÑAPPIX", description: "Extract an audio track from a video and save it as MP3." },
+  "audio-cut": { title: "Trim Audio Online Free | ÑAPPIX", description: "Select and save a specific segment of an audio file." },
+  "audio-compress": { title: "Compress Audio Online and Reduce File Size | ÑAPPIX", description: "Reduce audio file size and export it as MP3." },
+  "video-compress": { title: "Compress Video Online and Reduce File Size | ÑAPPIX", description: "Reduce video file size and export your video as MP4." },
+  "video-resize": { title: "Resize Videos for Social Media Online | ÑAPPIX", description: "Resize videos for TikTok, Reels, Shorts and other platforms." },
   "video-merge": { title: "Merge Videos Online Free: Combine Video Clips | ÑAPPIX", description: "Combine two to five video clips into one MP4 file online for free. Merge videos without installing software with ÑAPPIX." }
 };
 const pageTitle = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.title || "Free Online Tool | ÑAPPIX") : currentPage?.title;
