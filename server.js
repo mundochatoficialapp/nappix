@@ -1509,8 +1509,18 @@ const toolFaqs = {
     ["¿Qué hago si el PDF no se puede procesar?", "Comprueba que el archivo sea un PDF válido, que no esté dañado y que no tenga restricciones de cifrado que impidan abrirlo. También verifica que no supere los 25 MB."]
   ],
   "pdf-word": [
-    ["¿Cómo convertir PDF a Word?", "Selecciona tu PDF y ÑAPPIX generará un documento DOCX con el texto que pueda extraer."],
-    ["¿Funciona con PDF escaneados?", "Los documentos escaneados pueden necesitar reconocimiento de texto OCR para extraer su contenido."]
+    ["¿Cómo convertir un PDF a Word online?", "Selecciona tu documento PDF en la herramienta PDF a Word y pulsa Procesar archivo. ÑAPPIX intentará convertir su contenido en un documento DOCX que podrás abrir y editar en un programa compatible con Word."],
+    ["¿El documento Word queda completamente editable?", "El archivo DOCX generado permite editar el contenido que se haya podido reconstruir. La facilidad de edición depende de la estructura, las fuentes y los elementos del PDF original."],
+    ["¿Se conserva el diseño original del PDF?", "La conversión intenta mantener la distribución de la página, los textos, las imágenes y las tablas. Sin embargo, pueden cambiar los saltos de línea, márgenes, posiciones o tamaños de algunos elementos."],
+    ["¿Puedo convertir un PDF escaneado a Word?", "Los PDF escaneados que contienen únicamente imágenes pueden no tener texto extraíble. Esta herramienta no realiza reconocimiento óptico de caracteres (OCR), por lo que necesitarás un PDF con texto seleccionable para obtener mejores resultados."],
+    ["¿Se convierten las tablas del PDF?", "La herramienta intenta detectar y reconstruir tablas, pero el resultado depende de cómo estén organizadas en el documento. Revisa filas, columnas y alineaciones después de la conversión."],
+    ["¿Se conservan las imágenes del documento?", "La conversión intenta conservar las imágenes y su ubicación. Algunos elementos gráficos complejos pueden cambiar de tamaño o posición en el archivo Word."],
+    ["¿Qué formato tiene el archivo descargado?", "El resultado se genera en formato DOCX, compatible con Microsoft Word y otros editores que admiten documentos de Word."],
+    ["¿Cuántas páginas puede tener el PDF?", "La herramienta admite documentos PDF de hasta 30 páginas por conversión."],
+    ["¿Cuál es el tamaño máximo del PDF?", "Puedes seleccionar un archivo PDF de hasta 25 MB por operación."],
+    ["¿Puedo convertir varios PDF a la vez?", "No. La herramienta procesa un documento PDF por operación. Para convertir otro, inicia un nuevo proceso."],
+    ["¿Puedo convertir un PDF protegido con contraseña?", "Los PDF cifrados o protegidos pueden no abrirse para la conversión. Utiliza un documento que puedas abrir sin restricciones de contraseña."],
+    ["¿Qué hago si la conversión falla o el Word se ve diferente?", "Comprueba que el PDF no esté dañado, que no tenga contraseña y que cumpla los límites de 25 MB y 30 páginas. Si el DOCX se genera pero cambia el diseño, revisa y ajusta el formato desde tu editor de Word."]
   ],
   "pdf-images": [
     ["¿Puedo convertir cada página del PDF en una imagen?", "Sí. Puedes exportar las páginas como JPG o PNG."],
@@ -1757,7 +1767,20 @@ const currentDefinition = currentPage
           ["Does rotating a PDF change its content?", "The tool changes page orientation. It is not designed to edit the document's text, images or other elements."],
           ["What if my PDF cannot be processed?", "Check that the file is a valid PDF, is not damaged and has no encryption restrictions that prevent it from opening. Also make sure it is no larger than 25 MB."]
         ],
-        "pdf-word": [["Can I convert a PDF to Word?", "Yes. The tool creates an editable DOCX file. Results may vary with the original layout."]],
+        "pdf-word": [
+           ["How do I convert a PDF to Word online?", "Choose your PDF in the PDF to Word tool and click Process file. ÑAPPIX will try to convert its content into a DOCX document that you can open and edit in a compatible word processor."],
+           ["Will the Word document be fully editable?", "The generated DOCX lets you edit the content that could be reconstructed. How easy it is to edit depends on the structure, fonts and elements in the original PDF."],
+           ["Will the original PDF layout be preserved?", "The conversion attempts to retain page layout, text, images and tables. However, line breaks, margins, positions or sizes of some elements may change."],
+           ["Can I convert a scanned PDF to Word?", "Scanned PDFs that contain only images may not have extractable text. This tool does not perform optical character recognition (OCR), so a PDF with selectable text is needed for better results."],
+           ["Are PDF tables converted?", "The tool attempts to detect and rebuild tables, but the result depends on how they are arranged in the document. Check rows, columns and alignment after conversion."],
+           ["Are images preserved in the document?", "The conversion attempts to retain images and their placement. Some complex graphic elements may change size or position in the Word file."],
+           ["What format is the downloaded file?", "The result is generated as a DOCX file, compatible with Microsoft Word and other editors that support Word documents."],
+           ["How many pages can the PDF contain?", "The tool supports PDF documents of up to 30 pages per conversion."],
+           ["What is the maximum PDF file size?", "You can select one PDF file up to 25 MB per operation."],
+           ["Can I convert multiple PDFs at once?", "No. The tool processes one PDF document per operation. Start a new process to convert another file."],
+           ["Can I convert a password-protected PDF?", "Encrypted or password-protected PDFs may not open for conversion. Use a document that you can open without password restrictions."],
+           ["What if the conversion fails or the Word layout looks different?", "Check that the PDF is not damaged, is not password-protected and meets the 25 MB and 30-page limits. If the DOCX is created but its layout changes, review and adjust the formatting in your Word editor."]
+         ],
         "pdf-images": [["Can I convert PDF pages to images?", "Yes. Export pages as JPG or PNG images in a ZIP file."]],
         "pdf-compress": [
            ["How do I compress a PDF online with ÑAPPIX?", "Open the Compress PDF tool, choose a PDF document and click Process file. When processing is complete, download the newly optimized document."],
