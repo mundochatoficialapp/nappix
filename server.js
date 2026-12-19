@@ -1298,46 +1298,46 @@ const toolPages = {
 app.get(["/en", "/en/"], (req, res) => {
   const groups = [
     { title: "Image tools", items: [
-      ["Remove image background", "/en/remove-background", "Create transparent PNG images."],
-      ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files."],
-      ["Compress images", "/en/compress-images", "Reduce image file sizes."],
-      ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media."],
-      ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats."],
-      ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos."]
+      ["Remove image background", "/en/remove-background", "Create transparent PNG images.", "✂️"],
+      ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files.", "🔄"],
+      ["Compress images", "/en/compress-images", "Reduce image file sizes.", "📉"],
+      ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media.", "📐"],
+      ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats.", "✂️"],
+      ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos.", "🔄"]
     ]},
     { title: "PDF tools", items: [
-      ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents."],
-      ["Split PDF", "/en/split-pdf", "Extract the pages you need."],
-      ["Delete PDF pages", "/en/delete-pdf-pages", "Remove or rearrange PDF pages."],
-      ["Rotate PDF", "/en/rotate-pdf", "Rotate PDF pages."],
-      ["Compress PDF", "/en/compress-pdf", "Try to reduce PDF file size."],
-      ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX."],
-      ["PDF to images", "/en/pdf-to-images", "Convert PDF pages to JPG or PNG."],
-      ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into one PDF."],
-      ["Protect PDF", "/en/protect-pdf", "Add password protection to a PDF."]
+      ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents.", "📚"],
+      ["Split PDF", "/en/split-pdf", "Extract the pages you need.", "✂️"],
+      ["Delete PDF pages", "/en/delete-pdf-pages", "Remove or rearrange PDF pages.", "🗑️"],
+      ["Rotate PDF", "/en/rotate-pdf", "Rotate PDF pages.", "🔃"],
+      ["Compress PDF", "/en/compress-pdf", "Try to reduce PDF file size.", "🗜️"],
+      ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX.", "📝"],
+      ["PDF to images", "/en/pdf-to-images", "Convert PDF pages to JPG or PNG.", "🖼️"],
+      ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into one PDF.", "📸"],
+      ["Protect PDF", "/en/protect-pdf", "Add password protection to a PDF.", "🔒"]
     ]},
     { title: "Audio and video tools", items: [
-      ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and more."],
-      ["Convert audio and video", "/en/convert-media", "Convert media files to supported formats."],
-      ["Trim video", "/en/trim-video", "Save only the video segment you need."],
-      ["Extract audio", "/en/extract-audio", "Get an MP3 audio track from a video."],
-      ["Trim audio", "/en/trim-audio", "Select and save an audio segment."],
-      ["Compress audio", "/en/compress-audio", "Reduce the size of audio files."],
-      ["Compress video", "/en/compress-video", "Reduce the size of video files."],
-      ["Resize video", "/en/resize-video", "Prepare videos for Reels, TikTok and YouTube."],
-      ["Merge videos", "/en/merge-videos", "Combine multiple video clips into one MP4 file."],
+      ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and more.", "🎧"],
+      ["Convert audio and video", "/en/convert-media", "Convert media files to supported formats.", "🔄"],
+      ["Trim video", "/en/trim-video", "Save only the video segment you need.", "🎞️"],
+      ["Extract audio", "/en/extract-audio", "Get an MP3 audio track from a video.", "🎵"],
+      ["Trim audio", "/en/trim-audio", "Select and save an audio segment.", "✂️"],
+      ["Compress audio", "/en/compress-audio", "Reduce the size of audio files.", "📉"],
+      ["Compress video", "/en/compress-video", "Reduce the size of video files.", "📦"],
+      ["Resize video", "/en/resize-video", "Prepare videos for Reels, TikTok and YouTube.", "📐"],
+      ["Merge videos", "/en/merge-videos", "Combine multiple video clips into one MP4 file.", "🎬"],
     ]},
     { title: "Other free tools", items: [
-      ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text."],
-      ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive."],
-      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."]
+      ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text.", "🔳"],
+      ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive.", "🗜️"],
+      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases.", "％"]
     ]}
   ];
   const cards = groups.map(group => `
     <section class="group">
       <h2>${group.title}</h2>
-      <div class="grid">${group.items.map(([name, href, desc]) => `
-        <a class="card" href="${href}"><strong>${name}</strong><span>${desc}</span><small>Open tool →</small></a>
+      <div class="tools">${group.items.map(([name, href, desc, emoji]) => `
+        <a class="tool" href="${href}"><div class="emoji">${emoji}</div><strong>${name}</strong><small>${desc}</small></a>
       `).join("")}</div>
     </section>
   `).join("");
@@ -1361,7 +1361,7 @@ app.get(["/en", "/en/"], (req, res) => {
 <meta property="og:description" content="Convert, compress and organize your files online for free.">
 <meta property="og:url" content="${SITE_URL}/en/">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:#201b35;font-family:Arial,sans-serif}header{background:#fff;border-bottom:1px solid #ebe8f4}.nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:27px;font-weight:800;color:#7046e8;text-decoration:none}.logo span{color:#087f78}.lang{color:#7046e8;font-weight:700;text-decoration:none}main{max-width:1100px;margin:auto;padding:35px 22px 70px}.hero{text-align:center;padding:58px 22px;background:linear-gradient(135deg,#f1ebff,#fff 55%,#eafffc);border:1px solid #e8e1fb;border-radius:25px}.tag{color:#7046e8;font-size:12px;font-weight:800;letter-spacing:.08em}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;color:#4321a5;margin:18px auto;max-width:800px}.hero p{max-width:720px;margin:auto;color:#625d73;line-height:1.7}.benefits{margin-top:22px;color:#4321a5;font-weight:700}.group{margin-top:38px}.group h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{display:flex;flex-direction:column;gap:9px;padding:21px;background:#fff;border:1px solid #ebe8f4;border-radius:16px;text-decoration:none;color:#201b35;min-height:130px}.card:hover{border-color:#bcaafa;transform:translateY(-2px)}.card strong{color:#4321a5}.card span{font-size:13px;line-height:1.5;color:#625d73}.card small{margin-top:auto;color:#7046e8;font-weight:700}.note{margin-top:35px;padding:18px;background:#fff;border:1px solid #ebe8f4;border-radius:14px;color:#625d73;line-height:1.6;font-size:13px}footer{text-align:center;padding:25px;color:#625d73;font-size:13px}@media(max-width:600px){.nav{padding:15px}.hero{padding:40px 17px}}
+*{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:#201b35;font-family:Arial,sans-serif}header{background:#fff;border-bottom:1px solid #ebe8f4}.nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:27px;font-weight:800;color:#7046e8;text-decoration:none}.logo span{color:#087f78}.lang{color:#7046e8;font-weight:700;text-decoration:none}main{max-width:1100px;margin:auto;padding:35px 22px 70px}.hero{text-align:center;padding:58px 22px;background:linear-gradient(135deg,#f1ebff,#fff 55%,#eafffc);border:1px solid #e8e1fb;border-radius:25px}.tag{color:#7046e8;font-size:12px;font-weight:800;letter-spacing:.08em}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;color:#4321a5;margin:18px auto;max-width:800px}.hero p{max-width:720px;margin:auto;color:#625d73;line-height:1.7}.benefits{margin-top:22px;color:#4321a5;font-weight:700}.group{margin-top:38px}.group h2{font-size:21px}.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tool{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:0;background:linear-gradient(145deg,#fff,#faf8ff);border:1px solid #e9e2fa;border-radius:20px;padding:24px;text-align:left;text-decoration:none;cursor:pointer;transition:all .25s ease;min-height:155px;color:#201b35;font:inherit;box-shadow:0 4px 14px rgba(67,33,165,.04)}.tool:hover{transform:translateY(-6px);border-color:#bcaafa;box-shadow:0 14px 30px rgba(67,33,165,.12);background:#fff}.tool .emoji{display:flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:#f0ebff;font-size:27px;margin-bottom:16px}.tool strong{display:block;font-size:16px;font-weight:800;margin-bottom:8px;color:#4321a5}.tool small{display:block;color:#625d73;font-size:13px;line-height:1.6}.tool:focus-visible{outline:3px solid #7046e8;outline-offset:4px}@media(max-width:850px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tools{grid-template-columns:1fr}.tool{min-height:130px;padding:20px}.tool .emoji{width:46px;height:46px;font-size:24px;margin-bottom:12px}.tool strong{font-size:15px}}.note{margin-top:35px;padding:18px;background:#fff;border:1px solid #ebe8f4;border-radius:14px;color:#625d73;line-height:1.6;font-size:13px}footer{text-align:center;padding:25px;color:#625d73;font-size:13px}@media(max-width:600px){.nav{padding:15px}.hero{padding:40px 17px}}
 </style>
 </head>
 <body>
