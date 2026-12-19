@@ -2850,7 +2850,7 @@ function openTool(id) {
 
 async function renderPdfPreview(file, container, fileIndex) {
   const status = document.querySelector(".pdf-preview-status");
-  status.textContent = "Cargando: " + file.name;
+  status.textContent = (isEnglish ? "Loading: " : "Cargando: ") + file.name;
 
   const pdfData = await file.arrayBuffer();
   // Cargar la versión local de PDF.js; no depender de una variable global inexistente.
@@ -2865,7 +2865,7 @@ async function renderPdfPreview(file, container, fileIndex) {
   fileSection.className = "pdf-file-preview";
 
   const heading = document.createElement("h4");
-  heading.textContent = file.name + " (" + pdf.numPages + " páginas)";
+  heading.textContent = file.name + " (" + pdf.numPages + (isEnglish ? " pages)" : " páginas)");
   fileSection.appendChild(heading);
 
   const pages = document.createElement("div");
@@ -2904,7 +2904,7 @@ async function renderPdfPreview(file, container, fileIndex) {
         card.setAttribute("aria-pressed", String(selected));
         const count = document.querySelectorAll("#pdfPreviewContent .pdf-page.selected").length;
         const counter = document.getElementById("pdfSelectedCount");
-        if (counter) counter.textContent = count + (count === 1 ? " página seleccionada" : " páginas seleccionadas");
+        if (counter) counter.textContent = count + (count === 1 ? (isEnglish ? " page selected" : " página seleccionada") : (isEnglish ? " pages selected" : " páginas seleccionadas"));
       };
       card.addEventListener("click", toggleSelection);
       card.addEventListener("keydown", event => {
@@ -2938,13 +2938,13 @@ card.addEventListener("drop", event => {
     card.parentElement.insertBefore(draggedPage, card);
 
     card.parentElement.querySelectorAll(".pdf-page").forEach((page, index) => {
-      page.querySelector("span").textContent = "Página " + (index + 1);
+      page.querySelector("span").textContent = (isEnglish ? "Page " : "Página ") + (index + 1);
     });
   }
 });
 
     const label = document.createElement("span");
-   label.textContent = "Página " + (container.querySelectorAll(".pdf-page").length + 1);
+   label.textContent = (isEnglish ? "Page " : "Página ") + (container.querySelectorAll(".pdf-page").length + 1);
 
     card.appendChild(canvas);
     card.appendChild(label);
@@ -3436,7 +3436,7 @@ if (id === "image-resize") {
       backgroundColor = "#ffffff";
       bitmap = await createImageBitmap(sourceFile);
       draw(true);
-      status.textContent = error.message || "No se pudo cambiar el fondo. Se conservó la foto original.";
+      status.textContent = error.message || (isEnglish ? "Background removal failed. Your original photo was kept." : "No se pudo cambiar el fondo. Se conservó la foto original.");
     }
   }
   backgroundSelect.addEventListener("change", () => {
@@ -3489,7 +3489,7 @@ if (id === "image-resize") {
     canvas.height = 0;
     zoom.disabled = true;
     if (!file) {
-      status.textContent = "Selecciona una imagen para comenzar.";
+      status.textContent = isEnglish ? "Choose an image to get started." : "Selecciona una imagen para comenzar.";
       return;
     }
     if (file.size > 15 * 1024 * 1024) {
@@ -3511,7 +3511,7 @@ if (id === "image-resize") {
       status.textContent = "Imagen cargada: " + bitmap.width + " × " + bitmap.height + " px.";
       draw(true);
     } catch (_) {
-      status.textContent = "No se pudo abrir la imagen. Prueba con un JPG, PNG o WEBP.";
+      status.textContent = isEnglish ? "The image could not be opened. Try a JPG, PNG or WEBP file." : "No se pudo abrir la imagen. Prueba con un JPG, PNG o WEBP.";
     }
   });
   window.nappixResizeEditor = {
@@ -3564,7 +3564,7 @@ if (id === "remove-bg") {
       status.textContent = "La imagen supera el límite de 15 MB.";
       return;
     }
-    status.textContent = "Imagen seleccionada: " + file.name + ". Pulsa Quitar fondo para procesarla.";
+    status.textContent = isEnglish ? "Image selected: " + file.name + ". Select Remove background to process it." : "Imagen seleccionada: " + file.name + ". Pulsa Quitar fondo para procesarla.";
   });
 }
 
@@ -3574,7 +3574,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   preview.className = "pdf-preview";
   
 preview.innerHTML =
-  "<h3>Vista previa de páginas</h3>" +
+  (isEnglish ? "<h3>Page preview</h3>" : "<h3>Vista previa de páginas</h3>") +
   (id === "pdf-delete"
     ? '<p class="pdf-preview-status">Para ordenar: arrastra las miniaturas a la posición que quieras. Para eliminar: haz clic en una página para marcarla; puedes seleccionar varias.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas para eliminar</p>'
     : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>') +
@@ -3636,7 +3636,7 @@ if (id === "media-cut" || id === "audio-cut") {
     const isValidVideo = file.type.startsWith("video/") || videoExtensions.test(file.name);
     if (isVideo && !isValidVideo) {
       fileInput.value = "";
-      status.textContent = "Este espacio es solo para videos. Selecciona un archivo MP4, MOV, WEBM u otro formato de video compatible.";
+      status.textContent = isEnglish ? "This tool only accepts videos. Choose an MP4, MOV, WEBM or other supported video file." : "Este espacio es solo para videos. Selecciona un archivo MP4, MOV, WEBM u otro formato de video compatible.";
       return;
     }
     if (mediaUrl) URL.revokeObjectURL(mediaUrl);
@@ -3647,11 +3647,11 @@ if (id === "media-cut" || id === "audio-cut") {
     mediaPlayer.controls = true; mediaPlayer.preload = "metadata"; mediaPlayer.src = mediaUrl;
     if (isVideo) mediaPlayer.playsInline = true;
     playerWrap.appendChild(mediaPlayer);
-    status.textContent = "Cargando información del archivo...";
+    status.textContent = isEnglish ? "Loading file information..." : "Cargando información del archivo...";
     startRange.disabled = true; endRange.disabled = true;
     mediaPlayer.addEventListener("loadedmetadata", async () => {
       const total = mediaPlayer.duration;
-      if (!Number.isFinite(total) || total <= 0) { status.textContent = "No se pudo determinar la duración de este archivo."; return; }
+      if (!Number.isFinite(total) || total <= 0) { status.textContent = isEnglish ? "The file duration could not be determined." : "No se pudo determinar la duración de este archivo."; return; }
       if (total > 3600) { status.textContent = "Este editor admite archivos de hasta 60 minutos."; return; }
       startRange.max = String(total); endRange.max = String(total);
       startRange.value = "0"; endRange.value = String(total);
@@ -3721,11 +3721,11 @@ if (id === "pdf-merge" || id === "pdf-delete") {
       const files = Array.from(input.files || []);
 
       if (!files.length) {
-        status.textContent = "Selecciona tus archivos PDF.";
+        status.textContent = isEnglish ? "Choose your PDF files." : "Selecciona tus archivos PDF.";
         return;
       }
 
-      status.textContent = "Preparando vista previa...";
+      status.textContent = isEnglish ? "Preparing preview..." : "Preparando vista previa...";
 
       try {
       for (let i = 0; i < files.length; i++) {
@@ -3733,7 +3733,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
 }
       } catch (error) {
         console.error("Error al mostrar PDF:", error);
-        status.textContent = "No se pudo mostrar uno de los PDF. Comprueba que el archivo sea válido.";
+        status.textContent = isEnglish ? "One of the PDF files could not be displayed. Check that the file is valid." : "No se pudo mostrar uno de los PDF. Comprueba que el archivo sea válido.";
       }
     });
   });
@@ -3998,7 +3998,7 @@ form.addEventListener("submit", async event => {
     try {
       const fileInput = form.querySelector('input[type="file"][name="file"]');
       const file = fileInput && fileInput.files && fileInput.files[0];
-      if (!file) throw new Error("Selecciona una imagen antes de continuar.");
+      if (!file) throw new Error(isEnglish ? "Choose an image before continuing." : "Selecciona una imagen antes de continuar.");
       const status = fields.querySelector(".bg-remove-status");
       const downloadButton = fields.querySelector(".bg-remove-download");
       downloadButton._blob = null;
@@ -4011,9 +4011,9 @@ form.addEventListener("submit", async event => {
       downloadButton._filename = baseName + "-nappix-sin-fondo.png";
       downloadButton.disabled = false;
       downloadButton.style.display = "block";
-      status.textContent = "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
+      status.textContent = isEnglish ? "Background removed! Preview the result and download your transparent PNG." : "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
       message.className = "message success";
-      message.textContent = "¡Listo! Revisa la vista previa y pulsa Descargar PNG cuando quieras.";
+      message.textContent = isEnglish ? "Done! Preview the result and select Download PNG when you are ready." : "¡Listo! Revisa la vista previa y pulsa Descargar PNG cuando quieras.";
     } catch (error) {
       const status = fields.querySelector(".bg-remove-status");
       if (status) status.textContent = error.message || "No se pudo quitar el fondo.";
@@ -4027,7 +4027,7 @@ form.addEventListener("submit", async event => {
       message.textContent = error.message || "No se pudo quitar el fondo.";
     } finally {
       button.disabled = false;
-      button.textContent = "Quitar fondo";
+      button.textContent = isEnglish ? "Remove background" : "Quitar fondo";
     }
     return;
   }
@@ -4036,7 +4036,7 @@ form.addEventListener("submit", async event => {
     let response;
     if (currentTool.cropper) {
       const editor = window.nappixResizeEditor;
-      if (!editor || !editor.ready) throw new Error("Selecciona una imagen y espera a que aparezca la vista previa.");
+      if (!editor || !editor.ready) throw new Error(isEnglish ? "Choose an image and wait for the preview to appear." : "Selecciona una imagen y espera a que aparezca la vista previa.");
       const croppedBlob = await new Promise((resolve, reject) => {
         editor.canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo preparar la imagen.")), "image/jpeg", 0.94);
       });
@@ -4072,7 +4072,7 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
     document.querySelectorAll("#pdfPreviewContent .pdf-page.selected")
   ).map(card => Number(card.dataset.pageNumber));
   if (!selectedPages.length) {
-    throw new Error("Selecciona al menos una página que deseas eliminar.");
+    throw new Error(isEnglish ? "Select at least one page to delete." : "Selecciona al menos una página que deseas eliminar.");
   }
   const pageOrder = Array.from(
     document.querySelectorAll("#pdfPreviewContent .pdf-page")
@@ -4088,7 +4088,7 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
 }
 
     if (!response.ok) {
-      let error = "No se pudo procesar el archivo.";
+      let error = isEnglish ? "The file could not be processed." : "No se pudo procesar el archivo.";
       try {
         const data = await response.json();
         if (data.error) error = data.error;
@@ -4109,13 +4109,13 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
     message.className = "message success";
-    message.textContent = "¡Listo! Tu archivo se ha procesado y la descarga ha comenzado.";
+    message.textContent = isEnglish ? "Done! Your file has been processed and the download has started." : "¡Listo! Tu archivo se ha procesado y la descarga ha comenzado.";
   } catch (error) {
     message.className = "message error";
-    message.textContent = error.message || "Ocurrió un error.";
+    message.textContent = error.message || (isEnglish ? "An error occurred." : "Ocurrió un error.");
   } finally {
     button.disabled = false;
-    button.textContent = "Procesar archivo";
+    button.textContent = isEnglish ? "Process file" : "Procesar archivo";
   }
 });
 
