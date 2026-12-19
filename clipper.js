@@ -192,7 +192,7 @@ async function analyzeJob(job) {
     .map(item => ({
       start: Number(item.start),
       end: Number(item.end),
-      text: String(item.text || "").replace(/\\s+/g, " ").trim().slice(0, 220)
+      text: String(item.text || "").replace(/\s+/g, " ").trim().slice(0, 220)
     }))
     .filter(item =>
       Number.isFinite(item.start) && Number.isFinite(item.end) &&
@@ -307,7 +307,7 @@ function registerClipperRoutes(app) {
     const subtitleLines = requestedSubtitles.slice(0, 1200).map((item, i) => {
       const original = clip.subtitles && clip.subtitles[i];
       const text = String(item && item.text !== undefined ? item.text : original && original.text || "")
-        .replace(/[\\r\\n]+/g, " ").replace(/\\s+/g, " ").trim().slice(0, 220);
+        .replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 220);
       const absoluteStart = Number(original && original.start);
       const absoluteEnd = Number(original && original.end);
       if (!text || !Number.isFinite(absoluteStart) || !Number.isFinite(absoluteEnd)) return null;
@@ -322,7 +322,7 @@ function registerClipperRoutes(app) {
         const milli = String(ms % 1000).padStart(3, "0");
         return h + ":" + m + ":" + s + "," + milli;
       };
-      return (i + 1) + "\\n" + stamp(from - start) + " --> " + stamp(to - start) + "\\n" + text + "\\n";
+      return (i + 1) + "\n" + stamp(from - start) + " --> " + stamp(to - start) + "\n" + text + "\n";
     }).filter(Boolean);
     const subtitleFile = path.join(job.dir, "clip-" + index + "-" + Date.now() + ".srt");
     const includeSubtitles = subtitleLines.length > 0;
@@ -331,7 +331,7 @@ function registerClipperRoutes(app) {
         "-y", "-hide_banner", "-ss", String(start), "-i", job.input
       ];
       if (includeSubtitles) {
-        fs.writeFileSync(subtitleFile, "\\uFEFF" + subtitleLines.join("\\n"), "utf8");
+        fs.writeFileSync(subtitleFile, "\uFEFF" + subtitleLines.join("\n"), "utf8");
         args.push("-i", subtitleFile);
       }
       args.push("-t", String(end - start), "-map", "0:v:0", "-map", "0:a?");
