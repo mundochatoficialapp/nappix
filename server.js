@@ -1937,7 +1937,20 @@ const currentDefinition = currentPage
           ["Can I convert several audio files at once?", "No. The tool processes one file per operation. Repeat the process for additional audio files."],
           ["Do I need to install software?", "No. You can use the converter in your browser. A damaged file or a file without a valid audio track may fail to convert."]
         ],
-        "media-convert": [["Can I convert audio and video?", "Yes. Choose a supported media file and an available output format."]],
+        "media-convert": [
+          ["Which output formats can I choose?", "You can export a supported media file as MP4, WEBM, MP3, WAV or OGG. The available choice should match the kind of result you need."],
+          ["Which files can I upload?", "The converter accepts common audio and video formats, including MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP, MP3, M4A, AAC, WAV, OGG, OGA, OPUS, FLAC and WMA."],
+          ["What is the maximum file size?", "Each operation accepts one file up to 50 MB."],
+          ["Can I convert a video to MP3?", "Yes. Upload a video that contains an audio track and choose MP3. The conversion removes the video stream and exports the sound."],
+          ["Can I convert an audio file to MP4?", "MP4 is a video container. If the source has no video stream, choosing MP4 may not produce a valid video. Choose an audio output such as MP3, WAV or OGG for audio-only files."],
+          ["What happens when I choose WEBM?", "The converter encodes video with VP8 and audio with Opus. The output is a WEBM media file."],
+          ["What happens when I choose MP4?", "The converter encodes video with H.264 and audio with AAC, using settings intended for a practical web-compatible MP4 file."],
+          ["Does converting a file preserve its original quality?", "Not necessarily. MP4 and WEBM video are re-encoded, and MP3 or OGG audio uses lossy compression. The result may differ from the source. Keep the original file."],
+          ["Can I convert several files at once?", "No. The tool processes one file per operation. Repeat the process for each additional file."],
+          ["Can I choose the video resolution or bitrate?", "No. This converter does not provide manual controls for resolution, bitrate or codec settings."],
+          ["Why did my conversion fail?", "The file may be damaged, unsupported, larger than 50 MB or missing the audio or video stream required by the selected output. Try another supported file or output format."],
+          ["Do I need to install a program?", "No. You can use the converter from your browser. Processing is performed on the ÑAPPIX service, so a stable connection is needed to upload the file and download the result."]
+        ],
         "media-cut": [["How do I trim a video?", "Choose a video, preview it and select the start and end of the segment to keep."]],
         "media-audio": [["Can I extract audio from a video?", "Yes. Extract the audio track and save it as an MP3 file."]],
         "audio-cut": [["Can I trim part of an audio file?", "Yes. Use the waveform to select the segment you want to save."]],
@@ -2903,6 +2916,23 @@ ${currentPage && currentDefinition ? `
       <li>${isEnglishPage ? "Remember that converting a lossy file to WAV or FLAC does not restore audio details that were previously removed." : "Recuerda que convertir un archivo con pérdida a WAV o FLAC no recupera los detalles de audio que ya se habían eliminado."}</li>
       <li>${isEnglishPage ? "If processing fails, check that the file is not damaged and contains a readable audio track." : "Si el procesamiento falla, verifica que el archivo no esté dañado y contenga una pista de audio legible."}</li>
     </ul>
+  ` : ""}
+
+  ${currentPage.tool === "media-convert" ? `
+    <h2>${isEnglishPage ? "Supported media formats and conversion options" : "Formatos multimedia compatibles y opciones de conversión"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX accepts one audio or video file per operation, up to 50 MB. Supported input extensions include MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP, MP3, M4A, AAC, WAV, OGG, OGA, OPUS, FLAC and WMA. Available output formats are MP4, WEBM, MP3, WAV and OGG." : "ÑAPPIX admite un archivo de audio o video por operación, de hasta 50 MB. Entre las extensiones de entrada compatibles están MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP, MP3, M4A, AAC, WAV, OGG, OGA, OPUS, FLAC y WMA. Los formatos de salida disponibles son MP4, WEBM, MP3, WAV y OGG."}</p>
+    <h2>${isEnglishPage ? "How the output formats are encoded" : "Cómo se generan los formatos de salida"}</h2>
+    <p>${isEnglishPage ? "MP4 output uses H.264 video and AAC audio. WEBM output uses VP8 video and Opus audio. MP3 uses the LAME encoder, WAV uses 16-bit PCM, and OGG uses Vorbis. When MP3, WAV or OGG is selected, the video stream is excluded and only audio is exported. For audio-only sources, choose an audio output format." : "La salida MP4 utiliza video H.264 y audio AAC. WEBM utiliza video VP8 y audio Opus. MP3 se genera con el codificador LAME, WAV con PCM de 16 bits y OGG con Vorbis. Al elegir MP3, WAV u OGG se excluye la pista de video y se exporta únicamente el audio. Si el archivo original solo contiene audio, selecciona un formato de salida de audio."}</p>
+    <h2>${isEnglishPage ? "Tips for a successful conversion" : "Consejos para convertir archivos correctamente"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Check that your file is supported and does not exceed 50 MB." : "Comprueba que el archivo tenga un formato compatible y no supere los 50 MB."}</li>
+      <li>${isEnglishPage ? "Choose MP4 or WEBM when you need a video, and MP3, WAV or OGG when you only need sound." : "Elige MP4 o WEBM cuando necesites conservar el video, y MP3, WAV u OGG cuando solo necesites el sonido."}</li>
+      <li>${isEnglishPage ? "Make sure the source contains the audio or video stream needed for your chosen output." : "Asegúrate de que el archivo original contenga la pista de audio o video necesaria para el formato elegido."}</li>
+      <li>${isEnglishPage ? "Keep a copy of the original. Re-encoding can change quality, and this tool does not offer manual bitrate or resolution controls." : "Conserva una copia del original. La recodificación puede cambiar la calidad y esta herramienta no ofrece controles manuales de tasa de bits o resolución."}</li>
+      <li>${isEnglishPage ? "Use a stable internet connection while uploading and downloading larger files." : "Utiliza una conexión estable a internet durante la carga y descarga de archivos grandes."}</li>
+    </ul>
+    <h2>${isEnglishPage ? "Current limitations" : "Limitaciones actuales"}</h2>
+    <p>${isEnglishPage ? "Only one file can be converted per operation, with a 50 MB upload limit. The converter does not offer batch processing, custom codec settings, manual resolution or bitrate selection. Conversion may fail if a file is damaged or does not contain a stream compatible with the selected output." : "Solo se puede convertir un archivo por operación, con un límite de carga de 50 MB. El convertidor no ofrece procesamiento por lotes, ajustes personalizados de códecs ni selección manual de resolución o tasa de bits. La conversión puede fallar si el archivo está dañado o no contiene una pista compatible con el formato seleccionado."}</p>
   ` : ""}
 
   ${currentPage.tool === "zip" ? `
