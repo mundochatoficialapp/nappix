@@ -281,27 +281,46 @@
 
       p, li { font-size:13px; }
     }
-  </style>
+  
+/* ÑAPPIX shared brand identity */
+body{font-family:'DM Sans',Arial,sans-serif!important;background:#fff!important;color:#201b35!important}
+.site-header{height:78px;background:rgba(255,255,255,.96);border-bottom:1px solid #f0eef5;position:sticky;top:0;z-index:100;backdrop-filter:blur(14px)}
+.site-nav{width:min(1160px,calc(100% - 44px));height:100%;margin:0 auto;padding:0;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.site-logo{display:inline-flex;align-items:center;white-space:nowrap;font-size:25px;font-weight:800;letter-spacing:-1.5px;color:#4321a5;text-decoration:none}
+.site-logo span{color:#23c9bb}
+.site-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.5vw,22px);flex-wrap:wrap}
+.site-links a{display:inline-block;padding:10px 11px;border-radius:10px;color:#666276;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.site-links a:hover,.site-links a[aria-current="page"]{background:#f1edff;color:#7046e8}
+.site-links .language-link{background:#f1edff;color:#4321a5;font-weight:700}
+.site-links .language-link:hover{background:#e8e0ff;color:#7046e8}
+@media(max-width:760px){
+.site-header{height:auto;min-height:68px}
+.site-nav{width:calc(100% - 30px);min-height:68px;padding:12px 0;align-items:flex-start;flex-direction:column;gap:8px}
+.site-logo{font-size:23px}
+.site-links{width:100%;justify-content:flex-start;gap:4px 7px}
+.site-links a{padding:8px 9px;font-size:11px}
+}
+
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="nav">
-      <a href="/" class="logo">ÑAPP<span>IX</span></a>
-
-      <nav>
+  <header class="site-header">
+  <div class="site-nav">
+    <a href="/" class="site-logo">ÑAPPIX<span>.</span></a>
+    <nav class="site-links" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/convertir-imagenes">Imágenes</a>
         <a href="/unir-pdf">Unir PDF</a>
         <a href="/blog.html">Blog</a>
         <a href="/nosotros.html">Nosotros</a>
         <a href="/contacto.html">Contacto</a>
-        <a href="/privacidad.html" aria-current="page">🇨🇴 Español</a>
-        <a href="/en/privacidad.html" lang="en">🇺🇸 English</a>
-      </nav>
-    </div>
-  </header>
+        <a href="/privacidad.html">Privacidad</a>
+        <a class="language-link" href="undefined" lang="es" aria-current="page">🇨🇴 Español</a><a class="language-link" href="undefined" lang="en">🇺🇸 English</a>
+    </nav>
+  </div>
+</header>
 
   <main>
 
