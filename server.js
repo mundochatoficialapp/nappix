@@ -3597,7 +3597,7 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
 // Abrir automáticamente la herramienta según la dirección
 
 
-const englishPageTools = Object.fromEntries(Object.entries(englishToolRoutes).map(([path, source]) => [path, toolPages[source]?.tool]).filter(([, tool]) => Boolean(tool)));
+const englishPageTools = Object.fromEntries(Object.entries(englishToolRoutes).map(([path, source]) => [path, pageTools[source]]).filter(([, tool]) => Boolean(tool)));
 const initialTool = pageTools[window.location.pathname] || englishPageTools[window.location.pathname];
 
 if (initialTool) {
