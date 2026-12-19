@@ -17,6 +17,7 @@ const { createCanvas } = require("@napi-rs/canvas");
 const { execFile } = require("child_process");
 const { promisify } = require("util");
 const execFileAsync = promisify(execFile);
+const ffmpegPath = require("ffmpeg-static");
 const {
   runFfmpeg,
   busyGuard,
@@ -232,7 +233,7 @@ app.get("/api/health", (req, res) => {
   "pdf-to-word", "pdf-to-images", "pdf-compress", "jpg-pdf",
   "qr", "zip", "percentage-calculator",
   "media-convert", "audio-convert", "media-cut", "media-audio",
-  "audio-cut", "audio-compress", "video-compress", "video-resize"
+  "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"
 ]
   });
 });
@@ -1217,10 +1218,20 @@ const toolPages = {
     title: "Redimensionar videos online gratis para TikTok, Reels y YouTube | ÑAPPIX",
     description: "Cambia el tamaño de tus videos a formato vertical, cuadrado u horizontal para redes sociales. Conserva las proporciones o recorta el encuadre y descarga en MP4 gratis."
   },
+  "/unir-videos": {
+    tool: "video-merge",
+    title: "Unir videos online gratis y combinar varios clips | ÑAPPIX",
+    description: "Une varios videos en un solo archivo MP4 gratis y online. Combina clips en el orden que elijas, sin instalar programas, con ÑAPPIX."
+  },
   "/comprimir-video": {
     tool: "video-compress",
     title: "Comprimir videos MP4 y reducir su tamaño | ÑAPPIX",
     description: "Reduce el tamaño de tus videos con ÑAPPIX. Selecciona el nivel de compresión para generar un archivo MP4 más ligero."
+  },
+  "/unir-videos": {
+    tool: "video-merge",
+    title: "Unir videos online gratis y combinar varios clips | ÑAPPIX",
+    description: "Une varios videos en un solo archivo MP4 gratis y online. Combina clips en el orden que elijas, sin instalar programas, con ÑAPPIX."
   },
 };
 
@@ -1254,6 +1265,7 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Compress audio", "/en/compress-audio", "Reduce the size of audio files."],
       ["Compress video", "/en/compress-video", "Reduce the size of video files."],
       ["Resize video", "/en/resize-video", "Prepare videos for Reels, TikTok and YouTube."],
+      ["Merge videos", "/en/merge-videos", "Combine multiple video clips into one MP4 file."],
     ]},
     { title: "Other free tools", items: [
       ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text."],
@@ -1425,6 +1437,13 @@ const toolFaqs = {
     ["¿El video se deforma al cambiar de tamaño?", "No. Puedes conservar la imagen completa con bandas de relleno o recortar los bordes para llenar el nuevo formato."],
     ["¿La herramienta es gratis?", "Sí. Redimensionar videos está disponible gratis en ÑAPPIX."]
   ],
+  "video-merge": [
+    ["¿Cómo unir varios videos en uno solo?", "Selecciona entre dos y cinco videos y pulsa Procesar archivo. ÑAPPIX los combinará en un solo MP4 en el orden seleccionado."],
+    ["¿Qué formatos de video puedo unir?", "Puedes seleccionar archivos MP4, MOV, WEBM, MKV, AVI y otros formatos compatibles."],
+    ["¿Puedo unir videos que no tienen audio?", "Sí. Si un clip no tiene pista de audio, se añade silencio para poder combinarlo con los demás."],
+    ["¿Los videos deben tener la misma resolución?", "No. Los clips se ajustan a una salida horizontal de 1280 × 720."],
+    ["¿Cuántos videos puedo combinar?", "Puedes unir de dos a cinco videos, con un máximo de 50 MB por archivo."]
+  ],
 };
 const englishToolRoutes = {
   "/en/remove-background": "/quitar-fondo-imagen", "/en/convert-images": "/convertir-imagenes",
@@ -1436,7 +1455,7 @@ const englishToolRoutes = {
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
   "/en/convert-audio": "/convertir-audio", "/en/convert-media": "/convertir-audio-video", "/en/trim-video": "/recortar-video",
   "/en/extract-audio": "/extraer-audio", "/en/trim-audio": "/cortar-audio", "/en/compress-audio": "/comprimir-audio",
-  "/en/compress-video": "/comprimir-video", "/en/resize-video": "/redimensionar-video",
+  "/en/compress-video": "/comprimir-video", "/en/resize-video": "/redimensionar-video", "/en/merge-videos": "/unir-videos",
   "/en/create-qr-code": "/crear-codigo-qr", "/en/create-zip": "/comprimir-archivos-zip"
 };
 
@@ -1471,7 +1490,7 @@ const currentDefinition = currentPage
 const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
-  media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize"],
+  media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"],
   utilities: ["qr", "zip", "percentage-calculator"]
 };
 
@@ -2350,6 +2369,12 @@ footer{
       <div class="emoji">📐</div>
       <strong>Redimensionar video</strong>
       <small>Adapta tus videos a formatos verticales, cuadrados y horizontales para redes sociales, gratis.</small>
+    </button>
+
+    <button class="tool" data-tool="video-merge">
+      <div class="emoji">🎬</div>
+      <strong>Unir videos</strong>
+      <small>Combina de 2 a 5 clips en un solo video MP4, gratis y online.</small>
     </button>
   </div>
 </div>
