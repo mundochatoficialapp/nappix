@@ -3263,7 +3263,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   message.className = "message";
   message.textContent = "";
   document.getElementById("submit").disabled = false;
-  document.getElementById("submit").textContent = isEnglish ? (currentTool.cropper ? "Crop and download JPG" : (currentTool.clientOnly ? "Remove background" : "Process file")) : (currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo"));
+  document.getElementById("submit").textContent = isEnglish ? (currentTool.cropper ? "Crop and download JPG" : (currentTool.clientOnly ? "Remove background" : "Process file")) : (currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo")));
   catalog.style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.querySelector(".search").style.display = "none";
