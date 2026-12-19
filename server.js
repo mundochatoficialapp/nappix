@@ -1660,29 +1660,74 @@ const toolFaqs = {
     ["¿Por qué no se pudo extraer el audio?", "Comprueba que el archivo no supere los 50 MB, que sea un formato compatible y que realmente contenga una pista de sonido. Los archivos dañados o con códecs no compatibles pueden producir errores."]
   ],
   "audio-cut": [
-    ["¿Cómo cortar un archivo de audio?", "Carga el archivo, visualiza su onda sonora y arrastra los marcadores de inicio y final directamente sobre ella. Puedes escuchar el fragmento antes de descargarlo."],
-    ["¿Puedo cortar audio de un video?", "Sí. La herramienta admite archivos de audio o video."]
+    ["¿Cómo cortar un archivo de audio?", "Selecciona un archivo, espera a que aparezca la vista previa de la onda sonora y arrastra los marcadores de inicio y final. Puedes reproducir el fragmento elegido antes de procesarlo."],
+    ["¿Puedo cortar el audio de un video?", "Sí. Puedes seleccionar un archivo de audio o video compatible. El resultado conserva únicamente el sonido del tramo elegido."],
+    ["¿Qué formato tiene el archivo descargado?", "El fragmento se exporta como MP3 con una tasa de bits de 192 kb/s."],
+    ["¿Cuál es el tamaño máximo del archivo?", "Puedes cargar un archivo de hasta 50 MB por operación."],
+    ["¿Puedo cortar varios archivos al mismo tiempo?", "No. La herramienta procesa un archivo por operación. Para otro audio, repite el procedimiento."],
+    ["¿Cuál es la duración máxima del fragmento?", "La duración solicitada no puede superar los 60 minutos. También debe ser mayor que cero."],
+    ["¿Puedo escuchar el fragmento antes de descargarlo?", "Sí. La vista previa permite reproducir el medio y revisar la selección realizada con los marcadores."],
+    ["¿Se modifica el archivo original?", "No. ÑAPPIX genera un archivo MP3 nuevo; conserva intacto el archivo que seleccionaste en tu dispositivo."],
+    ["¿Puedo elegir la calidad del MP3?", "La salida utiliza una tasa de bits fija de 192 kb/s. Actualmente no hay un selector manual de calidad."],
+    ["¿Qué hago si no aparece la onda sonora?", "Comprueba que el archivo sea compatible, no supere los 50 MB y contenga una pista de audio legible. Algunos archivos dañados o códecs no compatibles pueden impedir la vista previa."],
+    ["¿Puedo usar la herramienta desde el celular?", "Sí. Abre ÑAPPIX en el navegador del teléfono y selecciona el archivo. La carga y el procesamiento dependen del tamaño del archivo y de la conexión."],
+    ["¿Necesito instalar un programa?", "No. Puedes seleccionar el fragmento desde el navegador y descargar el resultado en MP3."]
   ],
   "audio-compress": [
-    ["¿Cómo reducir el tamaño de un audio?", "Selecciona el archivo y elige la calidad de salida para generar un MP3 más ligero."],
-    ["¿Qué calidad de audio puedo elegir?", "Puedes seleccionar 64k, 96k, 128k o 192k."]
+    ["¿Cómo comprimir un archivo de audio?", "Selecciona un archivo de audio, elige una tasa de bits y pulsa Procesar archivo. ÑAPPIX crea una copia en formato MP3."],
+    ["¿Qué tasas de bits están disponibles?", "Puedes elegir 64, 96, 128 o 192 kb/s. Una tasa menor suele producir un archivo más pequeño y puede reducir más la calidad."],
+    ["¿Qué formato tiene el resultado?", "El archivo descargado se genera en MP3, independientemente del formato de audio de origen."],
+    ["¿Qué formatos de audio puedo cargar?", "La herramienta admite formatos habituales como MP3, M4A, AAC, WAV, OGG, OGA, OPUS, FLAC y WMA, siempre que el archivo pueda procesarse."],
+    ["¿Cuál es el tamaño máximo?", "Puedes cargar un archivo de hasta 50 MB por operación."],
+    ["¿Puedo comprimir varios audios a la vez?", "No. Se procesa un archivo por operación. Repite el proceso para cada archivo adicional."],
+    ["¿Una tasa de bits menor siempre es mejor?", "No. Una tasa menor puede reducir el peso, pero también descartar más información sonora. Elige el equilibrio según el uso que le darás al audio."],
+    ["¿El archivo siempre queda más pequeño?", "No necesariamente. El tamaño final depende del audio original, su duración, formato y tasa de bits. Un archivo que ya esté muy comprimido podría no reducirse."],
+    ["¿Se conserva exactamente la calidad original?", "No. La salida MP3 utiliza compresión con pérdida, por lo que puede cambiar la calidad. Conserva el original si necesitas una copia sin modificar."],
+    ["¿Qué frecuencia utiliza la conversión?", "El audio de salida se codifica a 44,1 kHz. No hay controles manuales para cambiar la frecuencia."],
+    ["¿Puedo comprimir un audio desde el celular?", "Sí. Utiliza ÑAPPIX desde el navegador del teléfono y selecciona el archivo que deseas procesar."],
+    ["¿Por qué no se pudo comprimir el archivo?", "Verifica que el archivo no supere los 50 MB, que tenga una pista de audio válida y que no esté dañado. También puedes probar con otra copia."]
   ],
   "video-compress": [
-    ["¿Cómo comprimir un video?", "Selecciona tu video y elige el nivel de compresión para generar un MP4."],
-    ["¿La compresión afecta la calidad?", "Una compresión mayor puede reducir el tamaño, pero también disminuir la calidad del video."]
+    ["¿Cómo comprimir un video con ÑAPPIX?", "Selecciona un video, elige uno de los niveles de compresión disponibles y pulsa Procesar archivo. La herramienta genera un nuevo archivo MP4."],
+    ["¿Qué formato tiene el video comprimido?", "El resultado se exporta como MP4 con video H.264 y audio AAC cuando la fuente contiene audio."],
+    ["¿Qué niveles de compresión puedo elegir?", "Hay tres valores disponibles: 23, 28 y 32. Un valor CRF mayor suele aplicar una compresión más fuerte y puede reducir la calidad."],
+    ["¿Cuál es el tamaño máximo del video?", "Puedes cargar un archivo de hasta 50 MB por operación."],
+    ["¿Puedo comprimir varios videos a la vez?", "No. La herramienta procesa un video por operación."],
+    ["¿Se mantiene la resolución original?", "La salida limita el ancho del video a un máximo de 1280 píxeles y conserva la proporción. Por eso, un video de mayor anchura puede reducir sus dimensiones."],
+    ["¿La compresión puede afectar la imagen?", "Sí. La recodificación puede cambiar detalles, nitidez y tamaño. Una compresión más intensa puede producir un archivo más ligero, pero con mayor pérdida visual."],
+    ["¿El audio también se procesa?", "Sí. Si el video tiene audio, se codifica como AAC a 128 kb/s."],
+    ["¿El archivo comprimido siempre pesa menos?", "No se puede garantizar. El resultado depende del tamaño y la compresión del archivo original, así como del contenido del video."],
+    ["¿Se modifica el video original?", "No. ÑAPPIX crea un archivo MP4 nuevo y no sobrescribe el video seleccionado."],
+    ["¿Puedo utilizar la herramienta en mi teléfono?", "Sí. Puedes abrir la página desde el navegador del celular. La carga y el procesamiento dependen del tamaño del archivo y de la conexión."],
+    ["¿Qué hago si la compresión falla?", "Comprueba que el archivo no supere los 50 MB, que sea un video válido y que sus pistas puedan leerse. Si está dañado, intenta con otra copia."]
   ],
   "video-resize": [
-    ["¿Puedo adaptar un video para TikTok o Reels?", "Sí. Selecciona el formato vertical 9:16 para adaptar el video a TikTok, Reels y YouTube Shorts."],
-    ["¿Puedo convertirlo a formato cuadrado u horizontal?", "Sí. Puedes elegir formato cuadrado 1:1 u horizontal 16:9."],
-    ["¿El video se deforma al cambiar de tamaño?", "No. Puedes conservar la imagen completa con bandas de relleno o recortar los bordes para llenar el nuevo formato."],
-    ["¿La herramienta es gratis?", "Sí. Redimensionar videos está disponible gratis en ÑAPPIX."]
+    ["¿Cómo redimensionar un video para redes sociales?", "Selecciona un video, elige una proporción o tamaño predeterminado y selecciona cómo ajustar la imagen: mostrar el video completo o llenar el marco recortando los bordes."],
+    ["¿Qué formatos de salida están disponibles?", "La herramienta exporta el resultado como MP4 con video H.264 y audio AAC cuando existe una pista de sonido."],
+    ["¿Qué tamaños puedo elegir?", "Puedes elegir vertical 1080 × 1920, cuadrado 1080 × 1080, horizontal 1920 × 1080, retrato 720 × 1280, HD 1280 × 720 o Full HD 1920 × 1080."],
+    ["¿Qué diferencia hay entre Mostrar video completo y Llenar el marco?", "Mostrar video completo conserva toda la imagen y añade bandas negras si hacen falta. Llenar el marco recorta los bordes para ocupar todo el formato."],
+    ["¿Qué formato sirve para TikTok, Reels y Shorts?", "El formato vertical 1080 × 1920 es una opción adecuada para videos verticales de pantalla completa. Revisa también los requisitos vigentes de cada plataforma."],
+    ["¿Cuál es el tamaño máximo del archivo?", "Puedes cargar un video de hasta 50 MB por operación."],
+    ["¿Qué formatos de video puedo cargar?", "Se admiten MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP y OGV, siempre que el archivo contenga una pista de imagen legible."],
+    ["¿Puedo redimensionar varios videos a la vez?", "No. La herramienta procesa un video por operación."],
+    ["¿Se conserva el audio del video?", "Sí, si el archivo original contiene una pista de audio compatible. El audio se exporta como AAC a 128 kb/s."],
+    ["¿El video mantiene su calidad original?", "No necesariamente. El video se vuelve a codificar en H.264; la resolución, el encuadre y la compresión pueden cambiar el resultado."],
+    ["¿Puedo usarla desde un celular?", "Sí. Abre ÑAPPIX en el navegador de tu teléfono, selecciona el video y configura el formato antes de procesarlo."],
+    ["¿Por qué puede fallar el redimensionamiento?", "Comprueba el límite de 50 MB, la extensión compatible y que el archivo contenga una pista de video válida. Los archivos dañados pueden impedir la conversión."]
   ],
   "video-merge": [
-    ["¿Cómo unir varios videos en uno solo?", "Selecciona entre dos y cinco videos y pulsa Procesar archivo. ÑAPPIX los combinará en un solo MP4 en el orden seleccionado."],
-    ["¿Qué formatos de video puedo unir?", "Puedes seleccionar archivos MP4, MOV, WEBM, MKV, AVI y otros formatos compatibles."],
-    ["¿Puedo unir videos que no tienen audio?", "Sí. Si un clip no tiene pista de audio, se añade silencio para poder combinarlo con los demás."],
-    ["¿Los videos deben tener la misma resolución?", "No. Los clips se ajustan a una salida horizontal de 1280 × 720."],
-    ["¿Cuántos videos puedo combinar?", "Puedes unir de dos a cinco videos, con un máximo de 50 MB por archivo."]
+    ["¿Cómo unir varios videos en uno solo?", "Selecciona entre dos y cinco videos. Puedes arrastrar los clips para ordenar la secuencia; el primer elemento de la lista aparecerá primero en el resultado."],
+    ["¿Cuántos videos puedo combinar?", "Puedes unir de dos a cinco archivos en una sola operación."],
+    ["¿Cuál es el tamaño máximo de cada video?", "Cada archivo puede pesar hasta 50 MB."],
+    ["¿Qué formatos de video admite?", "Se admiten MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP y OGV, siempre que contengan una pista de video válida."],
+    ["¿Qué resolución tendrá el video unido?", "Los clips se normalizan a un formato horizontal de 1280 × 720 píxeles y 30 fotogramas por segundo."],
+    ["¿Puedo cambiar el orden de los clips?", "Sí. Arrastra cada elemento desde su control de orden para definir la secuencia antes de procesar."],
+    ["¿Puedo unir videos con diferentes resoluciones?", "Sí. Cada clip se ajusta a la salida horizontal HD. Se conservan las proporciones y se añaden bandas cuando son necesarias."],
+    ["¿Qué pasa si uno de los videos no tiene audio?", "La herramienta añade una pista de silencio a ese clip para que pueda combinarse con los demás."],
+    ["¿En qué formato se descarga el resultado?", "El archivo final se genera en MP4 con video H.264 y audio AAC."],
+    ["¿Puedo unir más de cinco videos?", "No en una sola operación. El límite actual es de cinco archivos; puedes preparar varios grupos por separado."],
+    ["¿Se conserva exactamente la calidad original?", "No. Los clips se recodifican para igualar resolución, frecuencia de imagen y parámetros de audio. La calidad final puede diferir de la fuente."],
+    ["¿Por qué no se pudieron unir los videos?", "Comprueba que hayas seleccionado entre dos y cinco videos compatibles, que cada uno pese como máximo 50 MB y que los archivos no estén dañados."]
   ],
 };
 const englishToolRoutes = {
@@ -1999,11 +2044,76 @@ const currentDefinition = currentPage
           ["Can I use the tool on my phone?", "Yes. Open ÑAPPIX in your phone browser, select the file and process the extraction. Processing time depends on file size, your device and your connection."],
           ["Why could the audio not be extracted?", "Check that the file is no larger than 50 MB, uses a supported format and actually contains an audio track. Damaged files or unsupported codecs may cause errors."]
         ],
-        "audio-cut": [["Can I trim part of an audio file?", "Yes. Use the waveform to select the segment you want to save."]],
-        "audio-compress": [["How can I reduce an audio file size?", "Choose an audio file and select an output quality to create a smaller MP3."]],
-        "video-compress": [["How do I compress a video?", "Choose a video and select a compression level to create an MP4 file."]],
-        "video-resize": [["Can I resize a video for social media?", "Yes. Choose a vertical, square or landscape format for social platforms."]],
-        "video-merge": [["How do I merge multiple videos?", "Select two to five videos and choose Process file. ÑAPPIX combines them into one MP4 in the selected order."], ["Which formats can I merge?", "Supported formats include MP4, MOV, WEBM, MKV and AVI."], ["How many videos can I combine?", "You can merge two to five videos, up to 50 MB per file."]]
+        "audio-cut": [
+          ["How do I trim an audio file?", "Choose a file, wait for the waveform preview and drag the start and end markers to select the segment. You can play the selection before processing."],
+          ["Can I trim audio from a video?", "Yes. You can select a supported audio or video file. The downloaded result contains only the sound from the selected segment."],
+          ["What format is the trimmed file?", "The selected segment is exported as an MP3 file at 192 kb/s."],
+          ["What is the maximum upload size?", "You can upload one file up to 50 MB per operation."],
+          ["Can I trim multiple files at once?", "No. The tool processes one file per operation. Repeat the steps for another recording."],
+          ["What is the maximum clip duration?", "The requested segment cannot be longer than 60 minutes and must have a duration greater than zero."],
+          ["Can I listen to the selected segment before downloading?", "Yes. Use the media preview and selection markers to review the portion you want to keep."],
+          ["Will the original file be changed?", "No. ÑAPPIX creates a separate MP3 file and does not overwrite the file on your device."],
+          ["Can I choose the MP3 quality?", "The output uses a fixed bitrate of 192 kb/s. There is currently no manual quality selector."],
+          ["Why is the waveform or preview unavailable?", "Check that the file is supported, is no larger than 50 MB and contains readable audio. Damaged files or unsupported codecs may prevent preview."],
+          ["Can I trim audio on my phone?", "Yes. Open ÑAPPIX in your mobile browser and select your file. Upload and processing times depend on file size and connection."],
+          ["Do I need to install software?", "No. Select the segment in your browser and download the processed MP3."]
+        ],
+        "audio-compress": [
+          ["How do I compress an audio file?", "Choose an audio file, select an output bitrate and click Process file. ÑAPPIX creates a new MP3 copy."],
+          ["Which audio bitrates are available?", "You can choose 64, 96, 128 or 192 kb/s. A lower bitrate usually creates a smaller file and may reduce audio quality."],
+          ["What format does the tool export?", "The result is saved as an MP3 file, regardless of the source audio format."],
+          ["Which audio formats can I upload?", "Common supported formats include MP3, M4A, AAC, WAV, OGG, OGA, OPUS, FLAC and WMA, provided the file can be processed."],
+          ["What is the maximum file size?", "You can upload one file up to 50 MB per operation."],
+          ["Can I compress multiple audio files at once?", "No. The tool processes one file per operation. Repeat the process for each additional file."],
+          ["Is a lower bitrate always better?", "No. A lower bitrate can reduce file size but may discard more audio information. Choose a balance that suits how you plan to use the recording."],
+          ["Will the compressed file always be smaller?", "Not necessarily. The result depends on the source file, its duration, format and bitrate. An audio file that is already highly compressed may not become smaller."],
+          ["Does the result keep the original audio quality?", "Not exactly. MP3 uses lossy compression, so some audio information may change. Keep the original if you need an unchanged copy."],
+          ["What sample rate does the output use?", "The output is encoded at 44.1 kHz. There is no manual control for changing the sample rate."],
+          ["Can I compress audio on my phone?", "Yes. Open ÑAPPIX in your mobile browser and select the audio file you want to process."],
+          ["Why did audio compression fail?", "Check that the file is no larger than 50 MB, contains a valid audio stream and is not damaged. You can also try another copy."]
+        ],
+        "video-compress": [
+          ["How do I compress a video with ÑAPPIX?", "Choose a video, select one of the available compression levels and click Process file. The tool creates a new MP4 file."],
+          ["What format does the compressed video use?", "The result is exported as MP4 with H.264 video and AAC audio when the source contains an audio track."],
+          ["Which compression levels can I choose?", "Three values are available: 23, 28 and 32. A higher CRF value usually applies stronger compression and may reduce visual quality."],
+          ["What is the maximum video file size?", "You can upload one file up to 50 MB per operation."],
+          ["Can I compress several videos at once?", "No. The tool processes one video per operation."],
+          ["Will the original resolution be preserved?", "The output limits video width to a maximum of 1280 pixels while preserving its aspect ratio. A wider source video may therefore be resized."],
+          ["Can compression affect video quality?", "Yes. Re-encoding can change detail, sharpness and file size. Stronger compression may create a smaller file but can cause more visible quality loss."],
+          ["Is the audio compressed too?", "Yes. If the video contains audio, it is encoded as AAC at 128 kb/s."],
+          ["Will the compressed file always be smaller?", "This is not guaranteed. The result depends on the source file size, its existing compression and the video content."],
+          ["Will the original video be changed?", "No. ÑAPPIX creates a new MP4 file and does not overwrite the selected video."],
+          ["Can I use the tool on my phone?", "Yes. Open the page in your mobile browser. Upload and processing times depend on file size and connection."],
+          ["What should I do if compression fails?", "Check that the file is no larger than 50 MB, is a valid video and contains readable streams. If it is damaged, try another copy."]
+        ],
+        "video-resize": [
+          ["How do I resize a video for social media?", "Choose a video, select a preset size or aspect ratio and decide whether to fit the entire video or fill the frame by cropping its edges."],
+          ["What output format does the tool create?", "The result is exported as MP4 with H.264 video and AAC audio when an audio track is present."],
+          ["Which video sizes can I choose?", "Available presets are vertical 1080 × 1920, square 1080 × 1080, landscape 1920 × 1080, portrait 720 × 1280, HD 1280 × 720 and Full HD 1920 × 1080."],
+          ["What is the difference between Fit and Crop?", "Fit keeps the full image and adds black bars when needed. Crop fills the selected frame but cuts off parts of the edges."],
+          ["Which size should I use for TikTok, Reels and Shorts?", "The vertical 1080 × 1920 preset is suitable for full-screen vertical video. Also check the current requirements of the platform where you plan to publish."],
+          ["What is the maximum upload size?", "You can upload one video up to 50 MB per operation."],
+          ["Which video formats are supported?", "Supported extensions include MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP and OGV, provided the file contains a readable video stream."],
+          ["Can I resize multiple videos at once?", "No. The tool processes one video per operation."],
+          ["Will the original audio be kept?", "Yes, if the source contains a compatible audio track. Audio is exported as AAC at 128 kb/s."],
+          ["Will the video keep exactly the same quality?", "Not necessarily. The video is re-encoded as H.264, so resolution, framing and compression can change the result."],
+          ["Can I resize a video on my phone?", "Yes. Open ÑAPPIX in your mobile browser, choose a video and select the output format before processing."],
+          ["Why did video resizing fail?", "Check the 50 MB limit, supported extension and whether the file contains a valid video stream. Damaged files may prevent conversion."]
+        ],
+        "video-merge": [
+          ["How do I merge several videos into one?", "Select two to five videos. Drag the clips to arrange their order; the first item in the list will appear first in the final video."],
+          ["How many videos can I combine?", "You can merge two to five files in one operation."],
+          ["What is the maximum size of each video?", "Each selected file can be up to 50 MB."],
+          ["Which video formats can I merge?", "Supported extensions include MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP and OGV, provided each file contains a valid video stream."],
+          ["What resolution will the merged video have?", "Clips are normalized to a horizontal 1280 × 720 output at 30 frames per second."],
+          ["Can I change the order of the clips?", "Yes. Drag each item by its order handle to set the sequence before processing."],
+          ["Can I merge videos with different resolutions?", "Yes. Each clip is fitted to the horizontal HD output. The aspect ratio is preserved and bars are added when needed."],
+          ["What happens if a video has no audio?", "The tool adds a silent audio track to that clip so it can be combined with the others."],
+          ["What format is the merged file?", "The final file is MP4 with H.264 video and AAC audio."],
+          ["Can I merge more than five videos?", "Not in a single operation. The current limit is five files; you can prepare separate groups if needed."],
+          ["Will the original quality be preserved exactly?", "No. Clips are re-encoded to match resolution, frame rate and audio settings. The final quality may differ from the source."],
+          ["Why could the videos not be merged?", "Check that you selected two to five supported videos, each file is no larger than 50 MB and the files are not damaged."]
+        ]
       })[currentPage.tool] || [["How do I use this tool?", "Choose a supported file, review the available options and select Process file to download your result."]] : (toolFaqs[currentPage.tool] || [])
     }
   : null;
@@ -2979,6 +3089,77 @@ ${currentPage && currentDefinition ? `
     </ul>
     <h2>${isEnglishPage ? "Current limitations" : "Limitaciones actuales"}</h2>
     <p>${isEnglishPage ? "Only one file can be converted per operation, with a 50 MB upload limit. The converter does not offer batch processing, custom codec settings, manual resolution or bitrate selection. Conversion may fail if a file is damaged or does not contain a stream compatible with the selected output." : "Solo se puede convertir un archivo por operación, con un límite de carga de 50 MB. El convertidor no ofrece procesamiento por lotes, ajustes personalizados de códecs ni selección manual de resolución o tasa de bits. La conversión puede fallar si el archivo está dañado o no contiene una pista compatible con el formato seleccionado."}</p>
+  ` : ""}
+
+  ${currentPage.tool === "audio-cut" ? `
+    <h2>${isEnglishPage ? "How audio trimming works" : "Cómo funciona el recorte de audio"}</h2>
+    <p>${isEnglishPage ? "The audio trimming workspace loads a browser preview and displays a waveform so you can identify the section you want to keep. Move the start and end markers, listen to the selection and process the chosen segment. The server exports the selected audio as an MP3 file at 192 kb/s." : "El espacio de recorte carga una vista previa en el navegador y muestra la onda sonora para ayudarte a identificar el tramo que deseas conservar. Mueve los marcadores de inicio y final, escucha la selección y procesa el fragmento. El servidor exporta el audio elegido como MP3 a 192 kb/s."}</p>
+    <h2>${isEnglishPage ? "Supported files and current limits" : "Archivos compatibles y límites actuales"}</h2>
+    <p>${isEnglishPage ? "You can select one audio or video file up to 50 MB. The requested segment must be longer than zero and no longer than 60 minutes. The tool creates an MP3 copy and does not modify the source file." : "Puedes seleccionar un archivo de audio o video de hasta 50 MB. El fragmento solicitado debe durar más de cero y no superar los 60 minutos. La herramienta crea una copia MP3 y no modifica el archivo original."}</p>
+    <h2>${isEnglishPage ? "Tips for a clean audio clip" : "Consejos para obtener un buen fragmento"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Play the preview before processing to check the beginning and ending points." : "Reproduce la vista previa antes de procesar para comprobar los puntos de inicio y final."}</li>
+      <li>${isEnglishPage ? "Move the markers carefully to avoid cutting off a word, musical note or important sound." : "Mueve los marcadores con cuidado para no cortar una palabra, nota musical o sonido importante."}</li>
+      <li>${isEnglishPage ? "Keep the original if you may want to create another selection later." : "Conserva el original si más adelante necesitas crear otro fragmento."}</li>
+      <li>${isEnglishPage ? "Remember that the exported MP3 uses a fixed bitrate of 192 kb/s." : "Ten presente que el MP3 exportado utiliza una tasa de bits fija de 192 kb/s."}</li>
+    </ul>
+  ` : ""}
+
+  ${currentPage.tool === "audio-compress" ? `
+    <h2>${isEnglishPage ? "How audio compression works" : "Cómo funciona la compresión de audio"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX converts the selected audio into MP3 and lets you choose a bitrate of 64, 96, 128 or 192 kb/s. The encoder uses a 44.1 kHz sample rate. A lower bitrate generally reduces data per second and can make the file smaller, but it may also remove more audio detail." : "ÑAPPIX convierte el audio seleccionado a MP3 y permite elegir una tasa de bits de 64, 96, 128 o 192 kb/s. El codificador utiliza una frecuencia de muestreo de 44,1 kHz. Una tasa menor suele reducir los datos por segundo y puede generar un archivo más pequeño, aunque también puede eliminar más detalles del sonido."}</p>
+    <h2>${isEnglishPage ? "Choosing an MP3 bitrate" : "Cómo elegir la tasa de bits del MP3"}</h2>
+    <p>${isEnglishPage ? "Use a lower bitrate when file size is the priority and the recording does not need high fidelity. Choose a higher bitrate when you want to retain more detail. The best setting depends on the source and intended playback; converting an already compressed file cannot restore details that were previously lost." : "Elige una tasa menor cuando priorices el tamaño y la grabación no requiera alta fidelidad. Selecciona una tasa mayor si deseas conservar más detalles. El ajuste adecuado depende del archivo original y del uso previsto; convertir un audio ya comprimido no recupera la información que se perdió anteriormente."}</p>
+    <h2>${isEnglishPage ? "Supported files and limitations" : "Archivos compatibles y limitaciones"}</h2>
+    <p>${isEnglishPage ? "The tool processes one file up to 50 MB per operation and exports MP3. Common input formats include MP3, M4A, AAC, WAV, OGG, OGA, OPUS, FLAC and WMA. It does not provide batch processing, custom sample-rate controls or a guarantee that every output will be smaller than its source." : "La herramienta procesa un archivo de hasta 50 MB por operación y exporta MP3. Entre los formatos de entrada habituales están MP3, M4A, AAC, WAV, OGG, OGA, OPUS, FLAC y WMA. No ofrece procesamiento por lotes, controles personalizados de frecuencia de muestreo ni garantiza que todos los resultados pesen menos que el original."}</p>
+    <ul>
+      <li>${isEnglishPage ? "Keep a copy of the source file before converting it." : "Conserva una copia del archivo original antes de convertirlo."}</li>
+      <li>${isEnglishPage ? "Compare the available bitrates using a short test if sound quality is important." : "Compara las tasas disponibles con una prueba corta si la calidad del sonido es importante."}</li>
+      <li>${isEnglishPage ? "Use the result on the device or platform where you plan to play it." : "Comprueba el resultado en el dispositivo o plataforma donde planeas reproducirlo."}</li>
+    </ul>
+  ` : ""}
+
+  ${currentPage.tool === "video-compress" ? `
+    <h2>${isEnglishPage ? "How video compression works" : "Cómo funciona la compresión de video"}</h2>
+    <p>${isEnglishPage ? "The compressor re-encodes the selected video as MP4 using H.264. It limits the output width to 1280 pixels while preserving the aspect ratio, and encodes an available audio track as AAC at 128 kb/s. The result is a new file; your original video is not overwritten." : "El compresor vuelve a codificar el video seleccionado como MP4 con H.264. Limita el ancho de salida a 1280 píxeles y conserva la proporción de la imagen; si existe una pista de audio, la codifica como AAC a 128 kb/s. El resultado es un archivo nuevo y el video original no se sobrescribe."}</p>
+    <h2>${isEnglishPage ? "Understanding the compression levels" : "Qué significan los niveles de compresión"}</h2>
+    <p>${isEnglishPage ? "The available CRF values are 23, 28 and 32. In this encoding method, a higher CRF value generally means stronger compression and lower visual quality, while a lower value usually preserves more detail and can produce a larger file. The final size depends on the source video." : "Los valores CRF disponibles son 23, 28 y 32. En este método de codificación, un valor CRF mayor suele representar una compresión más intensa y menor calidad visual, mientras que un valor menor normalmente conserva más detalles y puede generar un archivo más grande. El tamaño final depende del video original."}</p>
+    <h2>${isEnglishPage ? "Tips and current limitations" : "Consejos y limitaciones actuales"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Choose a compression level according to whether file size or visual detail matters more." : "Elige el nivel según priorices el tamaño del archivo o los detalles de la imagen."}</li>
+      <li>${isEnglishPage ? "Check the result before deleting or sharing the source video." : "Revisa el resultado antes de eliminar o compartir el video original."}</li>
+      <li>${isEnglishPage ? "The upload limit is 50 MB and only one video is processed per operation." : "El límite de carga es de 50 MB y se procesa un solo video por operación."}</li>
+      <li>${isEnglishPage ? "The tool does not guarantee a smaller file and does not provide custom resolution, codec or bitrate settings." : "La herramienta no garantiza un archivo más pequeño ni ofrece ajustes personalizados de resolución, códec o tasa de bits."}</li>
+    </ul>
+  ` : ""}
+
+  ${currentPage.tool === "video-resize" ? `
+    <h2>${isEnglishPage ? "Video dimensions and aspect ratios" : "Dimensiones y proporciones de video"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX offers vertical 1080 × 1920, square 1080 × 1080, landscape 1920 × 1080, portrait 720 × 1280, HD 1280 × 720 and Full HD 1920 × 1080 presets. These sizes can help prepare clips for different social formats, but you should check the latest publishing specifications of the destination platform." : "ÑAPPIX ofrece los tamaños vertical 1080 × 1920, cuadrado 1080 × 1080, horizontal 1920 × 1080, retrato 720 × 1280, HD 1280 × 720 y Full HD 1920 × 1080. Estas medidas ayudan a preparar clips para distintos formatos sociales, pero conviene revisar las especificaciones de publicación vigentes de la plataforma de destino."}</p>
+    <h2>${isEnglishPage ? "Fit the full video or crop to fill the frame" : "Mostrar el video completo o recortar para llenar el marco"}</h2>
+    <p>${isEnglishPage ? "Fit preserves the entire image and adds black padding where the source aspect ratio does not match the selected frame. Crop fills the frame by scaling and cutting off parts of the edges. Preview the result and choose the mode that keeps the important subject visible." : "Mostrar el video completo conserva toda la imagen y añade bandas negras cuando la proporción original no coincide con el marco elegido. Llenar el marco amplía la imagen y recorta partes de los bordes. Revisa la vista previa y selecciona el modo que mantenga visible el contenido importante."}</p>
+    <h2>${isEnglishPage ? "Export settings and limitations" : "Ajustes de exportación y limitaciones"}</h2>
+    <p>${isEnglishPage ? "The tool accepts one supported video up to 50 MB and exports MP4 using H.264 video. A compatible source audio track is included as AAC at 128 kb/s. Available inputs include MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP and OGV. The video is re-encoded, so the result may differ in quality from the source." : "La herramienta admite un video compatible de hasta 50 MB y exporta MP4 con video H.264. Si el archivo contiene una pista de audio compatible, se incluye como AAC a 128 kb/s. Entre las entradas disponibles están MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP y OGV. El video se vuelve a codificar, por lo que la calidad puede diferir de la fuente."}</p>
+    <ul>
+      <li>${isEnglishPage ? "Use Fit when the entire frame matters; use Crop when filling the selected format is more important." : "Usa Mostrar video completo cuando necesites conservar todo el encuadre; utiliza Llenar el marco cuando sea más importante ocupar el formato seleccionado."}</li>
+      <li>${isEnglishPage ? "Keep the original video in case you want to export another size or framing." : "Conserva el video original por si necesitas exportarlo con otro tamaño o encuadre."}</li>
+      <li>${isEnglishPage ? "Only one video can be resized per operation." : "Solo se puede redimensionar un video por operación."}</li>
+    </ul>
+  ` : ""}
+
+  ${currentPage.tool === "video-merge" ? `
+    <h2>${isEnglishPage ? "How video merging works" : "Cómo funciona la unión de videos"}</h2>
+    <p>${isEnglishPage ? "Select two to five supported video files and arrange them in the order you want. ÑAPPIX processes each clip into a common horizontal 1280 × 720 format at 30 frames per second, then combines the normalized clips into one MP4 file." : "Selecciona de dos a cinco archivos de video compatibles y organízalos en el orden deseado. ÑAPPIX procesa cada clip en un formato horizontal común de 1280 × 720 píxeles a 30 fotogramas por segundo y después combina los clips normalizados en un solo MP4."}</p>
+    <h2>${isEnglishPage ? "What happens to different resolutions and audio?" : "Qué ocurre con las distintas resoluciones y pistas de audio"}</h2>
+    <p>${isEnglishPage ? "Clips with different dimensions are fitted to the same horizontal frame while preserving their proportions; black bars may be added. If a clip has no audio stream, a silent track is added so the clips can be joined consistently. Existing audio is encoded as AAC at 128 kb/s." : "Los clips con dimensiones distintas se ajustan al mismo marco horizontal conservando sus proporciones; pueden añadirse bandas negras. Si un clip no tiene pista de audio, se incorpora una pista silenciosa para poder unirlo de forma uniforme. El audio existente se codifica como AAC a 128 kb/s."}</p>
+    <h2>${isEnglishPage ? "Supported formats, limits and tips" : "Formatos compatibles, límites y recomendaciones"}</h2>
+    <p>${isEnglishPage ? "The tool accepts MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP and OGV files. Select at least two and no more than five videos, each up to 50 MB. The clips are re-encoded as H.264 video and AAC audio, so the output quality may differ from the originals." : "La herramienta admite archivos MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG, 3GP y OGV. Selecciona al menos dos y como máximo cinco videos, cada uno de hasta 50 MB. Los clips se vuelven a codificar como video H.264 y audio AAC, por lo que la calidad de salida puede diferir de los originales."}</p>
+    <ul>
+      <li>${isEnglishPage ? "Arrange the clips before processing; the displayed order determines the sequence." : "Organiza los clips antes de procesarlos; el orden mostrado determina la secuencia final."}</li>
+      <li>${isEnglishPage ? "Check that every file contains a valid video stream and can be played." : "Comprueba que cada archivo contenga una pista de video válida y pueda reproducirse."}</li>
+      <li>${isEnglishPage ? "Keep the source clips if you may need to create a different sequence later." : "Conserva los clips originales si más adelante necesitas crear otra secuencia."}</li>
+      <li>${isEnglishPage ? "The tool does not provide a timeline editor, transitions or individual clip effects." : "La herramienta no incluye editor de línea de tiempo, transiciones ni efectos individuales para cada clip."}</li>
+    </ul>
   ` : ""}
 
   ${currentPage.tool === "zip" ? `
