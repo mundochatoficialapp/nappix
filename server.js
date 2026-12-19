@@ -230,7 +230,7 @@ app.get("/api/health", (req, res) => {
   "remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform",
   "pdf-merge", "pdf-split", "pdf-delete-pages", "pdf-rotate",
   "pdf-to-word", "pdf-to-images", "pdf-compress", "jpg-pdf",
-  "qr", "zip",
+  "qr", "zip", "percentage-calculator",
   "media-convert", "audio-convert", "media-cut", "media-audio",
   "audio-cut", "audio-compress", "video-compress", "video-resize"
 ]
@@ -1122,6 +1122,11 @@ const toolPages = {
     title: "Girar y voltear imágenes online gratis | ÑAPPIX",
     description: "Gira imágenes 90, 180 o 270 grados y voltéalas horizontal o verticalmente. Corrige la orientación de tus fotos gratis con ÑAPPIX."
   },
+  "/calculadora-porcentajes": {
+    tool: "percentage-calculator",
+    title: "Calculadora de porcentajes online gratis | ÑAPPIX",
+    description: "Calcula porcentajes, descuentos, aumentos y disminuciones fácilmente. Utiliza la calculadora de porcentajes online gratis de ÑAPPIX, sin instalar programas."
+  },
   "/unir-pdf": {
     tool: "pdf-merge",
     title: "Unir varios archivos PDF en un solo documento | ÑAPPIX",
@@ -1252,7 +1257,9 @@ app.get(["/en", "/en/"], (req, res) => {
     ]},
     { title: "Other free tools", items: [
       ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text."],
-      ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive."]
+      ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive."],
+      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."],
+      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."]
     ]}
   ];
   const cards = groups.map(group => `
@@ -1377,6 +1384,11 @@ const toolFaqs = {
     ["¿Cómo crear un archivo ZIP?", "Selecciona los archivos que deseas agrupar y ÑAPPIX los reunirá en un ZIP."],
     ["¿Cuántos archivos puedo comprimir?", "Puedes seleccionar hasta cinco archivos."]
   ],
+  "percentage-calculator": [
+    ["¿Cómo calcular un porcentaje de una cantidad?", "Selecciona la opción correspondiente, escribe el porcentaje y la cantidad base. ÑAPPIX mostrará el resultado."],
+    ["¿Puedo calcular un descuento?", "Sí. Elige la opción de disminución porcentual e introduce el precio inicial y el porcentaje de descuento."],
+    ["¿Cómo saber qué porcentaje representa una cantidad de otra?", "Selecciona qué porcentaje representa y escribe la parte y el total para obtener el resultado."]
+  ],
   "audio-convert": [
     ["¿Qué formatos de audio puedo convertir?", "Puedes convertir audio a MP3, WAV, OGG, AAC, M4A o FLAC."],
     ["¿Qué archivos puedo subir?", "La herramienta admite archivos MP3, WAV, OGG, M4A, AAC, OPUS, WMA y FLAC de hasta 50 MB."],
@@ -1418,6 +1430,7 @@ const englishToolRoutes = {
   "/en/remove-background": "/quitar-fondo-imagen", "/en/convert-images": "/convertir-imagenes",
   "/en/compress-images": "/comprimir-imagenes", "/en/resize-images": "/redimensionar-imagenes",
   "/en/crop-images": "/recortar-imagenes", "/en/rotate-flip-images": "/girar-voltear-imagenes",
+  "/en/percentage-calculator": "/calculadora-porcentajes",
   "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
   "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
@@ -1439,7 +1452,8 @@ const englishPageMeta = {
   "image-compress": { title: "Compress Images Online Free | ÑAPPIX", description: "Reduce the file size of JPG, PNG and WEBP images with ÑAPPIX." },
   "image-resize": { title: "Resize and Crop Images Online | ÑAPPIX", description: "Crop and resize photos for documents, printing and social media." },
   "image-crop": { title: "Crop Images Online Free | ÑAPPIX", description: "Crop JPG, PNG and WEBP images into square, portrait and landscape formats." },
-  "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically." }
+  "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically." },
+  "percentage-calculator": { title: "Percentage Calculator Online Free | ÑAPPIX", description: "Calculate percentages, discounts, increases and decreases with this free online percentage calculator." }
 };
 const pageTitle = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.title || "Free Online Tool | ÑAPPIX") : currentPage?.title;
 const pageDescription = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.description || "Use this free online tool with ÑAPPIX.") : currentPage?.description;
@@ -1458,7 +1472,7 @@ const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize"],
-  utilities: ["qr", "zip"]
+  utilities: ["qr", "zip", "percentage-calculator"]
 };
 
 const currentToolGroup = currentPage
@@ -2100,6 +2114,16 @@ footer{
 .audio-wave-timeline input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:110px;border:3px solid white;border-radius:7px;background:#7046e8;box-shadow:0 1px 5px #24134b55;cursor:ew-resize;pointer-events:auto}
 .audio-wave-timeline input[type=range]::-moz-range-thumb{width:12px;height:104px;border:3px solid white;border-radius:7px;background:#7046e8;box-shadow:0 1px 5px #24134b55;cursor:ew-resize;pointer-events:auto}
 .audio-wave-timeline input:disabled{opacity:.45}
+.percentage-calculator{display:grid;gap:14px;max-width:680px;margin:12px 0 20px;padding:20px;background:#fff;border:1px solid var(--border);border-radius:16px}
+.percentage-calculator label{display:block;margin-bottom:7px;font-size:14px;font-weight:700;color:var(--ink)}
+.percentage-calculator select,.percentage-calculator input{width:100%;min-height:46px;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.percentage-inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.percentage-result{padding:18px;border-radius:12px;background:#f1edff;border:1px solid #ded5ff}
+.percentage-result[hidden]{display:none}
+.percentage-result span{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.percentage-result strong{display:block;margin-top:5px;color:var(--dark);font-size:clamp(25px,5vw,36px);overflow-wrap:anywhere}
+.percentage-result p{margin:8px 0 0;color:var(--muted);font-size:13px}
+@media(max-width:520px){.percentage-inputs{grid-template-columns:1fr}}
 .media-trim-times{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#55428c;font-size:13px;font-weight:700}
 .media-trim-status{font-size:12px;color:#666;margin-top:10px}
 @media(max-width:520px){.media-trim{padding:13px}.media-trim-player{max-height:240px}}
@@ -2268,6 +2292,11 @@ footer{
       <div class="emoji">🗜️</div>
       <strong>Comprimir archivos ZIP</strong>
       <small>Comprime varios archivos en un archivo ZIP para almacenarlos y compartirlos fácilmente.</small>
+    </button>
+    <button class="tool" data-tool="percentage-calculator">
+      <div class="emoji">％</div>
+      <strong>Calculadora de porcentajes</strong>
+      <small>Calcula porcentajes, descuentos, aumentos y disminuciones de forma rápida y gratuita.</small>
     </button>
   </div>
 </div>
@@ -2556,6 +2585,10 @@ title:"Comprimir archivos ZIP",description:"Agrupa hasta cinco archivos en un so
 endpoint:"/api/zip",fields:[
 {type:"file",name:"files",label:"Selecciona tus archivos",multiple:true,required:true}
 ]},
+"percentage-calculator": {
+title:"Calculadora de porcentajes",description:"Calcula porcentajes, descuentos, aumentos y disminuciones directamente en tu navegador.",
+calculator:true,fields:[]
+},
 "audio-convert": {
 title:"Convertir audio",description:"Convierte archivos de audio entre MP3, WAV, OGG, AAC, M4A y FLAC.",
 endpoint:"/api/media/audio-convert",fields:[
@@ -2634,6 +2667,7 @@ const englishToolCopy = {
   "pdf-protect": ["Protect PDF", "Protect your PDF document with a password.", ["Choose a PDF file", "Enter password", "Confirm password"]],
   "qr": ["Create a QR code", "Generate a QR code from a link or text.", ["Enter a link or text"]],
   "zip": ["Create ZIP files", "Bundle up to five files into a single ZIP archive.", ["Choose your files"]],
+  "percentage-calculator": ["Percentage calculator", "Calculate percentages, discounts, increases and decreases directly in your browser.", []],
   "audio-convert": ["Convert audio", "Convert audio files between MP3, WAV, OGG, AAC, M4A and FLAC.", ["Choose an audio file (up to 50 MB)", "Output format"]],
   "media-convert": ["Convert audio and video", "Convert media files to supported formats.", ["Choose a media file", "Output format"]],
   "media-cut": ["Trim video", "Preview your video and select the segment you want to keep. The result is saved as MP4.", ["Choose a video file"]],
@@ -2835,6 +2869,49 @@ card.addEventListener("drop", event => {
     fields.appendChild(wrapper);
   });
 
+if (id === "percentage-calculator") {
+  const panel = document.createElement("section");
+  panel.className = "percentage-calculator";
+  panel.innerHTML =
+    '<label for="percentage-operation">' + (isEnglish ? "What do you want to calculate?" : "¿Qué deseas calcular?") + '</label>' +
+    '<select id="percentage-operation" class="percentage-operation">' +
+      '<option value="of">' + (isEnglish ? "What is a percentage of an amount?" : "¿Cuánto es un porcentaje de una cantidad?") + '</option>' +
+      '<option value="what">' + (isEnglish ? "What percentage is one amount of another?" : "¿Qué porcentaje representa una cantidad de otra?") + '</option>' +
+      '<option value="increase">' + (isEnglish ? "Increase an amount by a percentage" : "Aumentar una cantidad en un porcentaje") + '</option>' +
+      '<option value="decrease">' + (isEnglish ? "Decrease an amount by a percentage (discount)" : "Disminuir una cantidad en un porcentaje (descuento)") + '</option>' +
+    '</select>' +
+    '<div class="percentage-inputs">' +
+      '<div><label id="percentage-amount-label" for="percentage-amount">' + (isEnglish ? "Percentage" : "Porcentaje") + '</label><input id="percentage-amount" type="number" step="any" inputmode="decimal" placeholder="20" required></div>' +
+      '<div><label id="percentage-rate-label" for="percentage-rate">' + (isEnglish ? "Amount" : "Cantidad") + '</label><input id="percentage-rate" type="number" step="any" inputmode="decimal" placeholder="150000" required></div>' +
+    '</div>' +
+    '<div class="percentage-result" id="percentage-result" aria-live="polite" hidden><span>' + (isEnglish ? "Result" : "Resultado") + '</span><strong id="percentage-result-value"></strong><p id="percentage-result-detail"></p></div>';
+  fields.appendChild(panel);
+  const operation = panel.querySelector("#percentage-operation");
+  const amountLabel = panel.querySelector("#percentage-amount-label");
+  const rateLabel = panel.querySelector("#percentage-rate-label");
+  const amountInput = panel.querySelector("#percentage-amount");
+  const rateInput = panel.querySelector("#percentage-rate");
+  const resultPanel = panel.querySelector("#percentage-result");
+  function updatePercentageLabels() {
+    const mode = operation.value;
+    if (mode === "of") {
+      amountLabel.textContent = isEnglish ? "Percentage" : "Porcentaje";
+      rateLabel.textContent = isEnglish ? "Amount" : "Cantidad";
+      amountInput.placeholder = "20"; rateInput.placeholder = "150000";
+    } else if (mode === "what") {
+      amountLabel.textContent = isEnglish ? "Part" : "Cantidad";
+      rateLabel.textContent = isEnglish ? "Total" : "Total";
+      amountInput.placeholder = "30"; rateInput.placeholder = "150";
+    } else {
+      amountLabel.textContent = isEnglish ? "Original amount" : "Cantidad inicial";
+      rateLabel.textContent = isEnglish ? "Percentage" : "Porcentaje";
+      amountInput.placeholder = "150000"; rateInput.placeholder = "20";
+    }
+    resultPanel.hidden = true;
+  }
+  operation.addEventListener("change", updatePercentageLabels);
+  updatePercentageLabels();
+}
 if (id === "video-resize") {
   const panel = document.createElement("section");
   panel.className = "video-resize-panel";
@@ -3353,7 +3430,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   message.className = "message";
   message.textContent = "";
   document.getElementById("submit").disabled = false;
-  document.getElementById("submit").textContent = isEnglish ? (currentTool.cropper ? "Crop and download JPG" : (currentTool.clientOnly ? "Remove background" : "Process file")) : (currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo")));
+  document.getElementById("submit").textContent = isEnglish ? (currentTool.calculator ? "Calculate" : (currentTool.cropper ? "Crop and download JPG" : (currentTool.clientOnly ? "Remove background" : "Process file"))) : (currentTool.calculator ? "Calcular" : (currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo"))));
   catalog.style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.querySelector(".search").style.display = "none";
@@ -3555,6 +3632,47 @@ form.addEventListener("submit", async event => {
   button.textContent = isEnglish ? "Processing..." : "Procesando...";
   message.className = "message";
   message.textContent = "";
+
+  if (currentTool.calculator) {
+    try {
+      const mode = fields.querySelector("#percentage-operation").value;
+      const amountText = fields.querySelector("#percentage-amount").value;
+      const rateText = fields.querySelector("#percentage-rate").value;
+      const first = Number(amountText);
+      const second = Number(rateText);
+      if (!Number.isFinite(first) || !Number.isFinite(second) || amountText.trim() === "" || rateText.trim() === "") {
+        throw new Error(isEnglish ? "Enter both numbers to calculate." : "Introduce los dos valores para realizar el cálculo.");
+      }
+      let result, detail;
+      if (mode === "of") {
+        result = second * first / 100;
+        detail = isEnglish ? first + "% of " + second + " equals " + result : first + "% de " + second + " es " + result;
+      } else if (mode === "what") {
+        if (second === 0) throw new Error(isEnglish ? "The total cannot be zero." : "El total no puede ser cero.");
+        result = first / second * 100;
+        detail = isEnglish ? first + " is " + result + "% of " + second : first + " representa el " + result + "% de " + second;
+      } else if (mode === "increase") {
+        result = first * (1 + second / 100);
+        detail = isEnglish ? "Amount after a " + second + "% increase." : "Cantidad después de aumentar un " + second + "%.";
+      } else {
+        result = first * (1 - second / 100);
+        detail = isEnglish ? "Amount after a " + second + "% decrease." : "Cantidad después de disminuir un " + second + "%.";
+      }
+      const formatted = new Intl.NumberFormat(isEnglish ? "en-US" : "es-CO", { maximumFractionDigits: 6 }).format(result);
+      fields.querySelector("#percentage-result-value").textContent = mode === "what" ? formatted + "%" : formatted;
+      fields.querySelector("#percentage-result-detail").textContent = detail;
+      fields.querySelector("#percentage-result").hidden = false;
+      message.className = "message success";
+      message.textContent = isEnglish ? "Calculation completed." : "Cálculo realizado correctamente.";
+    } catch (error) {
+      message.className = "message error";
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = isEnglish ? "Calculate" : "Calcular";
+    }
+    return;
+  }
 
   if (currentTool.clientOnly) {
     try {
