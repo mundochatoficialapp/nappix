@@ -152,7 +152,7 @@ async function analyzeJob(job) {
     "Evita silencios largos, repeticiones y fragmentos que empiecen o terminen a mitad de palabra.",
     "No inventes contenido ni timestamps. Ordena por potencial de interés, no necesariamente por orden cronológico.",
     "Devuelve únicamente JSON válido con esta forma: {\"clips\":[{\"title\":\"título corto\",\"start\":12.4,\"end\":48.2,\"reason\":\"por qué funciona\",\"hook\":\"frase o idea inicial\"}],\"subtitles\":[{\"start\":1.2,\"end\":3.8,\"text\":\"Texto exacto que se escucha\"}]}",
-    "Además de los clips, transcribe el diálogo audible de todo el video en fragmentos breves de subtítulos. Cada fragmento debe durar aproximadamente entre 1 y 5 segundos, conservar las palabras tal como se dicen, usar marcas de tiempo en segundos desde el inicio del video y no inventar diálogo. Omite música sin voz y sonidos no verbales. Si no hay diálogo, devuelve subtitles como arreglo vacío.",
+    "Transcribe el diálogo audible únicamente dentro de los clips que propongas. Divide el texto en fragmentos de subtítulos de aproximadamente 2 a 5 segundos, conserva las palabras tal como se dicen, usa marcas de tiempo en segundos desde el inicio del video y no inventes diálogo. Omite música sin voz y sonidos no verbales. Si no hay diálogo en esos momentos, devuelve subtitles como arreglo vacío.",
     "Duración del video en segundos: " + job.duration.toFixed(2),
     "Propón de 5 a 10 clips distintos, sin solapamientos importantes."
   ].join("\n");
@@ -200,7 +200,7 @@ async function analyzeJob(job) {
       item.end > item.start && item.text
     )
     .sort((a, b) => a.start - b.start)
-    .slice(0, 1200);
+    .slice(0, 500);
   const valid = clips.map(clip => ({
     title: String(clip.title || "Momento destacado").slice(0, 90),
     start: Number(clip.start),
