@@ -68,10 +68,15 @@ const urls = [
   `${SITE_URL}/`,
   `${SITE_URL}/en/`,
   ...Object.keys(toolPages).map(path => `${SITE_URL}${path}`),
+  ...Object.keys(englishToolRoutes).map(path => `${SITE_URL}${path}`),
   `${SITE_URL}/nosotros.html`,
   `${SITE_URL}/contacto.html`,
   `${SITE_URL}/privacidad.html`,
-  `${SITE_URL}/blog.html`
+  `${SITE_URL}/blog.html`,
+  `${SITE_URL}/en/nosotros.html`,
+  `${SITE_URL}/en/contacto.html`,
+  `${SITE_URL}/en/privacidad.html`,
+  `${SITE_URL}/en/blog.html`
 ];
 
 
@@ -1297,45 +1302,46 @@ const toolPages = {
 app.get(["/en", "/en/"], (req, res) => {
   const groups = [
     { title: "Image tools", items: [
-      ["Remove image background", "/en/remove-background", "Create transparent PNG images."],
-      ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files."],
-      ["Compress images", "/en/compress-images", "Reduce image file sizes."],
-      ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media."]
+      ["Remove image background", "/en/remove-background", "Create transparent PNG images.", "✂️"],
+      ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files.", "🔄"],
+      ["Compress images", "/en/compress-images", "Reduce image file sizes.", "📉"],
+      ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media.", "📐"],
+      ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats.", "✂️"],
+      ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos.", "🔄"]
     ]},
     { title: "PDF tools", items: [
-      ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents."],
-      ["Split PDF", "/en/split-pdf", "Extract the pages you need."],
-      ["Delete PDF pages", "/en/delete-pdf-pages", "Remove or rearrange PDF pages."],
-      ["Rotate PDF", "/en/rotate-pdf", "Rotate PDF pages."],
-      ["Compress PDF", "/en/compress-pdf", "Try to reduce PDF file size."],
-      ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX."],
-      ["PDF to images", "/en/pdf-to-images", "Convert PDF pages to JPG or PNG."],
-      ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into one PDF."],
-      ["Protect PDF", "/en/protect-pdf", "Add password protection to a PDF."]
+      ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents.", "📚"],
+      ["Split PDF", "/en/split-pdf", "Extract the pages you need.", "✂️"],
+      ["Delete PDF pages", "/en/delete-pdf-pages", "Remove or rearrange PDF pages.", "🗑️"],
+      ["Rotate PDF", "/en/rotate-pdf", "Rotate PDF pages.", "🔃"],
+      ["Compress PDF", "/en/compress-pdf", "Try to reduce PDF file size.", "🗜️"],
+      ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX.", "📝"],
+      ["PDF to images", "/en/pdf-to-images", "Convert PDF pages to JPG or PNG.", "🖼️"],
+      ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into one PDF.", "📸"],
+      ["Protect PDF", "/en/protect-pdf", "Add password protection to a PDF.", "🔒"]
     ]},
     { title: "Audio and video tools", items: [
-      ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and more."],
-      ["Convert audio and video", "/en/convert-media", "Convert media files to supported formats."],
-      ["Trim video", "/en/trim-video", "Save only the video segment you need."],
-      ["Extract audio", "/en/extract-audio", "Get an MP3 audio track from a video."],
-      ["Trim audio", "/en/trim-audio", "Select and save an audio segment."],
-      ["Compress audio", "/en/compress-audio", "Reduce the size of audio files."],
-      ["Compress video", "/en/compress-video", "Reduce the size of video files."],
-      ["Resize video", "/en/resize-video", "Prepare videos for Reels, TikTok and YouTube."],
-      ["Merge videos", "/en/merge-videos", "Combine multiple video clips into one MP4 file."],
+      ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and more.", "🎧"],
+      ["Convert audio and video", "/en/convert-media", "Convert media files to supported formats.", "🔄"],
+      ["Trim video", "/en/trim-video", "Save only the video segment you need.", "🎞️"],
+      ["Extract audio", "/en/extract-audio", "Get an MP3 audio track from a video.", "🎵"],
+      ["Trim audio", "/en/trim-audio", "Select and save an audio segment.", "✂️"],
+      ["Compress audio", "/en/compress-audio", "Reduce the size of audio files.", "📉"],
+      ["Compress video", "/en/compress-video", "Reduce the size of video files.", "📦"],
+      ["Resize video", "/en/resize-video", "Prepare videos for Reels, TikTok and YouTube.", "📐"],
+      ["Merge videos", "/en/merge-videos", "Combine multiple video clips into one MP4 file.", "🎬"],
     ]},
     { title: "Other free tools", items: [
-      ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text."],
-      ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive."],
-      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."],
-      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."]
+      ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text.", "🔳"],
+      ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive.", "🗜️"],
+      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases.", "％"]
     ]}
   ];
   const cards = groups.map(group => `
     <section class="group">
       <h2>${group.title}</h2>
-      <div class="grid">${group.items.map(([name, href, desc]) => `
-        <a class="card" href="${href}"><strong>${name}</strong><span>${desc}</span><small>Open tool →</small></a>
+      <div class="tools">${group.items.map(([name, href, desc, emoji]) => `
+        <a class="tool" href="${href}"><div class="emoji">${emoji}</div><strong>${name}</strong><small>${desc}</small></a>
       `).join("")}</div>
     </section>
   `).join("");
@@ -1359,13 +1365,13 @@ app.get(["/en", "/en/"], (req, res) => {
 <meta property="og:description" content="Convert, compress and organize your files online for free.">
 <meta property="og:url" content="${SITE_URL}/en/">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:#201b35;font-family:Arial,sans-serif}header{background:#fff;border-bottom:1px solid #ebe8f4}.nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:27px;font-weight:800;color:#7046e8;text-decoration:none}.logo span{color:#087f78}.lang{color:#7046e8;font-weight:700;text-decoration:none}main{max-width:1100px;margin:auto;padding:35px 22px 70px}.hero{text-align:center;padding:58px 22px;background:linear-gradient(135deg,#f1ebff,#fff 55%,#eafffc);border:1px solid #e8e1fb;border-radius:25px}.tag{color:#7046e8;font-size:12px;font-weight:800;letter-spacing:.08em}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;color:#4321a5;margin:18px auto;max-width:800px}.hero p{max-width:720px;margin:auto;color:#625d73;line-height:1.7}.benefits{margin-top:22px;color:#4321a5;font-weight:700}.group{margin-top:38px}.group h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{display:flex;flex-direction:column;gap:9px;padding:21px;background:#fff;border:1px solid #ebe8f4;border-radius:16px;text-decoration:none;color:#201b35;min-height:130px}.card:hover{border-color:#bcaafa;transform:translateY(-2px)}.card strong{color:#4321a5}.card span{font-size:13px;line-height:1.5;color:#625d73}.card small{margin-top:auto;color:#7046e8;font-weight:700}.note{margin-top:35px;padding:18px;background:#fff;border:1px solid #ebe8f4;border-radius:14px;color:#625d73;line-height:1.6;font-size:13px}footer{text-align:center;padding:25px;color:#625d73;font-size:13px}@media(max-width:600px){.nav{padding:15px}.hero{padding:40px 17px}}
+*{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:#201b35;font-family:Arial,sans-serif}header{background:#fff;border-bottom:1px solid #ebe8f4}.nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:27px;font-weight:800;color:#7046e8;text-decoration:none}.logo span{color:#087f78}.lang{color:#7046e8;font-weight:700;text-decoration:none}main{max-width:1100px;margin:auto;padding:35px 22px 70px}.hero{text-align:center;padding:58px 22px;background:linear-gradient(135deg,#f1ebff,#fff 55%,#eafffc);border:1px solid #e8e1fb;border-radius:25px}.tag{color:#7046e8;font-size:12px;font-weight:800;letter-spacing:.08em}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;color:#4321a5;margin:18px auto;max-width:800px}.hero p{max-width:720px;margin:auto;color:#625d73;line-height:1.7}.benefits{margin-top:22px;color:#4321a5;font-weight:700}.group{margin-top:38px}.group h2{font-size:21px}.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tool{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:0;background:linear-gradient(145deg,#fff,#faf8ff);border:1px solid #e9e2fa;border-radius:20px;padding:24px;text-align:left;text-decoration:none;cursor:pointer;transition:all .25s ease;min-height:155px;color:#201b35;font:inherit;box-shadow:0 4px 14px rgba(67,33,165,.04)}.tool:hover{transform:translateY(-6px);border-color:#bcaafa;box-shadow:0 14px 30px rgba(67,33,165,.12);background:#fff}.tool .emoji{display:flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:#f0ebff;font-size:27px;margin-bottom:16px}.tool strong{display:block;font-size:16px;font-weight:800;margin-bottom:8px;color:#4321a5}.tool small{display:block;color:#625d73;font-size:13px;line-height:1.6}.tool:focus-visible{outline:3px solid #7046e8;outline-offset:4px}@media(max-width:850px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tools{grid-template-columns:1fr}.tool{min-height:130px;padding:20px}.tool .emoji{width:46px;height:46px;font-size:24px;margin-bottom:12px}.tool strong{font-size:15px}}.note{margin-top:35px;padding:18px;background:#fff;border:1px solid #ebe8f4;border-radius:14px;color:#625d73;line-height:1.6;font-size:13px}footer{text-align:center;padding:25px;color:#625d73;font-size:13px}@media(max-width:600px){.nav{padding:15px}.hero{padding:40px 17px}}header{position:sticky;top:0;z-index:10}nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav a{color:#201b35;font-size:14px;font-weight:700;padding:10px 15px;border-radius:12px;text-decoration:none;transition:background .2s,color .2s}nav a:hover{background:#f0ebff;color:#7046e8}@media(max-width:760px){.nav{flex-direction:column;gap:15px}nav{justify-content:center}nav a{padding:9px 12px;font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="logo" href="/en/">ÑAPP<span>IX</span></a><a class="lang" href="/">Español · ES</a></div></header>
+<header><div class="nav"><a class="logo" href="/en/">ÑAPP<span>IX</span></a><nav><a href="/en/">Home</a><a href="/en/convert-images">Images</a><a href="/en/merge-pdf">Merge PDF</a><a href="/en/blog.html">Blog</a><a href="/en/nosotros.html">About us</a><a href="/en/contacto.html">Contact</a><a href="/en/privacidad.html">Privacy</a><a href="/">Español</a></nav></div></header>
 <main>
-<section class="hero" ${currentPage ? 'style="display:none"' : ""}><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
+<section class="hero"><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
 ${cards}
 <div class="note"><strong>English version:</strong> Use ÑAPPIX tools in English. You can switch to the Spanish version at any time.</div>
 </main>
@@ -1530,6 +1536,26 @@ const englishPageMeta = {
   "image-crop": { title: "Crop Images Online Free | ÑAPPIX", description: "Crop JPG, PNG and WEBP images into square, portrait and landscape formats." },
   "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically." },
   "percentage-calculator": { title: "Percentage Calculator Online Free | ÑAPPIX", description: "Calculate percentages, discounts, increases and decreases with this free online percentage calculator." },
+  "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate and flip JPG, PNG and WEBP images online." },
+  "pdf-merge": { title: "Merge PDF Files Online Free | ÑAPPIX", description: "Combine multiple PDF documents into one file online." },
+  "pdf-split": { title: "Split PDF Online and Extract Pages | ÑAPPIX", description: "Extract the page range you need from a PDF document." },
+  "pdf-delete": { title: "Delete and Rearrange PDF Pages Online | ÑAPPIX", description: "Remove PDF pages and rearrange the remaining pages." },
+  "pdf-rotate": { title: "Rotate PDF Pages Online | ÑAPPIX", description: "Rotate PDF pages to correct their orientation." },
+  "pdf-word": { title: "Convert PDF to Word Online | ÑAPPIX", description: "Convert PDF documents into editable Word files." },
+  "pdf-images": { title: "Convert PDF to JPG or PNG Images | ÑAPPIX", description: "Export PDF pages as JPG or PNG images in a ZIP file." },
+  "pdf-compress": { title: "Compress PDF Online Free | ÑAPPIX", description: "Try to reduce the file size of your PDF documents." },
+  "jpg-pdf": { title: "Convert JPG Images to PDF Online | ÑAPPIX", description: "Combine multiple JPG images into a single PDF document." },
+  "pdf-protect": { title: "Protect PDF with a Password Online | ÑAPPIX", description: "Add password protection to your PDF documents." },
+  "qr": { title: "Create QR Codes Online Free | ÑAPPIX", description: "Generate QR codes from links and text online." },
+  "zip": { title: "Create ZIP Files Online | ÑAPPIX", description: "Bundle multiple files into one ZIP archive." },
+  "audio-convert": { title: "Convert Audio Online: MP3, WAV, OGG and More | ÑAPPIX", description: "Convert audio files between popular formats online." },
+  "media-convert": { title: "Convert Audio and Video Online | ÑAPPIX", description: "Convert audio and video files to supported formats." },
+  "media-cut": { title: "Trim Videos Online Free | ÑAPPIX", description: "Cut a video and save only the segment you need." },
+  "media-audio": { title: "Extract Audio from Video Online | ÑAPPIX", description: "Extract an audio track from a video and save it as MP3." },
+  "audio-cut": { title: "Trim Audio Online Free | ÑAPPIX", description: "Select and save a specific segment of an audio file." },
+  "audio-compress": { title: "Compress Audio Online and Reduce File Size | ÑAPPIX", description: "Reduce audio file size and export it as MP3." },
+  "video-compress": { title: "Compress Video Online and Reduce File Size | ÑAPPIX", description: "Reduce video file size and export your video as MP4." },
+  "video-resize": { title: "Resize Videos for Social Media Online | ÑAPPIX", description: "Resize videos for TikTok, Reels, Shorts and other platforms." },
   "video-merge": { title: "Merge Videos Online Free: Combine Video Clips | ÑAPPIX", description: "Combine two to five video clips into one MP4 file online for free. Merge videos without installing software with ÑAPPIX." }
 };
 const pageTitle = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.title || "Free Online Tool | ÑAPPIX") : currentPage?.title;
@@ -1537,10 +1563,38 @@ const pageDescription = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.des
 
 const currentDefinition = currentPage
   ? {
-      title: currentPage.title,
-      description: currentPage.description,
+      title: isEnglishPage ? (pageTitle || currentPage.title) : currentPage.title,
+      description: isEnglishPage ? (pageDescription || currentPage.description) : currentPage.description,
       fields: [],
-      faqs: toolFaqs[currentPage.tool] || []
+      faqs: isEnglishPage ? ({
+        "remove-bg": [["How do I remove an image background?", "Choose an image and select Remove background. ÑAPPIX creates a transparent PNG."], ["Is my image uploaded?", "No. Background removal runs in your browser; the image stays on your device."]],
+        "image-convert": [["Which formats can I convert?", "Convert JPG, PNG and WEBP images to the available output formats."], ["Do I need to install software?", "No. Use the tool directly in your browser."]],
+        "image-compress": [["How can I reduce an image file size?", "Choose an image to create a lighter version."], ["Will compression affect quality?", "Compression may slightly affect quality depending on the format and settings."]],
+        "image-resize": [["Can I resize photos for documents?", "Yes. Prepare photos for documents, printing and social media."], ["Can I adjust the crop?", "Yes. Drag the image to position it inside the frame."]],
+        "image-crop": [["Which crop ratios are available?", "Choose square, portrait and landscape ratios such as 1:1, 4:5, 9:16 and 16:9."], ["Can I choose which area to keep?", "Yes. Select the crop position before processing."]],
+        "image-transform": [["Can I rotate an image?", "Yes. Rotate images by 90, 180 or 270 degrees."], ["Can I flip an image?", "Yes. Flip it horizontally, vertically or both ways."]],
+        "percentage-calculator": [["How do I calculate a percentage?", "Choose a calculation type, enter the numbers and select Calculate."], ["Can I calculate discounts and increases?", "Yes. The calculator supports percentages, increases and decreases."]],
+        "pdf-merge": [["How do I merge PDF files?", "Select two or more PDF files, arrange pages if needed and select Process file."], ["Can I change the page order?", "Yes. Drag the page previews into the order you want."]],
+        "pdf-split": [["How do I split a PDF?", "Choose a PDF and enter the first and last page you want to extract."]],
+        "pdf-delete": [["Can I remove specific PDF pages?", "Yes. Select the page previews you want to remove."], ["Can I rearrange pages?", "Yes. Drag the previews into the desired order."]],
+        "pdf-rotate": [["Can I rotate PDF pages?", "Yes. Rotate pages by 90, 180 or 270 degrees."]],
+        "pdf-word": [["Can I convert a PDF to Word?", "Yes. The tool creates an editable DOCX file. Results may vary with the original layout."]],
+        "pdf-images": [["Can I convert PDF pages to images?", "Yes. Export pages as JPG or PNG images in a ZIP file."]],
+        "pdf-compress": [["Will a compressed PDF always be smaller?", "Not always. The result depends on the original document."]],
+        "jpg-pdf": [["Can I combine JPG images into one PDF?", "Yes. Select multiple JPG images to create a single PDF document."]],
+        "pdf-protect": [["Can I password-protect a PDF?", "Yes. Enter and confirm a password to create a protected PDF."]],
+        "qr": [["How do I create a QR code?", "Enter a link or text and generate a QR code to download."]],
+        "zip": [["How many files can I add to a ZIP?", "You can bundle up to five files into one ZIP archive."]],
+        "audio-convert": [["Which audio formats are supported?", "The tool supports MP3, WAV, OGG, AAC, M4A and FLAC."]],
+        "media-convert": [["Can I convert audio and video?", "Yes. Choose a supported media file and an available output format."]],
+        "media-cut": [["How do I trim a video?", "Choose a video, preview it and select the start and end of the segment to keep."]],
+        "media-audio": [["Can I extract audio from a video?", "Yes. Extract the audio track and save it as an MP3 file."]],
+        "audio-cut": [["Can I trim part of an audio file?", "Yes. Use the waveform to select the segment you want to save."]],
+        "audio-compress": [["How can I reduce an audio file size?", "Choose an audio file and select an output quality to create a smaller MP3."]],
+        "video-compress": [["How do I compress a video?", "Choose a video and select a compression level to create an MP4 file."]],
+        "video-resize": [["Can I resize a video for social media?", "Yes. Choose a vertical, square or landscape format for social platforms."]],
+        "video-merge": [["How do I merge multiple videos?", "Select two to five videos and choose Process file. ÑAPPIX combines them into one MP4 in the selected order."], ["Which formats can I merge?", "Supported formats include MP4, MOV, WEBM, MKV and AVI."], ["How many videos can I combine?", "You can merge two to five videos, up to 50 MB per file."]]
+      })[currentPage.tool] || [["How do I use this tool?", "Choose a supported file, review the available options and select Process file to download your result."]] : (toolFaqs[currentPage.tool] || [])
     }
   : null;
 
@@ -1584,8 +1638,8 @@ res.send(`<!DOCTYPE html>
 <meta name="description" content="${currentPage ? (pageDescription || currentPage.description) : "Utiliza herramientas online gratis para unir y editar PDF, convertir y comprimir imágenes, crear códigos QR, comprimir ZIP y convertir audio y video con ÑAPPIX."}"><meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://xn--appix-nta.com${req.path === "/" ? "/" : req.path}">
-<link rel="alternate" hreflang="es" href="https://xn--appix-nta.com/">
-<link rel="alternate" hreflang="en" href="https://xn--appix-nta.com/en/">
+<link rel="alternate" hreflang="es" href="https://xn--appix-nta.com${isEnglishPage ? sourcePath : (currentPage ? sourcePath : "/")}">
+<link rel="alternate" hreflang="en" href="https://xn--appix-nta.com${isEnglishPage ? req.path : (Object.entries(englishToolRoutes).find(([, spanishPath]) => spanishPath === sourcePath)?.[0] || "/en/")}">
 <link rel="alternate" hreflang="x-default" href="https://xn--appix-nta.com/">
 
 <meta property="og:type" content="website">
@@ -2231,17 +2285,10 @@ footer{
 
 <header>
   <div class="nav">
-    <a href="/" class="logo">ÑAPP<span>IX</span></a>
+    <a href="${isEnglishPage ? "/en/" : "/"}" class="logo">ÑAPP<span>IX</span></a>
 
     <nav>
-      <a href="/">Inicio</a>
-      <a href="/convertir-imagenes">Imágenes</a>
-      <a href="/unir-pdf">Unir PDF</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/nosotros.html">Nosotros</a>
-      <a href="/contacto.html">Contacto</a>
-      <a href="/privacidad.html">Privacidad</a>
-      <a href="/en/">English</a>
+      ${isEnglishPage ? '<a href="/en/">Home</a><a href="/en/convert-images">Images</a><a href="/en/merge-pdf">Merge PDF</a><a href="/en/blog.html">Blog</a><a href="/en/nosotros.html">About us</a><a href="/en/contacto.html">Contact</a><a href="/en/privacidad.html">Privacy</a><a href="/">Español</a>' : '<a href="/">Inicio</a><a href="/convertir-imagenes">Imágenes</a><a href="/unir-pdf">Unir PDF</a><a href="/blog.html">Blog</a><a href="/nosotros.html">Nosotros</a><a href="/contacto.html">Contacto</a><a href="/privacidad.html">Privacidad</a><a href="/en/">English</a>'}
     </nav>
   </div>
 </header>
@@ -2249,19 +2296,13 @@ footer{
 <main>
 <section class="hero">
   <div class="hero-content">
-    <span class="hero-tag"> HERRAMIENTAS DIGITALES GRATIS</span>
-    <h1>
-     Herramientas online gratis para convertir y comprimir archivos
-    </h1>
-  <p>
-  Convierte imágenes, comprime fotografías, une y divide archivos PDF,
-  crea códigos QR y transforma audio y vídeo gratis desde tu navegador,
-  sin instalar programas ni registrarte.
-</p>
+    <span class="hero-tag">${isEnglishPage ? "FREE ONLINE DIGITAL TOOLS" : "HERRAMIENTAS DIGITALES GRATIS"}</span>
+    <h1>${isEnglishPage ? (currentPage ? (pageTitle || currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "") : "Free online tools to convert and organize your files") : "Herramientas online gratis para convertir y comprimir archivos"}</h1>
+    <p>${isEnglishPage ? (currentPage ? (pageDescription || "Use this free online tool with ÑAPPIX.") : "Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.") : "Convierte imágenes, comprime fotografías, une y divide archivos PDF, crea códigos QR y transforma audio y vídeo gratis desde tu navegador, sin instalar programas ni registrarte."}</p>
     <div class="hero-benefits">
-      <span>✓ Gratis y online</span>
-      <span>✓ Fácil de usar</span>
-      <span>✓ Sin instalar programas</span>
+      <span>✓ ${isEnglishPage ? "Free to use" : "Gratis y online"}</span>
+      <span>✓ ${isEnglishPage ? "Easy to use" : "Fácil de usar"}</span>
+      <span>✓ ${isEnglishPage ? "No installation required" : "Sin instalar programas"}</span>
     </div>
   </div>
 </section>
@@ -2460,7 +2501,7 @@ footer{
 </section>
 
 <section class="workspace${currentPage ? " active" : ""}" id="workspace">
-<button class="back" id="back">${isEnglishPage ? "← Back to image tools" : "← Volver a las herramientas"}</button>
+<button class="back" id="back">${isEnglishPage ? "← Back to all tools" : "← Volver a las herramientas"}</button>
 <h2 id="toolTitle"></h2>
 <p class="description" id="toolDescription"></p>
 <form id="toolForm">
@@ -2472,21 +2513,21 @@ footer{
 
 ${currentPage && currentDefinition ? `
 <section class="section seo-content">
-  <h1>${currentPage.title.replace(/\s*\|\s*ÑAPPIX$/, "")}</h1>
+  <h1>${(isEnglishPage ? (pageTitle || currentPage.title) : currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "")}</h1>
   <p>${currentDefinition.description}</p>
 
-  <h2>¿Para qué sirve esta herramienta?</h2>
-  <p>${currentDefinition.description} Puedes utilizarla directamente desde ÑAPPIX, sin instalar un programa. Selecciona el archivo o introduce los datos solicitados en el formulario y sigue las indicaciones que aparecen en pantalla.</p>
+  <h2>${isEnglishPage ? "What is this tool for?" : "¿Para qué sirve esta herramienta?"}</h2>
+  <p>${isEnglishPage ? currentDefinition.description + " Use it directly in ÑAPPIX without installing software. Choose a file or enter the requested information, then follow the on-screen instructions." : currentDefinition.description + " Puedes utilizarla directamente desde ÑAPPIX, sin instalar un programa. Selecciona el archivo o introduce los datos solicitados en el formulario y sigue las indicaciones que aparecen en pantalla."}</p>
 
-  <h2>¿Cómo utilizar ${currentPage.title.replace(/\s*\|\s*ÑAPPIX$/, "")}?</h2>
+  <h2>${isEnglishPage ? "How to use " + (pageTitle || currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "") + "?" : "¿Cómo utilizar " + currentPage.title.replace(/\s*\|\s*ÑAPPIX$/, "") + "?"}</h2>
   <ol>
-    <li>Selecciona el archivo compatible o completa los campos solicitados.</li>
-    <li>Revisa las opciones disponibles antes de iniciar el proceso.</li>
-    <li>Pulsa el botón para procesar el archivo y espera a que termine.</li>
-    <li>Descarga el resultado y ábrelo para comprobar que sea correcto.</li>
+    <li>${isEnglishPage ? "Choose a supported file or fill in the required fields." : "Selecciona el archivo compatible o completa los campos solicitados."}</li>
+    <li>${isEnglishPage ? "Review the available options before starting." : "Revisa las opciones disponibles antes de iniciar el proceso."}</li>
+    <li>${isEnglishPage ? "Select the button to process the file and wait for completion." : "Pulsa el botón para procesar el archivo y espera a que termine."}</li>
+    <li>${isEnglishPage ? "Download the result and open it to check that it is correct." : "Descarga el resultado y ábrelo para comprobar que sea correcto."}</li>
   </ol>
 
-  <h2>Preguntas frecuentes</h2>
+  <h2>${isEnglishPage ? "Frequently asked questions" : "Preguntas frecuentes"}</h2>
   <div class="faq">
     ${(currentDefinition.faqs || []).map(([question, answer]) => `
       <details>
@@ -2497,17 +2538,17 @@ ${currentPage && currentDefinition ? `
   </div>
 
   ${relatedTools.length ? `
-    <h2>También te puede interesar</h2>
+    <h2>${isEnglishPage ? "You may also like" : "También te puede interesar"}</h2>
     <ul class="related-tools">
       ${relatedTools.map(([path, page]) => `
         <li>
-          <a href="${path}">${page.title.replace(/\s*\|\s*ÑAPPIX$/, "")}</a>
-          <p>${page.description}</p>
+          <a href="${isEnglishPage ? (Object.entries(englishToolRoutes).find(([, spanishPath]) => spanishPath === path)?.[0] || path) : path}">${isEnglishPage ? (englishPageMeta[page.tool]?.title || page.title).replace(/\s*\|\s*ÑAPPIX$/, "") : page.title.replace(/\s*\|\s*ÑAPPIX$/, "")}</a>
+          <p>${isEnglishPage ? (englishPageMeta[page.tool]?.description || "Explore another free online tool from ÑAPPIX.") : page.description}</p>
         </li>
       `).join("")}
     </ul>
   ` : ""}
-  <p>ÑAPPIX ofrece herramientas digitales online para ayudarte a organizar y procesar tus archivos. Conserva siempre una copia del original y comprueba el resultado antes de compartirlo o eliminar el archivo inicial.</p>
+  <p>${isEnglishPage ? "ÑAPPIX provides online tools to help you organize and process files. Keep a copy of the original and check the result before sharing or deleting the original file." : "ÑAPPIX ofrece herramientas digitales online para ayudarte a organizar y procesar tus archivos. Conserva siempre una copia del original y comprueba el resultado antes de compartirlo o eliminar el archivo inicial."}</p>
 </section>
 ` : ""}
 ${!currentPage ? `
@@ -2548,6 +2589,54 @@ ${!currentPage ? `
 ` : ""}
 <script>
 const isEnglish = ${isEnglishPage};
+function translateServerError(error) {
+  if (!isEnglish || typeof error !== "string") return error;
+  const translations = {
+    "Selecciona un archivo válido.":"Select a valid file.",
+    "Formato no permitido.":"File format not allowed.",
+    "Has realizado varias solicitudes en poco tiempo. Espera unos minutos e inténtalo nuevamente.":"You have made too many requests in a short time. Please wait a few minutes and try again.",
+    "Las dimensiones elegidas no son válidas. Usa un máximo de 3000 px por lado y 12 megapíxeles.":"The selected dimensions are invalid. Use a maximum of 3000 px per side and 12 megapixels.",
+    "El orden de las páginas no es válido.":"The page order is invalid.",
+    "Página no válida.":"Invalid page.",
+    "Hay páginas repetidas.":"Duplicate pages were found.",
+    "El rango de páginas no es válido.":"The page range is invalid.",
+    "DOCX inválido.":"Invalid DOCX file.",
+    "No se encontró el área de vista previa de la imagen.":"The image preview area could not be found.",
+    "No se pudo convertir la imagen.":"Could not convert the image.",
+    "No se pudo comprimir la imagen.":"Could not compress the image.",
+    "No se pudo cambiar el tamaño de la imagen.":"Could not resize the image.",
+    "Elige una proporción y una posición válidas.":"Choose a valid aspect ratio and position.",
+    "No se pudo recortar la imagen.":"Could not crop the image.",
+    "No se pudo girar o voltear la imagen.":"Could not rotate or flip the image.",
+    "Selecciona al menos 2 archivos PDF.":"Select at least 2 PDF files.",
+    "No se pudieron unir los PDF. Comprueba que no estén protegidos.":"Could not merge the PDFs. Make sure they are not password-protected.",
+    "No se pudo dividir el PDF.":"Could not split the PDF.",
+    "Selecciona al menos una página que deseas eliminar.":"Select at least one page to delete.",
+    "No puedes eliminar todas las páginas.":"You cannot delete all pages.",
+    "No se pudo rotar el PDF.":"Could not rotate the PDF.",
+    "La contraseña debe tener al menos 4 caracteres.":"The password must contain at least 4 characters.",
+    "Las contraseñas no coinciden.":"The passwords do not match.",
+    "No se pudo proteger el PDF. Comprueba que sea válido y no esté dañado.":"Could not protect the PDF. Make sure it is valid and not damaged.",
+    "No se pudo convertir el PDF a imágenes.":"Could not convert the PDF to images.",
+    "No se pudo generar el código QR.":"Could not generate the QR code.",
+    "Selecciona archivos para comprimir.":"Select files to compress.",
+    "No se pudo crear el archivo ZIP.":"Could not create the ZIP file.",
+    "No se pudo convertir el archivo multimedia.":"Could not convert the media file.",
+    "No se pudo recortar el archivo.":"Could not trim the file.",
+    "No se pudo extraer el audio.":"Could not extract the audio.",
+    "No se pudo comprimir el audio. Comprueba el archivo.":"Could not compress the audio. Check the file.",
+    "No se pudo comprimir el video. Comprueba el formato del archivo.":"Could not compress the video. Check the file format.",
+    "No se pudieron unir los videos. Comprueba que los archivos sean válidos e inténtalo de nuevo.":"Could not merge the videos. Make sure the files are valid and try again.",
+    "Ocurrió un error interno al procesar la solicitud.":"An internal error occurred while processing the request.",
+    "La conversión tardó demasiado. Prueba con un PDF más pequeño.":"The conversion took too long. Try a smaller PDF.",
+    "Se admiten hasta 30 páginas por conversión.":"Up to 30 pages are supported per conversion."
+  };
+  if (translations[error]) return translations[error];
+  if (/^(No se pudo|No se pudieron|No puedes|Selecciona|Selecciona|Elige|El archivo|La duración|La resolución|La rotación|El nuevo orden|Todos los archivos|Uno de los archivos|Indica|Escribe|Formato|Se admiten|Ocurrió)/i.test(error)) {
+    return "The request could not be completed. Check your selections and file, then try again.";
+  }
+  return error;
+}
 const englishToolRoutes = ${JSON.stringify(englishToolRoutes)};
 const definitions = {
 "remove-bg": {
@@ -2807,7 +2896,7 @@ function openTool(id) {
 
 async function renderPdfPreview(file, container, fileIndex) {
   const status = document.querySelector(".pdf-preview-status");
-  status.textContent = "Cargando: " + file.name;
+  status.textContent = (isEnglish ? "Loading: " : "Cargando: ") + file.name;
 
   const pdfData = await file.arrayBuffer();
   // Cargar la versión local de PDF.js; no depender de una variable global inexistente.
@@ -2822,7 +2911,7 @@ async function renderPdfPreview(file, container, fileIndex) {
   fileSection.className = "pdf-file-preview";
 
   const heading = document.createElement("h4");
-  heading.textContent = file.name + " (" + pdf.numPages + " páginas)";
+  heading.textContent = file.name + " (" + pdf.numPages + (isEnglish ? " pages)" : " páginas)");
   fileSection.appendChild(heading);
 
   const pages = document.createElement("div");
@@ -2861,7 +2950,7 @@ async function renderPdfPreview(file, container, fileIndex) {
         card.setAttribute("aria-pressed", String(selected));
         const count = document.querySelectorAll("#pdfPreviewContent .pdf-page.selected").length;
         const counter = document.getElementById("pdfSelectedCount");
-        if (counter) counter.textContent = count + (count === 1 ? " página seleccionada" : " páginas seleccionadas");
+        if (counter) counter.textContent = count + (count === 1 ? (isEnglish ? " page selected" : " página seleccionada") : (isEnglish ? " pages selected" : " páginas seleccionadas"));
       };
       card.addEventListener("click", toggleSelection);
       card.addEventListener("keydown", event => {
@@ -2895,20 +2984,20 @@ card.addEventListener("drop", event => {
     card.parentElement.insertBefore(draggedPage, card);
 
     card.parentElement.querySelectorAll(".pdf-page").forEach((page, index) => {
-      page.querySelector("span").textContent = "Página " + (index + 1);
+      page.querySelector("span").textContent = (isEnglish ? "Page " : "Página ") + (index + 1);
     });
   }
 });
 
     const label = document.createElement("span");
-   label.textContent = "Página " + (container.querySelectorAll(".pdf-page").length + 1);
+   label.textContent = (isEnglish ? "Page " : "Página ") + (container.querySelectorAll(".pdf-page").length + 1);
 
     card.appendChild(canvas);
     card.appendChild(label);
     pages.appendChild(card);
   }
 
-  status.textContent = "Vista previa cargada correctamente.";
+  status.textContent = isEnglish ? "Preview loaded successfully." : "Vista previa cargada correctamente.";
 }
 
   const tool = definitions[id];
@@ -2953,13 +3042,13 @@ card.addEventListener("drop", event => {
             : field.name === "mode"
               ? (option === "editable" ? (isEnglish ? "Editable text" : "Texto editable") : (isEnglish ? "Keep layout" : "Conservar diseño"))
               : id === "image-crop" && field.name === "ratio"
-                ? ({"1:1":"Cuadrada 1:1","4:5":"Vertical 4:5 · Instagram","9:16":"Historia / Reel 9:16","16:9":"Horizontal 16:9","3:2":"Foto 3:2"}[option] || option)
+                ? (isEnglish ? {"1:1":"Square 1:1","4:5":"Portrait 4:5 · Instagram","9:16":"Story / Reel 9:16","16:9":"Landscape 16:9","3:2":"Photo 3:2"} : {"1:1":"Cuadrada 1:1","4:5":"Vertical 4:5 · Instagram","9:16":"Historia / Reel 9:16","16:9":"Horizontal 16:9","3:2":"Foto 3:2"})[option] || option
                 : id === "image-crop" && field.name === "position"
-                  ? ({centre:"Centro",north:"Parte superior",south:"Parte inferior",west:"Lado izquierdo",east:"Lado derecho"}[option] || option)
+                  ? (isEnglish ? {centre:"Centre",north:"Top",south:"Bottom",west:"Left",east:"Right"} : {centre:"Centro",north:"Parte superior",south:"Parte inferior",west:"Lado izquierdo",east:"Lado derecho"})[option] || option
                   : id === "image-transform" && field.name === "degrees"
-                    ? ({"0":"Sin giro","90":"90° a la derecha","180":"180°","270":"90° a la izquierda"}[option] || option)
+                    ? (isEnglish ? {"0":"No rotation","90":"90° clockwise","180":"180°","270":"90° counterclockwise"} : {"0":"Sin giro","90":"90° a la derecha","180":"180°","270":"90° a la izquierda"})[option] || option
                     : id === "image-transform" && field.name === "flip"
-                      ? ({none:"Sin volteo",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal y vertical"}[option] || option)
+                      ? (isEnglish ? {none:"No flip",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal and vertical"} : {none:"Sin volteo",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal y vertical"})[option] || option
                       : option.toUpperCase();
         input.appendChild(opt);
       });
@@ -2988,7 +3077,7 @@ if (id === "video-merge") {
   const panel = document.createElement("section");
   panel.className = "video-merge-panel";
   panel.innerHTML =
-    '<div class="video-merge-drop" tabindex="0" role="button" aria-label="Seleccionar o arrastrar videos">' +
+    '<div class="video-merge-drop" tabindex="0" role="button" aria-label="' + (isEnglish ? "Select or drag videos" : "Seleccionar o arrastrar videos") + '">' +
       '<div class="video-merge-drop-icon">🎬</div>' +
       '<strong>' + (isEnglish ? "Drag your videos here" : "Arrastra tus videos aquí") + '</strong>' +
       '<span>' + (isEnglish ? "Or click to browse · 2 to 5 videos · up to 50 MB each" : "O haz clic para buscarlos · de 2 a 5 videos · máximo 50 MB cada uno") + '</span>' +
@@ -3184,7 +3273,7 @@ if (id === "percentage-calculator") {
 if (id === "video-resize") {
   const panel = document.createElement("section");
   panel.className = "video-resize-panel";
-  panel.innerHTML = '<strong>Vista previa del resultado</strong><p class="video-resize-tip">Sube tu video y cambia el formato para comprobar cómo quedará antes de descargarlo.</p><div class="video-resize-preview"><div class="video-resize-frame"><div class="video-resize-placeholder">La vista previa aparecerá aquí cuando selecciones un video.</div><video controls playsinline muted style="display:none"></video></div></div><p class="video-resize-meta" role="status">Elige un video para comenzar. La exportación será MP4.</p><p class="video-resize-tip">“Mostrar video completo” conserva toda la imagen y añade bandas si hacen falta. “Llenar el marco” ocupa todo el formato, pero puede cortar los bordes.</p>';
+  panel.innerHTML = isEnglish ? '<strong>Result preview</strong><p class="video-resize-tip">Upload your video and change the format to see how it will look before downloading.</p><div class="video-resize-preview"><div class="video-resize-frame"><div class="video-resize-placeholder">Your preview will appear here when you select a video.</div><video controls playsinline muted style="display:none"></video></div></div><p class="video-resize-meta" role="status">Choose a video to get started. The export format will be MP4.</p><p class="video-resize-tip">“Fit entire video” keeps the full image and adds bars if needed. “Fill frame” fills the format but may crop the edges.</p>' : '<strong>Vista previa del resultado</strong><p class="video-resize-tip">Sube tu video y cambia el formato para comprobar cómo quedará antes de descargarlo.</p><div class="video-resize-preview"><div class="video-resize-frame"><div class="video-resize-placeholder">La vista previa aparecerá aquí cuando selecciones un video.</div><video controls playsinline muted style="display:none"></video></div></div><p class="video-resize-meta" role="status">Elige un video para comenzar. La exportación será MP4.</p><p class="video-resize-tip">“Mostrar video completo” conserva toda la imagen y añade bandas si hacen falta. “Llenar el marco” ocupa todo el formato, pero puede cortar los bordes.</p>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
   const presetInput = fields.querySelector('select[name="preset"]');
@@ -3207,8 +3296,8 @@ if (id === "video-resize") {
     frame.style.aspectRatio = selected[0];
     frame.classList.toggle("is-crop", modeInput.value === "crop");
     meta.textContent = selected[1] + (modeInput.value === "crop"
-      ? " · El encuadre llena el marco y recorta los bordes."
-      : " · Se conserva el video completo con bandas si son necesarias.");
+      ? (isEnglish ? " · The frame is filled and the edges are cropped." : " · El encuadre llena el marco y recorta los bordes.")
+      : (isEnglish ? " · The full video is kept with bars if needed." : " · Se conserva el video completo con bandas si son necesarias."));
   }
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
@@ -3219,14 +3308,14 @@ if (id === "video-resize") {
     if (!file) {
       preview.style.display = "none";
       placeholder.style.display = "block";
-      meta.textContent = "Elige un video para comenzar. La exportación será MP4.";
+      meta.textContent = isEnglish ? "Choose a video to get started. The export format will be MP4." : "Elige un video para comenzar. La exportación será MP4.";
       return;
     }
     if (file.size > 50 * 1024 * 1024) {
       fileInput.value = "";
       preview.style.display = "none";
       placeholder.style.display = "block";
-      meta.textContent = "El video supera el límite de 50 MB.";
+      meta.textContent = isEnglish ? "The video exceeds the 50 MB limit." : "El video supera el límite de 50 MB.";
       return;
     }
     previewUrl = URL.createObjectURL(file);
@@ -3245,45 +3334,45 @@ if (id === "image-resize") {
   const panel = document.createElement("section");
   panel.className = "resize-editor";
   panel.innerHTML =
-    '<label class="resize-preset-label" for="resize-preset">¿Qué tamaño necesitas?</label>' +
+    '<label class="resize-preset-label" for="resize-preset">' + (isEnglish ? "What size do you need?" : "¿Qué tamaño necesitas?") + '</label>' +
     '<select id="resize-preset" class="resize-preset">' +
-      '<option value="original">Mantener foto completa · sin recortar</option>' +
-      '<option value="photo3x4">Foto 3 × 4 cm · documento / carnet</option>' +
-      '<option value="photo4x4">Foto 4 × 4 cm · formato cuadrado</option>' +
-      '<option value="passport">Foto 35 × 45 mm · pasaporte / visa</option>' +
-      '<option value="visa2x2">Foto 2 × 2 pulgadas · visa de EE. UU.</option>' +
-      '<option value="print10x15">Foto 10 × 15 cm · impresión</option>' +
-      '<option value="instagram">Instagram · publicación cuadrada</option>' +
-      '<option value="story">Historia / Estado · 9:16</option>' +
-      '<option value="youtube">Miniatura de YouTube · 16:9</option>' +
-      '<option value="facebook">Portada de Facebook</option>' +
-      '<option value="linkedin">Foto de perfil · LinkedIn</option>' +
-      '<option value="custom">Tamaño personalizado</option>' +
+      '<option value="original">' + (isEnglish ? "Keep full photo · no cropping" : "Mantener foto completa · sin recortar") + '</option>' +
+      '<option value="photo3x4">' + (isEnglish ? "3 × 4 cm photo · ID document" : "Foto 3 × 4 cm · documento / carnet") + '</option>' +
+      '<option value="photo4x4">' + (isEnglish ? "4 × 4 cm photo · square format" : "Foto 4 × 4 cm · formato cuadrado") + '</option>' +
+      '<option value="passport">' + (isEnglish ? "35 × 45 mm photo · passport / visa" : "Foto 35 × 45 mm · pasaporte / visa") + '</option>' +
+      '<option value="visa2x2">' + (isEnglish ? "2 × 2 inch photo · U.S. visa" : "Foto 2 × 2 pulgadas · visa de EE. UU.") + '</option>' +
+      '<option value="print10x15">' + (isEnglish ? "10 × 15 cm photo · print" : "Foto 10 × 15 cm · impresión") + '</option>' +
+      '<option value="instagram">' + (isEnglish ? "Instagram · square post" : "Instagram · publicación cuadrada") + '</option>' +
+      '<option value="story">' + (isEnglish ? "Story / Status · 9:16" : "Historia / Estado · 9:16") + '</option>' +
+      '<option value="youtube">' + (isEnglish ? "YouTube thumbnail · 16:9" : "Miniatura de YouTube · 16:9") + '</option>' +
+      '<option value="facebook">' + (isEnglish ? "Facebook cover" : "Portada de Facebook") + '</option>' +
+      '<option value="linkedin">' + (isEnglish ? "Profile photo · LinkedIn" : "Foto de perfil · LinkedIn") + '</option>' +
+      '<option value="custom">' + (isEnglish ? "Custom size" : "Tamaño personalizado") + '</option>' +
     '</select>' +
     '<div class="resize-custom" style="display:none">' +
-      '<label for="resize-custom-width">Ancho (px)</label><input id="resize-custom-width" type="number" min="1" max="3000" value="600">' +
-      '<label for="resize-custom-height">Alto (px)</label><input id="resize-custom-height" type="number" min="1" max="3000" value="800">' +
+      '<label for="resize-custom-width">' + (isEnglish ? "Width (px)" : "Ancho (px)") + '</label><input id="resize-custom-width" type="number" min="1" max="3000" value="600">' +
+      '<label for="resize-custom-height">' + (isEnglish ? "Height (px)" : "Alto (px)") + '</label><input id="resize-custom-height" type="number" min="1" max="3000" value="800">' +
     '</div>' +
-    '<label class="resize-background-label" for="resize-background">Fondo de la foto</label>' +
+    '<label class="resize-background-label" for="resize-background">' + (isEnglish ? "Photo background" : "Fondo de la foto") + '</label>' +
     '<div class="resize-background-controls">' +
       '<select id="resize-background" class="resize-background">' +
-        '<option value="original">Conservar fondo original</option>' +
-        '<option value="#ffffff">Blanco</option>' +
-        '<option value="#2b65c8">Azul</option>' +
-        '<option value="#d92535">Rojo</option>' +
-        '<option value="#808080">Gris</option>' +
-        '<option value="custom">Elegir otro color</option>' +
+        '<option value="original">' + (isEnglish ? "Keep original background" : "Conservar fondo original") + '</option>' +
+        '<option value="#ffffff">' + (isEnglish ? "White" : "Blanco") + '</option>' +
+        '<option value="#2b65c8">' + (isEnglish ? "Blue" : "Azul") + '</option>' +
+        '<option value="#d92535">' + (isEnglish ? "Red" : "Rojo") + '</option>' +
+        '<option value="#808080">' + (isEnglish ? "Gray" : "Gris") + '</option>' +
+        '<option value="custom">' + (isEnglish ? "Choose another color" : "Elegir otro color") + '</option>' +
       '</select>' +
-      '<input id="resize-background-custom" type="color" value="#ffffff" aria-label="Elegir color de fondo" style="display:none">' +
+      '<input id="resize-background-custom" type="color" value="#ffffff" aria-label="' + (isEnglish ? "Choose background color" : "Elegir color de fondo") + '" style="display:none">' +
     '</div>' +
-    '<p class="resize-background-help">Al elegir un color, ÑAPPIX detectará a la persona con IA y sustituirá el fondo. El procesamiento se realiza en tu navegador.</p>' +
+    '<p class="resize-background-help">' + (isEnglish ? "When you choose a color, ÑAPPIX uses AI to detect the person and replace the background. Processing takes place in your browser." : "Al elegir un color, ÑAPPIX detectará a la persona con IA y sustituirá el fondo. El procesamiento se realiza en tu navegador.") + '</p>' +
     '<canvas class="bg-remove-canvas" aria-hidden="true" style="display:none"></canvas>' +
-    '<p class="resize-original" role="status">Selecciona una imagen para comenzar.</p>' +
-    '<div class="resize-crop-wrap"><canvas class="resize-crop-canvas" aria-label="Vista previa del recorte. Arrastra la imagen para ajustar el encuadre."></canvas></div>' +
-    '<label class="resize-zoom-label" for="resize-zoom">Acercar o alejar</label>' +
+    '<p class="resize-original" role="status">' + (isEnglish ? "Choose an image to get started." : "Selecciona una imagen para comenzar.") + '</p>' +
+    '<div class="resize-crop-wrap"><canvas class="resize-crop-canvas" aria-label="' + (isEnglish ? "Crop preview. Drag the image to adjust the frame." : "Vista previa del recorte. Arrastra la imagen para ajustar el encuadre.") + '"></canvas></div>' +
+    '<label class="resize-zoom-label" for="resize-zoom">' + (isEnglish ? "Zoom in or out" : "Acercar o alejar") + '</label>' +
     '<input id="resize-zoom" class="resize-zoom" type="range" min="1" max="3" step="0.01" value="1" disabled>' +
-    '<p class="resize-help">Arrastra la foto dentro del marco para centrarla. Usa el control para acercar o alejar.</p>' +
-    '<p class="resize-help">Las medidas para documentos se preparan a 300 DPI. Comprueba siempre los requisitos del trámite antes de presentar la foto.</p>';
+    '<p class="resize-help">' + (isEnglish ? "Drag the photo inside the frame to centre it. Use the slider to zoom in or out." : "Arrastra la foto dentro del marco para centrarla. Usa el control para acercar o alejar.") + '</p>' +
+    '<p class="resize-help">' + (isEnglish ? "Document photo sizes are prepared at 300 DPI. Always check the official requirements before submitting your photo." : "Las medidas para documentos se preparan a 300 DPI. Comprueba siempre los requisitos del trámite antes de presentar la foto.") + '</p>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
   const preset = panel.querySelector("#resize-preset");
@@ -3337,7 +3426,7 @@ if (id === "image-resize") {
     if (!Number.isInteger(outputWidth) || !Number.isInteger(outputHeight) ||
         outputWidth < 1 || outputHeight < 1 || outputWidth > 3000 ||
         outputHeight > 3000 || outputWidth * outputHeight > 12000000) {
-      status.textContent = "Usa dimensiones de hasta 3000 px por lado y 12 megapíxeles.";
+      status.textContent = isEnglish ? "Use dimensions up to 3000 px per side and 12 megapixels." : "Usa dimensiones de hasta 3000 px por lado y 12 megapíxeles.";
       return;
     }
     canvas.width = outputWidth;
@@ -3358,9 +3447,9 @@ if (id === "image-resize") {
     ctx.fillStyle = backgroundMode === "original" ? "#ffffff" : backgroundColor;
     ctx.fillRect(0, 0, outputWidth, outputHeight);
     ctx.drawImage(bitmap, offsetX, offsetY, drawnWidth, drawnHeight);
-    status.textContent = "Vista previa: " + outputWidth + " × " + outputHeight + " px" +
-      (density === 300 ? " · 300 DPI para impresión" : " · tamaño digital") +
-      ". Arrastra la foto para ajustar el encuadre.";
+    status.textContent = (isEnglish ? "Preview: " : "Vista previa: ") + outputWidth + " × " + outputHeight + " px" +
+      (density === 300 ? (isEnglish ? " · 300 DPI for print" : " · 300 DPI para impresión") : (isEnglish ? " · digital size" : " · tamaño digital")) +
+      (isEnglish ? ". Drag the photo to adjust the frame." : ". Arrastra la foto para ajustar el encuadre.");
   }
   preset.addEventListener("change", () => {
     custom.style.display = preset.value === "custom" ? "grid" : "none";
@@ -3393,7 +3482,7 @@ if (id === "image-resize") {
       backgroundColor = "#ffffff";
       bitmap = await createImageBitmap(sourceFile);
       draw(true);
-      status.textContent = error.message || "No se pudo cambiar el fondo. Se conservó la foto original.";
+      status.textContent = error.message || (isEnglish ? "Background removal failed. Your original photo was kept." : "No se pudo cambiar el fondo. Se conservó la foto original.");
     }
   }
   backgroundSelect.addEventListener("change", () => {
@@ -3446,12 +3535,12 @@ if (id === "image-resize") {
     canvas.height = 0;
     zoom.disabled = true;
     if (!file) {
-      status.textContent = "Selecciona una imagen para comenzar.";
+      status.textContent = isEnglish ? "Choose an image to get started." : "Selecciona una imagen para comenzar.";
       return;
     }
     if (file.size > 15 * 1024 * 1024) {
       fileInput.value = "";
-      status.textContent = "La imagen supera el límite de 15 MB.";
+      status.textContent = isEnglish ? "The image exceeds the 15 MB limit." : "La imagen supera el límite de 15 MB.";
       return;
     }
     try {
@@ -3460,7 +3549,7 @@ if (id === "image-resize") {
         bitmap.close();
         bitmap = null;
         fileInput.value = "";
-        status.textContent = "La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.";
+        status.textContent = isEnglish ? "The image exceeds 20 megapixels. Reduce its dimensions and try again." : "La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.";
         return;
       }
       zoom.value = "1";
@@ -3468,7 +3557,7 @@ if (id === "image-resize") {
       status.textContent = "Imagen cargada: " + bitmap.width + " × " + bitmap.height + " px.";
       draw(true);
     } catch (_) {
-      status.textContent = "No se pudo abrir la imagen. Prueba con un JPG, PNG o WEBP.";
+      status.textContent = isEnglish ? "The image could not be opened. Try a JPG, PNG or WEBP file." : "No se pudo abrir la imagen. Prueba con un JPG, PNG o WEBP.";
     }
   });
   window.nappixResizeEditor = {
@@ -3483,11 +3572,7 @@ if (id === "image-resize") {
 if (id === "remove-bg") {
   const panel = document.createElement("section");
   panel.className = "bg-remove-panel";
-  panel.innerHTML =
-    '<p class="bg-remove-note">La imagen se procesa en tu dispositivo. La primera vez se descargará un modelo ligero para detectar el sujeto principal.</p>' +
-    '<p class="bg-remove-status" role="status">Selecciona una imagen para comenzar.</p>' +
-    '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Vista previa de la imagen sin fondo"></canvas></div>' +
-    '<button type="button" class="primary bg-remove-download" disabled style="display:none;margin-top:14px">Descargar PNG</button>';
+  panel.innerHTML = isEnglish ? '<p class="bg-remove-note">Your image is processed on your device. The first time, a lightweight model will be downloaded to detect the main subject.</p>' + '<p class="bg-remove-status" role="status">Choose an image to get started.</p>' + '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Preview of the image with its background removed"></canvas></div>' + '<button type="button" class="primary bg-remove-download" disabled style="display:none;margin-top:14px">Download PNG</button>' : '<p class="bg-remove-note">La imagen se procesa en tu dispositivo. La primera vez se descargará un modelo ligero para detectar el sujeto principal.</p>' + '<p class="bg-remove-status" role="status">Selecciona una imagen para comenzar.</p>' + '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Vista previa de la imagen sin fondo"></canvas></div>' + '<button type="button" class="primary bg-remove-download" disabled style="display:none;margin-top:14px">Descargar PNG</button>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
   const status = panel.querySelector(".bg-remove-status");
@@ -3513,15 +3598,15 @@ if (id === "remove-bg") {
     downloadButton.disabled = true;
     downloadButton.style.display = "none";
     if (!file) {
-      status.textContent = "Selecciona una imagen para comenzar.";
+      status.textContent = isEnglish ? "Choose an image to get started." : "Selecciona una imagen para comenzar.";
       return;
     }
     if (file.size > 15 * 1024 * 1024) {
       fileInput.value = "";
-      status.textContent = "La imagen supera el límite de 15 MB.";
+      status.textContent = isEnglish ? "The image exceeds the 15 MB limit." : "La imagen supera el límite de 15 MB.";
       return;
     }
-    status.textContent = "Imagen seleccionada: " + file.name + ". Pulsa Quitar fondo para procesarla.";
+    status.textContent = isEnglish ? "Image selected: " + file.name + ". Select Remove background to process it." : "Imagen seleccionada: " + file.name + ". Pulsa Quitar fondo para procesarla.";
   });
 }
 
@@ -3531,10 +3616,10 @@ if (id === "pdf-merge" || id === "pdf-delete") {
   preview.className = "pdf-preview";
   
 preview.innerHTML =
-  "<h3>Vista previa de páginas</h3>" +
+  (isEnglish ? "<h3>Page preview</h3>" : "<h3>Vista previa de páginas</h3>") +
   (id === "pdf-delete"
-    ? '<p class="pdf-preview-status">Para ordenar: arrastra las miniaturas a la posición que quieras. Para eliminar: haz clic en una página para marcarla; puedes seleccionar varias.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas para eliminar</p>'
-    : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>') +
+    ? (isEnglish ? '<p class="pdf-preview-status">To reorder pages, drag the thumbnails into the desired position. To delete pages, select them. You can select more than one.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 pages selected for deletion</p>' : '<p class="pdf-preview-status">Para ordenar: arrastra las miniaturas a la posición que quieras. Para eliminar: haz clic en una página para marcarla; puedes seleccionar varias.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas para eliminar</p>')
+    : (isEnglish ? '<p class="pdf-preview-status">Choose your PDF files to preview the pages.</p>' : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>')) +
   '<div id="pdfPreviewContent"></div>';
 
   fields.appendChild(preview);
@@ -3545,14 +3630,14 @@ if (id === "media-cut" || id === "audio-cut") {
   const panel = document.createElement("section");
   panel.className = "media-trim";
   panel.innerHTML =
-    "<h3>" + (isVideo ? "Vista previa del video" : "Vista previa del audio") + "</h3>" +
-    '<p class="media-trim-help">' + (isVideo ? "Arrastra los marcadores de inicio y final sobre la línea de tiempo para elegir el fragmento." : "La onda sonora muestra el audio completo. Arrastra los marcadores directamente sobre ella para elegir el inicio y el final; puedes escuchar tu selección antes de descargarla.") + '</p>' +
+    "<h3>" + (isEnglish ? (isVideo ? "Video preview" : "Audio preview") : (isVideo ? "Vista previa del video" : "Vista previa del audio")) + "</h3>" +
+    '<p class="media-trim-help">' + (isEnglish ? (isVideo ? "Drag the start and end markers on the timeline to select the clip." : "The waveform shows the full audio. Drag the markers to choose the start and end; you can listen to your selection before downloading.") : (isVideo ? "Arrastra los marcadores de inicio y final sobre la línea de tiempo para elegir el fragmento." : "La onda sonora muestra el audio completo. Arrastra los marcadores directamente sobre ella para elegir el inicio y el final; puedes escuchar tu selección antes de descargarla.")) + '</p>' +
     '<div class="media-trim-player-wrap"></div>' +
     (isVideo
-      ? '<div class="video-timeline-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="video-timeline" role="group" aria-label="Línea de tiempo para seleccionar el fragmento"><div class="video-timeline-ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="video-timeline-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.1" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.1" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">Arrastra los dos marcadores sobre la línea para elegir qué parte conservar.</p></div>'
-      : '<div class="audio-wave-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="audio-wave-timeline" role="group" aria-label="Onda de audio y selección del fragmento"><canvas class="media-trim-wave" height="110" aria-label="Forma de onda del audio"></canvas><div class="audio-wave-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.01" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.01" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">Arrastra los marcadores directamente sobre la onda para elegir el fragmento que deseas conservar.</p></div>') +
-    '<div class="media-trim-times"><span class="trim-duration">Fragmento: 0:00</span><span class="trim-total">Duración total: --:--</span></div>' +
-    '<p class="media-trim-status">Selecciona un archivo para cargar la vista previa.</p>';
+      ? '<div class="video-timeline-wrap"><div class="video-timeline-labels"><span>' + (isEnglish ? "START" : "INICIO") + ' <b class="trim-start-label">0:00</b></span><span>' + (isEnglish ? "END" : "FINAL") + ' <b class="trim-end-label">0:00</b></span></div><div class="video-timeline" role="group" aria-label="' + (isEnglish ? "Timeline for selecting a clip" : "Línea de tiempo para seleccionar el fragmento") + '"><div class="video-timeline-ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="video-timeline-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.1" value="0" aria-label="' + (isEnglish ? "Trim start" : "Inicio del recorte") + '" disabled><input class="trim-end" type="range" min="0" max="1" step="0.1" value="1" aria-label="' + (isEnglish ? "Trim end" : "Final del recorte") + '" disabled></div><p class="video-timeline-hint">' + (isEnglish ? "Drag both markers on the timeline to choose which part to keep." : "Arrastra los dos marcadores sobre la línea para elegir qué parte conservar.") + '</p></div>'
+      : '<div class="audio-wave-wrap"><div class="video-timeline-labels"><span>' + (isEnglish ? "START" : "INICIO") + ' <b class="trim-start-label">0:00</b></span><span>' + (isEnglish ? "END" : "FINAL") + ' <b class="trim-end-label">0:00</b></span></div><div class="audio-wave-timeline" role="group" aria-label="' + (isEnglish ? "Audio waveform and clip selection" : "Onda de audio y selección del fragmento") + '"><canvas class="media-trim-wave" height="110" aria-label="' + (isEnglish ? "Audio waveform" : "Forma de onda del audio") + '"></canvas><div class="audio-wave-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.01" value="0" aria-label="' + (isEnglish ? "Trim start" : "Inicio del recorte") + '" disabled><input class="trim-end" type="range" min="0" max="1" step="0.01" value="1" aria-label="' + (isEnglish ? "Trim end" : "Final del recorte") + '" disabled></div><p class="video-timeline-hint">' + (isEnglish ? "Drag the markers on the waveform to select the segment you want to keep." : "Arrastra los marcadores directamente sobre la onda para elegir el fragmento que deseas conservar.") + '</p></div>') +
+    '<div class="media-trim-times"><span class="trim-duration">' + (isEnglish ? "Clip: 0:00" : "Fragmento: 0:00") + '</span><span class="trim-total">' + (isEnglish ? "Total duration: --:--" : "Duración total: --:--") + '</span></div>' +
+    '<p class="media-trim-status">' + (isEnglish ? "Choose a file to load the preview." : "Selecciona un archivo para cargar la vista previa.") + '</p>';
   fields.appendChild(panel);
 
   const startField = document.createElement("input");
@@ -3593,7 +3678,7 @@ if (id === "media-cut" || id === "audio-cut") {
     const isValidVideo = file.type.startsWith("video/") || videoExtensions.test(file.name);
     if (isVideo && !isValidVideo) {
       fileInput.value = "";
-      status.textContent = "Este espacio es solo para videos. Selecciona un archivo MP4, MOV, WEBM u otro formato de video compatible.";
+      status.textContent = isEnglish ? "This tool only accepts videos. Choose an MP4, MOV, WEBM or other supported video file." : "Este espacio es solo para videos. Selecciona un archivo MP4, MOV, WEBM u otro formato de video compatible.";
       return;
     }
     if (mediaUrl) URL.revokeObjectURL(mediaUrl);
@@ -3604,18 +3689,18 @@ if (id === "media-cut" || id === "audio-cut") {
     mediaPlayer.controls = true; mediaPlayer.preload = "metadata"; mediaPlayer.src = mediaUrl;
     if (isVideo) mediaPlayer.playsInline = true;
     playerWrap.appendChild(mediaPlayer);
-    status.textContent = "Cargando información del archivo...";
+    status.textContent = isEnglish ? "Loading file information..." : "Cargando información del archivo...";
     startRange.disabled = true; endRange.disabled = true;
     mediaPlayer.addEventListener("loadedmetadata", async () => {
       const total = mediaPlayer.duration;
-      if (!Number.isFinite(total) || total <= 0) { status.textContent = "No se pudo determinar la duración de este archivo."; return; }
-      if (total > 3600) { status.textContent = "Este editor admite archivos de hasta 60 minutos."; return; }
+      if (!Number.isFinite(total) || total <= 0) { status.textContent = isEnglish ? "The file duration could not be determined." : "No se pudo determinar la duración de este archivo."; return; }
+      if (total > 3600) { status.textContent = isEnglish ? "This editor supports files up to 60 minutes long." : "Este editor admite archivos de hasta 60 minutos."; return; }
       startRange.max = String(total); endRange.max = String(total);
       startRange.value = "0"; endRange.value = String(total);
       startRange.disabled = false; endRange.disabled = false;
-      panel.querySelector(".trim-total").textContent = "Duración total: " + formatTime(total);
+      panel.querySelector(".trim-total").textContent = (isEnglish ? "Total duration: " : "Duración total: ") + formatTime(total);
       updateSelection();
-      status.textContent = isVideo ? "Video listo. Arrastra los marcadores de la línea de tiempo para elegir el fragmento." : "Audio listo. Arrastra los marcadores sobre la onda y reproduce para escuchar el fragmento seleccionado.";
+      status.textContent = isEnglish ? (isVideo ? "Video ready. Drag the timeline markers to select the clip." : "Audio ready. Drag the waveform markers and play to listen to your selection.") : (isVideo ? "Video listo. Arrastra los marcadores de la línea de tiempo para elegir el fragmento." : "Audio listo. Arrastra los marcadores sobre la onda y reproduce para escuchar el fragmento seleccionado.");
       if (!isVideo) {
         const canvas = panel.querySelector(".media-trim-wave"), ctx = canvas.getContext("2d");
         const drawWave = peaks => {
@@ -3641,10 +3726,10 @@ if (id === "media-cut" || id === "audio-cut") {
             const channel = decoded.getChannelData(0), peaks=[], bucket=Math.max(1,Math.floor(channel.length/1800));
             for(let i=0;i<channel.length;i+=bucket){let peak=0;for(let j=i;j<Math.min(i+bucket,channel.length);j++)peak=Math.max(peak,Math.abs(channel[j]));peaks.push(peak);}
             drawWave(peaks); await audioContext.close();
-          } catch(error) { status.textContent = "Audio listo. No se pudo generar la onda visual, pero puedes seleccionar y escuchar el fragmento."; }
+          } catch(error) { status.textContent = isEnglish ? "Audio ready. The waveform preview could not be generated, but you can still select and listen to the clip." : "Audio listo. No se pudo generar la onda visual, pero puedes seleccionar y escuchar el fragmento."; }
         } else {
           drawWave(new Array(600).fill(0.035));
-          status.textContent = "Audio listo. No se pudo generar la onda detallada para este archivo, pero puedes seleccionar y escuchar el fragmento.";
+          status.textContent = isEnglish ? "Audio ready. A detailed waveform could not be generated, but you can still select and listen to the clip." : "Audio listo. No se pudo generar la onda detallada para este archivo, pero puedes seleccionar y escuchar el fragmento.";
         }
       }
     }, {once:true});
@@ -3678,11 +3763,11 @@ if (id === "pdf-merge" || id === "pdf-delete") {
       const files = Array.from(input.files || []);
 
       if (!files.length) {
-        status.textContent = "Selecciona tus archivos PDF.";
+        status.textContent = isEnglish ? "Choose your PDF files." : "Selecciona tus archivos PDF.";
         return;
       }
 
-      status.textContent = "Preparando vista previa...";
+      status.textContent = isEnglish ? "Preparing preview..." : "Preparando vista previa...";
 
       try {
       for (let i = 0; i < files.length; i++) {
@@ -3690,7 +3775,7 @@ if (id === "pdf-merge" || id === "pdf-delete") {
 }
       } catch (error) {
         console.error("Error al mostrar PDF:", error);
-        status.textContent = "No se pudo mostrar uno de los PDF. Comprueba que el archivo sea válido.";
+        status.textContent = isEnglish ? "One of the PDF files could not be displayed. Check that the file is valid." : "No se pudo mostrar uno de los PDF. Comprueba que el archivo sea válido.";
       }
     });
   });
@@ -3771,35 +3856,35 @@ async function runBackgroundRemoval(file, statusElement, resultCanvas) {
     const existing = document.querySelector('script[data-onnxruntime]');
     if (existing) {
       existing.addEventListener("load", () => resolve(window.ort), {once:true});
-      existing.addEventListener("error", () => reject(new Error("No se pudo cargar el motor de procesamiento.")), {once:true});
+      existing.addEventListener("error", () => reject(new Error(isEnglish ? "The processing engine could not be loaded." : "No se pudo cargar el motor de procesamiento.")), {once:true});
       return;
     }
     const script = document.createElement("script");
     script.src = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js";
     script.dataset.onnxruntime = "true";
     script.onload = () => resolve(window.ort);
-    script.onerror = () => reject(new Error("No se pudo cargar el motor de procesamiento. Comprueba tu conexión."));
+    script.onerror = () => reject(new Error(isEnglish ? "The processing engine could not be loaded. Check your connection." : "No se pudo cargar el motor de procesamiento. Comprueba tu conexión."));
     document.head.appendChild(script);
   });
 
   if (!window.nappixBgSession) {
-    statusElement.textContent = "Preparando el motor de inteligencia artificial...";
+    statusElement.textContent = isEnglish ? "Preparing the AI engine..." : "Preparando el motor de inteligencia artificial...";
     const ort = await loadRuntime();
     ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
     ort.env.wasm.numThreads = 1;
     const modelUrl = "https://huggingface.co/edgetools/u2netp/resolve/main/u2netp.onnx";
-    statusElement.textContent = "Descargando el modelo de detección (solo la primera vez)...";
+    statusElement.textContent = isEnglish ? "Downloading the detection model (first use only)..." : "Descargando el modelo de detección (solo la primera vez)...";
     // WASM evita la ruta WebGPU, que no admite MaxPool con ceil_mode en este modelo.
     window.nappixBgSession = await ort.InferenceSession.create(modelUrl, {
       executionProviders: ["wasm"]
     });
   }
 
-  statusElement.textContent = "Analizando la imagen...";
+  statusElement.textContent = isEnglish ? "Analyzing the image..." : "Analizando la imagen...";
   const bitmap = await createImageBitmap(file);
   if (bitmap.width * bitmap.height > 20000000) {
     bitmap.close();
-    throw new Error("La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.");
+    throw new Error(isEnglish ? "The image exceeds 20 megapixels. Reduce its dimensions and try again." : "La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.");
   }
 
   const size = 320;
@@ -3831,7 +3916,7 @@ async function runBackgroundRemoval(file, statusElement, resultCanvas) {
     }
   }
 
-  statusElement.textContent = "Quitando el fondo. Esto puede tardar unos segundos...";
+  statusElement.textContent = isEnglish ? "Removing the background. This may take a few seconds..." : "Quitando el fondo. Esto puede tardar unos segundos...";
   const ort = window.ort;
   const session = window.nappixBgSession;
   const tensor = new ort.Tensor("float32", input, [1, 3, size, size]);
@@ -3887,9 +3972,9 @@ async function runBackgroundRemoval(file, statusElement, resultCanvas) {
   }
   resultContext.putImageData(imageData, 0, 0);
   bitmap.close();
-  statusElement.textContent = "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
+  statusElement.textContent = isEnglish ? "Background removed! Preview the result and download your transparent PNG." : "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
   return new Promise((resolve, reject) => {
-    resultCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo crear la imagen PNG.")), "image/png");
+    resultCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error(isEnglish ? "The PNG image could not be created." : "No se pudo crear la imagen PNG.")), "image/png");
   });
 }
 
@@ -3955,7 +4040,7 @@ form.addEventListener("submit", async event => {
     try {
       const fileInput = form.querySelector('input[type="file"][name="file"]');
       const file = fileInput && fileInput.files && fileInput.files[0];
-      if (!file) throw new Error("Selecciona una imagen antes de continuar.");
+      if (!file) throw new Error(isEnglish ? "Choose an image before continuing." : "Selecciona una imagen antes de continuar.");
       const status = fields.querySelector(".bg-remove-status");
       const downloadButton = fields.querySelector(".bg-remove-download");
       downloadButton._blob = null;
@@ -3968,12 +4053,12 @@ form.addEventListener("submit", async event => {
       downloadButton._filename = baseName + "-nappix-sin-fondo.png";
       downloadButton.disabled = false;
       downloadButton.style.display = "block";
-      status.textContent = "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
+      status.textContent = isEnglish ? "Background removed! Preview the result and download your transparent PNG." : "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
       message.className = "message success";
-      message.textContent = "¡Listo! Revisa la vista previa y pulsa Descargar PNG cuando quieras.";
+      message.textContent = isEnglish ? "Done! Preview the result and select Download PNG when you are ready." : "¡Listo! Revisa la vista previa y pulsa Descargar PNG cuando quieras.";
     } catch (error) {
       const status = fields.querySelector(".bg-remove-status");
-      if (status) status.textContent = error.message || "No se pudo quitar el fondo.";
+      if (status) status.textContent = error.message || (isEnglish ? "The background could not be removed." : "No se pudo quitar el fondo.");
       const downloadButton = fields.querySelector(".bg-remove-download");
       if (downloadButton) {
         downloadButton._blob = null;
@@ -3981,10 +4066,10 @@ form.addEventListener("submit", async event => {
         downloadButton.style.display = "none";
       }
       message.className = "message error";
-      message.textContent = error.message || "No se pudo quitar el fondo.";
+      message.textContent = error.message || (isEnglish ? "The background could not be removed." : "No se pudo quitar el fondo.");
     } finally {
       button.disabled = false;
-      button.textContent = "Quitar fondo";
+      button.textContent = isEnglish ? "Remove background" : "Quitar fondo";
     }
     return;
   }
@@ -3993,11 +4078,11 @@ form.addEventListener("submit", async event => {
     let response;
     if (currentTool.cropper) {
       const editor = window.nappixResizeEditor;
-      if (!editor || !editor.ready) throw new Error("Selecciona una imagen y espera a que aparezca la vista previa.");
+      if (!editor || !editor.ready) throw new Error(isEnglish ? "Choose an image and wait for the preview to appear." : "Selecciona una imagen y espera a que aparezca la vista previa.");
       const croppedBlob = await new Promise((resolve, reject) => {
         editor.canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo preparar la imagen.")), "image/jpeg", 0.94);
       });
-      if (croppedBlob.size > 15 * 1024 * 1024) throw new Error("La imagen resultante supera los 15 MB. Prueba con un tamaño menor.");
+      if (croppedBlob.size > 15 * 1024 * 1024) throw new Error(isEnglish ? "The resulting image exceeds 15 MB. Try a smaller size." : "La imagen resultante supera los 15 MB. Prueba con un tamaño menor.");
       const cropData = new FormData();
       cropData.append("file", croppedBlob, "foto.jpg");
       cropData.append("width", String(editor.width));
@@ -4029,7 +4114,7 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
     document.querySelectorAll("#pdfPreviewContent .pdf-page.selected")
   ).map(card => Number(card.dataset.pageNumber));
   if (!selectedPages.length) {
-    throw new Error("Selecciona al menos una página que deseas eliminar.");
+    throw new Error(isEnglish ? "Select at least one page to delete." : "Selecciona al menos una página que deseas eliminar.");
   }
   const pageOrder = Array.from(
     document.querySelectorAll("#pdfPreviewContent .pdf-page")
@@ -4045,10 +4130,10 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
 }
 
     if (!response.ok) {
-      let error = "No se pudo procesar el archivo.";
+      let error = isEnglish ? "The file could not be processed." : "No se pudo procesar el archivo.";
       try {
         const data = await response.json();
-        if (data.error) error = data.error;
+        if (data.error) error = translateServerError(data.error);
       } catch {}
       throw new Error(error);
     }
@@ -4066,13 +4151,13 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
     message.className = "message success";
-    message.textContent = "¡Listo! Tu archivo se ha procesado y la descarga ha comenzado.";
+    message.textContent = isEnglish ? "Done! Your file has been processed and the download has started." : "¡Listo! Tu archivo se ha procesado y la descarga ha comenzado.";
   } catch (error) {
     message.className = "message error";
-    message.textContent = error.message || "Ocurrió un error.";
+    message.textContent = error.message || (isEnglish ? "An error occurred." : "Ocurrió un error.");
   } finally {
     button.disabled = false;
-    button.textContent = "Procesar archivo";
+    button.textContent = isEnglish ? "Process file" : "Procesar archivo";
   }
 });
 
