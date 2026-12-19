@@ -3031,7 +3031,7 @@ if (id === "video-merge") {
   const panel = document.createElement("section");
   panel.className = "video-merge-panel";
   panel.innerHTML =
-    '<div class="video-merge-drop" tabindex="0" role="button" aria-label="Seleccionar o arrastrar videos">' +
+    '<div class="video-merge-drop" tabindex="0" role="button" aria-label="${isEnglish ? "Select or drag videos" : "Seleccionar o arrastrar videos"}">' +
       '<div class="video-merge-drop-icon">🎬</div>' +
       '<strong>' + (isEnglish ? "Drag your videos here" : "Arrastra tus videos aquí") + '</strong>' +
       '<span>' + (isEnglish ? "Or click to browse · 2 to 5 videos · up to 50 MB each" : "O haz clic para buscarlos · de 2 a 5 videos · máximo 50 MB cada uno") + '</span>' +
@@ -3494,7 +3494,7 @@ if (id === "image-resize") {
     }
     if (file.size > 15 * 1024 * 1024) {
       fileInput.value = "";
-      status.textContent = "La imagen supera el límite de 15 MB.";
+      status.textContent = isEnglish ? "The image exceeds the 15 MB limit." : "La imagen supera el límite de 15 MB.";
       return;
     }
     try {
@@ -3556,7 +3556,7 @@ if (id === "remove-bg") {
     downloadButton.disabled = true;
     downloadButton.style.display = "none";
     if (!file) {
-      status.textContent = "Selecciona una imagen para comenzar.";
+      status.textContent = isEnglish ? "Choose an image to get started." : "Selecciona una imagen para comenzar.";
       return;
     }
     if (file.size > 15 * 1024 * 1024) {
@@ -3576,8 +3576,8 @@ if (id === "pdf-merge" || id === "pdf-delete") {
 preview.innerHTML =
   (isEnglish ? "<h3>Page preview</h3>" : "<h3>Vista previa de páginas</h3>") +
   (id === "pdf-delete"
-    ? '<p class="pdf-preview-status">Para ordenar: arrastra las miniaturas a la posición que quieras. Para eliminar: haz clic en una página para marcarla; puedes seleccionar varias.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas para eliminar</p>'
-    : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>') +
+    ? (isEnglish ? '<p class="pdf-preview-status">To reorder pages, drag the thumbnails into the desired position. To delete pages, select them. You can select more than one.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 pages selected for deletion</p>' : '<p class="pdf-preview-status">Para ordenar: arrastra las miniaturas a la posición que quieras. Para eliminar: haz clic en una página para marcarla; puedes seleccionar varias.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas para eliminar</p>')
+    : (isEnglish ? '<p class="pdf-preview-status">Choose your PDF files to preview the pages.</p>' : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>')) +
   '<div id="pdfPreviewContent"></div>';
 
   fields.appendChild(preview);
@@ -3588,14 +3588,14 @@ if (id === "media-cut" || id === "audio-cut") {
   const panel = document.createElement("section");
   panel.className = "media-trim";
   panel.innerHTML =
-    "<h3>" + (isVideo ? "Vista previa del video" : "Vista previa del audio") + "</h3>" +
-    '<p class="media-trim-help">' + (isVideo ? "Arrastra los marcadores de inicio y final sobre la línea de tiempo para elegir el fragmento." : "La onda sonora muestra el audio completo. Arrastra los marcadores directamente sobre ella para elegir el inicio y el final; puedes escuchar tu selección antes de descargarla.") + '</p>' +
+    "<h3>" + (isEnglish ? (isVideo ? "Video preview" : "Audio preview") : (isVideo ? "Vista previa del video" : "Vista previa del audio")) + "</h3>" +
+    '<p class="media-trim-help">' + (isEnglish ? (isVideo ? "Drag the start and end markers on the timeline to select the clip." : "The waveform shows the full audio. Drag the markers to choose the start and end; you can listen to your selection before downloading.") : (isVideo ? "Arrastra los marcadores de inicio y final sobre la línea de tiempo para elegir el fragmento." : "La onda sonora muestra el audio completo. Arrastra los marcadores directamente sobre ella para elegir el inicio y el final; puedes escuchar tu selección antes de descargarla.")) + '</p>' +
     '<div class="media-trim-player-wrap"></div>' +
     (isVideo
-      ? '<div class="video-timeline-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="video-timeline" role="group" aria-label="Línea de tiempo para seleccionar el fragmento"><div class="video-timeline-ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="video-timeline-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.1" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.1" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">Arrastra los dos marcadores sobre la línea para elegir qué parte conservar.</p></div>'
-      : '<div class="audio-wave-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="audio-wave-timeline" role="group" aria-label="Onda de audio y selección del fragmento"><canvas class="media-trim-wave" height="110" aria-label="Forma de onda del audio"></canvas><div class="audio-wave-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.01" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.01" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">Arrastra los marcadores directamente sobre la onda para elegir el fragmento que deseas conservar.</p></div>') +
-    '<div class="media-trim-times"><span class="trim-duration">Fragmento: 0:00</span><span class="trim-total">Duración total: --:--</span></div>' +
-    '<p class="media-trim-status">Selecciona un archivo para cargar la vista previa.</p>';
+      ? '<div class="video-timeline-wrap"><div class="video-timeline-labels"><span>${isEnglish ? "START" : "INICIO"} <b class="trim-start-label">0:00</b></span><span>${isEnglish ? "END" : "FINAL"} <b class="trim-end-label">0:00</b></span></div><div class="video-timeline" role="group" aria-label="${isEnglish ? "Timeline for selecting a clip" : "Línea de tiempo para seleccionar el fragmento"}"><div class="video-timeline-ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="video-timeline-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.1" value="0" aria-label="${isEnglish ? "Trim start" : "Inicio del recorte"}" disabled><input class="trim-end" type="range" min="0" max="1" step="0.1" value="1" aria-label="${isEnglish ? "Trim end" : "Final del recorte"}" disabled></div><p class="video-timeline-hint">${isEnglish ? "Drag both markers on the timeline to choose which part to keep." : "Arrastra los dos marcadores sobre la línea para elegir qué parte conservar."}</p></div>'
+      : '<div class="audio-wave-wrap"><div class="video-timeline-labels"><span>INICIO <b class="trim-start-label">0:00</b></span><span>FINAL <b class="trim-end-label">0:00</b></span></div><div class="audio-wave-timeline" role="group" aria-label="${isEnglish ? "Audio waveform and clip selection" : "Onda de audio y selección del fragmento"}"><canvas class="media-trim-wave" height="110" aria-label="${isEnglish ? "Audio waveform" : "Forma de onda del audio"}"></canvas><div class="audio-wave-selection"></div><input class="trim-start" type="range" min="0" max="1" step="0.01" value="0" aria-label="Inicio del recorte" disabled><input class="trim-end" type="range" min="0" max="1" step="0.01" value="1" aria-label="Final del recorte" disabled></div><p class="video-timeline-hint">${isEnglish ? "Drag the markers on the waveform to select the segment you want to keep." : "Arrastra los marcadores directamente sobre la onda para elegir el fragmento que deseas conservar."}</p></div>') +
+    '<div class="media-trim-times"><span class="trim-duration">${isEnglish ? "Clip: 0:00" : "Fragmento: 0:00"}</span><span class="trim-total">${isEnglish ? "Total duration: --:--" : "Duración total: --:--"}</span></div>' +
+    '<p class="media-trim-status">${isEnglish ? "Choose a file to load the preview." : "Selecciona un archivo para cargar la vista previa."}</p>';
   fields.appendChild(panel);
 
   const startField = document.createElement("input");
@@ -3652,13 +3652,13 @@ if (id === "media-cut" || id === "audio-cut") {
     mediaPlayer.addEventListener("loadedmetadata", async () => {
       const total = mediaPlayer.duration;
       if (!Number.isFinite(total) || total <= 0) { status.textContent = isEnglish ? "The file duration could not be determined." : "No se pudo determinar la duración de este archivo."; return; }
-      if (total > 3600) { status.textContent = "Este editor admite archivos de hasta 60 minutos."; return; }
+      if (total > 3600) { status.textContent = isEnglish ? "This editor supports files up to 60 minutes long." : "Este editor admite archivos de hasta 60 minutos."; return; }
       startRange.max = String(total); endRange.max = String(total);
       startRange.value = "0"; endRange.value = String(total);
       startRange.disabled = false; endRange.disabled = false;
-      panel.querySelector(".trim-total").textContent = "Duración total: " + formatTime(total);
+      panel.querySelector(".trim-total").textContent = (isEnglish ? "Total duration: " : "Duración total: ") + formatTime(total);
       updateSelection();
-      status.textContent = isVideo ? "Video listo. Arrastra los marcadores de la línea de tiempo para elegir el fragmento." : "Audio listo. Arrastra los marcadores sobre la onda y reproduce para escuchar el fragmento seleccionado.";
+      status.textContent = isEnglish ? (isVideo ? "Video ready. Drag the timeline markers to select the clip." : "Audio ready. Drag the waveform markers and play to listen to your selection.") : (isVideo ? "Video listo. Arrastra los marcadores de la línea de tiempo para elegir el fragmento." : "Audio listo. Arrastra los marcadores sobre la onda y reproduce para escuchar el fragmento seleccionado.");
       if (!isVideo) {
         const canvas = panel.querySelector(".media-trim-wave"), ctx = canvas.getContext("2d");
         const drawWave = peaks => {
@@ -3684,10 +3684,10 @@ if (id === "media-cut" || id === "audio-cut") {
             const channel = decoded.getChannelData(0), peaks=[], bucket=Math.max(1,Math.floor(channel.length/1800));
             for(let i=0;i<channel.length;i+=bucket){let peak=0;for(let j=i;j<Math.min(i+bucket,channel.length);j++)peak=Math.max(peak,Math.abs(channel[j]));peaks.push(peak);}
             drawWave(peaks); await audioContext.close();
-          } catch(error) { status.textContent = "Audio listo. No se pudo generar la onda visual, pero puedes seleccionar y escuchar el fragmento."; }
+          } catch(error) { status.textContent = isEnglish ? "Audio ready. The waveform preview could not be generated, but you can still select and listen to the clip." : "Audio listo. No se pudo generar la onda visual, pero puedes seleccionar y escuchar el fragmento."; }
         } else {
           drawWave(new Array(600).fill(0.035));
-          status.textContent = "Audio listo. No se pudo generar la onda detallada para este archivo, pero puedes seleccionar y escuchar el fragmento.";
+          status.textContent = isEnglish ? "Audio ready. A detailed waveform could not be generated, but you can still select and listen to the clip." : "Audio listo. No se pudo generar la onda detallada para este archivo, pero puedes seleccionar y escuchar el fragmento.";
         }
       }
     }, {once:true});
@@ -3814,31 +3814,31 @@ async function runBackgroundRemoval(file, statusElement, resultCanvas) {
     const existing = document.querySelector('script[data-onnxruntime]');
     if (existing) {
       existing.addEventListener("load", () => resolve(window.ort), {once:true});
-      existing.addEventListener("error", () => reject(new Error("No se pudo cargar el motor de procesamiento.")), {once:true});
+      existing.addEventListener("error", () => reject(new Error(isEnglish ? "The processing engine could not be loaded." : "No se pudo cargar el motor de procesamiento.")), {once:true});
       return;
     }
     const script = document.createElement("script");
     script.src = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js";
     script.dataset.onnxruntime = "true";
     script.onload = () => resolve(window.ort);
-    script.onerror = () => reject(new Error("No se pudo cargar el motor de procesamiento. Comprueba tu conexión."));
+    script.onerror = () => reject(new Error(isEnglish ? "The processing engine could not be loaded. Check your connection." : "No se pudo cargar el motor de procesamiento. Comprueba tu conexión."));
     document.head.appendChild(script);
   });
 
   if (!window.nappixBgSession) {
-    statusElement.textContent = "Preparando el motor de inteligencia artificial...";
+    statusElement.textContent = isEnglish ? "Preparing the AI engine..." : "Preparando el motor de inteligencia artificial...";
     const ort = await loadRuntime();
     ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
     ort.env.wasm.numThreads = 1;
     const modelUrl = "https://huggingface.co/edgetools/u2netp/resolve/main/u2netp.onnx";
-    statusElement.textContent = "Descargando el modelo de detección (solo la primera vez)...";
+    statusElement.textContent = isEnglish ? "Downloading the detection model (first use only)..." : "Descargando el modelo de detección (solo la primera vez)...";
     // WASM evita la ruta WebGPU, que no admite MaxPool con ceil_mode en este modelo.
     window.nappixBgSession = await ort.InferenceSession.create(modelUrl, {
       executionProviders: ["wasm"]
     });
   }
 
-  statusElement.textContent = "Analizando la imagen...";
+  statusElement.textContent = isEnglish ? "Analyzing the image..." : "Analizando la imagen...";
   const bitmap = await createImageBitmap(file);
   if (bitmap.width * bitmap.height > 20000000) {
     bitmap.close();
@@ -3874,7 +3874,7 @@ async function runBackgroundRemoval(file, statusElement, resultCanvas) {
     }
   }
 
-  statusElement.textContent = "Quitando el fondo. Esto puede tardar unos segundos...";
+  statusElement.textContent = isEnglish ? "Removing the background. This may take a few seconds..." : "Quitando el fondo. Esto puede tardar unos segundos...";
   const ort = window.ort;
   const session = window.nappixBgSession;
   const tensor = new ort.Tensor("float32", input, [1, 3, size, size]);
@@ -3930,9 +3930,9 @@ async function runBackgroundRemoval(file, statusElement, resultCanvas) {
   }
   resultContext.putImageData(imageData, 0, 0);
   bitmap.close();
-  statusElement.textContent = "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
+  statusElement.textContent = isEnglish ? "Background removed! Preview the result and download your transparent PNG." : "¡Fondo eliminado! Revisa la vista previa y descarga tu PNG transparente.";
   return new Promise((resolve, reject) => {
-    resultCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo crear la imagen PNG.")), "image/png");
+    resultCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error(isEnglish ? "The PNG image could not be created." : "No se pudo crear la imagen PNG.")), "image/png");
   });
 }
 
@@ -4016,7 +4016,7 @@ form.addEventListener("submit", async event => {
       message.textContent = isEnglish ? "Done! Preview the result and select Download PNG when you are ready." : "¡Listo! Revisa la vista previa y pulsa Descargar PNG cuando quieras.";
     } catch (error) {
       const status = fields.querySelector(".bg-remove-status");
-      if (status) status.textContent = error.message || "No se pudo quitar el fondo.";
+      if (status) status.textContent = error.message || (isEnglish ? "The background could not be removed." : "No se pudo quitar el fondo.");
       const downloadButton = fields.querySelector(".bg-remove-download");
       if (downloadButton) {
         downloadButton._blob = null;
@@ -4024,7 +4024,7 @@ form.addEventListener("submit", async event => {
         downloadButton.style.display = "none";
       }
       message.className = "message error";
-      message.textContent = error.message || "No se pudo quitar el fondo.";
+      message.textContent = error.message || (isEnglish ? "The background could not be removed." : "No se pudo quitar el fondo.");
     } finally {
       button.disabled = false;
       button.textContent = isEnglish ? "Remove background" : "Quitar fondo";
