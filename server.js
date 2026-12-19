@@ -1581,8 +1581,18 @@ const toolFaqs = {
     ["¿Qué hago si no se puede proteger el documento?", "Verifica que el archivo sea un PDF válido, que no esté dañado, que no supere los 25 MB y que no requiera una contraseña previa para abrirse. Después vuelve a intentarlo con una copia del documento."]
   ],
   "qr": [
-    ["¿Puedo crear un código QR para una página web?", "Sí. Escribe un enlace o texto para generar tu código QR."],
-    ["¿Necesito instalar una aplicación?", "No. Puedes crear tu código QR directamente desde ÑAPPIX."]
+    ["¿Cómo crear un código QR con ÑAPPIX?", "Escribe o pega un enlace, una dirección web o un texto en el campo y pulsa Procesar archivo. ÑAPPIX generará una imagen PNG que podrás descargar y utilizar."],
+    ["¿Qué información puedo convertir en un código QR?", "Puedes introducir una dirección web, un enlace o texto plano. El código QR guardará el contenido que escribas para que pueda leerse con un dispositivo compatible."],
+    ["¿Cuál es la longitud máxima del texto?", "El contenido puede tener hasta 2.000 caracteres. Si supera ese límite, reduce el texto o utiliza un enlace más corto."],
+    ["¿En qué formato se descarga el código QR?", "El resultado se genera como una imagen PNG de 800 píxeles de ancho, lista para guardar, compartir o insertar en un documento."],
+    ["¿Necesito instalar un programa?", "No. Puedes generar el código QR directamente desde el navegador, sin instalar una aplicación adicional."],
+    ["¿Puedo crear un código QR para mi página web?", "Sí. Copia la dirección completa de tu sitio, incluido https:// cuando corresponda, y pégala en el campo de texto antes de procesar."],
+    ["¿El código QR tiene que contener obligatoriamente un enlace?", "No. También puedes generar un código a partir de texto normal, siempre que no supere los 2.000 caracteres."],
+    ["¿Puedo imprimir el código QR?", "Sí. Descarga el PNG e insértalo en el diseño o documento que quieras imprimir. Antes de distribuirlo, realiza una prueba de lectura en el tamaño final."],
+    ["¿Cómo puedo comprobar que el QR funciona?", "Escanéalo con la cámara de un teléfono o una aplicación lectora y verifica que el contenido mostrado sea exactamente el que escribiste."],
+    ["¿Puedo cambiar los colores o agregar un logotipo?", "La herramienta genera el código con una configuración predeterminada. No incluye controles para personalizar colores ni insertar un logotipo."],
+    ["¿Por qué mi teléfono no puede leer el código?", "Comprueba que la imagen esté nítida, que el código no esté recortado y que tenga suficiente espacio alrededor. Prueba también con una imagen más grande y buena iluminación."],
+    ["¿El contenido del QR se puede editar después de descargarlo?", "No directamente. El contenido queda codificado en la imagen generada. Si necesitas cambiar el enlace o el texto, crea un nuevo código QR con la información actualizada."]
   ],
   "zip": [
     ["¿Cómo crear un archivo ZIP?", "Selecciona los archivos que deseas agrupar y ÑAPPIX los reunirá en un ZIP."],
@@ -1867,7 +1877,20 @@ const currentDefinition = currentPage
           ["What if the two passwords do not match?", "Check both fields and enter the same password again. Make sure you have not added spaces at the beginning or end."],
           ["What if the document cannot be protected?", "Check that the file is a valid PDF, is not damaged, is no larger than 25 MB and does not require an existing password to open. Then try again with another copy."]
         ],
-        "qr": [["How do I create a QR code?", "Enter a link or text and generate a QR code to download."]],
+        "qr": [
+          ["How do I create a QR code with ÑAPPIX?", "Type or paste a link, web address or text into the field and select Process file. ÑAPPIX will generate a PNG image that you can download and use."],
+          ["What information can I turn into a QR code?", "You can enter a website address, a link or plain text. The QR code stores the content you provide so that a compatible device can read it."],
+          ["What is the maximum text length?", "Your content can contain up to 2,000 characters. If it is longer, shorten the text or use a shorter link."],
+          ["What file format does the QR code use?", "The result is generated as an 800-pixel-wide PNG image that you can save, share or insert into a document."],
+          ["Do I need to install software?", "No. You can generate a QR code directly in your browser without installing an additional app."],
+          ["Can I create a QR code for my website?", "Yes. Copy your full website address, including https:// when applicable, and paste it into the text field before processing."],
+          ["Does a QR code have to contain a link?", "No. You can also create a code from plain text, as long as it does not exceed 2,000 characters."],
+          ["Can I print the QR code?", "Yes. Download the PNG and place it in the design or document you want to print. Test that it scans correctly at its final size before distributing it."],
+          ["How can I check whether the QR code works?", "Scan it with a phone camera or QR reader app and make sure the displayed content matches exactly what you entered."],
+          ["Can I change the colors or add a logo?", "The tool generates the code with a default configuration. It does not include controls for custom colors or adding a logo."],
+          ["Why can't my phone read the code?", "Make sure the image is sharp, the code is not cropped and there is enough clear space around it. You can also try a larger image and better lighting."],
+          ["Can I edit the QR content after downloading it?", "Not directly. The content is encoded in the generated image. If you need to change the link or text, create a new QR code with the updated information."]
+        ],
         "zip": [["How many files can I add to a ZIP?", "You can bundle up to five files into one ZIP archive."]],
         "audio-convert": [["Which audio formats are supported?", "The tool supports MP3, WAV, OGG, AAC, M4A and FLAC."]],
         "media-convert": [["Can I convert audio and video?", "Yes. Choose a supported media file and an available output format."]],
@@ -2810,6 +2833,18 @@ ${currentPage && currentDefinition ? `
     <li>${isEnglishPage ? "Select the button to process the file and wait for completion." : "Pulsa el botón para procesar el archivo y espera a que termine."}</li>
     <li>${isEnglishPage ? "Download the result and open it to check that it is correct." : "Descarga el resultado y ábrelo para comprobar que sea correcto."}</li>
   </ol>
+
+  ${currentPage.tool === "qr" ? `
+    <h2>${isEnglishPage ? "How QR codes store information" : "Cómo almacenan información los códigos QR"}</h2>
+    <p>${isEnglishPage ? "A QR code is a two-dimensional pattern that stores text. When someone scans it with a compatible camera or reader, the device decodes the pattern and displays the stored content. For a website QR code, the scanner can offer to open the address; users should check the destination before following it." : "Un código QR es un patrón bidimensional que almacena texto. Cuando alguien lo escanea con una cámara o lector compatible, el dispositivo interpreta el patrón y muestra el contenido guardado. Si contiene una dirección web, el lector puede ofrecer abrirla; conviene comprobar el destino antes de continuar."}</p>
+    <h2>${isEnglishPage ? "Tips for creating a readable QR code" : "Consejos para crear un código QR fácil de leer"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Check the link or text carefully before generating the image." : "Revisa cuidadosamente el enlace o texto antes de generar la imagen."}</li>
+      <li>${isEnglishPage ? "Keep the downloaded image clear and avoid cropping its edges or the surrounding margin." : "Conserva la imagen descargada con buena nitidez y evita recortar sus bordes o el margen que la rodea."}</li>
+      <li>${isEnglishPage ? "Test the code with a phone before printing or sharing it widely." : "Prueba el código con un teléfono antes de imprimirlo o compartirlo ampliamente."}</li>
+      <li>${isEnglishPage ? "Use a short URL when possible, since shorter content can produce a less dense QR pattern." : "Utiliza una URL corta cuando sea posible, ya que un contenido más breve puede generar un patrón QR menos denso."}</li>
+    </ul>
+  ` : ""}
 
   ${currentPage.tool === "pdf-protect" ? `
     <h2>${isEnglishPage ? "How password protection works" : "Cómo funciona la protección con contraseña"}</h2>
