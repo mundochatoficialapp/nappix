@@ -1404,10 +1404,16 @@ const toolFaqs = {
     ["¿Para qué sirve comprimir imágenes?", "Una imagen más ligera puede facilitar el envío por correo o mensajería, ocupar menos espacio y ayudar a reducir el peso de una página web. Comprueba siempre que el resultado conserve la calidad que necesitas."]
   ],
   "image-resize": [
-    ["¿Puedo crear una foto 3x4 o 4x4?", "Sí. Elige el tamaño 3 × 4 cm o 4 × 4 cm, ajusta el encuadre y descarga tu foto en JPG."],
-    ["¿Puedo hacer una foto para pasaporte o visa?", "Puedes seleccionar formatos habituales como 35 × 45 mm o 2 × 2 pulgadas. Revisa siempre los requisitos oficiales del trámite."],
-    ["¿Puedo recortar para Instagram o YouTube?", "Sí. Hay tamaños preparados para publicaciones, historias, miniaturas de YouTube y portadas."],
-    ["¿Puedo mover y acercar la foto?", "Sí. Arrastra la imagen dentro del marco y utiliza el control de zoom antes de descargarla."]
+    ["¿Cómo redimensionar una imagen con ÑAPPIX?", "Selecciona una imagen JPG, PNG o WEBP de hasta 15 MB, elige una medida predeterminada o personalizada y ajusta el encuadre. Después pulsa Procesar archivo para descargar el resultado en JPG."],
+    ["¿Puedo crear una foto 3x4 o 4x4?", "Sí. Elige el tamaño 3 × 4 cm o 4 × 4 cm, ajusta la posición de la foto y descarga el archivo JPG preparado a 300 DPI."],
+    ["¿Puedo hacer una foto para pasaporte o visa?", "Puedes seleccionar el formato 35 × 45 mm o 2 × 2 pulgadas. Las medidas son orientativas: revisa siempre las dimensiones, el fondo y demás requisitos oficiales del país y trámite."],
+    ["¿Qué tamaños para redes sociales están disponibles?", "Hay opciones para publicación cuadrada de Instagram, historias o estados verticales, miniatura de YouTube, portada de Facebook y foto de perfil de LinkedIn."],
+    ["¿Puedo definir el ancho y el alto?", "Sí. Selecciona Tamaño personalizado e introduce el ancho y el alto en píxeles. Cada lado admite hasta 3000 píxeles y el área total no puede superar 12 megapíxeles."],
+    ["¿Cómo ajusto el encuadre de la fotografía?", "Arrastra la imagen dentro del marco para moverla y utiliza el control de zoom para acercarla o alejarla. Así puedes ubicar el rostro o el objeto principal antes de generar el archivo."],
+    ["¿Puedo cambiar el fondo de la foto?", "Sí. Puedes conservar el fondo original o elegir blanco, azul, rojo, gris o un color personalizado. Al elegir un color, se utiliza detección automática con IA en el navegador para intentar separar a la persona del fondo; el resultado puede variar según la foto."],
+    ["¿La opción de fondo de color funciona con cualquier fotografía?", "No garantiza un recorte perfecto. Los fondos complejos, el cabello fino, las sombras, los objetos transparentes o una iluminación poco uniforme pueden afectar la detección. Revisa la vista previa antes de descargar."],
+    ["¿La herramienta conserva la fotografía completa?", "Sí. Selecciona Mantener foto completa · sin recortar para adaptar la imagen sin elegir un marco de recorte. Las demás opciones utilizan un encuadre con dimensiones específicas."],
+    ["¿La foto resultante se descarga en JPG?", "Sí. La herramienta genera un archivo JPG. Conserva también la imagen original por si necesitas otra medida o un encuadre diferente."]
   ],
   "image-crop": [
     ["¿Qué proporciones puedo usar?", "Puedes recortar en formato cuadrado 1:1, vertical 4:5 o 9:16, horizontal 16:9 y foto 3:2."],
@@ -2589,6 +2595,29 @@ ${currentPage && currentDefinition ? `
     </ul>
     <h2>${isEnglishPage ? "Understanding file size and quality" : "Cómo entender el peso y la calidad"}</h2>
     <p>${isEnglishPage ? "Compression changes how image data is stored. JPG and WEBP can discard some visual information to reduce file size, while PNG compression preserves image data. The amount saved varies with dimensions, colors, detail and the original encoding. ÑAPPIX currently applies automatic settings; it does not let you set a target file size or manually adjust quality." : "La compresión modifica la forma en que se almacenan los datos de una imagen. JPG y WEBP pueden descartar parte de la información visual para reducir el peso, mientras que la compresión PNG conserva los datos de la imagen. El ahorro depende de las dimensiones, los colores, los detalles y la codificación original. ÑAPPIX aplica ajustes automáticos: por ahora no permite fijar un peso de destino ni modificar manualmente la calidad."}</p>
+  ` : ""}
+  ${currentPage.tool === "image-resize" ? `
+    <h2>${isEnglishPage ? "Resize and prepare photos for documents and social media" : "Redimensionar y preparar fotos para documentos y redes sociales"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX lets you choose a ready-made photo size or enter custom pixel dimensions. Presets include 3 × 4 cm and 4 × 4 cm document photos, 35 × 45 mm passport or visa photos, a 2 × 2 inch U.S. visa format, 10 × 15 cm prints, and common social media layouts. The tool creates a JPG file; document-oriented presets are prepared at 300 DPI." : "ÑAPPIX permite elegir una medida preparada o introducir dimensiones personalizadas en píxeles. Incluye formatos de foto 3 × 4 cm y 4 × 4 cm para documentos, 35 × 45 mm para pasaporte o visa, 2 × 2 pulgadas para visa de Estados Unidos, impresión de 10 × 15 cm y formatos habituales para redes sociales. La herramienta genera un archivo JPG; las medidas orientadas a documentos se preparan a 300 DPI."}</p>
+    <h2>${isEnglishPage ? "How to resize a photo step by step" : "Cómo redimensionar una foto paso a paso"}</h2>
+    <ol>
+      <li>${isEnglishPage ? "Select one JPG, PNG or WEBP image. Files can be up to 15 MB." : "Selecciona una imagen JPG, PNG o WEBP de hasta 15 MB."}</li>
+      <li>${isEnglishPage ? "Choose a preset such as 3 × 4 cm, passport, print or a social media format. Select Keep full photo if you do not want to crop." : "Elige una medida como 3 × 4 cm, pasaporte, impresión o un formato para redes sociales. Selecciona Mantener foto completa si no deseas recortar."}</li>
+      <li>${isEnglishPage ? "Drag the photo inside the preview to position it, then use the zoom slider to adjust the framing." : "Arrastra la foto dentro de la vista previa para ubicarla y utiliza el control de zoom para ajustar el encuadre."}</li>
+      <li>${isEnglishPage ? "If needed, choose a background color or enter custom width and height values in pixels." : "Si lo necesitas, elige un color de fondo o introduce un ancho y alto personalizados en píxeles."}</li>
+      <li>${isEnglishPage ? "Click Process file, wait for the result and check the downloaded JPG before using it." : "Pulsa Procesar archivo, espera el resultado y revisa el JPG descargado antes de utilizarlo."}</li>
+    </ol>
+    <h2>${isEnglishPage ? "Custom dimensions, framing and background" : "Medidas personalizadas, encuadre y fondo"}</h2>
+    <p>${isEnglishPage ? "Custom dimensions accept values from 1 to 3000 pixels per side, with a maximum total area of 12 megapixels. You can move the image and zoom in or out to choose which part remains inside the frame. The background selector can keep the original background or replace it with white, blue, red, gray or a custom color. When a replacement color is selected, AI-based subject detection runs in the browser; it may not produce clean edges for every image." : "Las dimensiones personalizadas admiten valores de 1 a 3000 píxeles por lado, con un área máxima de 12 megapíxeles. Puedes mover la imagen y acercarla o alejarla para decidir qué parte queda dentro del marco. El selector de fondo permite conservar el original o sustituirlo por blanco, azul, rojo, gris o un color personalizado. Al elegir un color nuevo, la detección de la persona mediante IA se ejecuta en el navegador; los bordes pueden variar según la fotografía."}</p>
+    <h2>${isEnglishPage ? "Important tips before using a document photo" : "Consejos importantes antes de usar una foto para documentos"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Check the official requirements of the institution or country. A preset does not guarantee that a photo will be accepted." : "Consulta los requisitos oficiales de la entidad o del país. Elegir una medida predeterminada no garantiza que la fotografía sea aceptada."}</li>
+      <li>${isEnglishPage ? "Check whether the process requires a specific background, face position, expression, lighting or recent photo." : "Comprueba si el trámite exige un fondo, posición del rostro, expresión, iluminación o antigüedad específicos."}</li>
+      <li>${isEnglishPage ? "Use a clear, well-lit original image with enough resolution. Enlarging a small photo cannot restore missing detail." : "Utiliza una fotografía original nítida, bien iluminada y con resolución suficiente. Ampliar una imagen pequeña no recupera los detalles que no tiene."}</li>
+      <li>${isEnglishPage ? "Keep the original image and inspect the final crop and background before submitting or printing." : "Conserva la imagen original y revisa el recorte y el fondo final antes de presentar o imprimir la fotografía."}</li>
+    </ul>
+    <h2>${isEnglishPage ? "Dimensions and print resolution" : "Dimensiones y resolución de impresión"}</h2>
+    <p>${isEnglishPage ? "The editor uses pixel dimensions for the generated image and stores print-oriented presets at 300 DPI. Social media presets use 96 DPI. Pixel dimensions determine the image detail; DPI is print metadata and does not by itself increase the source photo's sharpness. Always follow the receiving institution's exact specifications." : "El editor utiliza dimensiones en píxeles para generar la imagen y guarda las medidas orientadas a impresión a 300 DPI. Los formatos para redes sociales utilizan 96 DPI. Los píxeles determinan el detalle de la imagen; los DPI son metadatos de impresión y por sí solos no aumentan la nitidez de la fotografía original. Sigue siempre las especificaciones exactas de la entidad que recibirá la imagen."}</p>
   ` : ""}
   ${relatedTools.length ? `
     <h2>${isEnglishPage ? "You may also like" : "También te puede interesar"}</h2>
