@@ -1106,7 +1106,7 @@ app.post("/api/media/video-merge", mediaUpload.array("files", 5), async (req, re
       const output = path.join(dir, "clip-" + i + ".mp4");
       let probe = "";
       try {
-        await execFileAsync(ffmpegPath, ["-i", input], { timeout: 15000, maxBuffer: 1024 * 1024 });
+        await execFileAsync(ffmpegPath, ["-hide_banner", "-nostdin", "-protocol_whitelist", "file", "-i", input], { timeout: 15000, maxBuffer: 1024 * 1024 });
       } catch (error) {
         probe = String(error.stderr || "") + String(error.stdout || "");
       }
