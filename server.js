@@ -1567,8 +1567,18 @@ const toolFaqs = {
     ["¿Qué hago si una imagen no se puede convertir?", "Comprueba que el archivo sea un JPG válido, que no esté dañado y que no supere los 15 MB. También puedes probar con otra copia de la imagen."]
   ],
   "pdf-protect": [
-    ["¿Cómo proteger un PDF con contraseña?", "Selecciona el documento, escribe una contraseña y confírmala antes de procesarlo."],
-    ["¿Debo confirmar la contraseña?", "Sí. Debes escribir la misma contraseña en los dos campos."]
+    ["¿Cómo proteger un PDF con contraseña en ÑAPPIX?", "Selecciona un archivo PDF, escribe una contraseña de al menos 4 caracteres y repítela en el campo de confirmación. Pulsa Procesar archivo y descarga el PDF protegido cuando termine."],
+    ["¿Qué tamaño de PDF puedo subir?", "La herramienta admite un archivo PDF de hasta 25 MB por operación. Si el documento supera ese límite, reduce su tamaño con una herramienta adecuada e inténtalo de nuevo."],
+    ["¿Por qué debo escribir la contraseña dos veces?", "La confirmación ayuda a detectar errores al escribirla. Los dos campos deben coincidir exactamente para que ÑAPPIX pueda crear el documento protegido."],
+    ["¿Cuál es la longitud mínima de la contraseña?", "La contraseña debe tener al menos 4 caracteres. Para proteger información importante, utiliza una clave más larga y difícil de adivinar, combinando letras, números y símbolos."],
+    ["¿Qué restricciones aplica al PDF?", "Además de establecer una contraseña para abrir el documento, la herramienta configura restricciones para impedir la modificación, la copia de contenido, las anotaciones, el llenado de formularios y el ensamblaje de páginas. Permite la impresión en alta resolución."],
+    ["¿Puedo proteger varios PDF al mismo tiempo?", "No. La herramienta procesa un solo documento PDF por operación. Cuando termines, puedes volver a utilizarla con otro archivo."],
+    ["¿Puedo proteger un PDF que ya tiene contraseña?", "El procesamiento puede fallar si el documento de origen ya está protegido o requiere una contraseña para abrirse. Utiliza un archivo al que tengas acceso y que pueda abrirse sin una clave adicional."],
+    ["¿La contraseña se puede recuperar si la olvido?", "ÑAPPIX no ofrece una función para recuperar la contraseña olvidada. Guarda la clave en un lugar seguro y conserva una copia del documento original."],
+    ["¿El PDF original se modifica?", "La herramienta genera y descarga una nueva copia protegida. Conserva el archivo original por separado, especialmente si necesitas acceder a una versión sin contraseña."],
+    ["¿Puedo abrir el PDF protegido en cualquier lector?", "Los lectores de PDF actuales suelen admitir documentos protegidos con contraseña, pero la compatibilidad puede variar según la aplicación o el dispositivo. Si tienes problemas, prueba con un lector PDF actualizado."],
+    ["¿Qué hago si las contraseñas no coinciden?", "Revisa ambos campos y vuelve a escribir la misma clave. Comprueba también que no hayas añadido espacios al principio o al final."],
+    ["¿Qué hago si no se puede proteger el documento?", "Verifica que el archivo sea un PDF válido, que no esté dañado, que no supere los 25 MB y que no requiera una contraseña previa para abrirse. Después vuelve a intentarlo con una copia del documento."]
   ],
   "qr": [
     ["¿Puedo crear un código QR para una página web?", "Sí. Escribe un enlace o texto para generar tu código QR."],
@@ -1843,7 +1853,20 @@ const currentDefinition = currentPage
           ["Can I convert images from my phone?", "Yes. Open ÑAPPIX in your phone's browser, select the JPG images and process the file. The download depends on your browser settings."],
           ["What if an image cannot be converted?", "Check that the file is a valid JPG, is not damaged and does not exceed 15 MB. You can also try another copy of the image."]
         ],
-        "pdf-protect": [["Can I password-protect a PDF?", "Yes. Enter and confirm a password to create a protected PDF."]],
+        "pdf-protect": [
+          ["How do I password-protect a PDF with ÑAPPIX?", "Choose a PDF file, enter a password of at least 4 characters, and type it again in the confirmation field. Select Process file and download the protected PDF when processing is complete."],
+          ["What is the maximum PDF file size?", "The tool accepts one PDF file up to 25 MB per operation. If your document is larger, reduce its size with an appropriate tool and try again."],
+          ["Why do I have to enter the password twice?", "The confirmation field helps catch typing mistakes. Both fields must match exactly before ÑAPPIX can create the protected document."],
+          ["What is the minimum password length?", "Your password must contain at least 4 characters. For important documents, choose a longer, harder-to-guess password using a mix of letters, numbers and symbols."],
+          ["What restrictions are applied to the PDF?", "In addition to requiring a password to open the document, the tool applies restrictions against modifying or copying content, adding annotations, filling forms and assembling pages. High-resolution printing is allowed."],
+          ["Can I protect multiple PDFs at once?", "No. The tool processes one PDF document per operation. You can use it again to protect another file."],
+          ["Can I protect a PDF that already has a password?", "Processing may fail if the source document is already protected or requires a password to open. Use a file you can access and open without an additional password."],
+          ["Can ÑAPPIX recover my password if I forget it?", "ÑAPPIX does not provide a forgotten-password recovery feature. Store your password safely and keep a separate copy of the original document."],
+          ["Will the original PDF be changed?", "The tool creates and downloads a new protected copy. Keep the original file separately, especially if you need an unprotected version."],
+          ["Can I open the protected PDF in any reader?", "Most current PDF readers support password-protected documents, but compatibility may vary by app or device. If you have trouble, try an updated PDF reader."],
+          ["What if the two passwords do not match?", "Check both fields and enter the same password again. Make sure you have not added spaces at the beginning or end."],
+          ["What if the document cannot be protected?", "Check that the file is a valid PDF, is not damaged, is no larger than 25 MB and does not require an existing password to open. Then try again with another copy."]
+        ],
         "qr": [["How do I create a QR code?", "Enter a link or text and generate a QR code to download."]],
         "zip": [["How many files can I add to a ZIP?", "You can bundle up to five files into one ZIP archive."]],
         "audio-convert": [["Which audio formats are supported?", "The tool supports MP3, WAV, OGG, AAC, M4A and FLAC."]],
@@ -2787,6 +2810,18 @@ ${currentPage && currentDefinition ? `
     <li>${isEnglishPage ? "Select the button to process the file and wait for completion." : "Pulsa el botón para procesar el archivo y espera a que termine."}</li>
     <li>${isEnglishPage ? "Download the result and open it to check that it is correct." : "Descarga el resultado y ábrelo para comprobar que sea correcto."}</li>
   </ol>
+
+  ${currentPage.tool === "pdf-protect" ? `
+    <h2>${isEnglishPage ? "How password protection works" : "Cómo funciona la protección con contraseña"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX creates a new encrypted PDF using the password you enter. The document is configured to restrict editing, copying, annotations, form filling and page assembly, while allowing high-resolution printing. These permissions are enforced according to the capabilities of the PDF reader being used." : "ÑAPPIX crea un nuevo archivo PDF cifrado con la contraseña que escribes. El documento se configura para restringir la edición, la copia de contenido, las anotaciones, el llenado de formularios y el ensamblaje de páginas, mientras permite la impresión en alta resolución. La aplicación de estos permisos depende también de las capacidades del lector de PDF utilizado."}</p>
+    <h2>${isEnglishPage ? "Tips for choosing and keeping a password" : "Consejos para elegir y guardar tu contraseña"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Use a password longer than the 4-character minimum, especially for sensitive documents." : "Utiliza una contraseña más larga que el mínimo de 4 caracteres, especialmente si el documento contiene información delicada."}</li>
+      <li>${isEnglishPage ? "Avoid predictable details such as your name, birth date or simple number sequences." : "Evita datos fáciles de adivinar, como tu nombre, fecha de nacimiento o secuencias numéricas simples."}</li>
+      <li>${isEnglishPage ? "Share the password with the intended recipient through a separate, trusted channel." : "Comparte la contraseña con el destinatario mediante un canal seguro y separado del archivo."}</li>
+      <li>${isEnglishPage ? "Keep the password and the original PDF in a safe place. ÑAPPIX cannot retrieve a forgotten password." : "Guarda la contraseña y el PDF original en un lugar seguro. ÑAPPIX no puede recuperar una contraseña olvidada."}</li>
+    </ul>
+  ` : ""}
 
   <h2>${isEnglishPage ? "Frequently asked questions" : "Preguntas frecuentes"}</h2>
   <div class="faq">
