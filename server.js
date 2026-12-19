@@ -1365,7 +1365,7 @@ app.get(["/en", "/en/"], (req, res) => {
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="logo" href="/en/">ÑAPP<span>IX</span></a><nav><a href="/en/">Home</a><a href="/en/convert-images">Images</a><a href="/en/merge-pdf">Merge PDF</a><a href="/blog.html">Blog</a><a href="/nosotros.html">About us</a><a href="/contacto.html">Contact</a><a href="/privacidad.html">Privacy</a><a href="/">Español</a></nav></div></header>
+<header><div class="nav"><a class="logo" href="/en/">ÑAPP<span>IX</span></a><nav><a href="/en/">Home</a><a href="/en/convert-images">Images</a><a href="/en/merge-pdf">Merge PDF</a><a href="/en/blog.html">Blog</a><a href="/en/nosotros.html">About us</a><a href="/en/contacto.html">Contact</a><a href="/en/privacidad.html">Privacy</a><a href="/">Español</a></nav></div></header>
 <main>
 <section class="hero"><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
 ${cards}
@@ -2284,7 +2284,7 @@ footer{
     <a href="${isEnglishPage ? "/en/" : "/"}" class="logo">ÑAPP<span>IX</span></a>
 
     <nav>
-      ${isEnglishPage ? '<a href="/en/">Home</a><a href="/en/convert-images">Images</a><a href="/en/merge-pdf">Merge PDF</a><a href="/blog.html">Blog</a><a href="/nosotros.html">About us</a><a href="/contacto.html">Contact</a><a href="/privacidad.html">Privacy</a><a href="/">Español</a>' : '<a href="/">Inicio</a><a href="/convertir-imagenes">Imágenes</a><a href="/unir-pdf">Unir PDF</a><a href="/blog.html">Blog</a><a href="/nosotros.html">Nosotros</a><a href="/contacto.html">Contacto</a><a href="/privacidad.html">Privacidad</a><a href="/en/">English</a>'}
+      ${isEnglishPage ? '<a href="/en/">Home</a><a href="/en/convert-images">Images</a><a href="/en/merge-pdf">Merge PDF</a><a href="/en/blog.html">Blog</a><a href="/en/nosotros.html">About us</a><a href="/en/contacto.html">Contact</a><a href="/en/privacidad.html">Privacy</a><a href="/">Español</a>' : '<a href="/">Inicio</a><a href="/convertir-imagenes">Imágenes</a><a href="/unir-pdf">Unir PDF</a><a href="/blog.html">Blog</a><a href="/nosotros.html">Nosotros</a><a href="/contacto.html">Contacto</a><a href="/privacidad.html">Privacidad</a><a href="/en/">English</a>'}
     </nav>
   </div>
 </header>
