@@ -1263,7 +1263,7 @@ const toolPages = {
   "/extraer-audio": {
     tool: "media-audio",
     title: "Extraer audio de un video y convertirlo a MP3 | ÑAPPIX",
-    description: "Extrae la pista de audio de un archivo multimedia y obtén un archivo MP3 para escuchar o utilizar por separado."
+    description: "Extrae el sonido de videos y otros archivos multimedia online. Descarga la pista de audio como MP3, sin modificar el archivo original."
   },
   "/cortar-audio": {
     tool: "audio-cut",
@@ -1646,8 +1646,18 @@ const toolFaqs = {
     ["¿Qué hago si la vista previa o el recorte no funcionan?", "Comprueba que el archivo sea un video válido, que no supere los 50 MB y que la conexión se mantenga estable. Algunos códecs o archivos dañados pueden impedir la vista previa o la conversión; prueba con otra copia o formato compatible."]
   ],
   "media-audio": [
-    ["¿Cómo extraer audio de un video?", "Selecciona un archivo multimedia y ÑAPPIX extraerá su pista de audio."],
-    ["¿En qué formato se descarga el audio?", "El audio extraído se guarda en formato MP3."]
+    ["¿Cómo extraer el audio de un video online?", "Selecciona un archivo de video que contenga una pista de sonido y pulsa Procesar archivo. ÑAPPIX separa el audio del contenido visual y descarga el resultado como un archivo MP3."],
+    ["¿En qué formato se descarga el audio?", "El resultado se genera en formato MP3, compatible con la mayoría de reproductores, teléfonos y aplicaciones de edición."],
+    ["¿Puedo extraer audio de cualquier video?", "Puedes probar con formatos multimedia habituales como MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG y 3GP. El archivo debe ser válido y contener una pista de audio que FFmpeg pueda leer."],
+    ["¿Puedo extraer audio de un archivo que ya es de audio?", "Sí. La herramienta también puede procesar archivos de audio compatibles y generar una copia en MP3."],
+    ["¿Cuál es el tamaño máximo del archivo?", "Puedes seleccionar un archivo de hasta 50 MB por operación. Si pesa más, comprímelo o reduce su tamaño antes de volver a cargarlo."],
+    ["¿Puedo extraer el audio de varios videos a la vez?", "No. La herramienta procesa un solo archivo por operación. Cuando termine la descarga, puedes repetir el proceso con otro video."],
+    ["¿Se conserva el video original?", "Sí. ÑAPPIX crea un archivo MP3 independiente y no sobrescribe el video que seleccionaste."],
+    ["¿Se extraen también las imágenes del video?", "No. La herramienta descarta la pista de video y conserva únicamente el sonido en el archivo MP3."],
+    ["¿Qué calidad tendrá el MP3?", "El audio se codifica en MP3 con el codificador LAME y un ajuste de calidad variable. El resultado depende también de la calidad y las características del audio original."],
+    ["¿Puedo extraer música o voces de un video?", "Sí. Si el archivo contiene una pista de audio legible, puedes extraer música, diálogos, narraciones u otros sonidos. El resultado no separa automáticamente voces, música ni efectos."],
+    ["¿Puedo usar la herramienta desde mi celular?", "Sí. Abre ÑAPPIX en el navegador de tu teléfono, selecciona el archivo y procesa la extracción. El tiempo dependerá del tamaño del archivo, del dispositivo y de la conexión."],
+    ["¿Por qué no se pudo extraer el audio?", "Comprueba que el archivo no supere los 50 MB, que sea un formato compatible y que realmente contenga una pista de sonido. Los archivos dañados o con códecs no compatibles pueden producir errores."]
   ],
   "audio-cut": [
     ["¿Cómo cortar un archivo de audio?", "Carga el archivo, visualiza su onda sonora y arrastra los marcadores de inicio y final directamente sobre ella. Puedes escuchar el fragmento antes de descargarlo."],
@@ -1718,7 +1728,7 @@ const englishPageMeta = {
   "audio-convert": { title: "Convert Audio Online: MP3, WAV, OGG and More | ÑAPPIX", description: "Convert audio files between popular formats online." },
   "media-convert": { title: "Convert Audio and Video Online | ÑAPPIX", description: "Convert audio and video files to supported formats." },
   "media-cut": { title: "Trim Videos Online Free | ÑAPPIX", description: "Preview a video, select its start and end points, and download the chosen segment as an MP4 file." },
-  "media-audio": { title: "Extract Audio from Video Online | ÑAPPIX", description: "Extract an audio track from a video and save it as MP3." },
+  "media-audio": { title: "Extract Audio from Video Online to MP3 | ÑAPPIX", description: "Extract sound from a video or supported media file and download the audio track as an MP3 file." },
   "audio-cut": { title: "Trim Audio Online Free | ÑAPPIX", description: "Select and save a specific segment of an audio file." },
   "audio-compress": { title: "Compress Audio Online and Reduce File Size | ÑAPPIX", description: "Reduce audio file size and export it as MP3." },
   "video-compress": { title: "Compress Video Online and Reduce File Size | ÑAPPIX", description: "Reduce video file size and export your video as MP4." },
@@ -1975,7 +1985,20 @@ const currentDefinition = currentPage
           ["Will the trimmed clip keep exactly the same quality?", "Not necessarily. The segment is re-encoded as MP4 with H.264 and AAC audio when a sound track is present. The result may differ from the original, so keep a copy of the source file."],
           ["What should I do if the preview or trimming fails?", "Check that the file is a valid video, is no larger than 50 MB and that your connection is stable. Some codecs or damaged files may prevent preview or conversion; try another copy or a compatible format."]
         ],
-        "media-audio": [["Can I extract audio from a video?", "Yes. Extract the audio track and save it as an MP3 file."]],
+        "media-audio": [
+          ["How do I extract audio from a video online?", "Choose a video file that contains an audio track and select Process file. ÑAPPIX separates the sound from the visual content and downloads the result as an MP3 file."],
+          ["What format is the extracted audio saved in?", "The result is generated as an MP3 file, which is compatible with most media players, phones and editing apps."],
+          ["Can I extract audio from any video?", "You can try common media formats such as MP4, M4V, MOV, MKV, AVI, WEBM, WMV, MPG, MPEG and 3GP. The file must be valid and contain an audio track that FFmpeg can read."],
+          ["Can I extract audio from a file that is already an audio file?", "Yes. The tool can also process supported audio files and create an MP3 copy."],
+          ["What is the maximum file size?", "You can select one file up to 50 MB per operation. If it is larger, compress it or reduce its size before uploading it again."],
+          ["Can I extract audio from several videos at once?", "No. The tool processes one file per operation. When the download is complete, you can repeat the process with another video."],
+          ["Will the original video be kept?", "Yes. ÑAPPIX creates a separate MP3 file and does not overwrite the video you selected."],
+          ["Does the tool also extract images from the video?", "No. The tool discards the video stream and keeps only the sound in the MP3 file."],
+          ["What quality will the MP3 have?", "The audio is encoded as MP3 with the LAME encoder and a variable-quality setting. The result also depends on the quality and characteristics of the source audio."],
+          ["Can I extract music or voices from a video?", "Yes. If the file contains a readable audio track, you can extract music, dialogue, narration or other sounds. The tool does not automatically separate voices, music and sound effects."],
+          ["Can I use the tool on my phone?", "Yes. Open ÑAPPIX in your phone browser, select the file and process the extraction. Processing time depends on file size, your device and your connection."],
+          ["Why could the audio not be extracted?", "Check that the file is no larger than 50 MB, uses a supported format and actually contains an audio track. Damaged files or unsupported codecs may cause errors."]
+        ],
         "audio-cut": [["Can I trim part of an audio file?", "Yes. Use the waveform to select the segment you want to save."]],
         "audio-compress": [["How can I reduce an audio file size?", "Choose an audio file and select an output quality to create a smaller MP3."]],
         "video-compress": [["How do I compress a video?", "Choose a video and select a compression level to create an MP4 file."]],
