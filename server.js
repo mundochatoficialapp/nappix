@@ -2591,6 +2591,46 @@ ${!currentPage ? `
 ` : ""}
 <script>
 const isEnglish = ${isEnglishPage};
+function translateServerError(error) {
+  if (!isEnglish || typeof error !== "string") return error;
+  const translations = {
+    "Selecciona un archivo válido.":"Select a valid file.",
+    "Formato no permitido.":"File format not allowed.",
+    "No se pudo convertir la imagen.":"Could not convert the image.",
+    "No se pudo comprimir la imagen.":"Could not compress the image.",
+    "No se pudo cambiar el tamaño de la imagen.":"Could not resize the image.",
+    "Elige una proporción y una posición válidas.":"Choose a valid aspect ratio and position.",
+    "No se pudo recortar la imagen.":"Could not crop the image.",
+    "No se pudo girar o voltear la imagen.":"Could not rotate or flip the image.",
+    "Selecciona al menos 2 archivos PDF.":"Select at least 2 PDF files.",
+    "No se pudieron unir los PDF. Comprueba que no estén protegidos.":"Could not merge the PDFs. Make sure they are not password-protected.",
+    "No se pudo dividir el PDF.":"Could not split the PDF.",
+    "Selecciona al menos una página que deseas eliminar.":"Select at least one page to delete.",
+    "No puedes eliminar todas las páginas.":"You cannot delete all pages.",
+    "No se pudo rotar el PDF.":"Could not rotate the PDF.",
+    "La contraseña debe tener al menos 4 caracteres.":"The password must contain at least 4 characters.",
+    "Las contraseñas no coinciden.":"The passwords do not match.",
+    "No se pudo proteger el PDF. Comprueba que sea válido y no esté dañado.":"Could not protect the PDF. Make sure it is valid and not damaged.",
+    "No se pudo convertir el PDF a imágenes.":"Could not convert the PDF to images.",
+    "No se pudo generar el código QR.":"Could not generate the QR code.",
+    "Selecciona archivos para comprimir.":"Select files to compress.",
+    "No se pudo crear el archivo ZIP.":"Could not create the ZIP file.",
+    "No se pudo convertir el archivo multimedia.":"Could not convert the media file.",
+    "No se pudo recortar el archivo.":"Could not trim the file.",
+    "No se pudo extraer el audio.":"Could not extract the audio.",
+    "No se pudo comprimir el audio. Comprueba el archivo.":"Could not compress the audio. Check the file.",
+    "No se pudo comprimir el video. Comprueba el formato del archivo.":"Could not compress the video. Check the file format.",
+    "No se pudieron unir los videos. Comprueba que los archivos sean válidos e inténtalo de nuevo.":"Could not merge the videos. Make sure the files are valid and try again.",
+    "Ocurrió un error interno al procesar la solicitud.":"An internal error occurred while processing the request.",
+    "La conversión tardó demasiado. Prueba con un PDF más pequeño.":"The conversion took too long. Try a smaller PDF.",
+    "Se admiten hasta 30 páginas por conversión.":"Up to 30 pages are supported per conversion."
+  };
+  if (translations[error]) return translations[error];
+  if (/^(No se pudo|No se pudieron|No puedes|Selecciona|Selecciona|Elige|El archivo|La duración|La resolución|La rotación|El nuevo orden|Todos los archivos|Uno de los archivos|Indica|Escribe|Formato|Se admiten|Ocurrió)/i.test(error)) {
+    return "The request could not be completed. Check your selections and file, then try again.";
+  }
+  return error;
+}
 const englishToolRoutes = ${JSON.stringify(englishToolRoutes)};
 const definitions = {
 "remove-bg": {
@@ -4091,7 +4131,7 @@ if (currentTool.endpoint === "/api/pdf/delete-pages") {
       let error = isEnglish ? "The file could not be processed." : "No se pudo procesar el archivo.";
       try {
         const data = await response.json();
-        if (data.error) error = data.error;
+        if (data.error) error = translateServerError(data.error);
       } catch {}
       throw new Error(error);
     }
