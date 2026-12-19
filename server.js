@@ -1084,6 +1084,63 @@ app.post("/api/media/video-resize", mediaUpload.single("file"), async (req, res)
 });
 
 // ==========================================
+// UNIR VIDEOS
+// ==========================================
+
+app.post("/api/media/video-merge", mediaUpload.array("files", 5), async (req, res) => {
+  let dir;
+  try {
+    const files = req.files || [];
+    if (files.length < 2) return res.status(400).json({ error: "Selecciona al menos 2 videos para unir." });
+    const extensions = new Set(["mp4", "m4v", "mov", "mkv", "avi", "webm", "wmv", "mpg", "mpeg", "3gp", "ogv"]);
+    for (const file of files) {
+      const ext = path.extname(file.originalname || "").slice(1).toLowerCase();
+      if (!extensions.has(ext) || String(file.mimetype || "").startsWith("audio/")) {
+        return res.status(400).json({ error: "Todos los archivos deben ser videos compatibles." });
+      }
+    }
+    dir = tempDir();
+    const normalized = [];
+    for (let i = 0; i < files.length; i++) {
+      const input = files[i].path;
+      const output = path.join(dir, "clip-" + i + ".mp4");
+      let probe = "";
+      try {
+        await execFileAsync(ffmpegPath, ["-i", input], { timeout: 15000, maxBuffer: 1024 * 1024 });
+      } catch (error) {
+        probe = String(error.stderr || "") + String(error.stdout || "");
+      }
+      if (!/Video:/i.test(probe)) {
+        return res.status(400).json({ error: "Uno de los archivos no contiene una pista de video válida." });
+      }
+      const hasAudio = /Audio:/i.test(probe);
+      const args = ["-y", "-i", input];
+      if (!hasAudio) args.push("-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100");
+      args.push(
+        "-map", "0:v:0", "-map", hasAudio ? "0:a:0" : "1:a:0",
+        "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30",
+        "-af", "apad",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+        "-shortest", "-movflags", "+faststart", output
+      );
+      await runFfmpeg(args);
+      normalized.push(output);
+    }
+    const listPath = path.join(dir, "lista.txt");
+    fs.writeFileSync(listPath, normalized.map(file => "file '" + file + "'").join("\n") + "\n", "utf8");
+    const output = path.join(dir, "videos-unidos.mp4");
+    await runFfmpeg(["-y", "-f", "concat", "-safe", "0", "-i", listPath, "-c", "copy", "-movflags", "+faststart", output]);
+    sendBuffer(res, fs.readFileSync(output), "videos-unidos.mp4", "video/mp4");
+  } catch (e) {
+    console.error("Unir videos:", e.message);
+    res.status(500).json({ error: "No se pudieron unir los videos. Comprueba que los archivos sean válidos e inténtalo de nuevo." });
+  } finally {
+    if (dir) cleanup(dir);
+  }
+});
+
+// ==========================================
 // PÁGINA PRINCIPAL
 // ==========================================
 
@@ -2661,6 +2718,11 @@ endpoint:"/api/media/video-resize",fields:[
 {type:"select",name:"preset",label:"Plataforma y formato",options:["vertical","square","landscape","portrait","hd","fullhd"]},
 {type:"select",name:"mode",label:"Ajuste del encuadre",options:["fit","crop"]}
 ]},
+"video-merge": {
+title:"Unir videos online",description:"Combina de dos a cinco videos en un solo archivo MP4. Selecciona los clips en el orden en que deseas unirlos; se ajustan a un formato horizontal HD.",
+endpoint:"/api/media/video-merge",fields:[
+{type:"file",name:"files",label:"Selecciona de 2 a 5 videos (máximo 50 MB cada uno)",accept:"video/*,.mp4,.m4v,.mov,.mkv,.avi,.webm,.wmv,.mpg,.mpeg,.3gp,.ogv",multiple:true,required:true}
+]},
 };
 
 if (isEnglish) {
@@ -2701,6 +2763,7 @@ const englishToolCopy = {
   "audio-compress": ["Compress audio", "Reduce audio file size by converting it to MP3.", ["Choose an audio file", "Audio quality"]],
   "video-compress": ["Compress video", "Reduce video file size and export it as MP4.", ["Choose a video file", "Compression level"]],
   "video-resize": ["Resize video for social media", "Prepare your video for TikTok, Reels, Shorts, Instagram, Facebook or YouTube.", ["Choose a video (up to 50 MB)", "Platform and format", "Frame adjustment"]],
+  "video-merge": ["Merge videos online", "Combine two to five video clips into one MP4 file. Clips are normalized to a horizontal HD format.", ["Choose 2 to 5 videos (up to 50 MB each)"]],
 };
 if (isEnglish) {
   Object.entries(englishToolCopy).forEach(([id, copy]) => {
