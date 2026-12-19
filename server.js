@@ -1258,7 +1258,7 @@ const toolPages = {
   "/recortar-video": {
     tool: "media-cut",
     title: "Recortar videos y extraer fragmentos online | ÑAPPIX",
-    description: "Carga tu video, visualiza la reproducción y arrastra los controles para elegir el inicio y el final del fragmento que deseas guardar en MP4."
+    description: "Recorta un video online con vista previa y controles de inicio y final. Selecciona el fragmento que quieres conservar y descarga un nuevo archivo MP4."
   },
   "/extraer-audio": {
     tool: "media-audio",
@@ -1632,8 +1632,18 @@ const toolFaqs = {
     ["¿Necesito instalar un convertidor?", "No. Puedes convertir archivos multimedia desde tu navegador."]
   ],
   "media-cut": [
-    ["¿Cómo recortar un video?", "Carga el video, reprodúcelo y arrastra los controles de inicio y final para seleccionar el fragmento."],
-    ["¿En qué formato se guarda?", "El resultado se guarda en formato MP4."]
+    ["¿Cómo recortar un video online con ÑAPPIX?", "Selecciona un video y espera a que aparezca la vista previa. Reprodúcelo para ubicar el fragmento, mueve los marcadores de inicio y final en la línea de tiempo y pulsa Procesar archivo para descargar el recorte."],
+    ["¿Cómo elijo el inicio y el final del fragmento?", "Arrastra el marcador INICIO hasta el momento donde debe comenzar el clip y el marcador FINAL hasta donde debe terminar. La herramienta muestra los tiempos seleccionados y la duración del fragmento."],
+    ["¿Puedo ver el video antes de recortarlo?", "Sí. Al seleccionar un archivo compatible, ÑAPPIX carga una vista previa en el navegador para que puedas reproducirlo y ubicar el tramo que deseas conservar."],
+    ["¿En qué formato se descarga el video recortado?", "El resultado se genera en formato MP4. Durante el procesamiento, el video se codifica con H.264 y la pista de audio, si existe, se convierte a AAC."],
+    ["¿Qué formatos de video puedo seleccionar?", "El selector admite formatos habituales como MP4, WEBM, MOV, M4V, AVI, MKV, MPEG, MPG, 3GP y OGV. La posibilidad de procesar cada archivo también depende de que su contenido sea compatible y no esté dañado."],
+    ["¿Cuál es el tamaño máximo del video?", "Puedes cargar un archivo multimedia de hasta 50 MB por operación. Si supera ese límite, reduce su tamaño antes de volver a intentarlo."],
+    ["¿Puedo recortar varios videos al mismo tiempo?", "No. La herramienta procesa un solo video por operación. Cuando termine la descarga, puedes iniciar otro proceso con un archivo diferente."],
+    ["¿Cuál es la duración máxima del fragmento?", "El fragmento que se genera no puede superar los 60 minutos. Elige un intervalo de inicio y final cuya duración esté dentro de ese límite."],
+    ["¿Puedo conservar solo una parte del video sin modificar el original?", "Sí. ÑAPPIX genera un nuevo archivo MP4 con el fragmento elegido. El archivo original que seleccionaste no se sobrescribe."],
+    ["¿Puedo recortar un video desde el celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona el video y utiliza los controles de la línea de tiempo. La carga y el procesamiento pueden tardar más según el tamaño del archivo y la conexión."],
+    ["¿El recorte mantiene exactamente la calidad original?", "No necesariamente. El fragmento se vuelve a codificar en MP4 con H.264 y audio AAC cuando hay una pista de sonido. Puede haber diferencias respecto al archivo original, por lo que conviene conservar una copia."],
+    ["¿Qué hago si la vista previa o el recorte no funcionan?", "Comprueba que el archivo sea un video válido, que no supere los 50 MB y que la conexión se mantenga estable. Algunos códecs o archivos dañados pueden impedir la vista previa o la conversión; prueba con otra copia o formato compatible."]
   ],
   "media-audio": [
     ["¿Cómo extraer audio de un video?", "Selecciona un archivo multimedia y ÑAPPIX extraerá su pista de audio."],
@@ -1707,7 +1717,7 @@ const englishPageMeta = {
   "zip": { title: "Create ZIP Files Online | ÑAPPIX", description: "Bundle multiple files into one ZIP archive." },
   "audio-convert": { title: "Convert Audio Online: MP3, WAV, OGG and More | ÑAPPIX", description: "Convert audio files between popular formats online." },
   "media-convert": { title: "Convert Audio and Video Online | ÑAPPIX", description: "Convert audio and video files to supported formats." },
-  "media-cut": { title: "Trim Videos Online Free | ÑAPPIX", description: "Cut a video and save only the segment you need." },
+  "media-cut": { title: "Trim Videos Online Free | ÑAPPIX", description: "Preview a video, select its start and end points, and download the chosen segment as an MP4 file." },
   "media-audio": { title: "Extract Audio from Video Online | ÑAPPIX", description: "Extract an audio track from a video and save it as MP3." },
   "audio-cut": { title: "Trim Audio Online Free | ÑAPPIX", description: "Select and save a specific segment of an audio file." },
   "audio-compress": { title: "Compress Audio Online and Reduce File Size | ÑAPPIX", description: "Reduce audio file size and export it as MP3." },
@@ -1951,7 +1961,20 @@ const currentDefinition = currentPage
           ["Why did my conversion fail?", "The file may be damaged, unsupported, larger than 50 MB or missing the audio or video stream required by the selected output. Try another supported file or output format."],
           ["Do I need to install a program?", "No. You can use the converter from your browser. Processing is performed on the ÑAPPIX service, so a stable connection is needed to upload the file and download the result."]
         ],
-        "media-cut": [["How do I trim a video?", "Choose a video, preview it and select the start and end of the segment to keep."]],
+        "media-cut": [
+          ["How do I trim a video online with ÑAPPIX?", "Choose a video and wait for the preview to load. Play it to find the segment, move the start and end markers on the timeline, then select Process file to download the trimmed clip."],
+          ["How do I choose the start and end of the clip?", "Drag the START marker to the point where the clip should begin and the END marker to where it should finish. The tool displays the selected times and clip duration."],
+          ["Can I preview the video before trimming it?", "Yes. After you select a supported file, ÑAPPIX loads a preview in your browser so you can play it and locate the section you want to keep."],
+          ["What format is the trimmed video saved in?", "The result is generated as an MP4 file. During processing, the video is encoded with H.264 and an existing audio track is converted to AAC."],
+          ["Which video formats can I select?", "The file picker accepts common formats such as MP4, WEBM, MOV, M4V, AVI, MKV, MPEG, MPG, 3GP and OGV. Successful processing also depends on the file contents being compatible and undamaged."],
+          ["What is the maximum video file size?", "You can upload one media file up to 50 MB per operation. If it exceeds this limit, reduce its size before trying again."],
+          ["Can I trim several videos at once?", "No. The tool processes one video per operation. After the download finishes, you can start another process with a different file."],
+          ["What is the maximum length of the selected clip?", "The generated segment cannot be longer than 60 minutes. Choose a start and end interval that stays within this limit."],
+          ["Can I keep only part of a video without changing the original?", "Yes. ÑAPPIX creates a new MP4 file containing the selected segment. The original file you chose is not overwritten."],
+          ["Can I trim a video on my phone?", "Yes. Open ÑAPPIX in your phone browser, select the video and use the timeline controls. Uploading and processing may take longer depending on the file size and your connection."],
+          ["Will the trimmed clip keep exactly the same quality?", "Not necessarily. The segment is re-encoded as MP4 with H.264 and AAC audio when a sound track is present. The result may differ from the original, so keep a copy of the source file."],
+          ["What should I do if the preview or trimming fails?", "Check that the file is a valid video, is no larger than 50 MB and that your connection is stable. Some codecs or damaged files may prevent preview or conversion; try another copy or a compatible format."]
+        ],
         "media-audio": [["Can I extract audio from a video?", "Yes. Extract the audio track and save it as an MP3 file."]],
         "audio-cut": [["Can I trim part of an audio file?", "Yes. Use the waveform to select the segment you want to save."]],
         "audio-compress": [["How can I reduce an audio file size?", "Choose an audio file and select an output quality to create a smaller MP3."]],
