@@ -1595,8 +1595,18 @@ const toolFaqs = {
     ["¿El contenido del QR se puede editar después de descargarlo?", "No directamente. El contenido queda codificado en la imagen generada. Si necesitas cambiar el enlace o el texto, crea un nuevo código QR con la información actualizada."]
   ],
   "zip": [
-    ["¿Cómo crear un archivo ZIP?", "Selecciona los archivos que deseas agrupar y ÑAPPIX los reunirá en un ZIP."],
-    ["¿Cuántos archivos puedo comprimir?", "Puedes seleccionar hasta cinco archivos."]
+    ["¿Cómo crear un archivo ZIP con ÑAPPIX?", "Selecciona los archivos que deseas reunir y pulsa el botón para procesarlos. ÑAPPIX creará un único archivo ZIP para descargar."],
+    ["¿Cuántos archivos puedo añadir?", "Puedes seleccionar hasta cinco archivos en una sola operación."],
+    ["¿Qué tamaño máximo puede tener cada archivo?", "Cada archivo puede tener un tamaño máximo de 50 MB. El límite se aplica individualmente a cada archivo seleccionado."],
+    ["¿Puedo combinar archivos de distintos formatos?", "Sí. Puedes agrupar archivos de diferentes tipos en el mismo ZIP; la herramienta no exige que todos tengan la misma extensión."],
+    ["¿La herramienta cambia el formato de mis archivos?", "No. Los archivos se incorporan al ZIP conservando su contenido y extensión. La herramienta los reúne, no los convierte."],
+    ["¿El archivo ZIP siempre ocupa menos espacio?", "No necesariamente. ÑAPPIX crea un archivo ZIP con compresión estándar, pero algunos formatos como JPG, MP3, MP4 o PDF ya comprimidos pueden reducirse muy poco o mantener un tamaño parecido."],
+    ["¿Puedo elegir el nombre del archivo ZIP?", "El archivo descargable se genera automáticamente con un nombre de ÑAPPIX. No hay un campo para personalizar el nombre antes de crearlo."],
+    ["¿Cómo aparecen los archivos dentro del ZIP?", "Cada elemento recibe un prefijo numérico y conserva su nombre y extensión, lo que ayuda a distinguir los archivos incluidos."],
+    ["¿Puedo añadir carpetas completas?", "La herramienta permite seleccionar archivos individuales. No ofrece una opción específica para cargar una carpeta completa."],
+    ["¿Necesito instalar un programa para crear el ZIP?", "No. Puedes seleccionar los archivos desde el navegador y descargar el archivo ZIP generado, sin instalar una aplicación adicional."],
+    ["¿Cómo abro un archivo ZIP descargado?", "En la mayoría de los equipos puedes abrirlo con la herramienta integrada del sistema o con una aplicación compatible con archivos ZIP. Después, extrae su contenido en una carpeta."],
+    ["¿Qué hago si no se puede crear el ZIP?", "Comprueba que hayas seleccionado al menos un archivo, que ninguno supere los 50 MB y que la conexión se mantenga estable durante la carga. Si el problema continúa, vuelve a intentarlo."]
   ],
   "percentage-calculator": [
     ["¿Cómo calcular un porcentaje de una cantidad?", "Selecciona la opción correspondiente, escribe el porcentaje y la cantidad base. ÑAPPIX mostrará el resultado."],
@@ -1891,7 +1901,20 @@ const currentDefinition = currentPage
           ["Why can't my phone read the code?", "Make sure the image is sharp, the code is not cropped and there is enough clear space around it. You can also try a larger image and better lighting."],
           ["Can I edit the QR content after downloading it?", "Not directly. The content is encoded in the generated image. If you need to change the link or text, create a new QR code with the updated information."]
         ],
-        "zip": [["How many files can I add to a ZIP?", "You can bundle up to five files into one ZIP archive."]],
+        "zip": [
+          ["How do I create a ZIP file with ÑAPPIX?", "Select the files you want to bundle and start processing. ÑAPPIX will create one ZIP archive for you to download."],
+          ["How many files can I add?", "You can select up to five files in one operation."],
+          ["What is the maximum size for each file?", "Each file can be up to 50 MB. The limit applies individually to every selected file."],
+          ["Can I combine files with different formats?", "Yes. You can bundle different file types in the same ZIP archive; the files do not need to share the same extension."],
+          ["Does the tool change my files' formats?", "No. Files are added to the ZIP with their content and extensions preserved. The tool bundles files; it does not convert them."],
+          ["Will the ZIP file always be smaller?", "Not necessarily. ÑAPPIX uses standard ZIP compression, but formats that are already compressed, such as JPG, MP3, MP4 or PDF, may shrink very little or remain about the same size."],
+          ["Can I choose the ZIP file name?", "The downloadable archive is generated automatically with a ÑAPPIX name. There is no field to customize its name before creation."],
+          ["How are files named inside the ZIP?", "Each item receives a numeric prefix and keeps its original name and extension, helping distinguish the included files."],
+          ["Can I upload entire folders?", "The tool lets you select individual files. It does not provide a dedicated option to upload an entire folder."],
+          ["Do I need to install software to create a ZIP?", "No. You can select files in your browser and download the generated ZIP archive without installing an additional application."],
+          ["How do I open a downloaded ZIP file?", "Most computers can open ZIP files with a built-in system utility or a compatible application. Then extract the contents into a folder."],
+          ["What if the ZIP file cannot be created?", "Make sure you selected at least one file, none exceeds 50 MB, and your connection remains stable during upload. If the problem continues, try again."]
+        ],
         "audio-convert": [["Which audio formats are supported?", "The tool supports MP3, WAV, OGG, AAC, M4A and FLAC."]],
         "media-convert": [["Can I convert audio and video?", "Yes. Choose a supported media file and an available output format."]],
         "media-cut": [["How do I trim a video?", "Choose a video, preview it and select the start and end of the segment to keep."]],
@@ -2843,6 +2866,21 @@ ${currentPage && currentDefinition ? `
       <li>${isEnglishPage ? "Keep the downloaded image clear and avoid cropping its edges or the surrounding margin." : "Conserva la imagen descargada con buena nitidez y evita recortar sus bordes o el margen que la rodea."}</li>
       <li>${isEnglishPage ? "Test the code with a phone before printing or sharing it widely." : "Prueba el código con un teléfono antes de imprimirlo o compartirlo ampliamente."}</li>
       <li>${isEnglishPage ? "Use a short URL when possible, since shorter content can produce a less dense QR pattern." : "Utiliza una URL corta cuando sea posible, ya que un contenido más breve puede generar un patrón QR menos denso."}</li>
+    </ul>
+  ` : ""}
+
+  ${currentPage.tool === "zip" ? `
+    <h2>${isEnglishPage ? "What happens when you create a ZIP archive?" : "¿Qué ocurre al crear un archivo ZIP?"}</h2>
+    <p>${isEnglishPage ? "A ZIP archive is a container that brings several files together in one downloadable file. ÑAPPIX accepts up to five individual files, with a maximum size of 50 MB per file, and packages them using standard ZIP compression. The original file formats are not converted." : "Un archivo ZIP es un contenedor que reúne varios archivos en una sola descarga. ÑAPPIX permite seleccionar hasta cinco archivos individuales, de máximo 50 MB cada uno, y los agrupa mediante compresión ZIP estándar. Los formatos originales no se convierten."}</p>
+    <h2>${isEnglishPage ? "How ZIP compression affects file size" : "Cómo influye la compresión ZIP en el tamaño"}</h2>
+    <p>${isEnglishPage ? "ZIP compression can reduce the size of some documents and uncompressed files. However, images, videos, audio and PDFs may already use compression, so placing them in a ZIP does not guarantee a noticeable size reduction. The main benefit is often keeping related files together for easier storage and sharing." : "La compresión ZIP puede reducir el tamaño de algunos documentos y archivos sin comprimir. Sin embargo, las imágenes, los videos, el audio y los PDF pueden utilizar compresión desde su formato original, por lo que incluirlos en un ZIP no garantiza una reducción notable. La ventaja principal suele ser mantener archivos relacionados juntos para almacenarlos y compartirlos con mayor facilidad."}</p>
+    <h2>${isEnglishPage ? "Tips before creating your ZIP file" : "Consejos antes de crear tu archivo ZIP"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Select only the files you need and check that each one is no larger than 50 MB." : "Selecciona únicamente los archivos que necesitas y comprueba que cada uno pese como máximo 50 MB."}</li>
+      <li>${isEnglishPage ? "Use clear file names so you can identify each item after extraction." : "Utiliza nombres claros para identificar fácilmente cada archivo después de extraerlo."}</li>
+      <li>${isEnglishPage ? "Remember that you can add up to five individual files per archive." : "Recuerda que puedes añadir hasta cinco archivos individuales por cada ZIP."}</li>
+      <li>${isEnglishPage ? "After downloading, open the archive and check that all expected files are present." : "Después de descargarlo, abre el ZIP y verifica que incluya todos los archivos esperados."}</li>
+      <li>${isEnglishPage ? "Keep a copy of important originals before sharing or moving files." : "Conserva una copia de los archivos originales importantes antes de compartirlos o moverlos."}</li>
     </ul>
   ` : ""}
 
