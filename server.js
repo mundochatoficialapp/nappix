@@ -2589,7 +2589,7 @@ ${currentPage && currentDefinition ? `
     </ul>
     <h2>${isEnglishPage ? "Understanding file size and quality" : "Cómo entender el peso y la calidad"}</h2>
     <p>${isEnglishPage ? "Compression changes how image data is stored. JPG and WEBP can discard some visual information to reduce file size, while PNG compression preserves image data. The amount saved varies with dimensions, colors, detail and the original encoding. ÑAPPIX currently applies automatic settings; it does not let you set a target file size or manually adjust quality." : "La compresión modifica la forma en que se almacenan los datos de una imagen. JPG y WEBP pueden descartar parte de la información visual para reducir el peso, mientras que la compresión PNG conserva los datos de la imagen. El ahorro depende de las dimensiones, los colores, los detalles y la codificación original. ÑAPPIX aplica ajustes automáticos: por ahora no permite fijar un peso de destino ni modificar manualmente la calidad."}</p>
-  ` : `}
+  ` : ""}
   ${relatedTools.length ? `
     <h2>${isEnglishPage ? "You may also like" : "También te puede interesar"}</h2>
     <ul class="related-tools">
