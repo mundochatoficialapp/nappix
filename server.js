@@ -72,7 +72,11 @@ const urls = [
   `${SITE_URL}/nosotros.html`,
   `${SITE_URL}/contacto.html`,
   `${SITE_URL}/privacidad.html`,
-  `${SITE_URL}/blog.html`
+  `${SITE_URL}/blog.html`,
+  `${SITE_URL}/en/nosotros.html`,
+  `${SITE_URL}/en/contacto.html`,
+  `${SITE_URL}/en/privacidad.html`,
+  `${SITE_URL}/en/blog.html`
 ];
 
 
