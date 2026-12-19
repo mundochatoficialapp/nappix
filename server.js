@@ -79,7 +79,7 @@ const urls = [
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url => `  <url>
     <loc>${url}</loc>
-  </url>`).join("\\n")}
+  </url>`).join("\n")}
 </urlset>`;
 
   res.type("application/xml").send(sitemap);
