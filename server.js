@@ -2443,19 +2443,15 @@ endpoint:"/api/resize/crop",cropper:true,fields:[
 title:"Recortar imágenes",description:"Adapta tus fotos a proporciones cuadradas, verticales u horizontales y elige qué zona conservar.",
 endpoint:"/api/image/crop",fields:[
 {type:"file",name:"file",label:"Selecciona una imagen (JPG, PNG o WEBP; máximo 15 MB)",accept:"image/jpeg,image/png,image/webp",required:true},
-{type:"select",name:"ratio",label:"Proporción del recorte",options:[
-{value:"1:1",label:"Cuadrada 1:1"},{value:"4:5",label:"Vertical 4:5 · Instagram"},{value:"9:16",label:"Historia / Reel 9:16"},{value:"16:9",label:"Horizontal 16:9"},{value:"3:2",label:"Foto 3:2"}]},
-{type:"select",name:"position",label:"Posición del recorte",options:[
-{value:"centre",label:"Centro"},{value:"north",label:"Parte superior"},{value:"south",label:"Parte inferior"},{value:"west",label:"Lado izquierdo"},{value:"east",label:"Lado derecho"}]}
+{type:"select",name:"ratio",label:"Proporción del recorte",options:["1:1","4:5","9:16","16:9","3:2"]},
+{type:"select",name:"position",label:"Posición del recorte",options:["centre","north","south","west","east"]}
 ]},
 "image-transform": {
 title:"Girar y voltear imágenes",description:"Gira tus fotografías y voltéalas horizontal o verticalmente para corregir su orientación.",
 endpoint:"/api/image/transform",fields:[
 {type:"file",name:"file",label:"Selecciona una imagen (JPG, PNG o WEBP; máximo 15 MB)",accept:"image/jpeg,image/png,image/webp",required:true},
-{type:"select",name:"degrees",label:"Girar imagen",options:[
-{value:"0",label:"Sin giro"},{value:"90",label:"90° a la derecha"},{value:"180",label:"180°"},{value:"270",label:"90° a la izquierda"}]},
-{type:"select",name:"flip",label:"Voltear imagen",options:[
-{value:"none",label:"Sin volteo"},{value:"horizontal",label:"Horizontal"},{value:"vertical",label:"Vertical"},{value:"both",label:"Horizontal y vertical"}]}
+{type:"select",name:"degrees",label:"Girar imagen",options:["0","90","180","270"]},
+{type:"select",name:"flip",label:"Voltear imagen",options:["none","horizontal","vertical","both"]}
 ]},
 
 "pdf-merge": {
@@ -2615,8 +2611,8 @@ if (isEnglish) {
     "image-convert": { title: "Convert images", description: "Convert your images to another file format.", endpoint: "/api/convert/image", fields: [{ type: "file", name: "file", label: "Choose an image", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "format", label: "Output format", options: ["png", "jpg", "webp"] }] },
     "image-compress": { title: "Compress images", description: "Reduce the size of your image files.", endpoint: "/api/compress/image", fields: [{ type: "file", name: "file", label: "Choose an image", accept: "image/jpeg,image/png,image/webp", required: true }] },
     "image-resize": { title: "Resize and crop images", description: "Crop photos to exact dimensions for documents, printing and social media. Drag the image to adjust the frame and download a JPG.", endpoint: "/api/resize/crop", cropper: true, fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }] },
-    "image-crop": { title: "Crop images", description: "Crop your photos into square, portrait and landscape formats.", endpoint: "/api/image/crop", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "ratio", label: "Crop ratio", options: [{value:"1:1",label:"Square 1:1"},{value:"4:5",label:"Portrait 4:5"},{value:"9:16",label:"Story / Reel 9:16"},{value:"16:9",label:"Landscape 16:9"},{value:"3:2",label:"Photo 3:2"}] }, { type: "select", name: "position", label: "Crop position", options: [{value:"centre",label:"Center"},{value:"north",label:"Top"},{value:"south",label:"Bottom"},{value:"west",label:"Left"},{value:"east",label:"Right"}] }] },
-    "image-transform": { title: "Rotate and flip images", description: "Rotate your photos and flip them horizontally or vertically.", endpoint: "/api/image/transform", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "degrees", label: "Rotate image", options: [{value:"0",label:"No rotation"},{value:"90",label:"90° clockwise"},{value:"180",label:"180°"},{value:"270",label:"90° counterclockwise"}] }, { type: "select", name: "flip", label: "Flip image", options: [{value:"none",label:"No flip"},{value:"horizontal",label:"Horizontal"},{value:"vertical",label:"Vertical"},{value:"both",label:"Horizontal and vertical"}] }] }
+    "image-crop": { title: "Crop images", description: "Crop your photos into square, portrait and landscape formats.", endpoint: "/api/image/crop", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "ratio", label: "Crop ratio", options: ["1:1","4:5","9:16","16:9","3:2"] }, { type: "select", name: "position", label: "Crop position", options: ["centre","north","south","west","east"] }] },
+    "image-transform": { title: "Rotate and flip images", description: "Rotate your photos and flip them horizontally or vertically.", endpoint: "/api/image/transform", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "degrees", label: "Rotate image", options: ["0","90","180","270"] }, { type: "select", name: "flip", label: "Flip image", options: ["none","horizontal","vertical","both"] }] }
   });
 }
 
@@ -2813,7 +2809,15 @@ card.addEventListener("drop", event => {
             ? (isEnglish ? (option === "fit" ? "Fit entire video (may add bars)" : "Fill frame (crops edges)") : (option === "fit" ? "Mostrar video completo (puede dejar bandas)" : "Llenar el marco (recorta los bordes)"))
             : field.name === "mode"
               ? (option === "editable" ? (isEnglish ? "Editable text" : "Texto editable") : (isEnglish ? "Keep layout" : "Conservar diseño"))
-              : option.toUpperCase();
+              : id === "image-crop" && field.name === "ratio"
+                ? ({"1:1":"Cuadrada 1:1","4:5":"Vertical 4:5 · Instagram","9:16":"Historia / Reel 9:16","16:9":"Horizontal 16:9","3:2":"Foto 3:2"}[option] || option)
+                : id === "image-crop" && field.name === "position"
+                  ? ({centre:"Centro",north:"Parte superior",south:"Parte inferior",west:"Lado izquierdo",east:"Lado derecho"}[option] || option)
+                  : id === "image-transform" && field.name === "degrees"
+                    ? ({"0":"Sin giro","90":"90° a la derecha","180":"180°","270":"90° a la izquierda"}[option] || option)
+                    : id === "image-transform" && field.name === "flip"
+                      ? ({none:"Sin volteo",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal y vertical"}[option] || option)
+                      : option.toUpperCase();
         input.appendChild(opt);
       });
 
