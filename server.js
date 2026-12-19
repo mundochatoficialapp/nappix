@@ -1467,8 +1467,18 @@ const toolFaqs = {
     ["¿Qué hago si no se puede unir un archivo?", "Comprueba que el documento se abra correctamente, que no esté dañado ni protegido con contraseña y que no supere los 25 MB. Después, vuelve a intentarlo."]
   ],
   "pdf-split": [
-    ["¿Puedo extraer páginas específicas?", "Sí. Indica la página inicial y final del rango que deseas extraer."],
-    ["¿Puedo dividir un PDF gratis?", "Sí. ÑAPPIX permite utilizar esta herramienta online sin instalar programas."]
+    ["¿Cómo dividir un PDF y extraer páginas?", "Selecciona un documento PDF, indica el número de la primera página y el de la última página del fragmento que necesitas, y pulsa Procesar archivo. ÑAPPIX creará un nuevo PDF con ese rango."],
+    ["¿Puedo extraer una sola página de un PDF?", "Sí. Escribe el mismo número como página inicial y página final para crear un PDF que contenga únicamente esa página."],
+    ["¿Puedo extraer varias páginas consecutivas?", "Sí. Indica la primera y la última página del tramo que deseas conservar. Se incluirán todas las páginas comprendidas entre esos dos números."],
+    ["¿Puedo seleccionar páginas sueltas, por ejemplo la 1, 3 y 5?", "Esta herramienta extrae un rango continuo entre una página inicial y una final. Para seleccionar páginas no consecutivas, utiliza una herramienta que permita organizar o eliminar páginas."],
+    ["¿La numeración empieza desde la primera página?", "Sí. Los números se cuentan desde la primera página del PDF. Comprueba la numeración del documento antes de indicar el rango."],
+    ["¿Qué pasa si escribo un rango de páginas incorrecto?", "La página inicial no puede ser posterior a la página final ni superar el total de páginas del documento. Corrige los números e inténtalo de nuevo."],
+    ["¿Se modifica el PDF original?", "No. La herramienta genera un nuevo archivo PDF con las páginas del rango indicado; el documento original permanece separado."],
+    ["¿Qué tamaño máximo admite?", "Puedes cargar un archivo PDF de hasta 25 MB por operación."],
+    ["¿Puedo dividir varios PDF al mismo tiempo?", "La herramienta procesa un documento por operación. Para extraer páginas de otro PDF, repite el proceso con el siguiente archivo."],
+    ["¿Puedo dividir un PDF desde el celular?", "Sí. Abre ÑAPPIX desde el navegador de tu celular, selecciona el documento e indica las páginas que deseas extraer."],
+    ["¿Necesito instalar un programa?", "No. Puedes extraer un rango de páginas directamente desde el navegador, sin instalar un editor de PDF."],
+    ["¿La herramienta es gratis?", "Sí. Puedes utilizar la herramienta para dividir PDF de ÑAPPIX gratis y descargar el nuevo documento."]
   ],
   "pdf-delete": [
     ["¿Cómo elimino páginas de un PDF?", "Carga tu documento y haz clic en las miniaturas de las páginas que deseas quitar. Las páginas seleccionadas aparecerán marcadas."],
@@ -1680,7 +1690,20 @@ const currentDefinition = currentPage
           ["Does merging change the document content?", "The tool combines the pages into a new PDF file. Review the downloaded document to confirm that the order and content are correct."],
           ["What if a file cannot be merged?", "Check that the document opens correctly, is not damaged or password-protected, and does not exceed 25 MB. Then try again."]
         ],
-        "pdf-split": [["How do I split a PDF?", "Choose a PDF and enter the first and last page you want to extract."]],
+        "pdf-split": [
+          ["How do I split a PDF and extract pages?", "Choose a PDF document, enter the first and last page numbers for the section you need, and select Process file. ÑAPPIX creates a new PDF containing that page range."],
+          ["Can I extract just one page from a PDF?", "Yes. Enter the same number as both the first and last page to create a PDF containing only that page."],
+          ["Can I extract several consecutive pages?", "Yes. Enter the first and last page of the section you want to keep. Every page between those numbers will be included."],
+          ["Can I select separate pages, such as 1, 3 and 5?", "This tool extracts one continuous page range. To select non-consecutive pages, use a tool that lets you rearrange or delete pages."],
+          ["Does page numbering start at the first page?", "Yes. Page numbers are counted from the first page of the PDF. Check the document's page numbering before entering the range."],
+          ["What if I enter an invalid page range?", "The first page cannot be after the last page or exceed the document's total page count. Correct the numbers and try again."],
+          ["Does the tool change my original PDF?", "No. The tool creates a new PDF containing the pages in the selected range; your original document remains separate."],
+          ["What is the maximum file size?", "You can upload one PDF file up to 25 MB per operation."],
+          ["Can I split multiple PDFs at once?", "The tool processes one document per operation. Repeat the process with another file to extract pages from a different PDF."],
+          ["Can I split a PDF on my phone?", "Yes. Open ÑAPPIX in your phone's browser, choose the document and enter the page range you want to extract."],
+          ["Do I need to install software?", "No. You can extract a page range directly in your browser without installing a PDF editor."],
+          ["Is the PDF splitter free?", "Yes. You can use ÑAPPIX's PDF splitter for free and download the new document."]
+        ],
         "pdf-delete": [["Can I remove specific PDF pages?", "Yes. Select the page previews you want to remove."], ["Can I rearrange pages?", "Yes. Drag the previews into the desired order."]],
         "pdf-rotate": [["Can I rotate PDF pages?", "Yes. Rotate pages by 90, 180 or 270 degrees."]],
         "pdf-word": [["Can I convert a PDF to Word?", "Yes. The tool creates an editable DOCX file. Results may vary with the original layout."]],
