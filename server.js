@@ -1563,8 +1563,8 @@ const pageDescription = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.des
 
 const currentDefinition = currentPage
   ? {
-      title: currentPage.title,
-      description: currentPage.description,
+      title: isEnglishPage ? (pageTitle || currentPage.title) : currentPage.title,
+      description: isEnglishPage ? (pageDescription || currentPage.description) : currentPage.description,
       fields: [],
       faqs: isEnglishPage ? ({
         "remove-bg": [["How do I remove an image background?", "Choose an image and select Remove background. ÑAPPIX creates a transparent PNG."], ["Is my image uploaded?", "No. Background removal runs in your browser; the image stays on your device."]],
@@ -2296,19 +2296,13 @@ footer{
 <main>
 <section class="hero">
   <div class="hero-content">
-    <span class="hero-tag"> HERRAMIENTAS DIGITALES GRATIS</span>
-    <h1>
-     Herramientas online gratis para convertir y comprimir archivos
-    </h1>
-  <p>
-  Convierte imágenes, comprime fotografías, une y divide archivos PDF,
-  crea códigos QR y transforma audio y vídeo gratis desde tu navegador,
-  sin instalar programas ni registrarte.
-</p>
+    <span class="hero-tag">\${isEnglishPage ? "FREE ONLINE DIGITAL TOOLS" : "HERRAMIENTAS DIGITALES GRATIS"}</span>
+    <h1>\${isEnglishPage ? (currentPage ? (pageTitle || currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "") : "Free online tools to convert and organize your files") : "Herramientas online gratis para convertir y comprimir archivos"}</h1>
+    <p>\${isEnglishPage ? (currentPage ? (pageDescription || "Use this free online tool with ÑAPPIX.") : "Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.") : "Convierte imágenes, comprime fotografías, une y divide archivos PDF, crea códigos QR y transforma audio y vídeo gratis desde tu navegador, sin instalar programas ni registrarte."}</p>
     <div class="hero-benefits">
-      <span>✓ Gratis y online</span>
-      <span>✓ Fácil de usar</span>
-      <span>✓ Sin instalar programas</span>
+      <span>✓ \${isEnglishPage ? "Free to use" : "Gratis y online"}</span>
+      <span>✓ \${isEnglishPage ? "Easy to use" : "Fácil de usar"}</span>
+      <span>✓ \${isEnglishPage ? "No installation required" : "Sin instalar programas"}</span>
     </div>
   </div>
 </section>
