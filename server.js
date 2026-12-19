@@ -2497,18 +2497,18 @@ ${currentPage && currentDefinition ? `
   <h1>${(isEnglishPage ? (pageTitle || currentPage.title) : currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "")}</h1>
   <p>${currentDefinition.description}</p>
 
-  <h2>¿Para qué sirve esta herramienta?</h2>
-  <p>${currentDefinition.description} Puedes utilizarla directamente desde ÑAPPIX, sin instalar un programa. Selecciona el archivo o introduce los datos solicitados en el formulario y sigue las indicaciones que aparecen en pantalla.</p>
+  <h2>${isEnglishPage ? "What is this tool for?" : "¿Para qué sirve esta herramienta?"}</h2>
+  <p>${isEnglishPage ? currentDefinition.description + " Use it directly in ÑAPPIX without installing software. Choose a file or enter the requested information, then follow the on-screen instructions." : currentDefinition.description + " Puedes utilizarla directamente desde ÑAPPIX, sin instalar un programa. Selecciona el archivo o introduce los datos solicitados en el formulario y sigue las indicaciones que aparecen en pantalla."}</p>
 
-  <h2>¿Cómo utilizar ${currentPage.title.replace(/\s*\|\s*ÑAPPIX$/, "")}?</h2>
+  <h2>${isEnglishPage ? "How to use " + (pageTitle || currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "") + "?" : "¿Cómo utilizar " + currentPage.title.replace(/\s*\|\s*ÑAPPIX$/, "") + "?"}</h2>
   <ol>
-    <li>Selecciona el archivo compatible o completa los campos solicitados.</li>
-    <li>Revisa las opciones disponibles antes de iniciar el proceso.</li>
-    <li>Pulsa el botón para procesar el archivo y espera a que termine.</li>
-    <li>Descarga el resultado y ábrelo para comprobar que sea correcto.</li>
+    <li>${isEnglishPage ? "Choose a supported file or fill in the required fields." : "Selecciona el archivo compatible o completa los campos solicitados."}</li>
+    <li>${isEnglishPage ? "Review the available options before starting." : "Revisa las opciones disponibles antes de iniciar el proceso."}</li>
+    <li>${isEnglishPage ? "Select the button to process the file and wait for completion." : "Pulsa el botón para procesar el archivo y espera a que termine."}</li>
+    <li>${isEnglishPage ? "Download the result and open it to check that it is correct." : "Descarga el resultado y ábrelo para comprobar que sea correcto."}</li>
   </ol>
 
-  <h2>Preguntas frecuentes</h2>
+  <h2>${isEnglishPage ? "Frequently asked questions" : "Preguntas frecuentes"}</h2>
   <div class="faq">
     ${(currentDefinition.faqs || []).map(([question, answer]) => `
       <details>
@@ -2519,17 +2519,17 @@ ${currentPage && currentDefinition ? `
   </div>
 
   ${relatedTools.length ? `
-    <h2>También te puede interesar</h2>
+    <h2>${isEnglishPage ? "You may also like" : "También te puede interesar"}</h2>
     <ul class="related-tools">
       ${relatedTools.map(([path, page]) => `
         <li>
-          <a href="${path}">${page.title.replace(/\s*\|\s*ÑAPPIX$/, "")}</a>
-          <p>${page.description}</p>
+          <a href="${isEnglishPage ? (Object.entries(englishToolRoutes).find(([, spanishPath]) => spanishPath === path)?.[0] || path) : path}">${isEnglishPage ? (englishPageMeta[page.tool]?.title || page.title).replace(/\s*\|\s*ÑAPPIX$/, "") : page.title.replace(/\s*\|\s*ÑAPPIX$/, "")}</a>
+          <p>${isEnglishPage ? (englishPageMeta[page.tool]?.description || "Explore another free online tool from ÑAPPIX.") : page.description}</p>
         </li>
       `).join("")}
     </ul>
   ` : ""}
-  <p>ÑAPPIX ofrece herramientas digitales online para ayudarte a organizar y procesar tus archivos. Conserva siempre una copia del original y comprueba el resultado antes de compartirlo o eliminar el archivo inicial.</p>
+  <p>${isEnglishPage ? "ÑAPPIX provides online tools to help you organize and process files. Keep a copy of the original and check the result before sharing or deleting the original file." : "ÑAPPIX ofrece herramientas digitales online para ayudarte a organizar y procesar tus archivos. Conserva siempre una copia del original y comprueba el resultado antes de compartirlo o eliminar el archivo inicial."}</p>
 </section>
 ` : ""}
 ${!currentPage ? `
