@@ -1569,7 +1569,7 @@ const currentDefinition = currentPage
         "video-compress": [["How do I compress a video?", "Choose a video and select a compression level to create an MP4 file."]],
         "video-resize": [["Can I resize a video for social media?", "Yes. Choose a vertical, square or landscape format for social platforms."]],
         "video-merge": [["How do I merge multiple videos?", "Select two to five videos and choose Process file. ÑAPPIX combines them into one MP4 in the selected order."], ["Which formats can I merge?", "Supported formats include MP4, MOV, WEBM, MKV and AVI."], ["How many videos can I combine?", "You can merge two to five videos, up to 50 MB per file."]]
-      })[currentPage.tool] || [["How do I use this tool?", "Choose a supported file, review the available options and select Process file to download your result."]]) : (toolFaqs[currentPage.tool] || [])
+      })[currentPage.tool] || [["How do I use this tool?", "Choose a supported file, review the available options and select Process file to download your result."]] : (toolFaqs[currentPage.tool] || [])
     }
   : null;
 
