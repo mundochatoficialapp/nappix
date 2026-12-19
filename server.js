@@ -1112,6 +1112,16 @@ const toolPages = {
     title: "Recortar fotos 3x4, 4x4 y cambiar tamaño online | ÑAPPIX",
     description: "Recorta fotos en tamaño 3x4, 4x4, pasaporte, visa y redes sociales. Ajusta el encuadre y descarga tu imagen JPG con ÑAPPIX."
   },
+  "/recortar-imagenes": {
+    tool: "image-crop",
+    title: "Recortar imágenes online gratis | ÑAPPIX",
+    description: "Recorta imágenes JPG, PNG y WEBP con proporciones cuadradas, verticales y horizontales. Ajusta la posición y descarga tu imagen gratis."
+  },
+  "/girar-voltear-imagenes": {
+    tool: "image-transform",
+    title: "Girar y voltear imágenes online gratis | ÑAPPIX",
+    description: "Gira imágenes 90, 180 o 270 grados y voltéalas horizontal o verticalmente. Corrige la orientación de tus fotos gratis con ÑAPPIX."
+  },
   "/unir-pdf": {
     tool: "pdf-merge",
     title: "Unir varios archivos PDF en un solo documento | ÑAPPIX",
@@ -1308,6 +1318,14 @@ const toolFaqs = {
     ["¿Puedo recortar para Instagram o YouTube?", "Sí. Hay tamaños preparados para publicaciones, historias, miniaturas de YouTube y portadas."],
     ["¿Puedo mover y acercar la foto?", "Sí. Arrastra la imagen dentro del marco y utiliza el control de zoom antes de descargarla."]
   ],
+  "image-crop": [
+    ["¿Qué proporciones puedo usar?", "Puedes recortar en formato cuadrado 1:1, vertical 4:5 o 9:16, horizontal 16:9 y foto 3:2."],
+    ["¿Puedo elegir qué parte de la imagen conservar?", "Sí. Elige si el recorte debe priorizar el centro, la parte superior, inferior, izquierda o derecha."]
+  ],
+  "image-transform": [
+    ["¿Puedo girar una imagen 90 grados?", "Sí. Puedes girarla 90, 180 o 270 grados."],
+    ["¿Qué significa voltear horizontal o verticalmente?", "El volteo horizontal refleja la imagen de izquierda a derecha y el vertical invierte su orientación de arriba abajo."]
+  ],
   "pdf-merge": [
     ["¿Puedo unir varios PDF?", "Sí. Selecciona dos o más documentos PDF para combinarlos en uno solo."],
     ["¿Debo instalar algún programa?", "No. Puedes unir tus documentos directamente desde el navegador."]
@@ -1399,6 +1417,7 @@ const toolFaqs = {
 const englishToolRoutes = {
   "/en/remove-background": "/quitar-fondo-imagen", "/en/convert-images": "/convertir-imagenes",
   "/en/compress-images": "/comprimir-imagenes", "/en/resize-images": "/redimensionar-imagenes",
+  "/en/crop-images": "/recortar-imagenes", "/en/rotate-flip-images": "/girar-voltear-imagenes",
   "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
   "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
@@ -1418,7 +1437,9 @@ const englishPageMeta = {
   "remove-bg": { title: "Remove Image Background Online Free | ÑAPPIX", description: "Remove the background from an image and download a transparent PNG. Processing runs directly in your browser." },
   "image-convert": { title: "Convert Images Online: JPG, PNG and WEBP | ÑAPPIX", description: "Convert images between JPG, PNG and WEBP formats online with ÑAPPIX." },
   "image-compress": { title: "Compress Images Online Free | ÑAPPIX", description: "Reduce the file size of JPG, PNG and WEBP images with ÑAPPIX." },
-  "image-resize": { title: "Resize and Crop Images Online | ÑAPPIX", description: "Crop and resize photos for documents, printing and social media." }
+  "image-resize": { title: "Resize and Crop Images Online | ÑAPPIX", description: "Crop and resize photos for documents, printing and social media." },
+  "image-crop": { title: "Crop Images Online Free | ÑAPPIX", description: "Crop JPG, PNG and WEBP images into square, portrait and landscape formats." },
+  "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically." }
 };
 const pageTitle = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.title || "Free Online Tool | ÑAPPIX") : currentPage?.title;
 const pageDescription = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.description || "Use this free online tool with ÑAPPIX.") : currentPage?.description;
@@ -1434,7 +1455,7 @@ const currentDefinition = currentPage
 
 // Agrupación de herramientas para crear enlaces internos relevantes.
 const toolGroups = {
-  images: ["remove-bg", "image-convert", "image-compress", "image-resize", "jpg-pdf"],
+  images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize"],
   utilities: ["qr", "zip"]
@@ -2162,6 +2183,16 @@ footer{
       <strong>Cambiar tamaño</strong>
       <small>Recorta fotos 3x4, 4x4, pasaporte y redes sociales con medidas listas para usar.</small>
     </button>
+    <button class="tool" data-tool="image-crop">
+      <div class="emoji">✂️</div>
+      <strong>Recortar imágenes</strong>
+      <small>Adapta tus fotos a formatos cuadrados, verticales y horizontales.</small>
+    </button>
+    <button class="tool" data-tool="image-transform">
+      <div class="emoji">🔄</div>
+      <strong>Girar y voltear imágenes</strong>
+      <small>Corrige la orientación de tus fotografías en unos segundos.</small>
+    </button>
   </div>
 </div>
 
@@ -2408,6 +2439,24 @@ title:"Recortar y cambiar tamaño de imagen",description:"Recorta tus fotos con 
 endpoint:"/api/resize/crop",cropper:true,fields:[
 {type:"file",name:"file",label:"Selecciona una imagen (JPG, PNG o WEBP; máximo 15 MB)",accept:"image/jpeg,image/png,image/webp",required:true}
 ]},
+"image-crop": {
+title:"Recortar imágenes",description:"Adapta tus fotos a proporciones cuadradas, verticales u horizontales y elige qué zona conservar.",
+endpoint:"/api/image/crop",fields:[
+{type:"file",name:"file",label:"Selecciona una imagen (JPG, PNG o WEBP; máximo 15 MB)",accept:"image/jpeg,image/png,image/webp",required:true},
+{type:"select",name:"ratio",label:"Proporción del recorte",options:[
+{value:"1:1",label:"Cuadrada 1:1"},{value:"4:5",label:"Vertical 4:5 · Instagram"},{value:"9:16",label:"Historia / Reel 9:16"},{value:"16:9",label:"Horizontal 16:9"},{value:"3:2",label:"Foto 3:2"}]},
+{type:"select",name:"position",label:"Posición del recorte",options:[
+{value:"centre",label:"Centro"},{value:"north",label:"Parte superior"},{value:"south",label:"Parte inferior"},{value:"west",label:"Lado izquierdo"},{value:"east",label:"Lado derecho"}]}
+]},
+"image-transform": {
+title:"Girar y voltear imágenes",description:"Gira tus fotografías y voltéalas horizontal o verticalmente para corregir su orientación.",
+endpoint:"/api/image/transform",fields:[
+{type:"file",name:"file",label:"Selecciona una imagen (JPG, PNG o WEBP; máximo 15 MB)",accept:"image/jpeg,image/png,image/webp",required:true},
+{type:"select",name:"degrees",label:"Girar imagen",options:[
+{value:"0",label:"Sin giro"},{value:"90",label:"90° a la derecha"},{value:"180",label:"180°"},{value:"270",label:"90° a la izquierda"}]},
+{type:"select",name:"flip",label:"Voltear imagen",options:[
+{value:"none",label:"Sin volteo"},{value:"horizontal",label:"Horizontal"},{value:"vertical",label:"Vertical"},{value:"both",label:"Horizontal y vertical"}]}
+]},
 
 "pdf-merge": {
 title:"Unir PDF",description:"Selecciona dos o más documentos PDF.",
@@ -2565,7 +2614,9 @@ if (isEnglish) {
     "remove-bg": { title: "Remove image background", description: "Remove an image background and download a transparent PNG. Processing runs in your browser.", clientOnly: true, fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }] },
     "image-convert": { title: "Convert images", description: "Convert your images to another file format.", endpoint: "/api/convert/image", fields: [{ type: "file", name: "file", label: "Choose an image", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "format", label: "Output format", options: ["png", "jpg", "webp"] }] },
     "image-compress": { title: "Compress images", description: "Reduce the size of your image files.", endpoint: "/api/compress/image", fields: [{ type: "file", name: "file", label: "Choose an image", accept: "image/jpeg,image/png,image/webp", required: true }] },
-    "image-resize": { title: "Resize and crop images", description: "Crop photos to exact dimensions for documents, printing and social media. Drag the image to adjust the frame and download a JPG.", endpoint: "/api/resize/crop", cropper: true, fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }] }
+    "image-resize": { title: "Resize and crop images", description: "Crop photos to exact dimensions for documents, printing and social media. Drag the image to adjust the frame and download a JPG.", endpoint: "/api/resize/crop", cropper: true, fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }] },
+    "image-crop": { title: "Crop images", description: "Crop your photos into square, portrait and landscape formats.", endpoint: "/api/image/crop", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "ratio", label: "Crop ratio", options: [{value:"1:1",label:"Square 1:1"},{value:"4:5",label:"Portrait 4:5"},{value:"9:16",label:"Story / Reel 9:16"},{value:"16:9",label:"Landscape 16:9"},{value:"3:2",label:"Photo 3:2"}] }, { type: "select", name: "position", label: "Crop position", options: [{value:"centre",label:"Center"},{value:"north",label:"Top"},{value:"south",label:"Bottom"},{value:"west",label:"Left"},{value:"east",label:"Right"}] }] },
+    "image-transform": { title: "Rotate and flip images", description: "Rotate your photos and flip them horizontally or vertically.", endpoint: "/api/image/transform", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "degrees", label: "Rotate image", options: [{value:"0",label:"No rotation"},{value:"90",label:"90° clockwise"},{value:"180",label:"180°"},{value:"270",label:"90° counterclockwise"}] }, { type: "select", name: "flip", label: "Flip image", options: [{value:"none",label:"No flip"},{value:"horizontal",label:"Horizontal"},{value:"vertical",label:"Vertical"},{value:"both",label:"Horizontal and vertical"}] }] }
   });
 }
 
@@ -2574,6 +2625,8 @@ const englishToolCopy = {
   "image-convert": ["Convert images", "Convert your images to another file format.", ["Choose an image", "Output format"]],
   "image-compress": ["Compress images", "Reduce the size of your image files.", ["Choose an image"]],
   "image-resize": ["Resize and crop images", "Crop photos to exact dimensions for documents, printing and social media.", ["Choose an image (JPG, PNG or WEBP; up to 15 MB)"]],
+  "image-crop": ["Crop images", "Crop your photos into square, portrait and landscape formats.", ["Choose an image", "Crop ratio", "Crop position"]],
+  "image-transform": ["Rotate and flip images", "Rotate your photos and flip them horizontally or vertically.", ["Choose an image", "Rotate image", "Flip image"]],
   "pdf-merge": ["Merge PDF files", "Combine two or more PDF documents into a single file.", ["Choose PDF files"]],
   "pdf-split": ["Split PDF", "Extract a page range from a PDF document.", ["Choose a PDF file", "First page", "Last page"]],
   "pdf-delete": ["Delete and rearrange PDF pages", "Remove pages and rearrange your PDF using page previews.", ["Choose a PDF file"]],
