@@ -3031,7 +3031,7 @@ if (id === "video-merge") {
   const panel = document.createElement("section");
   panel.className = "video-merge-panel";
   panel.innerHTML =
-    '<div class="video-merge-drop" tabindex="0" role="button" aria-label="${isEnglish ? "Select or drag videos" : "Seleccionar o arrastrar videos"}">' +
+    '<div class="video-merge-drop" tabindex="0" role="button" aria-label="' + (isEnglish ? "Select or drag videos" : "Seleccionar o arrastrar videos") + '">' +
       '<div class="video-merge-drop-icon">🎬</div>' +
       '<strong>' + (isEnglish ? "Drag your videos here" : "Arrastra tus videos aquí") + '</strong>' +
       '<span>' + (isEnglish ? "Or click to browse · 2 to 5 videos · up to 50 MB each" : "O haz clic para buscarlos · de 2 a 5 videos · máximo 50 MB cada uno") + '</span>' +
