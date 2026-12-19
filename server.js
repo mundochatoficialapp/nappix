@@ -1614,10 +1614,18 @@ const toolFaqs = {
     ["¿Cómo saber qué porcentaje representa una cantidad de otra?", "Selecciona qué porcentaje representa y escribe la parte y el total para obtener el resultado."]
   ],
   "audio-convert": [
-    ["¿Qué formatos de audio puedo convertir?", "Puedes convertir audio a MP3, WAV, OGG, AAC, M4A o FLAC."],
-    ["¿Qué archivos puedo subir?", "La herramienta admite archivos MP3, WAV, OGG, M4A, AAC, OPUS, WMA y FLAC de hasta 50 MB."],
-    ["¿Puedo convertir WAV a MP3 o MP3 a WAV?", "Sí. Selecciona el archivo y elige el formato de salida que necesitas."],
-    ["¿Necesito instalar un programa?", "No. Puedes convertir tus archivos de audio directamente desde el navegador."]
+    ["¿Qué formatos de audio puedo convertir?", "Puedes elegir MP3, WAV, OGG, AAC, M4A o FLAC como formato de salida."],
+    ["¿Qué formatos de audio puedo subir?", "La herramienta admite archivos MP3, WAV, OGG, OGA, M4A, AAC, OPUS, WMA y FLAC."],
+    ["¿Cuál es el tamaño máximo del archivo?", "Puedes subir un archivo de audio de hasta 50 MB por operación."],
+    ["¿Cómo convierto un audio paso a paso?", "Selecciona un archivo compatible, elige el formato de salida y pulsa Procesar archivo. Cuando termine la conversión, descarga el nuevo audio."],
+    ["¿Puedo convertir MP3 a WAV o WAV a MP3?", "Sí. Carga el archivo y selecciona el formato de destino en las opciones disponibles."],
+    ["¿Cuál es la diferencia entre MP3 y WAV?", "MP3 utiliza compresión con pérdida y suele ocupar menos espacio. WAV se genera como audio PCM de 16 bits y normalmente produce archivos más grandes."],
+    ["¿Cuándo conviene elegir OGG?", "OGG con códec Vorbis es una opción comprimida para audio digital. Comprueba que el reproductor o dispositivo donde lo usarás sea compatible."],
+    ["¿Qué diferencia hay entre AAC y M4A?", "Ambos se generan con códec AAC a 192 kb/s. AAC se entrega como flujo ADTS, mientras que M4A se guarda en un contenedor MP4 de audio."],
+    ["¿FLAC conserva la calidad del audio?", "FLAC utiliza compresión sin pérdida, por lo que conserva los datos de audio de la fuente durante la codificación. No puede recuperar información que ya se haya perdido en el archivo original."],
+    ["¿La conversión mantiene exactamente la calidad original?", "No siempre. MP3, OGG, AAC y M4A utilizan codificación con pérdida; WAV y FLAC pueden conservar mejor la información según la fuente. Mantén una copia del archivo original."],
+    ["¿Puedo convertir varios audios al mismo tiempo?", "No. La herramienta procesa un archivo por operación. Repite el procedimiento para convertir otros audios."],
+    ["¿Necesito instalar un programa?", "No. Puedes utilizar el convertidor desde el navegador. Si el archivo está dañado o no contiene una pista de audio válida, la conversión puede fallar."]
   ],
   "media-convert": [
     ["¿Qué formatos puedo convertir?", "Puedes elegir entre MP4, WEBM, MP3, WAV y OGG como formatos de salida."],
@@ -1915,7 +1923,20 @@ const currentDefinition = currentPage
           ["How do I open a downloaded ZIP file?", "Most computers can open ZIP files with a built-in system utility or a compatible application. Then extract the contents into a folder."],
           ["What if the ZIP file cannot be created?", "Make sure you selected at least one file, none exceeds 50 MB, and your connection remains stable during upload. If the problem continues, try again."]
         ],
-        "audio-convert": [["Which audio formats are supported?", "The tool supports MP3, WAV, OGG, AAC, M4A and FLAC."]],
+        "audio-convert": [
+          ["Which audio output formats are available?", "You can choose MP3, WAV, OGG, AAC, M4A or FLAC as the output format."],
+          ["Which audio formats can I upload?", "The tool accepts MP3, WAV, OGG, OGA, M4A, AAC, OPUS, WMA and FLAC files."],
+          ["What is the maximum file size?", "You can upload one audio file up to 50 MB per operation."],
+          ["How do I convert audio step by step?", "Choose a supported audio file, select an output format and click Process file. When conversion finishes, download the new audio."],
+          ["Can I convert MP3 to WAV or WAV to MP3?", "Yes. Upload your file and choose the target format from the available options."],
+          ["What is the difference between MP3 and WAV?", "MP3 uses lossy compression and usually takes up less space. WAV is generated as 16-bit PCM audio and normally creates larger files."],
+          ["When should I choose OGG?", "OGG with the Vorbis codec is a compressed format for digital audio. Check that your intended player or device supports it."],
+          ["What is the difference between AAC and M4A?", "Both are generated using the AAC codec at 192 kb/s. AAC is delivered as an ADTS stream, while M4A is saved in an audio MP4 container."],
+          ["Does FLAC preserve audio quality?", "FLAC uses lossless compression, preserving the source audio data during encoding. It cannot restore information that was already lost in the original file."],
+          ["Will conversion keep exactly the same audio quality?", "Not always. MP3, OGG, AAC and M4A use lossy encoding; WAV and FLAC can preserve more source information depending on the input. Keep a copy of your original file."],
+          ["Can I convert several audio files at once?", "No. The tool processes one file per operation. Repeat the process for additional audio files."],
+          ["Do I need to install software?", "No. You can use the converter in your browser. A damaged file or a file without a valid audio track may fail to convert."]
+        ],
         "media-convert": [["Can I convert audio and video?", "Yes. Choose a supported media file and an available output format."]],
         "media-cut": [["How do I trim a video?", "Choose a video, preview it and select the start and end of the segment to keep."]],
         "media-audio": [["Can I extract audio from a video?", "Yes. Extract the audio track and save it as an MP3 file."]],
@@ -2866,6 +2887,21 @@ ${currentPage && currentDefinition ? `
       <li>${isEnglishPage ? "Keep the downloaded image clear and avoid cropping its edges or the surrounding margin." : "Conserva la imagen descargada con buena nitidez y evita recortar sus bordes o el margen que la rodea."}</li>
       <li>${isEnglishPage ? "Test the code with a phone before printing or sharing it widely." : "Prueba el código con un teléfono antes de imprimirlo o compartirlo ampliamente."}</li>
       <li>${isEnglishPage ? "Use a short URL when possible, since shorter content can produce a less dense QR pattern." : "Utiliza una URL corta cuando sea posible, ya que un contenido más breve puede generar un patrón QR menos denso."}</li>
+    </ul>
+  ` : ""}
+
+  ${currentPage.tool === "audio-convert" ? `
+    <h2>${isEnglishPage ? "Supported audio formats and output options" : "Formatos de audio compatibles y opciones de salida"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX accepts one audio file per operation in MP3, WAV, OGG, OGA, M4A, AAC, OPUS, WMA or FLAC format, up to 50 MB. You can export the audio as MP3, WAV, OGG, AAC, M4A or FLAC. The converter processes the first audio stream and does not provide batch conversion or manual bitrate controls." : "ÑAPPIX admite un archivo de audio por operación en formato MP3, WAV, OGG, OGA, M4A, AAC, OPUS, WMA o FLAC, de hasta 50 MB. Puedes exportarlo como MP3, WAV, OGG, AAC, M4A o FLAC. El convertidor procesa la primera pista de audio y no ofrece conversión por lotes ni controles manuales de tasa de bits."}</p>
+    <h2>${isEnglishPage ? "Choosing an audio format" : "Cómo elegir el formato de audio"}</h2>
+    <p>${isEnglishPage ? "MP3 and OGG are compressed formats that can reduce file size but may discard audio information. AAC is encoded at 192 kb/s in both AAC and M4A outputs. WAV is created as 16-bit PCM, while FLAC uses lossless compression. The best choice depends on your playback device, intended use and whether file size or preservation matters more." : "MP3 y OGG son formatos comprimidos que pueden reducir el tamaño, pero descartan parte de la información sonora. AAC se codifica a 192 kb/s tanto en la salida AAC como en M4A. WAV se genera como PCM de 16 bits, mientras que FLAC utiliza compresión sin pérdida. La elección depende del reproductor, el uso que le darás y de si priorizas el tamaño o la conservación del audio."}</p>
+    <h2>${isEnglishPage ? "Tips for a successful audio conversion" : "Consejos para convertir audio correctamente"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Check that the selected file is an audio file and does not exceed 50 MB." : "Comprueba que el archivo seleccionado sea de audio y no supere los 50 MB."}</li>
+      <li>${isEnglishPage ? "Choose a format supported by the device or application where you will play the result." : "Elige un formato compatible con el dispositivo o la aplicación donde reproducirás el resultado."}</li>
+      <li>${isEnglishPage ? "Keep the original file if you may need to convert it again or compare quality." : "Conserva el archivo original si necesitas convertirlo nuevamente o comparar la calidad."}</li>
+      <li>${isEnglishPage ? "Remember that converting a lossy file to WAV or FLAC does not restore audio details that were previously removed." : "Recuerda que convertir un archivo con pérdida a WAV o FLAC no recupera los detalles de audio que ya se habían eliminado."}</li>
+      <li>${isEnglishPage ? "If processing fails, check that the file is not damaged and contains a readable audio track." : "Si el procesamiento falla, verifica que el archivo no esté dañado y contenga una pista de audio legible."}</li>
     </ul>
   ` : ""}
 
