@@ -2343,6 +2343,7 @@ ${!currentPage ? `
 ` : ""}
 <script>
 const isEnglish = ${isEnglishPage};
+const englishToolRoutes = ${JSON.stringify(englishToolRoutes)};
 const definitions = {
 "remove-bg": {
 title:"Quitar fondo de imagen",description:"Elimina el fondo de una imagen y descarga un PNG transparente. El procesamiento se realiza directamente en tu navegador, sin subir la foto a ÑAPPIX.",
