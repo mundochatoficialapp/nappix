@@ -2995,7 +2995,7 @@ card.addEventListener("drop", event => {
     pages.appendChild(card);
   }
 
-  status.textContent = "Vista previa cargada correctamente.";
+  status.textContent = isEnglish ? "Preview loaded successfully." : "Vista previa cargada correctamente.";
 }
 
   const tool = definitions[id];
@@ -3040,13 +3040,13 @@ card.addEventListener("drop", event => {
             : field.name === "mode"
               ? (option === "editable" ? (isEnglish ? "Editable text" : "Texto editable") : (isEnglish ? "Keep layout" : "Conservar diseño"))
               : id === "image-crop" && field.name === "ratio"
-                ? ({"1:1":"Cuadrada 1:1","4:5":"Vertical 4:5 · Instagram","9:16":"Historia / Reel 9:16","16:9":"Horizontal 16:9","3:2":"Foto 3:2"}[option] || option)
+                ? (isEnglish ? {"1:1":"Square 1:1","4:5":"Portrait 4:5 · Instagram","9:16":"Story / Reel 9:16","16:9":"Landscape 16:9","3:2":"Photo 3:2"} : {"1:1":"Cuadrada 1:1","4:5":"Vertical 4:5 · Instagram","9:16":"Historia / Reel 9:16","16:9":"Horizontal 16:9","3:2":"Foto 3:2"})[option] || option
                 : id === "image-crop" && field.name === "position"
-                  ? ({centre:"Centro",north:"Parte superior",south:"Parte inferior",west:"Lado izquierdo",east:"Lado derecho"}[option] || option)
+                  ? (isEnglish ? {centre:"Centre",north:"Top",south:"Bottom",west:"Left",east:"Right"} : {centre:"Centro",north:"Parte superior",south:"Parte inferior",west:"Lado izquierdo",east:"Lado derecho"})[option] || option
                   : id === "image-transform" && field.name === "degrees"
-                    ? ({"0":"Sin giro","90":"90° a la derecha","180":"180°","270":"90° a la izquierda"}[option] || option)
+                    ? (isEnglish ? {"0":"No rotation","90":"90° clockwise","180":"180°","270":"90° counterclockwise"} : {"0":"Sin giro","90":"90° a la derecha","180":"180°","270":"90° a la izquierda"})[option] || option
                     : id === "image-transform" && field.name === "flip"
-                      ? ({none:"Sin volteo",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal y vertical"}[option] || option)
+                      ? (isEnglish ? {none:"No flip",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal and vertical"} : {none:"Sin volteo",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal y vertical"})[option] || option
                       : option.toUpperCase();
         input.appendChild(opt);
       });
@@ -3271,7 +3271,7 @@ if (id === "percentage-calculator") {
 if (id === "video-resize") {
   const panel = document.createElement("section");
   panel.className = "video-resize-panel";
-  panel.innerHTML = '<strong>Vista previa del resultado</strong><p class="video-resize-tip">Sube tu video y cambia el formato para comprobar cómo quedará antes de descargarlo.</p><div class="video-resize-preview"><div class="video-resize-frame"><div class="video-resize-placeholder">La vista previa aparecerá aquí cuando selecciones un video.</div><video controls playsinline muted style="display:none"></video></div></div><p class="video-resize-meta" role="status">Elige un video para comenzar. La exportación será MP4.</p><p class="video-resize-tip">“Mostrar video completo” conserva toda la imagen y añade bandas si hacen falta. “Llenar el marco” ocupa todo el formato, pero puede cortar los bordes.</p>';
+  panel.innerHTML = isEnglish ? '<strong>Result preview</strong><p class="video-resize-tip">Upload your video and change the format to see how it will look before downloading.</p><div class="video-resize-preview"><div class="video-resize-frame"><div class="video-resize-placeholder">Your preview will appear here when you select a video.</div><video controls playsinline muted style="display:none"></video></div></div><p class="video-resize-meta" role="status">Choose a video to get started. The export format will be MP4.</p><p class="video-resize-tip">“Fit entire video” keeps the full image and adds bars if needed. “Fill frame” fills the format but may crop the edges.</p>' : '<strong>Vista previa del resultado</strong><p class="video-resize-tip">Sube tu video y cambia el formato para comprobar cómo quedará antes de descargarlo.</p><div class="video-resize-preview"><div class="video-resize-frame"><div class="video-resize-placeholder">La vista previa aparecerá aquí cuando selecciones un video.</div><video controls playsinline muted style="display:none"></video></div></div><p class="video-resize-meta" role="status">Elige un video para comenzar. La exportación será MP4.</p><p class="video-resize-tip">“Mostrar video completo” conserva toda la imagen y añade bandas si hacen falta. “Llenar el marco” ocupa todo el formato, pero puede cortar los bordes.</p>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
   const presetInput = fields.querySelector('select[name="preset"]');
@@ -3294,8 +3294,8 @@ if (id === "video-resize") {
     frame.style.aspectRatio = selected[0];
     frame.classList.toggle("is-crop", modeInput.value === "crop");
     meta.textContent = selected[1] + (modeInput.value === "crop"
-      ? " · El encuadre llena el marco y recorta los bordes."
-      : " · Se conserva el video completo con bandas si son necesarias.");
+      ? (isEnglish ? " · The frame is filled and the edges are cropped." : " · El encuadre llena el marco y recorta los bordes.")
+      : (isEnglish ? " · The full video is kept with bars if needed." : " · Se conserva el video completo con bandas si son necesarias."));
   }
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
@@ -3306,14 +3306,14 @@ if (id === "video-resize") {
     if (!file) {
       preview.style.display = "none";
       placeholder.style.display = "block";
-      meta.textContent = "Elige un video para comenzar. La exportación será MP4.";
+      meta.textContent = isEnglish ? "Choose a video to get started. The export format will be MP4." : "Elige un video para comenzar. La exportación será MP4.";
       return;
     }
     if (file.size > 50 * 1024 * 1024) {
       fileInput.value = "";
       preview.style.display = "none";
       placeholder.style.display = "block";
-      meta.textContent = "El video supera el límite de 50 MB.";
+      meta.textContent = isEnglish ? "The video exceeds the 50 MB limit." : "El video supera el límite de 50 MB.";
       return;
     }
     previewUrl = URL.createObjectURL(file);
@@ -3332,45 +3332,45 @@ if (id === "image-resize") {
   const panel = document.createElement("section");
   panel.className = "resize-editor";
   panel.innerHTML =
-    '<label class="resize-preset-label" for="resize-preset">¿Qué tamaño necesitas?</label>' +
+    '<label class="resize-preset-label" for="resize-preset">' + (isEnglish ? "What size do you need?" : "¿Qué tamaño necesitas?") + '</label>' +
     '<select id="resize-preset" class="resize-preset">' +
-      '<option value="original">Mantener foto completa · sin recortar</option>' +
-      '<option value="photo3x4">Foto 3 × 4 cm · documento / carnet</option>' +
-      '<option value="photo4x4">Foto 4 × 4 cm · formato cuadrado</option>' +
-      '<option value="passport">Foto 35 × 45 mm · pasaporte / visa</option>' +
-      '<option value="visa2x2">Foto 2 × 2 pulgadas · visa de EE. UU.</option>' +
-      '<option value="print10x15">Foto 10 × 15 cm · impresión</option>' +
-      '<option value="instagram">Instagram · publicación cuadrada</option>' +
-      '<option value="story">Historia / Estado · 9:16</option>' +
-      '<option value="youtube">Miniatura de YouTube · 16:9</option>' +
-      '<option value="facebook">Portada de Facebook</option>' +
-      '<option value="linkedin">Foto de perfil · LinkedIn</option>' +
-      '<option value="custom">Tamaño personalizado</option>' +
+      '<option value="original">' + (isEnglish ? "Keep full photo · no cropping" : "Mantener foto completa · sin recortar") + '</option>' +
+      '<option value="photo3x4">' + (isEnglish ? "3 × 4 cm photo · ID document" : "Foto 3 × 4 cm · documento / carnet") + '</option>' +
+      '<option value="photo4x4">' + (isEnglish ? "4 × 4 cm photo · square format" : "Foto 4 × 4 cm · formato cuadrado") + '</option>' +
+      '<option value="passport">' + (isEnglish ? "35 × 45 mm photo · passport / visa" : "Foto 35 × 45 mm · pasaporte / visa") + '</option>' +
+      '<option value="visa2x2">' + (isEnglish ? "2 × 2 inch photo · U.S. visa" : "Foto 2 × 2 pulgadas · visa de EE. UU.") + '</option>' +
+      '<option value="print10x15">' + (isEnglish ? "10 × 15 cm photo · print" : "Foto 10 × 15 cm · impresión") + '</option>' +
+      '<option value="instagram">' + (isEnglish ? "Instagram · square post" : "Instagram · publicación cuadrada") + '</option>' +
+      '<option value="story">' + (isEnglish ? "Story / Status · 9:16" : "Historia / Estado · 9:16") + '</option>' +
+      '<option value="youtube">' + (isEnglish ? "YouTube thumbnail · 16:9" : "Miniatura de YouTube · 16:9") + '</option>' +
+      '<option value="facebook">' + (isEnglish ? "Facebook cover" : "Portada de Facebook") + '</option>' +
+      '<option value="linkedin">' + (isEnglish ? "Profile photo · LinkedIn" : "Foto de perfil · LinkedIn") + '</option>' +
+      '<option value="custom">' + (isEnglish ? "Custom size" : "Tamaño personalizado") + '</option>' +
     '</select>' +
     '<div class="resize-custom" style="display:none">' +
-      '<label for="resize-custom-width">Ancho (px)</label><input id="resize-custom-width" type="number" min="1" max="3000" value="600">' +
-      '<label for="resize-custom-height">Alto (px)</label><input id="resize-custom-height" type="number" min="1" max="3000" value="800">' +
+      '<label for="resize-custom-width">' + (isEnglish ? "Width (px)" : "Ancho (px)") + '</label><input id="resize-custom-width" type="number" min="1" max="3000" value="600">' +
+      '<label for="resize-custom-height">' + (isEnglish ? "Height (px)" : "Alto (px)") + '</label><input id="resize-custom-height" type="number" min="1" max="3000" value="800">' +
     '</div>' +
-    '<label class="resize-background-label" for="resize-background">Fondo de la foto</label>' +
+    '<label class="resize-background-label" for="resize-background">' + (isEnglish ? "Photo background" : "Fondo de la foto") + '</label>' +
     '<div class="resize-background-controls">' +
       '<select id="resize-background" class="resize-background">' +
-        '<option value="original">Conservar fondo original</option>' +
-        '<option value="#ffffff">Blanco</option>' +
-        '<option value="#2b65c8">Azul</option>' +
-        '<option value="#d92535">Rojo</option>' +
-        '<option value="#808080">Gris</option>' +
-        '<option value="custom">Elegir otro color</option>' +
+        '<option value="original">' + (isEnglish ? "Keep original background" : "Conservar fondo original") + '</option>' +
+        '<option value="#ffffff">' + (isEnglish ? "White" : "Blanco") + '</option>' +
+        '<option value="#2b65c8">' + (isEnglish ? "Blue" : "Azul") + '</option>' +
+        '<option value="#d92535">' + (isEnglish ? "Red" : "Rojo") + '</option>' +
+        '<option value="#808080">' + (isEnglish ? "Gray" : "Gris") + '</option>' +
+        '<option value="custom">' + (isEnglish ? "Choose another color" : "Elegir otro color") + '</option>' +
       '</select>' +
-      '<input id="resize-background-custom" type="color" value="#ffffff" aria-label="Elegir color de fondo" style="display:none">' +
+      '<input id="resize-background-custom" type="color" value="#ffffff" aria-label="' + (isEnglish ? "Choose background color" : "Elegir color de fondo") + '" style="display:none">' +
     '</div>' +
-    '<p class="resize-background-help">Al elegir un color, ÑAPPIX detectará a la persona con IA y sustituirá el fondo. El procesamiento se realiza en tu navegador.</p>' +
+    '<p class="resize-background-help">' + (isEnglish ? "When you choose a color, ÑAPPIX uses AI to detect the person and replace the background. Processing takes place in your browser." : "Al elegir un color, ÑAPPIX detectará a la persona con IA y sustituirá el fondo. El procesamiento se realiza en tu navegador.") + '</p>' +
     '<canvas class="bg-remove-canvas" aria-hidden="true" style="display:none"></canvas>' +
-    '<p class="resize-original" role="status">Selecciona una imagen para comenzar.</p>' +
-    '<div class="resize-crop-wrap"><canvas class="resize-crop-canvas" aria-label="Vista previa del recorte. Arrastra la imagen para ajustar el encuadre."></canvas></div>' +
-    '<label class="resize-zoom-label" for="resize-zoom">Acercar o alejar</label>' +
+    '<p class="resize-original" role="status">' + (isEnglish ? "Choose an image to get started." : "Selecciona una imagen para comenzar.") + '</p>' +
+    '<div class="resize-crop-wrap"><canvas class="resize-crop-canvas" aria-label="' + (isEnglish ? "Crop preview. Drag the image to adjust the frame." : "Vista previa del recorte. Arrastra la imagen para ajustar el encuadre.") + '"></canvas></div>' +
+    '<label class="resize-zoom-label" for="resize-zoom">' + (isEnglish ? "Zoom in or out" : "Acercar o alejar") + '</label>' +
     '<input id="resize-zoom" class="resize-zoom" type="range" min="1" max="3" step="0.01" value="1" disabled>' +
-    '<p class="resize-help">Arrastra la foto dentro del marco para centrarla. Usa el control para acercar o alejar.</p>' +
-    '<p class="resize-help">Las medidas para documentos se preparan a 300 DPI. Comprueba siempre los requisitos del trámite antes de presentar la foto.</p>';
+    '<p class="resize-help">' + (isEnglish ? "Drag the photo inside the frame to centre it. Use the slider to zoom in or out." : "Arrastra la foto dentro del marco para centrarla. Usa el control para acercar o alejar.") + '</p>' +
+    '<p class="resize-help">' + (isEnglish ? "Document photo sizes are prepared at 300 DPI. Always check the official requirements before submitting your photo." : "Las medidas para documentos se preparan a 300 DPI. Comprueba siempre los requisitos del trámite antes de presentar la foto.") + '</p>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
   const preset = panel.querySelector("#resize-preset");
@@ -3424,7 +3424,7 @@ if (id === "image-resize") {
     if (!Number.isInteger(outputWidth) || !Number.isInteger(outputHeight) ||
         outputWidth < 1 || outputHeight < 1 || outputWidth > 3000 ||
         outputHeight > 3000 || outputWidth * outputHeight > 12000000) {
-      status.textContent = "Usa dimensiones de hasta 3000 px por lado y 12 megapíxeles.";
+      status.textContent = isEnglish ? "Use dimensions up to 3000 px per side and 12 megapixels." : "Usa dimensiones de hasta 3000 px por lado y 12 megapíxeles.";
       return;
     }
     canvas.width = outputWidth;
@@ -3445,9 +3445,9 @@ if (id === "image-resize") {
     ctx.fillStyle = backgroundMode === "original" ? "#ffffff" : backgroundColor;
     ctx.fillRect(0, 0, outputWidth, outputHeight);
     ctx.drawImage(bitmap, offsetX, offsetY, drawnWidth, drawnHeight);
-    status.textContent = "Vista previa: " + outputWidth + " × " + outputHeight + " px" +
-      (density === 300 ? " · 300 DPI para impresión" : " · tamaño digital") +
-      ". Arrastra la foto para ajustar el encuadre.";
+    status.textContent = (isEnglish ? "Preview: " : "Vista previa: ") + outputWidth + " × " + outputHeight + " px" +
+      (density === 300 ? (isEnglish ? " · 300 DPI for print" : " · 300 DPI para impresión") : (isEnglish ? " · digital size" : " · tamaño digital")) +
+      (isEnglish ? ". Drag the photo to adjust the frame." : ". Arrastra la foto para ajustar el encuadre.");
   }
   preset.addEventListener("change", () => {
     custom.style.display = preset.value === "custom" ? "grid" : "none";
@@ -3547,7 +3547,7 @@ if (id === "image-resize") {
         bitmap.close();
         bitmap = null;
         fileInput.value = "";
-        status.textContent = "La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.";
+        status.textContent = isEnglish ? "The image exceeds 20 megapixels. Reduce its dimensions and try again." : "La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.";
         return;
       }
       zoom.value = "1";
@@ -3570,11 +3570,7 @@ if (id === "image-resize") {
 if (id === "remove-bg") {
   const panel = document.createElement("section");
   panel.className = "bg-remove-panel";
-  panel.innerHTML =
-    '<p class="bg-remove-note">La imagen se procesa en tu dispositivo. La primera vez se descargará un modelo ligero para detectar el sujeto principal.</p>' +
-    '<p class="bg-remove-status" role="status">Selecciona una imagen para comenzar.</p>' +
-    '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Vista previa de la imagen sin fondo"></canvas></div>' +
-    '<button type="button" class="primary bg-remove-download" disabled style="display:none;margin-top:14px">Descargar PNG</button>';
+  panel.innerHTML = isEnglish ? '<p class="bg-remove-note">Your image is processed on your device. The first time, a lightweight model will be downloaded to detect the main subject.</p>' + '<p class="bg-remove-status" role="status">Choose an image to get started.</p>' + '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Preview of the image with its background removed"></canvas></div>' + '<button type="button" class="primary bg-remove-download" disabled style="display:none;margin-top:14px">Download PNG</button>' : '<p class="bg-remove-note">La imagen se procesa en tu dispositivo. La primera vez se descargará un modelo ligero para detectar el sujeto principal.</p>' + '<p class="bg-remove-status" role="status">Selecciona una imagen para comenzar.</p>' + '<div class="bg-remove-preview"><canvas class="bg-remove-canvas" aria-label="Vista previa de la imagen sin fondo"></canvas></div>' + '<button type="button" class="primary bg-remove-download" disabled style="display:none;margin-top:14px">Descargar PNG</button>';
   fields.appendChild(panel);
   const fileInput = fields.querySelector('input[type="file"][name="file"]');
   const status = panel.querySelector(".bg-remove-status");
@@ -3605,7 +3601,7 @@ if (id === "remove-bg") {
     }
     if (file.size > 15 * 1024 * 1024) {
       fileInput.value = "";
-      status.textContent = "La imagen supera el límite de 15 MB.";
+      status.textContent = isEnglish ? "The image exceeds the 15 MB limit." : "La imagen supera el límite de 15 MB.";
       return;
     }
     status.textContent = isEnglish ? "Image selected: " + file.name + ". Select Remove background to process it." : "Imagen seleccionada: " + file.name + ". Pulsa Quitar fondo para procesarla.";
@@ -3886,7 +3882,7 @@ async function runBackgroundRemoval(file, statusElement, resultCanvas) {
   const bitmap = await createImageBitmap(file);
   if (bitmap.width * bitmap.height > 20000000) {
     bitmap.close();
-    throw new Error("La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.");
+    throw new Error(isEnglish ? "The image exceeds 20 megapixels. Reduce its dimensions and try again." : "La imagen supera los 20 megapíxeles. Reduce sus dimensiones e inténtalo de nuevo.");
   }
 
   const size = 320;
@@ -4084,7 +4080,7 @@ form.addEventListener("submit", async event => {
       const croppedBlob = await new Promise((resolve, reject) => {
         editor.canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo preparar la imagen.")), "image/jpeg", 0.94);
       });
-      if (croppedBlob.size > 15 * 1024 * 1024) throw new Error("La imagen resultante supera los 15 MB. Prueba con un tamaño menor.");
+      if (croppedBlob.size > 15 * 1024 * 1024) throw new Error(isEnglish ? "The resulting image exceeds 15 MB. Try a smaller size." : "La imagen resultante supera los 15 MB. Prueba con un tamaño menor.");
       const cropData = new FormData();
       cropData.append("file", croppedBlob, "foto.jpg");
       cropData.append("width", String(editor.width));
