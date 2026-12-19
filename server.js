@@ -1416,8 +1416,18 @@ const toolFaqs = {
     ["¿La foto resultante se descarga en JPG?", "Sí. La herramienta genera un archivo JPG. Conserva también la imagen original por si necesitas otra medida o un encuadre diferente."]
   ],
   "image-crop": [
-    ["¿Qué proporciones puedo usar?", "Puedes recortar en formato cuadrado 1:1, vertical 4:5 o 9:16, horizontal 16:9 y foto 3:2."],
-    ["¿Puedo elegir qué parte de la imagen conservar?", "Sí. Elige si el recorte debe priorizar el centro, la parte superior, inferior, izquierda o derecha."]
+    ["¿Cómo recortar una imagen online con ÑAPPIX?", "Selecciona una imagen JPG, PNG o WEBP de hasta 15 MB. Escoge la proporción que necesitas y la posición que deseas conservar. Después pulsa Procesar archivo para descargar la imagen recortada."],
+    ["¿Qué proporciones de recorte están disponibles?", "Puedes elegir entre cuadrado 1:1, vertical 4:5, vertical 9:16, horizontal 16:9 y horizontal 3:2. Cada opción genera una imagen con dimensiones predefinidas."],
+    ["¿Para qué sirve la proporción 1:1?", "El formato 1:1 crea una imagen cuadrada. Puede servir para fotos de perfil, publicaciones cuadradas y otros diseños que necesitan ancho y alto iguales."],
+    ["¿Qué proporción puedo usar para una publicación vertical?", "Puedes probar 4:5 para una imagen vertical o 9:16 para historias, estados y contenido de pantalla completa en teléfonos."],
+    ["¿Qué diferencia hay entre 16:9 y 3:2?", "Ambas son proporciones horizontales. 16:9 es un formato panorámico habitual en videos y miniaturas; 3:2 es una proporción más cercana a la fotografía tradicional."],
+    ["¿Puedo elegir qué parte de la imagen conservar?", "Sí. En Posición del recorte puedes priorizar el centro, la parte superior, inferior, izquierda o derecha de la fotografía."],
+    ["¿Puedo mover el recorte libremente con el mouse?", "Esta herramienta ofrece posiciones predefinidas: centro, arriba, abajo, izquierda y derecha. No incluye un marco de recorte de movimiento libre."],
+    ["¿Se pierde una parte de la fotografía al recortar?", "Sí. Para adaptar la imagen a la proporción seleccionada, se conservan las dimensiones del marco y se descartan las zonas que quedan fuera. Elige la posición que mejor mantenga el contenido importante."],
+    ["¿Qué formato tiene la imagen descargada?", "El resultado se genera en formato PNG, independientemente de que la imagen original sea JPG, PNG o WEBP."],
+    ["¿Cuál es el tamaño máximo de archivo?", "Puedes seleccionar una imagen de hasta 15 MB. Se admiten archivos JPG, PNG y WEBP. Si el archivo supera el límite, intenta reducir su tamaño antes de cargarlo."],
+    ["¿Recortar una imagen reduce necesariamente su peso?", "No necesariamente. El recorte cambia las dimensiones y genera un archivo PNG, pero el peso final depende del contenido y de la imagen original."],
+    ["¿La herramienta es gratuita y requiere instalación?", "Puedes utilizar el recortador online desde el navegador sin instalar un programa. Selecciona tu imagen, configura el recorte y descarga el resultado."]
   ],
   "image-transform": [
     ["¿Puedo girar una imagen 90 grados?", "Sí. Puedes girarla 90, 180 o 270 grados."],
@@ -1586,7 +1596,20 @@ const currentDefinition = currentPage
         "image-convert": [["Which formats can I convert?", "Convert JPG, PNG and WEBP images to the available output formats."], ["Do I need to install software?", "No. Use the tool directly in your browser."]],
         "image-compress": [["Which image formats can I compress?", "ÑAPPIX accepts JPG, PNG and WEBP images up to 15 MB. The output keeps the original format: JPG remains JPG, PNG remains PNG and WEBP remains WEBP."], ["How do I compress an image?", "Choose a JPG, PNG or WEBP image, select Process file and wait for the operation to finish. Your browser downloads a compressed copy with -comprimida in its filename."], ["Will compression reduce image quality?", "JPG and WEBP use lossy compression, so some details may change. PNG uses lossless compression and should not alter pixel data, although the final file size depends on the image."], ["Why is my PNG not much smaller?", "PNG compression is lossless. If an image is already optimized or contains complex detail, the size reduction may be small and the resulting file may even be larger."], ["Can I choose the compression level?", "The tool applies automatic settings based on the image format. It currently does not provide a manual quality slider or a before-and-after comparison."], ["What is the maximum file size?", "You can select a JPG, PNG or WEBP file up to 15 MB. If it exceeds the limit, reduce its dimensions or use a smaller copy."], ["Why should I compress images?", "Smaller images can be easier to send, take up less storage and help reduce the weight of a web page. Always check that the result has the quality you need."]],
         "image-resize": [["Can I resize photos for documents?", "Yes. Prepare photos for documents, printing and social media."], ["Can I adjust the crop?", "Yes. Drag the image to position it inside the frame."]],
-        "image-crop": [["Which crop ratios are available?", "Choose square, portrait and landscape ratios such as 1:1, 4:5, 9:16 and 16:9."], ["Can I choose which area to keep?", "Yes. Select the crop position before processing."]],
+        "image-crop": [
+          ["How do I crop an image online with ÑAPPIX?", "Choose a JPG, PNG or WEBP image up to 15 MB. Select a crop ratio and the position you want to keep, then choose Process file to download the cropped image."],
+          ["Which crop ratios are available?", "Choose square 1:1, portrait 4:5 or 9:16, and landscape 16:9 or 3:2. Each option creates an image with preset dimensions."],
+          ["What is the 1:1 crop ratio used for?", "The 1:1 ratio creates a square image. It can be useful for profile pictures, square posts and designs that need equal width and height."],
+          ["Which ratio should I use for vertical posts?", "Try 4:5 for a portrait image or 9:16 for stories, status updates and full-screen mobile content."],
+          ["What is the difference between 16:9 and 3:2?", "Both are landscape ratios. 16:9 is a widescreen format commonly used for video and thumbnails, while 3:2 is closer to a traditional photography ratio."],
+          ["Can I choose which part of the image to keep?", "Yes. Under Crop position, you can prioritize the centre, top, bottom, left or right of the image."],
+          ["Can I freely move the crop area with my mouse?", "This tool provides preset crop positions: centre, top, bottom, left and right. It does not include a freely movable crop frame."],
+          ["Will cropping remove part of my photo?", "Yes. The image is fitted to the selected ratio, and areas outside the crop are discarded. Choose the position that keeps the most important content."],
+          ["What format will the downloaded image be?", "The result is generated as a PNG file, whether the original image was JPG, PNG or WEBP."],
+          ["What is the maximum file size?", "You can select a JPG, PNG or WEBP image up to 15 MB. If your file is larger, try reducing its size before uploading."],
+          ["Does cropping always make an image file smaller?", "Not necessarily. Cropping changes the dimensions and creates a PNG file, but the final file size depends on the image content and original file."],
+          ["Is the image cropper free and does it require installation?", "You can use the online cropper in your browser without installing software. Select an image, set the crop options and download the result."]
+        ],
         "image-transform": [["Can I rotate an image?", "Yes. Rotate images by 90, 180 or 270 degrees."], ["Can I flip an image?", "Yes. Flip it horizontally, vertically or both ways."]],
         "percentage-calculator": [["How do I calculate a percentage?", "Choose a calculation type, enter the numbers and select Calculate."], ["Can I calculate discounts and increases?", "Yes. The calculator supports percentages, increases and decreases."]],
         "pdf-merge": [["How do I merge PDF files?", "Select two or more PDF files, arrange pages if needed and select Process file."], ["Can I change the page order?", "Yes. Drag the page previews into the order you want."]],
