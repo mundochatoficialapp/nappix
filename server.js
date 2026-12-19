@@ -1328,7 +1328,8 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text."],
       ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive."],
       ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."],
-      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases."]
+      ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats."],
+      ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos."]
     ]}
   ];
   const cards = groups.map(group => `
@@ -1584,8 +1585,8 @@ res.send(`<!DOCTYPE html>
 <meta name="description" content="${currentPage ? (pageDescription || currentPage.description) : "Utiliza herramientas online gratis para unir y editar PDF, convertir y comprimir imágenes, crear códigos QR, comprimir ZIP y convertir audio y video con ÑAPPIX."}"><meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://xn--appix-nta.com${req.path === "/" ? "/" : req.path}">
-<link rel="alternate" hreflang="es" href="https://xn--appix-nta.com/">
-<link rel="alternate" hreflang="en" href="https://xn--appix-nta.com/en/">
+<link rel="alternate" hreflang="es" href="https://xn--appix-nta.com${isEnglishPage ? sourcePath : (currentPage ? sourcePath : "/")}">
+<link rel="alternate" hreflang="en" href="https://xn--appix-nta.com${isEnglishPage ? req.path : (Object.entries(englishToolRoutes).find(([, spanishPath]) => spanishPath === sourcePath)?.[0] || "/en/")}">
 <link rel="alternate" hreflang="x-default" href="https://xn--appix-nta.com/">
 
 <meta property="og:type" content="website">
@@ -2231,17 +2232,10 @@ footer{
 
 <header>
   <div class="nav">
-    <a href="/" class="logo">ÑAPP<span>IX</span></a>
+    <a href="${isEnglishPage ? "/en/" : "/"}" class="logo">ÑAPP<span>IX</span></a>
 
     <nav>
-      <a href="/">Inicio</a>
-      <a href="/convertir-imagenes">Imágenes</a>
-      <a href="/unir-pdf">Unir PDF</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/nosotros.html">Nosotros</a>
-      <a href="/contacto.html">Contacto</a>
-      <a href="/privacidad.html">Privacidad</a>
-      <a href="/en/">English</a>
+      ${isEnglishPage ? '<a href="/en/">Home</a><a href="/en/convert-images">Images</a><a href="/en/merge-pdf">Merge PDF</a><a href="/en/">All tools</a><a href="/">Español</a>' : '<a href="/">Inicio</a><a href="/convertir-imagenes">Imágenes</a><a href="/unir-pdf">Unir PDF</a><a href="/blog.html">Blog</a><a href="/nosotros.html">Nosotros</a><a href="/contacto.html">Contacto</a><a href="/privacidad.html">Privacidad</a><a href="/en/">English</a>'}
     </nav>
   </div>
 </header>
