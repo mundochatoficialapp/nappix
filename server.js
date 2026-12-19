@@ -1367,7 +1367,7 @@ app.get(["/en", "/en/"], (req, res) => {
 <body>
 <header><div class="nav"><a class="logo" href="/en/">ÑAPP<span>IX</span></a><a class="lang" href="/">Español · ES</a></div></header>
 <main>
-<section class="hero" ${currentPage ? 'style="display:none"' : ""}><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
+<section class="hero"><span class="tag">FREE ONLINE DIGITAL TOOLS</span><h1>Free online tools to convert and organize your files</h1><p>Convert images, compress files, edit PDF documents, create QR codes and work with audio and video — right from your browser.</p><div class="benefits">✓ Free to use &nbsp; ✓ No installation required &nbsp; ✓ Easy to use</div></section>
 ${cards}
 <div class="note"><strong>English version:</strong> Use ÑAPPIX tools in English. You can switch to the Spanish version at any time.</div>
 </main>
