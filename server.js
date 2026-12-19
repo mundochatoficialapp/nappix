@@ -1391,8 +1391,18 @@ const toolFaqs = {
     ["¿Qué tamaño máximo admite?", "Puedes seleccionar imágenes JPG, PNG o WEBP de hasta 15 MB. Si la imagen es demasiado grande o supera el límite de procesamiento, reduce sus dimensiones e inténtalo de nuevo."]
   ],
   "image-convert": [
-    ["¿Qué formatos de imagen puedo convertir?", "Puedes convertir imágenes JPG, PNG y WEBP a los formatos disponibles."],
-    ["¿Necesito instalar un programa?", "No. Puedes convertir tus imágenes directamente desde el navegador."]
+    ["¿Qué formatos de imagen puedo convertir?", "Puedes cargar imágenes JPG, PNG o WEBP y elegir PNG, JPG o WEBP como formato de salida. La herramienta permite convertir entre estos tres formatos."],
+    ["¿Cómo convierto una imagen paso a paso?", "Selecciona una imagen JPG, PNG o WEBP, elige el formato de salida en el menú y pulsa Procesar archivo. Cuando termine la conversión, ÑAPPIX descargará automáticamente una copia en el formato elegido."],
+    ["¿Cuál es la diferencia entre JPG, PNG y WEBP?", "JPG es habitual en fotografías y suele generar archivos relativamente ligeros, pero no admite transparencia. PNG conserva la transparencia y es útil para gráficos, capturas e imágenes con bordes definidos. WEBP es un formato moderno que puede ofrecer archivos más ligeros con buena calidad; su compatibilidad depende del programa o plataforma donde quieras utilizarlo."],
+    ["¿Cuándo debería elegir JPG?", "Elige JPG para fotografías y para compartir imágenes cuando no necesites un fondo transparente. La conversión de ÑAPPIX utiliza calidad JPEG 90; al ser un formato con pérdida, puede modificar algunos detalles de la imagen."],
+    ["¿Cuándo debería elegir PNG?", "Elige PNG cuando necesites conservar transparencia o utilizar gráficos, logotipos y capturas con bordes nítidos. PNG utiliza compresión sin pérdida, aunque el archivo puede quedar más pesado que un JPG o WEBP."],
+    ["¿Cuándo debería elegir WEBP?", "WEBP puede ser una buena opción para imágenes de sitios web y contenido digital cuando la plataforma de destino lo admite. ÑAPPIX genera WEBP con calidad 90; comprueba la compatibilidad antes de compartirlo o publicarlo."],
+    ["¿La conversión mantiene la calidad original?", "Depende del formato de salida. PNG utiliza compresión sin pérdida, mientras que JPG y WEBP se generan con calidad 90 y pueden descartar parte de la información de la imagen. Conserva el original si necesitas comparar o volver a convertir."],
+    ["¿Puedo convertir una imagen PNG transparente a JPG?", "Sí, pero JPG no admite transparencia. Si el archivo de origen tiene zonas transparentes, estas no podrán conservarse en el resultado JPG. Elige PNG o WEBP si necesitas mantener transparencia."],
+    ["¿Qué tamaño máximo de imagen admite?", "Puedes cargar una imagen JPG, PNG o WEBP de hasta 15 MB por operación. La herramienta procesa un archivo a la vez."],
+    ["¿Puedo convertir varias imágenes al mismo tiempo?", "Actualmente la herramienta convierte un archivo por operación. Para convertir otra imagen, repite el proceso con el siguiente archivo."],
+    ["¿Necesito instalar un programa?", "No. Puedes utilizar el conversor directamente desde el navegador, sin instalar un editor de imágenes."],
+    ["¿La conversión cambia las dimensiones de la imagen?", "La herramienta convierte el formato y aplica la orientación indicada por los metadatos de la fotografía. No ofrece controles para cambiar manualmente el ancho o el alto; utiliza la herramienta de redimensionar si necesitas otras dimensiones."]
   ],
   "image-compress": [
     ["¿Qué formatos puedo comprimir?", "ÑAPPIX acepta imágenes JPG, PNG y WEBP de hasta 15 MB por archivo. El resultado conserva el formato de origen: JPG se descarga como JPG, PNG como PNG y WEBP como WEBP."],
@@ -1602,7 +1612,20 @@ const currentDefinition = currentPage
       fields: [],
       faqs: isEnglishPage ? ({
         "remove-bg": [["How do I remove an image background?", "Choose a JPG, PNG or WEBP image up to 15 MB and select Remove background. Your browser loads the detection model, analyzes the image and creates a transparent preview that you can download as a PNG."], ["Is my image uploaded to ÑAPPIX servers?", "No. Your photo is processed in your browser and is not sent to ÑAPPIX servers. The browser does download the processing engine and detection model from external services."], ["Which images work best?", "Clear, well-lit images where the main person or object stands out from the background usually produce better results."], ["Can every background be removed perfectly?", "Results depend on the image and detection model. Complex backgrounds, fine hair, transparent objects and poorly defined subjects may leave imperfect edges."], ["Why can the first use take longer?", "The processing engine and detection model must load the first time. Loading time depends on your connection, device and image size."]],
-        "image-convert": [["Which formats can I convert?", "Convert JPG, PNG and WEBP images to the available output formats."], ["Do I need to install software?", "No. Use the tool directly in your browser."]],
+        "image-convert": [
+          ["Which image formats can I convert?", "Upload a JPG, PNG or WEBP image and choose PNG, JPG or WEBP as the output format. The tool converts between these three formats."],
+          ["How do I convert an image step by step?", "Choose a JPG, PNG or WEBP image, select an output format from the menu and click Process file. When conversion is complete, ÑAPPIX automatically downloads a copy in the selected format."],
+          ["What is the difference between JPG, PNG and WEBP?", "JPG is common for photographs and often creates relatively small files, but it does not support transparency. PNG preserves transparency and is useful for graphics, screenshots and sharp edges. WEBP is a modern format that can provide smaller files with good quality; compatibility depends on the app or platform where you use it."],
+          ["When should I choose JPG?", "Choose JPG for photographs and sharing images when you do not need a transparent background. ÑAPPIX converts to JPEG at quality 90; because JPG is lossy, some image details may change."],
+          ["When should I choose PNG?", "Choose PNG when you need transparency or are working with graphics, logos and screenshots with crisp edges. PNG uses lossless compression, although the resulting file may be larger than JPG or WEBP."],
+          ["When should I choose WEBP?", "WEBP can be a useful choice for websites and digital content when the destination supports it. ÑAPPIX creates WEBP at quality 90; check compatibility before sharing or publishing the file."],
+          ["Will conversion preserve the original image quality?", "It depends on the output format. PNG uses lossless compression, while JPG and WEBP are generated at quality 90 and may discard some image information. Keep the original if you need to compare or convert again."],
+          ["Can I convert a transparent PNG to JPG?", "Yes, but JPG does not support transparency. Transparent areas from the source image cannot remain transparent in a JPG result. Choose PNG or WEBP if you need to preserve transparency."],
+          ["What is the maximum image file size?", "You can upload one JPG, PNG or WEBP image up to 15 MB per operation."],
+          ["Can I convert multiple images at once?", "The tool currently converts one file per operation. Repeat the process for each additional image."],
+          ["Do I need to install software?", "No. Use the converter directly in your browser without installing an image editor."],
+          ["Does conversion change the image dimensions?", "The tool converts the format and applies the orientation stored in the photo metadata. It does not provide manual width or height controls; use the image resizing tool if you need different dimensions."]
+        ],
         "image-compress": [["Which image formats can I compress?", "ÑAPPIX accepts JPG, PNG and WEBP images up to 15 MB. The output keeps the original format: JPG remains JPG, PNG remains PNG and WEBP remains WEBP."], ["How do I compress an image?", "Choose a JPG, PNG or WEBP image, select Process file and wait for the operation to finish. Your browser downloads a compressed copy with -comprimida in its filename."], ["Will compression reduce image quality?", "JPG and WEBP use lossy compression, so some details may change. PNG uses lossless compression and should not alter pixel data, although the final file size depends on the image."], ["Why is my PNG not much smaller?", "PNG compression is lossless. If an image is already optimized or contains complex detail, the size reduction may be small and the resulting file may even be larger."], ["Can I choose the compression level?", "The tool applies automatic settings based on the image format. It currently does not provide a manual quality slider or a before-and-after comparison."], ["What is the maximum file size?", "You can select a JPG, PNG or WEBP file up to 15 MB. If it exceeds the limit, reduce its dimensions or use a smaller copy."], ["Why should I compress images?", "Smaller images can be easier to send, take up less storage and help reduce the weight of a web page. Always check that the result has the quality you need."]],
         "image-resize": [["Can I resize photos for documents?", "Yes. Prepare photos for documents, printing and social media."], ["Can I adjust the crop?", "Yes. Drag the image to position it inside the frame."]],
         "image-crop": [
@@ -2618,6 +2641,30 @@ ${currentPage && currentDefinition ? `
 
     <h2>${isEnglishPage ? "What to expect and current limitations" : "Qué puedes esperar y cuáles son sus limitaciones"}</h2>
     <p>${isEnglishPage ? "Automatic background removal is an estimate, not a manual editing service. Hair strands, transparent materials, shadows, similar colors between subject and background, and crowded scenes can affect the result. The first use may take longer because the browser needs to load the processing engine and model. A compatible, up-to-date browser and a stable internet connection are recommended." : "La eliminación automática del fondo es una estimación, no un servicio de edición manual. Los cabellos sueltos, materiales transparentes, sombras, colores similares entre el sujeto y el fondo y escenas con muchos elementos pueden afectar el resultado. El primer uso puede tardar más porque el navegador necesita cargar el motor de procesamiento y el modelo. Se recomienda utilizar un navegador actualizado y una conexión estable a internet."}</p>
+  ` : ""}
+
+  ${currentPage.tool === "image-convert" ? `
+    <h2>${isEnglishPage ? "Understanding JPG, PNG and WEBP" : "Conoce los formatos JPG, PNG y WEBP"}</h2>
+    <p>${isEnglishPage ? "Image formats store visual information in different ways. JPG is widely used for photographs and everyday sharing. PNG is useful for transparent graphics and screenshots. WEBP is designed for modern web use and can offer a useful balance between file size and visual quality. The best choice depends on how you plan to use the image and which formats your destination supports." : "Los formatos de imagen guardan la información visual de distintas maneras. JPG se utiliza mucho en fotografías y para compartir imágenes. PNG es útil para gráficos con transparencia y capturas de pantalla. WEBP está pensado para el entorno digital moderno y puede ofrecer un equilibrio entre el peso del archivo y la calidad visual. La mejor opción depende del uso que le darás a la imagen y de los formatos que admita la plataforma de destino."}</p>
+
+    <h2>${isEnglishPage ? "How to convert an image with ÑAPPIX" : "Cómo convertir una imagen con ÑAPPIX"}</h2>
+    <ol>
+      <li>${isEnglishPage ? "Select one JPG, PNG or WEBP image. The maximum file size is 15 MB." : "Selecciona una imagen JPG, PNG o WEBP. El tamaño máximo permitido es de 15 MB."}</li>
+      <li>${isEnglishPage ? "Open the output format menu and choose PNG, JPG or WEBP." : "Abre el menú de formato de salida y elige PNG, JPG o WEBP."}</li>
+      <li>${isEnglishPage ? "Click Process file and wait while the image is converted." : "Pulsa Procesar archivo y espera mientras se convierte la imagen."}</li>
+      <li>${isEnglishPage ? "Open the downloaded file and check its appearance and transparency if relevant." : "Abre el archivo descargado y comprueba su apariencia y transparencia, si corresponde."}</li>
+    </ol>
+
+    <h2>${isEnglishPage ? "Choosing the right output format" : "Cómo elegir el formato de salida"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Choose JPG for photographs when you do not need transparency and want a widely supported format." : "Elige JPG para fotografías cuando no necesites transparencia y quieras un formato ampliamente compatible."}</li>
+      <li>${isEnglishPage ? "Choose PNG for logos, screenshots or graphics where transparency and crisp edges matter." : "Elige PNG para logotipos, capturas o gráficos en los que importen la transparencia y los bordes definidos."}</li>
+      <li>${isEnglishPage ? "Choose WEBP for web and digital use when the destination platform supports it." : "Elige WEBP para páginas web y contenido digital cuando la plataforma de destino sea compatible."}</li>
+      <li>${isEnglishPage ? "Keep a copy of the original image before converting, especially when using a lossy output format." : "Conserva una copia de la imagen original antes de convertirla, especialmente si utilizas un formato de salida con pérdida."}</li>
+    </ul>
+
+    <h2>${isEnglishPage ? "What conversion changes — and what it does not" : "Qué cambia al convertir una imagen y qué debes tener en cuenta"}</h2>
+    <p>${isEnglishPage ? "The converter changes the file format; it is not an image editor and does not provide manual resizing or cropping controls. PNG output uses PNG encoding, while JPG and WEBP output are encoded at quality 90. JPG and WEBP are lossy formats, so the converted image may not be pixel-identical to the original. JPG cannot preserve transparent areas. The tool accepts one JPG, PNG or WEBP file up to 15 MB per operation." : "El conversor cambia el formato del archivo; no es un editor de imágenes y no incluye controles para redimensionar o recortar manualmente. La salida PNG utiliza codificación PNG, mientras que JPG y WEBP se generan con calidad 90. JPG y WEBP son formatos con pérdida, por lo que la imagen convertida puede no ser idéntica píxel por píxel al original. JPG no puede conservar zonas transparentes. La herramienta admite un archivo JPG, PNG o WEBP de hasta 15 MB por operación."}</p>
   ` : ""}
 
   ${currentPage.tool === "image-compress" ? `
