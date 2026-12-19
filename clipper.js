@@ -151,7 +151,8 @@ async function analyzeJob(job) {
     "Cada clip debe durar entre 12 y 60 segundos, estar dentro de la duración real del video y comenzar/terminar en límites naturales de frase o acción.",
     "Evita silencios largos, repeticiones y fragmentos que empiecen o terminen a mitad de palabra.",
     "No inventes contenido ni timestamps. Ordena por potencial de interés, no necesariamente por orden cronológico.",
-    "Devuelve únicamente JSON válido con esta forma: {\"clips\":[{\"title\":\"título corto\",\"start\":12.4,\"end\":48.2,\"reason\":\"por qué funciona\",\"hook\":\"frase o idea inicial\"}]}",
+    "Devuelve únicamente JSON válido con esta forma: {\"clips\":[{\"title\":\"título corto\",\"start\":12.4,\"end\":48.2,\"reason\":\"por qué funciona\",\"hook\":\"frase o idea inicial\"}],\"subtitles\":[{\"start\":1.2,\"end\":3.8,\"text\":\"Texto exacto que se escucha\"}]}",
+    "Además de los clips, transcribe el diálogo audible de todo el video en fragmentos breves de subtítulos. Cada fragmento debe durar aproximadamente entre 1 y 5 segundos, conservar las palabras tal como se dicen, usar marcas de tiempo en segundos desde el inicio del video y no inventar diálogo. Omite música sin voz y sonidos no verbales. Si no hay diálogo, devuelve subtitles como arreglo vacío.",
     "Duración del video en segundos: " + job.duration.toFixed(2),
     "Propón de 5 a 10 clips distintos, sin solapamientos importantes."
   ].join("\n");
@@ -173,7 +174,7 @@ async function analyzeJob(job) {
         generationConfig: {
           responseMimeType: "application/json",
           temperature: 0.35,
-          maxOutputTokens: 4096
+          maxOutputTokens: 8192
         }
       })
     }
@@ -187,12 +188,26 @@ async function analyzeJob(job) {
   try { parsed = JSON.parse(text); }
   catch { throw new Error("La IA no devolvió una lista de clips válida. Inténtalo nuevamente."); }
   const clips = Array.isArray(parsed.clips) ? parsed.clips : [];
+  const subtitles = (Array.isArray(parsed.subtitles) ? parsed.subtitles : [])
+    .map(item => ({
+      start: Number(item.start),
+      end: Number(item.end),
+      text: String(item.text || "").replace(/\\s+/g, " ").trim().slice(0, 220)
+    }))
+    .filter(item =>
+      Number.isFinite(item.start) && Number.isFinite(item.end) &&
+      item.start >= 0 && item.end <= job.duration &&
+      item.end > item.start && item.text
+    )
+    .sort((a, b) => a.start - b.start)
+    .slice(0, 1200);
   const valid = clips.map(clip => ({
     title: String(clip.title || "Momento destacado").slice(0, 90),
     start: Number(clip.start),
     end: Number(clip.end),
     reason: String(clip.reason || "").slice(0, 240),
-    hook: String(clip.hook || "").slice(0, 180)
+    hook: String(clip.hook || "").slice(0, 180),
+    subtitles: subtitles.filter(item => item.end > Number(clip.start) && item.start < Number(clip.end))
   })).filter(clip =>
     Number.isFinite(clip.start) && Number.isFinite(clip.end) &&
     clip.start >= 0 && clip.end <= job.duration &&
@@ -288,19 +303,53 @@ function registerClipperRoutes(app) {
       return res.status(400).json({ error: "Ajusta el clip a una duración entre 3 y 90 segundos." });
     }
     const output = path.join(job.dir, "clip-" + index + "-" + Date.now() + ".mp4");
+    const requestedSubtitles = Array.isArray(req.body && req.body.subtitles) ? req.body.subtitles : [];
+    const subtitleLines = requestedSubtitles.slice(0, 1200).map((item, i) => {
+      const original = clip.subtitles && clip.subtitles[i];
+      const text = String(item && item.text !== undefined ? item.text : original && original.text || "")
+        .replace(/[\\r\\n]+/g, " ").replace(/\\s+/g, " ").trim().slice(0, 220);
+      const absoluteStart = Number(original && original.start);
+      const absoluteEnd = Number(original && original.end);
+      if (!text || !Number.isFinite(absoluteStart) || !Number.isFinite(absoluteEnd)) return null;
+      const from = Math.max(absoluteStart, start);
+      const to = Math.min(absoluteEnd, end);
+      if (to <= from) return null;
+      const stamp = seconds => {
+        const ms = Math.max(0, Math.round(seconds * 1000));
+        const h = String(Math.floor(ms / 3600000)).padStart(2, "0");
+        const m = String(Math.floor(ms % 3600000 / 60000)).padStart(2, "0");
+        const s = String(Math.floor(ms % 60000 / 1000)).padStart(2, "0");
+        const milli = String(ms % 1000).padStart(3, "0");
+        return h + ":" + m + ":" + s + "," + milli;
+      };
+      return (i + 1) + "\\n" + stamp(from - start) + " --> " + stamp(to - start) + "\\n" + text + "\\n";
+    }).filter(Boolean);
+    const subtitleFile = path.join(job.dir, "clip-" + index + "-" + Date.now() + ".srt");
+    const includeSubtitles = subtitleLines.length > 0;
     try {
-      await execFileAsync(require("ffmpeg-static"), [
-        "-y", "-hide_banner", "-ss", String(start), "-i", job.input,
-        "-t", String(end - start), "-map", "0:v:0", "-map", "0:a?",
+      const args = [
+        "-y", "-hide_banner", "-ss", String(start), "-i", job.input
+      ];
+      if (includeSubtitles) {
+        fs.writeFileSync(subtitleFile, "\\uFEFF" + subtitleLines.join("\\n"), "utf8");
+        args.push("-i", subtitleFile);
+      }
+      args.push("-t", String(end - start), "-map", "0:v:0", "-map", "0:a?");
+      if (includeSubtitles) args.push("-map", "1:0");
+      args.push(
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
-        "-movflags", "+faststart", output
-      ], { timeout: 5 * 60 * 1000, maxBuffer: 2 * 1024 * 1024 });
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k"
+      );
+      if (includeSubtitles) args.push("-c:s", "mov_text");
+      args.push("-movflags", "+faststart", output);
+      await execFileAsync(require("ffmpeg-static"), args, { timeout: 5 * 60 * 1000, maxBuffer: 2 * 1024 * 1024 });
       res.download(output, "clip-" + (index + 1) + "-nappix.mp4", () => {
         fs.unlink(output, () => {});
+        fs.unlink(subtitleFile, () => {});
       });
     } catch (error) {
       fs.unlink(output, () => {});
+      fs.unlink(subtitleFile, () => {});
       console.error("ÑAPPIX clip render:", error.message);
       if (!res.headersSent) res.status(500).json({ error: "No se pudo exportar el clip. Inténtalo nuevamente." });
     }
