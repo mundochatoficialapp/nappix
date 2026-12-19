@@ -1523,8 +1523,18 @@ const toolFaqs = {
     ["¿Qué hago si la conversión falla o el Word se ve diferente?", "Comprueba que el PDF no esté dañado, que no tenga contraseña y que cumpla los límites de 25 MB y 30 páginas. Si el DOCX se genera pero cambia el diseño, revisa y ajusta el formato desde tu editor de Word."]
   ],
   "pdf-images": [
-    ["¿Puedo convertir cada página del PDF en una imagen?", "Sí. Puedes exportar las páginas como JPG o PNG."],
-    ["¿Cómo recibo las imágenes?", "Las imágenes generadas se descargan juntas en un archivo ZIP."]
+    ["¿Cómo convertir un PDF a imágenes con ÑAPPIX?", "Abre la herramienta PDF a imágenes, selecciona tu documento PDF, elige JPG o PNG y pulsa Procesar archivo. ÑAPPIX convertirá las páginas y preparará la descarga."],
+    ["¿Qué formatos de imagen puedo elegir?", "Puedes convertir las páginas del PDF a JPG o PNG. No se ofrecen otros formatos de salida en esta herramienta."],
+    ["¿Cómo se descargan las imágenes?", "Si el PDF contiene varias páginas, las imágenes se reúnen en un archivo ZIP para descargarlas juntas. Si contiene una sola página, se descarga directamente un archivo JPG o PNG."],
+    ["¿Puedo convertir todas las páginas del documento?", "Sí. La herramienta procesa todas las páginas del PDF; no incluye una selección para convertir únicamente algunas páginas."],
+    ["¿Cuántas páginas puede tener el PDF?", "Puedes convertir documentos de hasta 30 páginas por operación."],
+    ["¿Cuál es el tamaño máximo del archivo?", "Puedes seleccionar un archivo PDF de hasta 25 MB por operación."],
+    ["¿Puedo convertir varios PDF al mismo tiempo?", "No. Se procesa un documento PDF por operación. Cuando termine, puedes iniciar otro proceso con un archivo diferente."],
+    ["¿Qué resolución tienen las imágenes generadas?", "Las páginas se renderizan con una escala de 1,5 respecto a las dimensiones del PDF. El resultado depende del tamaño de página y del contenido original."],
+    ["¿JPG o PNG: cuál debo elegir?", "JPG suele ser práctico para páginas con fotografías y archivos más ligeros. PNG puede conservar mejor los bordes del texto y los gráficos, aunque el archivo puede ocupar más espacio."],
+    ["¿El texto de la página se puede editar después?", "No. La herramienta crea imágenes de las páginas; el texto pasa a formar parte de la imagen y no queda como texto editable."],
+    ["¿Puedo convertir un PDF escaneado?", "Sí. Como se convierte la página visual en una imagen, también puedes convertir documentos escaneados, siempre que el PDF se pueda abrir y procesar."],
+    ["¿Qué hago si la conversión falla?", "Comprueba que el PDF no esté dañado o protegido, que tenga 30 páginas o menos y que no supere los 25 MB. Si el problema continúa, prueba con una copia del documento."]
   ],
  
 "pdf-compress": [
@@ -1781,7 +1791,20 @@ const currentDefinition = currentPage
            ["Can I convert a password-protected PDF?", "Encrypted or password-protected PDFs may not open for conversion. Use a document that you can open without password restrictions."],
            ["What if the conversion fails or the Word layout looks different?", "Check that the PDF is not damaged, is not password-protected and meets the 25 MB and 30-page limits. If the DOCX is created but its layout changes, review and adjust the formatting in your Word editor."]
          ],
-        "pdf-images": [["Can I convert PDF pages to images?", "Yes. Export pages as JPG or PNG images in a ZIP file."]],
+        "pdf-images": [
+          ["How do I convert a PDF to images with ÑAPPIX?", "Open the PDF to Images tool, choose your PDF document, select JPG or PNG and click Process file. ÑAPPIX converts the pages and prepares the download."],
+          ["Which image formats can I choose?", "You can convert PDF pages to JPG or PNG. The tool does not currently offer other output formats."],
+          ["How are the images downloaded?", "If the PDF has multiple pages, the images are bundled into a ZIP file for one download. If it has only one page, the JPG or PNG image downloads directly."],
+          ["Can I convert every page in the document?", "Yes. The tool processes all pages in the PDF; it does not provide an option to select only specific pages."],
+          ["How many pages can the PDF contain?", "You can convert PDF documents with up to 30 pages per operation."],
+          ["What is the maximum PDF file size?", "You can select one PDF file up to 25 MB per operation."],
+          ["Can I convert multiple PDFs at once?", "No. The tool processes one PDF document per operation. Start another process for each additional file."],
+          ["What resolution are the images?", "Pages are rendered at a scale of 1.5 relative to the PDF page dimensions. The output size depends on the original page size and content."],
+          ["Should I choose JPG or PNG?", "JPG is often practical for pages with photos and smaller files. PNG can preserve text edges and graphics well, but the resulting file may be larger."],
+          ["Can I edit the text in the converted image?", "No. The tool creates images of the pages, so text becomes part of the image and is not editable as text."],
+          ["Can I convert a scanned PDF?", "Yes. Because the page is converted visually into an image, scanned documents can also be converted as long as the PDF can be opened and processed."],
+          ["What should I do if the conversion fails?", "Check that the PDF is not damaged or password-protected, has no more than 30 pages and is no larger than 25 MB. If the problem continues, try a copy of the document."]
+        ],
         "pdf-compress": [
            ["How do I compress a PDF online with ÑAPPIX?", "Open the Compress PDF tool, choose a PDF document and click Process file. When processing is complete, download the newly optimized document."],
            ["How does this tool try to reduce PDF file size?", "ÑAPPIX saves the document again using object streams to optimize its internal structure. It does not recompress images or offer adjustable compression levels."],
