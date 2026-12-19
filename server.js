@@ -3296,7 +3296,7 @@ const pageTools = ${JSON.stringify(
 const toolPaths = Object.fromEntries(
   Object.entries(pageTools).map(([path, tool]) => [tool, path])
 );
-if (isEnglish) Object.assign(toolPaths, Object.fromEntries(Object.entries(englishToolRoutes).map(([path, source]) => [toolPages[source]?.tool, path])));
+if (isEnglish) Object.assign(toolPaths, Object.fromEntries(Object.entries(englishToolRoutes).map(([path, source]) => [pageTools[source], path]).filter(([tool]) => Boolean(tool))));
 
 document.querySelectorAll(".tool").forEach(button => {
   button.addEventListener("click", () => {
