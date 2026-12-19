@@ -106,7 +106,7 @@ function isMedia(file) {
 
 const mediaUpload = multer({
   storage,
-  limits: { fileSize: MAX_FILE_BYTES, files: 1 },
+  limits: { fileSize: MAX_FILE_BYTES, files: 5 },
   fileFilter: (req, file, cb) => cb(null, isMedia(file))
 });
 
