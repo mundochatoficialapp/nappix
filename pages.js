@@ -107,61 +107,6 @@ const TOOLS = [
     tip: "La imagen conserva sus proporciones: cabe dentro del ancho y el alto indicados sin deformarse, y nunca se agranda por encima de su tamaño original. El resultado se descarga en PNG. Máximo 5000 píxeles por lado."
   },
 
-  {
-    slug: "recortar-imagenes", category: "images", icon: "✂️",
-    name: "Recortar imágenes", short: "Ajusta el encuadre con proporciones para redes.",
-    metaTitle: "Recortar imágenes online gratis | ÑAPPIX",
-    metaDescription: "Recorta imágenes JPG, PNG y WEBP con proporciones cuadradas, verticales y horizontales. Gratis y sin registro.",
-    description: "Elige una proporción y la posición del recorte para adaptar tu imagen.",
-    endpoint: "/api/image/crop",
-    fields: [
-      imageFile,
-      { type: "select", name: "ratio", label: "Proporción del recorte", options: [
-        opt("1:1", "Cuadrada 1:1"),
-        opt("4:5", "Vertical 4:5 · Instagram"),
-        opt("9:16", "Historia / Reel 9:16"),
-        opt("16:9", "Horizontal 16:9"),
-        opt("3:2", "Foto 3:2")
-      ]},
-      { type: "select", name: "position", label: "Posición del recorte", options: [
-        opt("centre", "Centro"),
-        opt("north", "Parte superior"),
-        opt("south", "Parte inferior"),
-        opt("west", "Lado izquierdo"),
-        opt("east", "Lado derecho")
-      ]}
-    ],
-    intro: "Adapta una fotografía a formatos cuadrados, verticales u horizontales. ÑAPPIX ajusta el encuadre desde el centro o desde la zona que elijas y genera una imagen PNG.",
-    steps: ["Selecciona una imagen JPG, PNG o WEBP.", "Elige la proporción y la posición del recorte.", "Pulsa «Procesar archivo» y descarga la imagen recortada."],
-    tip: "El recorte se realiza automáticamente según la proporción elegida; puedes cambiar la posición para conservar la parte más importante de la foto. Máximo 15 MB."
-  },
-  {
-    slug: "girar-voltear-imagenes", category: "images", icon: "🔄",
-    name: "Girar y voltear imágenes", short: "Corrige la orientación de tus fotografías.",
-    metaTitle: "Girar y voltear imágenes online gratis | ÑAPPIX",
-    metaDescription: "Gira imágenes 90, 180 o 270 grados y voltéalas horizontal o verticalmente. Gratis, rápido y sin registro.",
-    description: "Gira o voltea tu imagen para corregir su orientación.",
-    endpoint: "/api/image/transform",
-    fields: [
-      imageFile,
-      { type: "select", name: "degrees", label: "Girar imagen", options: [
-        opt("0", "Sin giro"),
-        opt("90", "90° a la derecha"),
-        opt("180", "180°"),
-        opt("270", "90° a la izquierda")
-      ]},
-      { type: "select", name: "flip", label: "Voltear imagen", options: [
-        opt("none", "Sin volteo"),
-        opt("horizontal", "Horizontal"),
-        opt("vertical", "Vertical"),
-        opt("both", "Horizontal y vertical")
-      ]}
-    ],
-    intro: "Corrige fotos que quedaron de lado o al revés. Puedes girarlas en cuartos de vuelta y reflejarlas horizontal o verticalmente.",
-    steps: ["Selecciona una imagen JPG, PNG o WEBP.", "Elige el giro y, si lo necesitas, el tipo de volteo.", "Pulsa «Procesar archivo» y descarga la imagen ajustada."],
-    tip: "El resultado se guarda en PNG para conservar la calidad y la transparencia. Máximo 15 MB."
-  },
-
   // ---------------- PDF ----------------
   {
     slug: "unir-pdf", category: "pdf", icon: "📚",
