@@ -2548,6 +2548,27 @@ main{max-width:1150px;margin:auto;padding:35px 22px 65px}
 .seo-content h2{font-size:19px;margin:26px 0 10px}
 .seo-content p,.seo-content li{color:var(--muted);font-size:14px}
 .seo-content li{margin:8px 0}
+
+/* Footer oficial de ÑAPPIX */
+.site-footer{
+  margin-top:56px;
+  padding:42px 20px 24px;
+  color:#e9e3ff;
+  background:linear-gradient(135deg,#24134f 0%,#4321a5 58%,#30206f 100%);
+}
+.footer-inner{max-width:1100px;margin:0 auto;text-align:center}
+.footer-brand{display:inline-flex;align-items:center;gap:3px;color:#fff;text-decoration:none;font-size:34px;font-weight:800;letter-spacing:-2px}
+.footer-brand span{color:#45dfd0}
+.footer-tagline{margin:9px 0 22px;color:#d8cff7;font-size:14px;line-height:1.6}
+.footer-social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 auto 25px}
+.footer-social a{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid #ffffff45;border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.footer-social a:hover{background:#ffffff1c;border-color:#ffffffa8;transform:translateY(-2px)}
+.footer-social svg{width:18px;height:18px;fill:currentColor;flex:0 0 auto}
+.footer-domain{display:inline-block;margin:0 0 18px;color:#fff;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.3px}
+.footer-domain:hover{text-decoration:underline}
+.footer-bottom{padding-top:18px;border-top:1px solid #ffffff30;color:#c9bee9;font-size:11px;line-height:1.7}
+@media(max-width:560px){.site-footer{margin-top:38px;padding:34px 16px 20px}.footer-brand{font-size:30px}.footer-social{gap:9px}.footer-social a{padding:9px 13px}}
+
 .related-tools{padding-left:22px}
 .related-tools a{color:var(--purple);font-weight:700;text-decoration:none}
 .related-tools a:hover{text-decoration:underline}
@@ -3389,6 +3410,25 @@ ${!currentPage ? `
   </ul>
 </section>
 ` : ""}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="${isEnglishPage ? "/en/" : "/"}" aria-label="ÑAPPIX - ${isEnglishPage ? "Home" : "Inicio"}">ÑAPP<span>IX</span></a>
+    <p class="footer-tagline">${isEnglishPage ? "Free online tools to make your digital life easier." : "Herramientas digitales gratis para hacer tu vida más fácil."}</p>
+    <div class="footer-social" aria-label="${isEnglishPage ? "Social media" : "Redes sociales"}">
+      <a href="https://www.facebook.com/nappixweb/" target="_blank" rel="noopener noreferrer" aria-label="ÑAPPIX en Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5v2.1H7v3.2h2.9V21h3.6z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.instagram.com/nappixweb/" target="_blank" rel="noopener noreferrer" aria-label="ÑAPPIX en Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+        Instagram
+      </a>
+    </div>
+    <a class="footer-domain" href="https://xn--appix-nta.com/">ñappix.com</a>
+    <div class="footer-bottom">© ${new Date().getFullYear()} ÑAPPIX. ${isEnglishPage ? "All rights reserved." : "Todos los derechos reservados."}</div>
+  </div>
+</footer>
+
 <script>
 const isEnglish = ${isEnglishPage};
 function translateServerError(error) {
