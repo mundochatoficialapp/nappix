@@ -3839,6 +3839,46 @@ card.addEventListener("drop", event => {
     input.required = Boolean(field.required) && id !== "video-merge";
     wrapper.appendChild(input);
     fields.appendChild(wrapper);
+
+    // Las herramientas con selección múltiple conservan los archivos
+    // anteriores cuando el usuario vuelve a abrir el selector.
+    if (field.multiple && id !== "video-merge") {
+      const accumulatedFiles = [];
+      const maxFiles = id === "zip" ? 5 : 10;
+
+      input.addEventListener("change", () => {
+        const incomingFiles = Array.from(input.files || []);
+
+        for (const file of incomingFiles) {
+          const duplicate = accumulatedFiles.some(existing =>
+            existing.name === file.name &&
+            existing.size === file.size &&
+            existing.lastModified === file.lastModified
+          );
+
+          if (duplicate) continue;
+
+          if (accumulatedFiles.length >= maxFiles) {
+            message.className = "message error";
+            message.textContent = isEnglish
+              ? `You can select up to ${maxFiles} files.`
+              : `Puedes seleccionar máximo ${maxFiles} archivos.`;
+            break;
+          }
+
+          accumulatedFiles.push(file);
+        }
+
+        const transfer = new DataTransfer();
+        accumulatedFiles.forEach(file => transfer.items.add(file));
+        input.files = transfer.files;
+
+        if (accumulatedFiles.length) {
+          message.className = "message";
+          message.textContent = "";
+        }
+      });
+    }
   });
 
 
