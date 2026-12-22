@@ -1190,6 +1190,11 @@ const toolPages = {
     title: "Calculadora de porcentajes online gratis | ÑAPPIX",
     description: "Calcula porcentajes, descuentos, aumentos y disminuciones fácilmente. Utiliza la calculadora de porcentajes online gratis de ÑAPPIX, sin instalar programas."
   },
+  "/contador-palabras": {
+    tool: "word-counter",
+    title: "Contador de palabras y caracteres online gratis | ÑAPPIX",
+    description: "Cuenta palabras, caracteres, frases y párrafos al instante. Usa el contador de palabras online gratis de ÑAPPIX, sin registrarte ni instalar programas."
+  },
   "/unir-pdf": {
     tool: "pdf-merge",
     title: "Unir varios archivos PDF en un solo documento | ÑAPPIX",
@@ -1334,7 +1339,8 @@ app.get(["/en", "/en/"], (req, res) => {
     { title: "Other free tools", items: [
       ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text.", "🔳"],
       ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive.", "🗜️"],
-      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases.", "％"]
+      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases.", "％"],
+      ["Word counter", "/en/word-counter", "Count words, characters, sentences and paragraphs.", "📝"]
     ]}
   ];
   const cards = groups.map(group => `
@@ -1735,6 +1741,7 @@ const englishToolRoutes = {
   "/en/compress-images": "/comprimir-imagenes", "/en/resize-images": "/redimensionar-imagenes",
   "/en/crop-images": "/recortar-imagenes", "/en/rotate-flip-images": "/girar-voltear-imagenes",
   "/en/percentage-calculator": "/calculadora-porcentajes",
+  "/en/word-counter": "/contador-palabras",
   "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
   "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
@@ -1758,6 +1765,7 @@ const englishPageMeta = {
   "image-crop": { title: "Crop Images Online Free | ÑAPPIX", description: "Crop JPG, PNG and WEBP images into square, portrait and landscape formats." },
   "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically." },
   "percentage-calculator": { title: "Percentage Calculator Online Free | ÑAPPIX", description: "Calculate percentages, discounts, increases and decreases with this free online percentage calculator." },
+  "word-counter": { title: "Word and Character Counter Online Free | ÑAPPIX", description: "Count words, characters, sentences and paragraphs instantly with ÑAPPIX's free online word counter. No registration or installation required." },
   "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate and flip JPG, PNG and WEBP images online." },
   "pdf-merge": { title: "Merge PDF Files Online Free | ÑAPPIX", description: "Combine multiple PDF documents into one file online." },
   "pdf-split": { title: "Split PDF Online and Extract Pages | ÑAPPIX", description: "Extract the page range you need from a PDF document." },
@@ -2123,7 +2131,7 @@ const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"],
-  utilities: ["qr", "zip", "percentage-calculator"]
+  utilities: ["qr", "zip", "percentage-calculator", "word-counter"]
 };
 
 const currentToolGroup = currentPage
@@ -3555,6 +3563,10 @@ endpoint:"/api/zip",fields:[
 title:"Calculadora de porcentajes",description:"Calcula porcentajes, descuentos, aumentos y disminuciones directamente en tu navegador.",
 calculator:true,fields:[]
 },
+"word-counter": {
+title:"Contador de palabras y caracteres",description:"Cuenta palabras, caracteres con y sin espacios, frases y párrafos al instante. El texto se procesa localmente en tu navegador.",
+calculator:true,fields:[]
+},
 "audio-convert": {
 title:"Convertir audio",description:"Convierte archivos de audio entre MP3, WAV, OGG, AAC, M4A y FLAC.",
 endpoint:"/api/media/audio-convert",fields:[
@@ -3639,6 +3651,7 @@ const englishToolCopy = {
   "qr": ["Create a QR code", "Generate a QR code from a link or text.", ["Enter a link or text"]],
   "zip": ["Create ZIP files", "Bundle up to five files into a single ZIP archive.", ["Choose your files"]],
   "percentage-calculator": ["Percentage calculator", "Calculate percentages, discounts, increases and decreases directly in your browser.", []],
+  "word-counter": ["Word and character counter", "Count words, characters with and without spaces, sentences and paragraphs instantly in your browser.", []],
   "audio-convert": ["Convert audio", "Convert audio files between MP3, WAV, OGG, AAC, M4A and FLAC.", ["Choose an audio file (up to 50 MB)", "Output format"]],
   "media-convert": ["Convert audio and video", "Convert media files to supported formats.", ["Choose a media file", "Output format"]],
   "media-cut": ["Trim video", "Preview your video and select the segment you want to keep. The result is saved as MP4.", ["Choose a video file"]],
@@ -4081,6 +4094,46 @@ if (id === "percentage-calculator") {
   }
   operation.addEventListener("change", updatePercentageLabels);
   updatePercentageLabels();
+}
+if (id === "word-counter") {
+  const panel = document.createElement("section");
+  panel.className = "percentage-calculator word-counter";
+  panel.innerHTML =
+    '<label for="word-counter-text">' + (isEnglish ? "Enter or paste your text" : "Escribe o pega tu texto") + '</label>' +
+    '<textarea id="word-counter-text" rows="9" spellcheck="true" placeholder="' + (isEnglish ? "Start writing or paste your text here..." : "Empieza a escribir o pega tu texto aquí...") + '" style="width:100%;min-height:190px;padding:14px;border:1px solid var(--border);border-radius:12px;font:inherit;resize:vertical"></textarea>' +
+    '<div class="percentage-inputs">' +
+      '<div class="percentage-result"><span>' + (isEnglish ? "Words" : "Palabras") + '</span><strong id="wc-words">0</strong></div>' +
+      '<div class="percentage-result"><span>' + (isEnglish ? "Characters (with spaces)" : "Caracteres (con espacios)") + '</span><strong id="wc-chars">0</strong></div>' +
+      '<div class="percentage-result"><span>' + (isEnglish ? "Characters (without spaces)" : "Caracteres (sin espacios)") + '</span><strong id="wc-no-spaces">0</strong></div>' +
+      '<div class="percentage-result"><span>' + (isEnglish ? "Sentences" : "Frases") + '</span><strong id="wc-sentences">0</strong></div>' +
+      '<div class="percentage-result"><span>' + (isEnglish ? "Paragraphs" : "Párrafos") + '</span><strong id="wc-paragraphs">0</strong></div>' +
+      '<div class="percentage-result"><span>' + (isEnglish ? "Reading time" : "Tiempo de lectura") + '</span><strong id="wc-reading">0 min</strong></div>' +
+    '</div>' +
+    '<p style="margin:0;color:var(--muted);font-size:13px">' + (isEnglish ? "Your text stays in this browser and is not uploaded." : "Tu texto permanece en este navegador y no se sube a ningún servidor.") + '</p>' +
+    '<button type="button" class="primary-button" id="wc-clear">' + (isEnglish ? "Clear text" : "Borrar texto") + '</button>';
+  fields.appendChild(panel);
+  const textArea = panel.querySelector("#word-counter-text");
+  const count = (id, value) => { panel.querySelector("#" + id).textContent = value.toLocaleString(isEnglish ? "en-US" : "es-CO"); };
+  function updateWordCount() {
+    const value = textArea.value;
+    const trimmed = value.trim();
+    const words = trimmed ? (trimmed.match(/[\\p{L}\\p{N}]+(?:['’][\\p{L}\\p{N}]+)*/gu) || []).length : 0;
+    const sentences = trimmed ? (trimmed.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g) || []).filter(part => part.trim()).length : 0;
+    const paragraphs = trimmed ? trimmed.split(/\\n\\s*\\n/).filter(part => part.trim()).length : 0;
+    const readingMinutes = words ? Math.max(1, Math.ceil(words / 200)) : 0;
+    count("wc-words", words);
+    count("wc-chars", value.length);
+    count("wc-no-spaces", value.replace(/\\s/g, "").length);
+    count("wc-sentences", sentences);
+    count("wc-paragraphs", paragraphs);
+    panel.querySelector("#wc-reading").textContent = readingMinutes + " min";
+  }
+  textArea.addEventListener("input", updateWordCount);
+  panel.querySelector("#wc-clear").addEventListener("click", () => {
+    textArea.value = "";
+    updateWordCount();
+    textArea.focus();
+  });
 }
 if (id === "video-resize") {
   const panel = document.createElement("section");
