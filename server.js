@@ -1654,6 +1654,26 @@ const toolFaqs = {
     ["¿Puedo usar el contador desde mi celular?", "Sí. Puedes abrir la herramienta desde el navegador de tu celular, tableta o computador."],
     ["¿El contador es gratuito?", "Sí. Puedes contar palabras y caracteres gratis, sin registrarte ni instalar programas."]
   ],
+  "password-generator": [
+    ["¿Cómo generar una contraseña segura?", "Elige la longitud y los tipos de caracteres y pulsa Generar contraseña. Utiliza una clave larga y diferente para cada cuenta."],
+    ["¿Puedo incluir números y símbolos?", "Sí. Puedes activar letras mayúsculas, minúsculas, números y símbolos."],
+    ["¿Mi contraseña se envía a ÑAPPIX?", "No. La contraseña se genera en tu navegador y no se envía ni se guarda en nuestros servidores."]
+  ],
+  "unit-converter": [
+    ["¿Qué unidades puedo convertir?", "Puedes convertir unidades de longitud, peso y temperatura, como metros, kilómetros, centímetros, kilogramos, gramos, libras y grados Celsius, Fahrenheit o Kelvin."],
+    ["¿Cómo funciona el conversor?", "Selecciona una categoría, introduce un valor y elige las unidades de origen y destino. El resultado se actualiza automáticamente."],
+    ["¿Necesito instalar algo?", "No. El conversor funciona directamente en tu navegador."]
+  ],
+  "text-compare": [
+    ["¿Cómo comparar dos textos?", "Pega el texto original y la nueva versión y pulsa Comparar textos para identificar líneas añadidas y eliminadas."],
+    ["¿Mis textos se envían a ÑAPPIX?", "No. La comparación se realiza localmente en tu navegador."],
+    ["¿Puedo comparar textos en distintos idiomas?", "Sí. Puedes comparar textos en español, inglés y otros idiomas."]
+  ],
+  "invoice-generator": [
+    ["¿Cómo crear una factura en PDF?", "Completa los datos del emisor y del cliente, añade conceptos e importes y pulsa Generar / Guardar PDF. En la ventana de impresión elige Guardar como PDF."],
+    ["¿Puedo añadir varios productos o servicios?", "Sí. Puedes añadir tantas líneas de conceptos como necesites."],
+    ["¿Esta herramienta genera una factura electrónica validada?", "No. Crea un documento PDF sencillo y no sustituye un sistema de facturación electrónica autorizado ni garantiza el cumplimiento de requisitos fiscales."]
+  ],
   "audio-convert": [
     ["¿Qué formatos de audio puedo convertir?", "Puedes elegir MP3, WAV, OGG, AAC, M4A o FLAC como formato de salida."],
     ["¿Qué formatos de audio puedo subir?", "La herramienta admite archivos MP3, WAV, OGG, OGA, M4A, AAC, OPUS, WMA y FLAC."],
