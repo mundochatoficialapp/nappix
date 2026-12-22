@@ -1619,6 +1619,16 @@ const toolFaqs = {
     ["¿Puedo calcular un descuento?", "Sí. Elige la opción de disminución porcentual e introduce el precio inicial y el porcentaje de descuento."],
     ["¿Cómo saber qué porcentaje representa una cantidad de otra?", "Selecciona qué porcentaje representa y escribe la parte y el total para obtener el resultado."]
   ],
+  "word-counter": [
+    ["¿Cómo contar palabras y caracteres online?", "Escribe o pega tu texto en el cuadro. El contador actualiza automáticamente las palabras, los caracteres, las frases y los párrafos."],
+    ["¿Cuál es la diferencia entre caracteres con y sin espacios?", "El conteo con espacios incluye letras, números, signos y espacios. El conteo sin espacios excluye todos los espacios en blanco, incluidos saltos de línea y tabulaciones."],
+    ["¿Cómo se cuentan las palabras?", "Se cuentan las secuencias de letras y números. Las palabras separadas por espacios o signos de puntuación se cuentan individualmente."],
+    ["¿El contador calcula el tiempo de lectura?", "Sí. Muestra una estimación basada en un ritmo promedio de 200 palabras por minuto. El tiempo real puede variar según la persona y la dificultad del texto."],
+    ["¿Cómo se cuentan las frases y los párrafos?", "Las frases se estiman usando signos de cierre como punto, interrogación y exclamación. Los párrafos se identifican por líneas separadas por una línea en blanco."],
+    ["¿Mis textos se guardan o se envían a ÑAPPIX?", "No. El conteo se realiza directamente en tu navegador. El texto que escribes o pegas no se envía a los servidores de ÑAPPIX."],
+    ["¿Puedo usar el contador desde mi celular?", "Sí. Puedes abrir la herramienta desde el navegador de tu celular, tableta o computador."],
+    ["¿El contador es gratuito?", "Sí. Puedes contar palabras y caracteres gratis, sin registrarte ni instalar programas."]
+  ],
   "audio-convert": [
     ["¿Qué formatos de audio puedo convertir?", "Puedes elegir MP3, WAV, OGG, AAC, M4A o FLAC como formato de salida."],
     ["¿Qué formatos de audio puedo subir?", "La herramienta admite archivos MP3, WAV, OGG, OGA, M4A, AAC, OPUS, WMA y FLAC."],
@@ -1842,6 +1852,16 @@ const currentDefinition = currentPage
           ["Do I need to install software to rotate a photo?", "No. You can use the tool in your browser without installing an image editor."]
         ],
         "percentage-calculator": [["How do I calculate a percentage?", "Choose a calculation type, enter the numbers and select Calculate."], ["Can I calculate discounts and increases?", "Yes. The calculator supports percentages, increases and decreases."]],
+        "word-counter": [
+          ["How do I count words and characters online?", "Type or paste your text into the box. The counter automatically updates the number of words, characters, sentences and paragraphs."],
+          ["What is the difference between characters with and without spaces?", "The count with spaces includes letters, numbers, punctuation and spaces. The count without spaces excludes whitespace characters, including line breaks and tabs."],
+          ["How are words counted?", "The counter identifies sequences of letters and numbers. Words separated by spaces or punctuation are counted individually."],
+          ["Does the counter estimate reading time?", "Yes. It displays an estimate based on an average reading speed of 200 words per minute. Actual reading time varies by reader and text difficulty."],
+          ["How are sentences and paragraphs counted?", "Sentences are estimated using ending punctuation such as periods, question marks and exclamation marks. Paragraphs are separated by a blank line."],
+          ["Is my text saved or sent to ÑAPPIX?", "No. Counting happens directly in your browser. The text you type or paste is not sent to ÑAPPIX servers."],
+          ["Can I use the word counter on my phone?", "Yes. Open the tool in your phone, tablet or computer browser."],
+          ["Is the word counter free?", "Yes. Count words and characters for free, without signing up or installing software."]
+        ],
         "pdf-merge": [
           ["How do I merge multiple PDF files into one?", "Select at least two PDF documents, review the page previews and choose Process file. ÑAPPIX creates one PDF containing the selected pages."],
           ["How many PDF files can I merge?", "You can select between two and ten PDF files in one operation."],
