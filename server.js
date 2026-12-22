@@ -2194,7 +2194,7 @@ const currentDefinition = currentPage
           ["Can I merge more than five videos?", "Not in a single operation. The current limit is five files; you can prepare separate groups if needed."],
           ["Will the original quality be preserved exactly?", "No. Clips are re-encoded to match resolution, frame rate and audio settings. The final quality may differ from the source."],
           ["Why could the videos not be merged?", "Check that you selected two to five supported videos, each file is no larger than 50 MB and the files are not damaged."]
-        ]
+        ],
         "password-generator": [["How do I generate a strong password?", "Choose a length and character types, then select Generate password. Use a long, unique password for every account."], ["Are passwords sent to ÑAPPIX?", "No. Passwords are generated locally in your browser and are not sent to ÑAPPIX servers."]],
   "unit-converter": [["Which units can I convert?", "Convert common length, weight and temperature units, including metres, kilometres, centimetres, kilograms, grams, pounds, Celsius, Fahrenheit and Kelvin."], ["How does the converter work?", "Choose a category, enter a value and select the source and destination units. The result updates automatically."]],
   "text-compare": [["How do I compare two texts?", "Paste the original and updated versions, then select Compare texts to identify lines that were added or removed."], ["Are my texts uploaded?", "No. Text comparison runs locally in your browser."]],
