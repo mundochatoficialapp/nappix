@@ -4852,17 +4852,24 @@ const toolPaths = Object.fromEntries(
 );
 if (isEnglish) Object.assign(toolPaths, Object.fromEntries(Object.entries(englishToolRoutes).map(([path, source]) => [pageTools[source], path]).filter(([tool]) => Boolean(tool))));
 
-document.querySelectorAll(".tool").forEach(button => {
-  button.addEventListener("click", () => {
-    const toolPath = toolPaths[button.dataset.tool];
+// Delegación de eventos: permite abrir cualquier tarjeta incluso si su contenido interno recibe el clic.
+document.addEventListener("click", event => {
+  const button = event.target.closest(".tool");
+  if (!button) return;
 
-    if (toolPath && window.location.pathname !== toolPath) {
-      window.location.href = toolPath;
-      return;
-    }
+  const toolId = button.dataset.tool;
+  // Los enlaces del catálogo inglés navegan mediante su href normal.
+  if (!toolId) return;
 
-    openTool(button.dataset.tool);
-  });
+  event.preventDefault();
+  const toolPath = toolPaths[toolId];
+
+  if (toolPath && window.location.pathname !== toolPath) {
+    window.location.href = toolPath;
+    return;
+  }
+
+  openTool(toolId);
 });
 
 document.getElementById("back").addEventListener("click", backToCatalog);
