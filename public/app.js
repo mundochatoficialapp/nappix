@@ -138,11 +138,15 @@ async function renderMergePreview(files) {
 
     if (!input || !output) return;
 
-    input.addEventListener('change', () => {
-      const files = Array.from(input.files || []);
+    let accumulatedFiles = [];
 
-      if (files.length === 0) {
-        output.textContent = 'Ningún archivo seleccionado';
+    input.addEventListener('change', () => {
+      const incomingFiles = Array.from(input.files || []);
+
+      if (incomingFiles.length === 0) {
+        if (!config.multiple || accumulatedFiles.length === 0) {
+          output.textContent = 'Ningún archivo seleccionado';
+        }
         return;
       }
 
@@ -154,7 +158,45 @@ async function renderMergePreview(files) {
         ? file => file.type === 'application/pdf'
         : file => ['image/jpeg', 'image/png', 'image/webp'].includes(file.type);
 
-      const invalidFile = files.find(file =>
+      if (config.multiple) {
+        for (const file of incomingFiles) {
+          if (!allowedType(file) || file.size > maxSize) {
+            alert(
+              `El archivo "${file.name}" no es válido o supera el límite permitido de ${config.type === 'pdf' ? '25 MB' : '15 MB'}.`
+            );
+            continue;
+          }
+
+          const duplicate = accumulatedFiles.some(existing =>
+            existing.name === file.name &&
+            existing.size === file.size &&
+            existing.lastModified === file.lastModified
+          );
+
+          if (duplicate) continue;
+
+          if (accumulatedFiles.length >= 10) {
+            alert('Puedes agregar un máximo de 10 archivos PDF.');
+            break;
+          }
+
+          accumulatedFiles.push(file);
+        }
+
+        const transfer = new DataTransfer();
+        accumulatedFiles.forEach(file => transfer.items.add(file));
+        input.files = transfer.files;
+
+        const totalSize = accumulatedFiles.reduce((sum, file) => sum + file.size, 0);
+        output.textContent = accumulatedFiles.length
+          ? `${accumulatedFiles.length} archivos seleccionados · ${formatBytes(totalSize)}`
+          : 'Ningún archivo seleccionado';
+
+        renderMergePreview(accumulatedFiles);
+        return;
+      }
+
+      const invalidFile = incomingFiles.find(file =>
         !allowedType(file) || file.size > maxSize
       );
 
@@ -162,30 +204,13 @@ async function renderMergePreview(files) {
         alert(
           `El archivo "${invalidFile.name}" no es válido o supera el límite permitido de ${config.type === 'pdf' ? '25 MB' : '15 MB'}.`
         );
-
         input.value = '';
         output.textContent = 'Ningún archivo seleccionado';
         return;
       }
 
-      if (config.multiple) {
-        if (files.length < 2 || files.length > 10) {
-          alert('Selecciona entre 2 y 10 archivos PDF.');
-          input.value = '';
-          output.textContent = 'Ningún archivo seleccionado';
-          return;
-        }
-
-        const totalSize = files.reduce((sum, file) => sum + file.size, 0);
-
-        output.textContent =
-          `${files.length} archivos seleccionados · ${formatBytes(totalSize)}`;
-      
-        renderMergePreview(files);
-      } else {
-        output.textContent =
-          `${files[0].name} · ${formatBytes(files[0].size)}`;
-      }
+      output.textContent =
+        `${incomingFiles[0].name} · ${formatBytes(incomingFiles[0].size)}`;
     });
   });
 
@@ -265,6 +290,15 @@ async function renderMergePreview(files) {
       event.preventDefault();
 
       if (!form.reportValidity()) return;
+
+      if (config.id === 'mergeForm') {
+        const mergeInput = form.querySelector('#mergeFiles');
+        if (!mergeInput || mergeInput.files.length < 2) {
+          message.textContent = 'Agrega al menos 2 archivos PDF para unir.';
+          message.className = 'form-message error';
+          return;
+        }
+      }
 
       const button = form.querySelector('button[type="submit"]');
 
