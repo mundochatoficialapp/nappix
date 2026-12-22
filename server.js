@@ -1195,6 +1195,10 @@ const toolPages = {
     title: "Contador de palabras y caracteres online gratis | ÑAPPIX",
     description: "Cuenta palabras, caracteres, frases y párrafos al instante. Usa el contador de palabras online gratis de ÑAPPIX, sin registrarte ni instalar programas."
   },
+  "/generador-contrasenas": { tool: "password-generator", title: "Generador de contraseñas seguras online gratis | ÑAPPIX", description: "Crea contraseñas aleatorias con letras, números y símbolos. Ajusta su longitud y copia tu contraseña." },
+  "/conversor-unidades": { tool: "unit-converter", title: "Conversor de unidades online gratis | ÑAPPIX", description: "Convierte unidades de longitud, peso y temperatura directamente en tu navegador." },
+  "/comparar-textos": { tool: "text-compare", title: "Comparar textos online y encontrar diferencias | ÑAPPIX", description: "Compara dos textos y encuentra líneas añadidas o eliminadas directamente en tu navegador." },
+  "/generador-facturas": { tool: "invoice-generator", title: "Generador de facturas PDF online gratis | ÑAPPIX", description: "Crea una factura sencilla y guárdala como PDF desde tu navegador." },
   "/unir-pdf": {
     tool: "pdf-merge",
     title: "Unir varios archivos PDF en un solo documento | ÑAPPIX",
@@ -1340,7 +1344,11 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text.", "🔳"],
       ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive.", "🗜️"],
       ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases.", "％"],
-      ["Word counter", "/en/word-counter", "Count words, characters, sentences and paragraphs.", "📝"]
+      ["Word counter", "/en/word-counter", "Count words, characters, sentences and paragraphs.", "📝"],
+      ["Password generator", "/en/password-generator", "Create strong random passwords.", "🔐"],
+      ["Unit converter", "/en/unit-converter", "Convert length, weight and temperature.", "📏"],
+      ["Text comparison", "/en/text-compare", "Find differences between two texts.", "📝"],
+      ["Invoice generator", "/en/invoice-generator", "Create simple invoices and save them as PDF.", "🧾"]
     ]}
   ];
   const cards = groups.map(group => `
@@ -1769,6 +1777,10 @@ const englishToolRoutes = {
   "/en/crop-images": "/recortar-imagenes", "/en/rotate-flip-images": "/girar-voltear-imagenes",
   "/en/percentage-calculator": "/calculadora-porcentajes",
   "/en/word-counter": "/contador-palabras",
+  "/en/password-generator": "/generador-contrasenas",
+  "/en/unit-converter": "/conversor-unidades",
+  "/en/text-compare": "/comparar-textos",
+  "/en/invoice-generator": "/generador-facturas",
   "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
   "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
@@ -1793,6 +1805,10 @@ const englishPageMeta = {
   "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically." },
   "percentage-calculator": { title: "Percentage Calculator Online Free | ÑAPPIX", description: "Calculate percentages, discounts, increases and decreases with this free online percentage calculator." },
   "word-counter": { title: "Word and Character Counter Online Free | ÑAPPIX", description: "Count words, characters, sentences and paragraphs instantly with ÑAPPIX's free online word counter. No registration or installation required." },
+  "password-generator": { title: "Strong Password Generator Online Free | ÑAPPIX", description: "Create random passwords with letters, numbers and symbols." },
+  "unit-converter": { title: "Online Unit Converter | ÑAPPIX", description: "Convert length, weight and temperature units in your browser." },
+  "text-compare": { title: "Compare Texts Online | ÑAPPIX", description: "Find added and removed lines when comparing two texts." },
+  "invoice-generator": { title: "Free Online Invoice Generator PDF | ÑAPPIX", description: "Create a simple invoice and save it as a PDF." },
   "image-transform": { title: "Rotate and Flip Images Online Free | ÑAPPIX", description: "Rotate and flip JPG, PNG and WEBP images online." },
   "pdf-merge": { title: "Merge PDF Files Online Free | ÑAPPIX", description: "Combine multiple PDF documents into one file online." },
   "pdf-split": { title: "Split PDF Online and Extract Pages | ÑAPPIX", description: "Extract the page range you need from a PDF document." },
@@ -3022,6 +3038,11 @@ footer{
       <strong>Calculadora de porcentajes</strong>
       <small>Calcula porcentajes, descuentos, aumentos y disminuciones de forma rápida y gratuita.</small>
     </button>
+    <button class="tool" data-tool="word-counter"><div class="emoji">📝</div><strong>Contador de palabras y caracteres</strong><small>Cuenta palabras, caracteres, frases y párrafos al instante.</small></button>
+    <button class="tool" data-tool="password-generator"><div class="emoji">🔐</div><strong>Generador de contraseñas</strong><small>Crea contraseñas aleatorias con letras, números y símbolos.</small></button>
+    <button class="tool" data-tool="unit-converter"><div class="emoji">📏</div><strong>Conversor de unidades</strong><small>Convierte medidas de longitud, peso y temperatura.</small></button>
+    <button class="tool" data-tool="text-compare"><div class="emoji">📝</div><strong>Comparar textos</strong><small>Encuentra diferencias entre dos textos.</small></button>
+    <button class="tool" data-tool="invoice-generator"><div class="emoji">🧾</div><strong>Generador de facturas PDF</strong><small>Prepara facturas con conceptos, cantidades e importes y guárdalas como PDF.</small></button>
   </div>
 </div>
 
@@ -3644,6 +3665,10 @@ calculator:true,fields:[]
 title:"Contador de palabras y caracteres",description:"Cuenta palabras, caracteres con y sin espacios, frases y párrafos al instante. El texto se procesa localmente en tu navegador.",
 calculator:true,fields:[]
 },
+"password-generator": { title:"Generador de contraseñas", description:"Crea contraseñas aleatorias directamente en tu navegador.", interactiveTool:true, fields:[] },
+"unit-converter": { title:"Conversor de unidades", description:"Convierte unidades de longitud, peso y temperatura.", interactiveTool:true, fields:[] },
+"text-compare": { title:"Comparar textos", description:"Compara dos textos e identifica líneas añadidas y eliminadas.", interactiveTool:true, fields:[] },
+"invoice-generator": { title:"Generador de facturas PDF", description:"Crea una factura sencilla y guárdala como PDF desde tu navegador.", interactiveTool:true, fields:[] },
 "audio-convert": {
 title:"Convertir audio",description:"Convierte archivos de audio entre MP3, WAV, OGG, AAC, M4A y FLAC.",
 endpoint:"/api/media/audio-convert",fields:[
@@ -3729,6 +3754,10 @@ const englishToolCopy = {
   "zip": ["Create ZIP files", "Bundle up to five files into a single ZIP archive.", ["Choose your files"]],
   "percentage-calculator": ["Percentage calculator", "Calculate percentages, discounts, increases and decreases directly in your browser.", []],
   "word-counter": ["Word and character counter", "Count words, characters with and without spaces, sentences and paragraphs instantly in your browser.", []],
+  "password-generator": ["Password generator", "Create strong random passwords directly in your browser.", []],
+  "unit-converter": ["Unit converter", "Convert length, weight and temperature units in your browser.", []],
+  "text-compare": ["Compare texts", "Compare two text passages and identify added or removed lines.", []],
+  "invoice-generator": ["Invoice generator", "Create a simple invoice and save it as a PDF.", []],
   "audio-convert": ["Convert audio", "Convert audio files between MP3, WAV, OGG, AAC, M4A and FLAC.", ["Choose an audio file (up to 50 MB)", "Output format"]],
   "media-convert": ["Convert audio and video", "Convert media files to supported formats.", ["Choose a media file", "Output format"]],
   "media-cut": ["Trim video", "Preview your video and select the segment you want to keep. The result is saved as MP4.", ["Choose a video file"]],
@@ -3867,6 +3896,7 @@ card.addEventListener("drop", event => {
   const tool = definitions[id];
   if (!tool) return;
   currentTool = tool;
+  document.getElementById("submit").hidden = Boolean(tool.interactiveTool);
   document.getElementById("toolTitle").textContent = tool.title;
   document.getElementById("toolDescription").textContent = tool.description;
   fields.innerHTML = "";
