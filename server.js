@@ -2195,7 +2195,11 @@ const currentDefinition = currentPage
           ["Will the original quality be preserved exactly?", "No. Clips are re-encoded to match resolution, frame rate and audio settings. The final quality may differ from the source."],
           ["Why could the videos not be merged?", "Check that you selected two to five supported videos, each file is no larger than 50 MB and the files are not damaged."]
         ]
-      })[currentPage.tool] || [["How do I use this tool?", "Choose a supported file, review the available options and select Process file to download your result."]] : (toolFaqs[currentPage.tool] || [])
+        "password-generator": [["How do I generate a strong password?", "Choose a length and character types, then select Generate password. Use a long, unique password for every account."], ["Are passwords sent to ÑAPPIX?", "No. Passwords are generated locally in your browser and are not sent to ÑAPPIX servers."]],
+  "unit-converter": [["Which units can I convert?", "Convert common length, weight and temperature units, including metres, kilometres, centimetres, kilograms, grams, pounds, Celsius, Fahrenheit and Kelvin."], ["How does the converter work?", "Choose a category, enter a value and select the source and destination units. The result updates automatically."]],
+  "text-compare": [["How do I compare two texts?", "Paste the original and updated versions, then select Compare texts to identify lines that were added or removed."], ["Are my texts uploaded?", "No. Text comparison runs locally in your browser."]],
+  "invoice-generator": [["How do I create an invoice PDF?", "Enter seller and customer details, add items and amounts, then select Generate / Save PDF. Choose Save as PDF in your browser's print dialog."], ["Is this a certified electronic tax invoice?", "No. This tool creates a simple printable PDF and does not replace an authorized electronic invoicing system."]],
+})[currentPage.tool] || [["How do I use this tool?", "Choose a supported file, review the available options and select Process file to download your result."]] : (toolFaqs[currentPage.tool] || [])
     }
   : null;
 
