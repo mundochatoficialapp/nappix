@@ -3860,9 +3860,7 @@ card.addEventListener("drop", event => {
 
           if (accumulatedFiles.length >= maxFiles) {
             message.className = "message error";
-            message.textContent = isEnglish
-              ? `You can select up to ${maxFiles} files.`
-              : `Puedes seleccionar máximo ${maxFiles} archivos.`;
+            message.textContent = (isEnglish ? "You can select up to " : "Puedes seleccionar máximo ") + maxFiles + (isEnglish ? " files." : " archivos.");
             break;
           }
 
