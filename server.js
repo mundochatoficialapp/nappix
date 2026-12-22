@@ -3442,7 +3442,7 @@ ${!currentPage ? `
       </a>
     </div>
     <a class="footer-domain" href="https://xn--appix-nta.com/">ñappix.com</a>
-    <div class="footer-bottom">© ${new Date().getFullYear()} ÑAPPIX. ${isEnglishPage ? "All rights reserved." : "Todos los derechos reservados."}</div>
+    <div class="footer-bottom">© ${new Date().getFullYear()} ÑAPPIX. ${isEnglishPage ? 'All rights reserved. · <a href="/en/privacidad.html" style="color:#fff">Privacy</a>' : 'Todos los derechos reservados. · <a href="/privacidad.html" style="color:#fff">Privacidad</a>'}</div>
   </div>
 </footer>
 
