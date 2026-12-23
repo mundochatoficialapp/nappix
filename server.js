@@ -1645,6 +1645,18 @@ const toolFaqs = {
     ["¿Puedo convertir imágenes desde el celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona las imágenes JPG y procesa el archivo. La descarga dependerá de las opciones del navegador."],
     ["¿Qué hago si una imagen no se puede convertir?", "Comprueba que el archivo sea un JPG válido, que no esté dañado y que no supere los 15 MB. También puedes probar con otra copia de la imagen."]
   ],
+  "pdf-ocr": [
+    ["¿Qué es el OCR y para qué sirve?", "El OCR es una tecnología que reconoce las letras y palabras de una imagen o de un PDF escaneado y las convierte en texto que puedes copiar o descargar."],
+    ["¿Cómo extraer texto de un PDF o una imagen?", "Selecciona un PDF escaneado o una imagen JPG, PNG o WEBP, elige el idioma del documento y pulsa Extraer texto. Cuando termine el reconocimiento, podrás copiar el resultado o descargarlo como archivo TXT."],
+    ["¿Qué tipos de archivos admite?", "Puedes utilizar imágenes JPG, PNG y WEBP de hasta 15 MB, o documentos PDF de hasta 10 páginas."],
+    ["¿Qué idiomas reconoce?", "Puedes elegir español, inglés o español e inglés si el documento contiene ambos idiomas."],
+    ["¿Puedo extraer texto de un PDF escaneado?", "Sí. La herramienta convierte las páginas del PDF en imágenes y aplica reconocimiento OCR para intentar detectar el texto."],
+    ["¿El texto reconocido será exactamente igual al original?", "No siempre. La precisión depende de la nitidez, resolución, orientación, iluminación y calidad del documento. Revisa y corrige el texto después de extraerlo."],
+    ["¿Puedo copiar y descargar el texto?", "Sí. Utiliza Copiar texto para llevar el resultado al portapapeles o Descargar TXT para guardar un archivo de texto."],
+    ["¿Mis archivos se suben a los servidores de ÑAPPIX?", "El reconocimiento se realiza en tu navegador. Los archivos se procesan localmente y no se envían a los servidores de ÑAPPIX. El navegador puede cargar los componentes necesarios del motor OCR desde servicios externos."],
+    ["¿Por qué el reconocimiento puede tardar?", "La primera vez se descargan los componentes del motor OCR y los datos del idioma seleccionado. El tiempo también depende del tamaño del archivo y de la capacidad del dispositivo."],
+    ["¿Qué hago si no reconoce bien el texto?", "Prueba con una imagen más nítida, derecha y con buen contraste. Selecciona el idioma correcto y evita fotografías borrosas, sombras o páginas inclinadas."]
+  ],
   "pdf-unlock": [
     ["¿Cómo desbloquear un PDF con ÑAPPIX?", "Selecciona el PDF e introduce la contraseña que conoces para abrirlo. ÑAPPIX generará una copia sin contraseña."],
     ["¿Necesito conocer la contraseña del PDF?", "Sí. Debes conocer la contraseña válida del documento. ÑAPPIX no adivina, recupera ni elimina contraseñas desconocidas."],
@@ -2090,6 +2102,18 @@ const currentDefinition = currentPage
           ["Does the tool change image quality?", "The JPG images are embedded in the PDF without a control to adjust quality or compression. The result depends on the original files."],
           ["Can I convert images from my phone?", "Yes. Open ÑAPPIX in your phone's browser, select the JPG images and process the file. The download depends on your browser settings."],
           ["What if an image cannot be converted?", "Check that the file is a valid JPG, is not damaged and does not exceed 15 MB. You can also try another copy of the image."]
+        ],
+        "pdf-ocr": [
+          ["What is OCR and what is it used for?", "OCR is technology that recognizes letters and words in an image or scanned PDF and converts them into text you can copy or download."],
+          ["How do I extract text from a PDF or image?", "Choose a scanned PDF or a JPG, PNG or WEBP image, select the document language and click Extract text. When recognition is complete, you can copy the result or download it as a TXT file."],
+          ["Which file types are supported?", "You can use JPG, PNG and WEBP images up to 15 MB, or PDF documents up to 10 pages."],
+          ["Which languages can it recognize?", "You can choose Spanish, English or Spanish and English if the document contains both languages."],
+          ["Can I extract text from a scanned PDF?", "Yes. The tool converts PDF pages into images and applies OCR to try to recognize the text."],
+          ["Will the recognized text exactly match the original?", "Not always. Accuracy depends on sharpness, resolution, orientation, lighting and document quality. Review and correct the text after extraction."],
+          ["Can I copy and download the extracted text?", "Yes. Use Copy text to place the result on your clipboard or Download TXT to save a text file."],
+          ["Are my files uploaded to ÑAPPIX servers?", "Recognition runs in your browser. Files are processed locally and are not sent to ÑAPPIX servers. Your browser may load the OCR engine components from external services."],
+          ["Why can text recognition take some time?", "The OCR engine components and selected language data are downloaded the first time. Processing time also depends on file size and your device."],
+          ["What can I do if the text is not recognized correctly?", "Try a sharper, upright image with good contrast. Select the correct language and avoid blurry photos, shadows or tilted pages."]
         ],
         "pdf-unlock": [
           ["How do I unlock a PDF with ÑAPPIX?", "Choose the PDF and enter the password you know to open it. ÑAPPIX will create a new copy without the password requirement."],
