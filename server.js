@@ -3041,6 +3041,12 @@ footer{
       <small>Detecta posibles páginas vacías, revísalas y elimínalas de tu PDF.</small>
     </button>
 
+    <button class="tool" data-tool="pdf-unlock">
+      <div class="emoji">🔓</div>
+      <strong>Desbloquear PDF</strong>
+      <small>Quita la contraseña de apertura de un PDF utilizando la contraseña que conoces.</small>
+    </button>
+
     <button class="tool" data-tool="pdf-rotate">
       <div class="emoji">🔃</div>
       <strong>Rotar PDF</strong>
