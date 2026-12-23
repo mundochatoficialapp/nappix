@@ -235,7 +235,7 @@ app.get("/api/health", (req, res) => {
    tools: [
   "remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform",
   "pdf-merge", "pdf-split", "pdf-delete-pages", "pdf-rotate",
-  "pdf-to-word", "pdf-to-images", "pdf-compress", "jpg-pdf",
+  "pdf-to-word", "pdf-to-images", "pdf-compress", "pdf-unlock", "jpg-pdf",
   "qr", "zip", "percentage-calculator",
   "media-convert", "audio-convert", "media-cut", "media-audio",
   "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"
@@ -571,6 +571,30 @@ app.post("/api/pdf/compress", pdfUpload.single("file"), async (req, res) => {
   } catch (e) {
     res.status(500).json({
       error: "No se pudo optimizar el PDF. Comprueba que no esté protegido."
+    });
+  }
+});
+
+app.post("/api/pdf/unlock", pdfUpload.single("file"), async (req, res) => {
+  try {
+    if (!requireFile(req, res)) return;
+
+    // Solo se quita el cifrado cuando el usuario proporciona
+    // la contraseña válida del documento.
+    const password = String(req.body.password ?? "");
+    const pdf = await SecurePDFDocument.load(req.file.buffer, { password });
+    const unlockedPdf = await pdf.save({ useObjectStreams: true });
+
+    sendBuffer(
+      res,
+      Buffer.from(unlockedPdf),
+      safeName(req.file.originalname) + "-desbloqueado.pdf",
+      "application/pdf"
+    );
+  } catch (e) {
+    console.error("Error desbloqueando PDF:", e.name || "PDF error");
+    res.status(400).json({
+      error: "No se pudo desbloquear el PDF. Comprueba que la contraseña sea correcta y que el documento sea válido y compatible."
     });
   }
 });
@@ -1219,6 +1243,11 @@ const toolPages = {
     title: "Quitar páginas en blanco de un PDF online | ÑAPPIX",
     description: "Detecta páginas que parecen estar vacías en tu PDF, revísalas y elimínalas para descargar una copia más limpia."
   },
+  "/desbloquear-pdf": {
+    tool: "pdf-unlock",
+    title: "Desbloquear PDF con contraseña online | ÑAPPIX",
+    description: "Quita la protección de un PDF utilizando la contraseña que conoces y descarga una copia sin contraseña."
+  },
   "/rotar-pdf": {
     tool: "pdf-rotate",
     title: "Rotar y girar páginas de un PDF online | ÑAPPIX",
@@ -1610,6 +1639,18 @@ const toolFaqs = {
     ["¿Puedo convertir imágenes desde el celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona las imágenes JPG y procesa el archivo. La descarga dependerá de las opciones del navegador."],
     ["¿Qué hago si una imagen no se puede convertir?", "Comprueba que el archivo sea un JPG válido, que no esté dañado y que no supere los 15 MB. También puedes probar con otra copia de la imagen."]
   ],
+  "pdf-unlock": [
+    ["¿Cómo desbloquear un PDF con ÑAPPIX?", "Selecciona el PDF e introduce la contraseña que conoces para abrirlo. ÑAPPIX generará una copia sin contraseña."],
+    ["¿Necesito conocer la contraseña del PDF?", "Sí. Debes conocer la contraseña válida del documento. ÑAPPIX no adivina, recupera ni elimina contraseñas desconocidas."],
+    ["¿Puedo desbloquear un PDF sin contraseña?", "No. Para quitar la protección de apertura debes proporcionar la contraseña correcta."],
+    ["¿Qué pasa si escribo una contraseña incorrecta?", "El documento no se desbloqueará. Comprueba la contraseña e inténtalo de nuevo."],
+    ["¿Se modifica el PDF original?", "No. ÑAPPIX genera una copia nueva sin la protección de contraseña; el archivo original permanece sin cambios."],
+    ["¿Puedo desbloquear varios PDF al mismo tiempo?", "No. Se procesa un documento PDF por operación."],
+    ["¿Qué tamaño máximo admite?", "Puedes seleccionar un PDF de hasta 25 MB por operación."],
+    ["¿El PDF queda completamente editable?", "La herramienta quita la protección de contraseña de apertura cuando puede validar la clave. No modifica el contenido ni garantiza que se eliminen otras restricciones ajenas a esa protección."],
+    ["¿Qué hago si el PDF no se puede desbloquear?", "Comprueba que la contraseña sea correcta, que el archivo sea un PDF válido y que no esté dañado. Algunos tipos de cifrado o documentos especiales pueden no ser compatibles."],
+    ["¿ÑAPPIX guarda mi contraseña?", "La contraseña se utiliza para procesar el archivo durante la solicitud. No la compartas con nadie y utiliza únicamente documentos que tengas autorización para desbloquear."]
+  ],
   "pdf-protect": [
     ["¿Cómo proteger un PDF con contraseña en ÑAPPIX?", "Selecciona un archivo PDF, escribe una contraseña de al menos 4 caracteres y repítela en el campo de confirmación. Pulsa Procesar archivo y descarga el PDF protegido cuando termine."],
     ["¿Qué tamaño de PDF puedo subir?", "La herramienta admite un archivo PDF de hasta 25 MB por operación. Si el documento supera ese límite, reduce su tamaño con una herramienta adecuada e inténtalo de nuevo."],
@@ -1815,7 +1856,7 @@ const englishToolRoutes = {
   "/en/text-compare": "/comparar-textos",
   "/en/invoice-generator": "/generador-facturas",
   "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
-  "/en/remove-blank-pdf-pages": "/quitar-paginas-en-blanco-pdf",
+  "/en/remove-blank-pdf-pages": "/quitar-paginas-en-blanco-pdf", "/en/unlock-pdf": "/desbloquear-pdf",
   "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
   "/en/convert-audio": "/convertir-audio", "/en/convert-media": "/convertir-audio-video", "/en/trim-video": "/recortar-video",
@@ -1848,12 +1889,23 @@ const englishPageMeta = {
   "pdf-split": { title: "Split PDF Online and Extract Pages | ÑAPPIX", description: "Extract the page range you need from a PDF document." },
   "pdf-delete": { title: "Delete and Rearrange PDF Pages Online | ÑAPPIX", description: "Remove PDF pages and rearrange the remaining pages." },
   "pdf-blank": { title: "Remove Blank Pages from PDF Online | ÑAPPIX", description: "Find pages that appear blank, review the suggestions and remove them from your PDF." },
+  "pdf-unlock": { title: "Unlock PDF Online with Your Password | ÑAPPIX", description: "Remove PDF password protection using a password you know and download an unlocked copy." },
   "pdf-rotate": { title: "Rotate PDF Pages Online | ÑAPPIX", description: "Rotate PDF pages to correct their orientation." },
   "pdf-word": { title: "Convert PDF to Word Online | ÑAPPIX", description: "Convert PDF documents into editable Word files." },
   "pdf-images": { title: "Convert PDF to JPG or PNG Images | ÑAPPIX", description: "Export PDF pages as JPG or PNG images in a ZIP file." },
   "pdf-compress": { title: "Compress PDF Online Free | ÑAPPIX", description: "Try to reduce the file size of your PDF documents." },
   "jpg-pdf": { title: "Convert JPG Images to PDF Online | ÑAPPIX", description: "Combine multiple JPG images into a single PDF document." },
-  "pdf-protect": { title: "Protect PDF with a Password Online | ÑAPPIX", description: "Add password protection to your PDF documents." },
+  "pdf-unlock": {
+  title: "Desbloquear PDF",
+  description: "Quita la contraseña de apertura de un PDF utilizando una clave que conoces.",
+  endpoint: "/api/pdf/unlock",
+  fields: [
+    { type: "file", name: "file", label: "Selecciona un PDF (máximo 25 MB)", accept: "application/pdf", required: true },
+    { type: "password", name: "password", label: "Escribe la contraseña actual del PDF", required: true }
+  ]
+},
+
+"pdf-protect": { title: "Protect PDF with a Password Online | ÑAPPIX", description: "Add password protection to your PDF documents." },
   "qr": { title: "Create QR Codes Online Free | ÑAPPIX", description: "Generate QR codes from links and text online." },
   "zip": { title: "Create ZIP Files Online | ÑAPPIX", description: "Bundle multiple files into one ZIP archive." },
   "audio-convert": { title: "Convert Audio Online: MP3, WAV, OGG and More | ÑAPPIX", description: "Convert audio files between popular formats online." },
@@ -2042,6 +2094,18 @@ const currentDefinition = currentPage
           ["Can I convert images from my phone?", "Yes. Open ÑAPPIX in your phone's browser, select the JPG images and process the file. The download depends on your browser settings."],
           ["What if an image cannot be converted?", "Check that the file is a valid JPG, is not damaged and does not exceed 15 MB. You can also try another copy of the image."]
         ],
+        "pdf-unlock": [
+          ["How do I unlock a PDF with ÑAPPIX?", "Choose the PDF and enter the password you know to open it. ÑAPPIX will create a new copy without the password requirement."],
+          ["Do I need to know the PDF password?", "Yes. You must provide a valid password for the document. ÑAPPIX does not guess, recover or remove unknown passwords."],
+          ["Can I unlock a PDF without its password?", "No. You must enter the correct password to remove opening protection."],
+          ["What happens if I enter the wrong password?", "The document will not be unlocked. Check the password and try again."],
+          ["Will my original PDF be changed?", "No. ÑAPPIX creates a new copy; the original file remains unchanged."],
+          ["Can I unlock multiple PDFs at once?", "No. The tool processes one PDF document per operation."],
+          ["What is the maximum file size?", "You can select one PDF file up to 25 MB per operation."],
+          ["Will the PDF become fully editable?", "The tool removes opening-password protection when it can validate the password. It does not change the document content or guarantee removal of other restrictions unrelated to that protection."],
+          ["What if the PDF cannot be unlocked?", "Check that the password is correct, the file is a valid PDF and it is not damaged. Some encryption types or special documents may not be compatible."],
+          ["Does ÑAPPIX store my password?", "The password is used to process the file during the request. Do not share it with anyone and only unlock documents you are authorized to use."]
+        ],
         "pdf-protect": [
           ["How do I password-protect a PDF with ÑAPPIX?", "Choose a PDF file, enter a password of at least 4 characters, and type it again in the confirmation field. Select Process file and download the protected PDF when processing is complete."],
           ["What is the maximum PDF file size?", "The tool accepts one PDF file up to 25 MB per operation. If your document is larger, reduce its size with an appropriate tool and try again."],
@@ -2221,7 +2285,7 @@ const currentDefinition = currentPage
 // Agrupación de herramientas para crear enlaces internos relevantes.
 const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
-  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
+  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"],
   utilities: ["qr", "zip", "percentage-calculator", "word-counter"]
 };
@@ -3803,6 +3867,7 @@ const englishToolCopy = {
   "pdf-images": ["Convert PDF to images", "Convert each PDF page to JPG or PNG and download them in a ZIP file.", ["Choose a PDF (up to 30 pages)", "Image format"]],
   "pdf-compress": ["Compress PDF", "Try to reduce the size of your PDF file.", ["Choose a PDF file"]],
   "jpg-pdf": ["JPG to PDF", "Convert multiple JPG images into a single PDF file.", ["Choose JPG images (up to 10)"]],
+  "pdf-unlock": ["Unlock PDF", "Remove opening-password protection using a password you know.", ["Choose a PDF file (up to 25 MB)", "Enter the current PDF password"]],
   "pdf-protect": ["Protect PDF", "Protect your PDF document with a password.", ["Choose a PDF file", "Enter password", "Confirm password"]],
   "qr": ["Create a QR code", "Generate a QR code from a link or text.", ["Enter a link or text"]],
   "zip": ["Create ZIP files", "Bundle up to five files into a single ZIP archive.", ["Choose your files"]],
