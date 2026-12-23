@@ -2946,45 +2946,6 @@ footer{
 <section id="catalog" ${currentPage ? 'style="display:none"' : ""}>
 
 <div class="section">
-  <h2>🖼️ Herramientas de imágenes</h2>
-  <div class="tools">
-    <button class="tool" data-tool="remove-bg">
-      <div class="emoji">✂️</div>
-      <strong>Quitar fondo de imagen</strong>
-      <small>Elimina el fondo de tus fotos y descarga una imagen PNG transparente.</small>
-    </button>
-
-    <button class="tool" data-tool="image-convert">
-      <div class="emoji">🔄</div>
-      <strong>Convertir imágenes</strong>
-      <small>Convierte imágenes JPG, PNG y WEBP gratis online a otros formatos.</small>
-    </button>
-
-    <button class="tool" data-tool="image-compress">
-      <div class="emoji">📉</div>
-      <strong>Comprimir imágenes</strong>
-      <small>Comprime imágenes JPG y PNG para reducir su peso y facilitar su envío.</small>
-    </button>
-
-    <button class="tool" data-tool="image-resize">
-      <div class="emoji">📐</div>
-      <strong>Cambiar tamaño</strong>
-      <small>Recorta fotos 3x4, 4x4, pasaporte y redes sociales con medidas listas para usar.</small>
-    </button>
-    <button class="tool" data-tool="image-crop">
-      <div class="emoji">✂️</div>
-      <strong>Recortar imágenes</strong>
-      <small>Adapta tus fotos a formatos cuadrados, verticales y horizontales.</small>
-    </button>
-    <button class="tool" data-tool="image-transform">
-      <div class="emoji">🔄</div>
-      <strong>Girar y voltear imágenes</strong>
-      <small>Corrige la orientación de tus fotografías en unos segundos.</small>
-    </button>
-  </div>
-</div>
-
-<div class="section">
   <h2>📄 Herramientas PDF</h2>
   <div class="tools">
     <button class="tool" data-tool="pdf-merge">
@@ -3039,6 +3000,45 @@ footer{
       <div class="emoji">🔒</div>
       <strong>Proteger PDF</strong>
       <small>Protege tus documentos PDF con contraseña.</small>
+    </button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🖼️ Herramientas de imágenes</h2>
+  <div class="tools">
+    <button class="tool" data-tool="remove-bg">
+      <div class="emoji">✂️</div>
+      <strong>Quitar fondo de imagen</strong>
+      <small>Elimina el fondo de tus fotos y descarga una imagen PNG transparente.</small>
+    </button>
+
+    <button class="tool" data-tool="image-convert">
+      <div class="emoji">🔄</div>
+      <strong>Convertir imágenes</strong>
+      <small>Convierte imágenes JPG, PNG y WEBP gratis online a otros formatos.</small>
+    </button>
+
+    <button class="tool" data-tool="image-compress">
+      <div class="emoji">📉</div>
+      <strong>Comprimir imágenes</strong>
+      <small>Comprime imágenes JPG y PNG para reducir su peso y facilitar su envío.</small>
+    </button>
+
+    <button class="tool" data-tool="image-resize">
+      <div class="emoji">📐</div>
+      <strong>Cambiar tamaño</strong>
+      <small>Recorta fotos 3x4, 4x4, pasaporte y redes sociales con medidas listas para usar.</small>
+    </button>
+    <button class="tool" data-tool="image-crop">
+      <div class="emoji">✂️</div>
+      <strong>Recortar imágenes</strong>
+      <small>Adapta tus fotos a formatos cuadrados, verticales y horizontales.</small>
+    </button>
+    <button class="tool" data-tool="image-transform">
+      <div class="emoji">🔄</div>
+      <strong>Girar y voltear imágenes</strong>
+      <small>Corrige la orientación de tus fotografías en unos segundos.</small>
     </button>
   </div>
 </div>
