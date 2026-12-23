@@ -4415,14 +4415,34 @@ if (id === "text-compare") {
  p.querySelector("#tc-go").onclick=()=>{const a=p.querySelector("#tc-a").value.split(/\\r?\\n/),b=p.querySelector("#tc-b").value.split(/\\r?\\n/),as=new Set(a),bs=new Set(b),removed=a.filter(x=>!bs.has(x)),added=b.filter(x=>!as.has(x)),out=p.querySelector("#tc-out");out.innerHTML="";[[isEnglish?"Removed lines":"Líneas eliminadas",removed,"#fff0f0"],[isEnglish?"Added lines":"Líneas añadidas",added,"#eafff4"]].forEach(([title,items,color])=>{const h=document.createElement("h3");h.textContent=title;out.appendChild(h);if(!items.length){const q=document.createElement("p");q.textContent=isEnglish?"None":"Ninguna";out.appendChild(q);}items.forEach(line=>{const q=document.createElement("p");q.textContent=line;q.style.cssText="padding:8px;background:"+color+";border-radius:7px";out.appendChild(q);});});p.querySelector("#tc-count").textContent=removed.length+" "+(isEnglish?"removed":"eliminadas")+" · "+added.length+" "+(isEnglish?"added":"añadidas");};
 }
 if (id === "invoice-generator") {
- const p=document.createElement("section");p.className="percentage-calculator";
- p.innerHTML='<div class="percentage-inputs"><div><label>'+(isEnglish?"Business / seller":"Negocio / emisor")+'</label><input id="iv-seller"></div><div><label>'+(isEnglish?"Customer":"Cliente")+'</label><input id="iv-customer"></div><div><label>'+(isEnglish?"Invoice number":"Número de factura")+'</label><input id="iv-number" value="001"></div><div><label>'+(isEnglish?"Date":"Fecha")+'</label><input id="iv-date" type="date"></div></div><h3>'+(isEnglish?"Items":"Conceptos")+'</h3><div id="iv-rows"></div><button type="button" class="primary-button" id="iv-add">'+(isEnglish?"+ Add item":"+ Añadir concepto")+'</button><div style="max-width:260px;margin:16px 0 0 auto"><label>'+(isEnglish?"Tax (%)":"Impuesto (%)")+'</label><input id="iv-tax" type="number" min="0" max="100" value="0"><p id="iv-total" style="font-weight:800;text-align:right"></p></div><button type="button" class="primary-button" id="iv-pdf">'+(isEnglish?"Generate / Save PDF":"Generar / Guardar PDF")+'</button><p style="font-size:13px;color:var(--muted)">'+(isEnglish?"Simple printable invoice, not a certified electronic tax invoice.":"Factura sencilla para imprimir o guardar; no es una factura electrónica validada.")+'</p>';
- fields.appendChild(p);const rows=p.querySelector("#iv-rows"),money=n=>new Intl.NumberFormat(isEnglish?"en-US":"es-CO",{style:"currency",currency:isEnglish?"USD":"COP",maximumFractionDigits:2}).format(n);
- function total(){const sub=Array.from(rows.children).reduce((sum,r)=>sum+Math.max(0,Number(r.querySelector(".iv-q").value)||0)*Math.max(0,Number(r.querySelector(".iv-p").value)||0),0),tax=Math.max(0,Math.min(100,Number(p.querySelector("#iv-tax").value)||0));p.querySelector("#iv-total").textContent="Total: "+money(sub*(1+tax/100));}
- function add(){const r=document.createElement("div");r.className="percentage-inputs";r.style.margin="10px 0";r.innerHTML='<div><label>'+(isEnglish?"Description":"Descripción")+'</label><input class="iv-d"></div><div><label>'+(isEnglish?"Qty":"Cant.")+'</label><input class="iv-q" type="number" min="0" value="1"></div><div><label>'+(isEnglish?"Unit price":"Precio unitario")+'</label><input class="iv-p" type="number" min="0" value="0"></div><button type="button" class="iv-remove">×</button>';r.querySelectorAll("input").forEach(x=>x.oninput=total);r.querySelector(".iv-remove").onclick=()=>{r.remove();total();};rows.appendChild(r);total();}
- p.querySelector("#iv-add").onclick=add;p.querySelector("#iv-tax").oninput=total;add();
- const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- p.querySelector("#iv-pdf").onclick=()=>{const seller=p.querySelector("#iv-seller").value.trim(),customer=p.querySelector("#iv-customer").value.trim();if(!seller||!customer){message.className="message error";message.textContent=isEnglish?"Enter seller and customer details.":"Completa los datos del emisor y del cliente.";return;}const items=Array.from(rows.children).map(r=>({d:r.querySelector(".iv-d").value.trim(),q:Number(r.querySelector(".iv-q").value)||0,p:Number(r.querySelector(".iv-p").value)||0})).filter(x=>x.d&&x.q>0);if(!items.length){message.className="message error";message.textContent=isEnglish?"Add at least one item.":"Añade al menos un concepto.";return;}const sub=items.reduce((sum,x)=>sum+x.q*x.p,0),tax=Math.max(0,Math.min(100,Number(p.querySelector("#iv-tax").value)||0)),date=p.querySelector("#iv-date").value||new Date().toISOString().slice(0,10),num=p.querySelector("#iv-number").value||"001",w=window.open("","_blank");if(!w){message.className="message error";message.textContent=isEnglish?"Allow pop-ups to create the PDF.":"Permite ventanas emergentes para generar el PDF.";return;}w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Invoice '+esc(num)+'</title><style>body{font:14px Arial;padding:40px;color:#222}h1{color:#4321a5}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;font-size:20px;font-weight:bold}</style></head><body><h1>'+ (isEnglish?"INVOICE":"FACTURA") +'</h1><p><b>'+(isEnglish?"Seller: ":"Emisor: ")+'</b>'+esc(seller)+'<br><b>'+(isEnglish?"Customer: ":"Cliente: ")+'</b>'+esc(customer)+'<br><b>'+(isEnglish?"Number: ":"Número: ")+'</b>'+esc(num)+'<br><b>'+(isEnglish?"Date: ":"Fecha: ")+'</b>'+esc(date)+'</p><table><tr><th>'+(isEnglish?"Description":"Descripción")+'</th><th>'+(isEnglish?"Qty":"Cant.")+'</th><th>'+(isEnglish?"Unit price":"Precio unitario")+'</th><th>'+(isEnglish?"Amount":"Importe")+'</th></tr>'+items.map(x=>'<tr><td>'+esc(x.d)+'</td><td>'+x.q+'</td><td>'+money(x.p)+'</td><td>'+money(x.q*x.p)+'</td></tr>').join("")+'</table><p>Subtotal: '+money(sub)+'</p><p>'+(isEnglish?"Tax: ":"Impuesto: ")+tax+'%</p><p class="total">Total: '+money(sub*(1+tax/100))+'</p></body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400);message.className="message success";message.textContent=isEnglish?"Invoice ready. Choose Save as PDF.":"Factura lista. Elige Guardar como PDF en la ventana de impresión.";};
+  const loadInvoiceTool = () => {
+    if (currentTool !== tool) return;
+    if (typeof window.initNappixInvoice === "function") {
+      window.initNappixInvoice(fields, message, isEnglish);
+      return;
+    }
+    if (window.__nappixInvoiceLoading) {
+      window.__nappixInvoiceLoading.then(() => {
+        if (currentTool === tool && typeof window.initNappixInvoice === "function") {
+          window.initNappixInvoice(fields, message, isEnglish);
+        }
+      }).catch(() => {
+        message.className = "message error";
+        message.textContent = isEnglish ? "The invoice tool could not be loaded. Please refresh the page." : "No se pudo cargar la herramienta de facturas. Actualiza la página e inténtalo de nuevo.";
+      });
+      return;
+    }
+    window.__nappixInvoiceLoading = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "/invoice-generator.js";
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+    loadInvoiceTool();
+  };
+  loadInvoiceTool();
 }
 if (id === "percentage-calculator") {
   const panel = document.createElement("section");
