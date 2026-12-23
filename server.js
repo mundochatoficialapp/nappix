@@ -1214,6 +1214,11 @@ const toolPages = {
     title: "Eliminar páginas de un PDF online | ÑAPPIX",
     description: "Elimina páginas de un PDF y cambia su orden fácilmente: selecciona las páginas que deseas quitar y arrastra las demás para organizarlas antes de descargar el documento."
   },
+  "/quitar-paginas-en-blanco-pdf": {
+    tool: "pdf-blank",
+    title: "Quitar páginas en blanco de un PDF online | ÑAPPIX",
+    description: "Detecta páginas que parecen estar vacías en tu PDF, revísalas y elimínalas para descargar una copia más limpia."
+  },
   "/rotar-pdf": {
     tool: "pdf-rotate",
     title: "Rotar y girar páginas de un PDF online | ÑAPPIX",
@@ -1322,6 +1327,7 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents.", "📚"],
       ["Split PDF", "/en/split-pdf", "Extract the pages you need.", "✂️"],
       ["Delete PDF pages", "/en/delete-pdf-pages", "Remove or rearrange PDF pages.", "🗑️"],
+      ["Remove blank PDF pages", "/en/remove-blank-pdf-pages", "Find, review and remove pages that appear blank.", "🧹"],
       ["Rotate PDF", "/en/rotate-pdf", "Rotate PDF pages.", "🔃"],
       ["Compress PDF", "/en/compress-pdf", "Try to reduce PDF file size.", "🗜️"],
       ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX.", "📝"],
@@ -1510,6 +1516,13 @@ const toolFaqs = {
     ["¿Puedo dividir un PDF desde el celular?", "Sí. Abre ÑAPPIX desde el navegador de tu celular, selecciona el documento e indica las páginas que deseas extraer."],
     ["¿Necesito instalar un programa?", "No. Puedes extraer un rango de páginas directamente desde el navegador, sin instalar un editor de PDF."],
     ["¿La herramienta es gratis?", "Sí. Puedes utilizar la herramienta para dividir PDF de ÑAPPIX gratis y descargar el nuevo documento."]
+  ],
+  "pdf-blank": [
+    ["¿Cómo detecta ÑAPPIX las páginas en blanco?", "La herramienta revisa una vista previa de cada página y marca las que parecen no tener contenido visible. La detección es automática y orientativa."],
+    ["¿Debo revisar las páginas marcadas?", "Sí. Antes de descargar el resultado, revisa las miniaturas. Una página clara o con contenido muy tenue podría parecer vacía."],
+    ["¿Puedo conservar una página marcada por error?", "Sí. Haz clic en la miniatura marcada para quitarla de la selección y conservar esa página."],
+    ["¿Se modifica mi PDF original?", "No. ÑAPPIX genera un nuevo archivo PDF y deja intacto el documento original."],
+    ["¿Qué tamaño máximo admite?", "Puedes cargar un PDF de hasta 25 MB por operación."]
   ],
   "pdf-delete": [
     ["¿Cómo elimino páginas de un PDF?", "Selecciona tu documento PDF y espera a que aparezcan las miniaturas. Haz clic en cada página que quieras quitar; las páginas seleccionadas quedarán marcadas. Después pulsa Procesar archivo para descargar el documento actualizado."],
@@ -1802,6 +1815,7 @@ const englishToolRoutes = {
   "/en/text-compare": "/comparar-textos",
   "/en/invoice-generator": "/generador-facturas",
   "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
+  "/en/remove-blank-pdf-pages": "/quitar-paginas-en-blanco-pdf",
   "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
   "/en/convert-audio": "/convertir-audio", "/en/convert-media": "/convertir-audio-video", "/en/trim-video": "/recortar-video",
@@ -1833,6 +1847,7 @@ const englishPageMeta = {
   "pdf-merge": { title: "Merge PDF Files Online Free | ÑAPPIX", description: "Combine multiple PDF documents into one file online." },
   "pdf-split": { title: "Split PDF Online and Extract Pages | ÑAPPIX", description: "Extract the page range you need from a PDF document." },
   "pdf-delete": { title: "Delete and Rearrange PDF Pages Online | ÑAPPIX", description: "Remove PDF pages and rearrange the remaining pages." },
+  "pdf-blank": { title: "Remove Blank Pages from PDF Online | ÑAPPIX", description: "Find pages that appear blank, review the suggestions and remove them from your PDF." },
   "pdf-rotate": { title: "Rotate PDF Pages Online | ÑAPPIX", description: "Rotate PDF pages to correct their orientation." },
   "pdf-word": { title: "Convert PDF to Word Online | ÑAPPIX", description: "Convert PDF documents into editable Word files." },
   "pdf-images": { title: "Convert PDF to JPG or PNG Images | ÑAPPIX", description: "Export PDF pages as JPG or PNG images in a ZIP file." },
@@ -2966,6 +2981,12 @@ footer{
       <small>Elimina páginas y reorganiza el orden del PDF arrastrando sus miniaturas.</small>
     </button>
 
+    <button class="tool" data-tool="pdf-blank">
+      <div class="emoji">🧹</div>
+      <strong>Quitar páginas en blanco</strong>
+      <small>Detecta posibles páginas vacías, revísalas y elimínalas de tu PDF.</small>
+    </button>
+
     <button class="tool" data-tool="pdf-rotate">
       <div class="emoji">🔃</div>
       <strong>Rotar PDF</strong>
@@ -3596,6 +3617,11 @@ title:"Eliminar y ordenar páginas PDF",description:"Elimina páginas y reorgani
 endpoint:"/api/pdf/delete-pages",fields:[
 {type:"file",name:"file",label:"Selecciona un PDF",accept:"application/pdf",required:true}
 ]},
+"pdf-blank": {
+title:"Quitar páginas en blanco de PDF",description:"ÑAPPIX analiza las miniaturas y marca posibles páginas en blanco. Revisa las sugerencias: puedes marcar o desmarcar páginas antes de descargar el PDF limpio.",
+endpoint:"/api/pdf/delete-pages",fields:[
+{type:"file",name:"file",label:"Selecciona un PDF (máximo 25 MB)",accept:"application/pdf",required:true}
+]},
 "pdf-rotate": {
 title:"Rotar PDF",description:"Gira todas las páginas del documento.",
 endpoint:"/api/pdf/rotate",fields:[
@@ -3861,7 +3887,7 @@ async function renderPdfPreview(file, container, fileIndex) {
     card.dataset.pageNumber = pageNumber;
     card.dataset.fileIndex = fileIndex;
 
-    if (id === "pdf-delete") {
+    if (id === "pdf-delete" || id === "pdf-blank") {
       card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
       card.setAttribute("aria-pressed", "false");
@@ -3913,12 +3939,35 @@ card.addEventListener("drop", event => {
     const label = document.createElement("span");
    label.textContent = (isEnglish ? "Page " : "Página ") + (container.querySelectorAll(".pdf-page").length + 1);
 
+    if (id === "pdf-blank") {
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let markedPixels = 0;
+      for (let p = 0; p < pixels.length; p += 16) {
+        if (pixels[p] < 245 || pixels[p + 1] < 245 || pixels[p + 2] < 245) markedPixels++;
+      }
+      const sampledPixels = Math.ceil((pixels.length / 4) / 4);
+      const inkRatio = markedPixels / Math.max(1, sampledPixels);
+      if (inkRatio < 0.0015) {
+        card.classList.add("selected");
+        card.setAttribute("aria-pressed", "true");
+        card.title = isEnglish ? "Possible blank page — selected for removal. Click to keep it." : "Posible página en blanco: marcada para eliminar. Haz clic para conservarla.";
+      } else {
+        card.title = isEnglish ? "Page appears to contain content. Click to mark it if needed." : "La página parece tener contenido. Haz clic para marcarla si es necesario.";
+      }
+    }
     card.appendChild(canvas);
     card.appendChild(label);
     pages.appendChild(card);
   }
 
-  status.textContent = isEnglish ? "Preview loaded successfully." : "Vista previa cargada correctamente.";
+  if (id === "pdf-blank") {
+    const count = document.querySelectorAll("#pdfPreviewContent .pdf-page.selected").length;
+    const counter = document.getElementById("pdfSelectedCount");
+    if (counter) counter.textContent = count + (isEnglish ? " possible blank page(s) selected. Review before removing." : " posible(s) página(s) en blanco marcada(s). Revisa antes de eliminarlas.");
+    status.textContent = isEnglish ? "Analysis complete. Review the highlighted pages; click any page to change its selection." : "Análisis terminado. Revisa las páginas marcadas; haz clic en cualquiera para cambiar su selección.";
+  } else {
+    status.textContent = isEnglish ? "Preview loaded successfully." : "Vista previa cargada correctamente.";
+  }
 }
 
   const tool = definitions[id];
@@ -4643,7 +4692,7 @@ if (id === "remove-bg") {
   });
 }
 
-if (id === "pdf-merge" || id === "pdf-delete") {
+if (id === "pdf-merge" || id === "pdf-delete" || id === "pdf-blank") {
   const preview = document.createElement("div");
   preview.id = "pdfPreview";
   preview.className = "pdf-preview";
@@ -4652,7 +4701,9 @@ preview.innerHTML =
   (isEnglish ? "<h3>Page preview</h3>" : "<h3>Vista previa de páginas</h3>") +
   (id === "pdf-delete"
     ? (isEnglish ? '<p class="pdf-preview-status">To reorder pages, drag the thumbnails into the desired position. To delete pages, select them. You can select more than one.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 pages selected for deletion</p>' : '<p class="pdf-preview-status">Para ordenar: arrastra las miniaturas a la posición que quieras. Para eliminar: haz clic en una página para marcarla; puedes seleccionar varias.</p><p id="pdfSelectedCount" class="pdf-preview-status">0 páginas seleccionadas para eliminar</p>')
-    : (isEnglish ? '<p class="pdf-preview-status">Choose your PDF files to preview the pages.</p>' : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>')) +
+    : id === "pdf-blank"
+      ? (isEnglish ? '<p class="pdf-preview-status">ÑAPPIX highlights pages that look blank. Review every highlighted page; click it to keep or remove it from the selection.</p><p id="pdfSelectedCount" class="pdf-preview-status">No pages analyzed yet.</p>' : '<p class="pdf-preview-status">ÑAPPIX marcará las páginas que parecen estar en blanco. Revisa cada sugerencia; haz clic en una página para conservarla o incluirla en la selección.</p><p id="pdfSelectedCount" class="pdf-preview-status">Aún no se han analizado páginas.</p>')
+      : (isEnglish ? '<p class="pdf-preview-status">Choose your PDF files to preview the pages.</p>' : '<p class="pdf-preview-status">Selecciona tus archivos PDF para ver las páginas.</p>')) +
   '<div id="pdfPreviewContent"></div>';
 
   fields.appendChild(preview);
@@ -4785,7 +4836,7 @@ if (id === "media-cut" || id === "audio-cut") {
   });
 }
 
-if (id === "pdf-merge" || id === "pdf-delete") {
+if (id === "pdf-merge" || id === "pdf-delete" || id === "pdf-blank") {
   const previewContent = document.getElementById("pdfPreviewContent");
   const status = document.querySelector(".pdf-preview-status");
 
