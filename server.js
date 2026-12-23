@@ -4415,134 +4415,14 @@ if (id === "text-compare") {
  p.querySelector("#tc-go").onclick=()=>{const a=p.querySelector("#tc-a").value.split(/\\r?\\n/),b=p.querySelector("#tc-b").value.split(/\\r?\\n/),as=new Set(a),bs=new Set(b),removed=a.filter(x=>!bs.has(x)),added=b.filter(x=>!as.has(x)),out=p.querySelector("#tc-out");out.innerHTML="";[[isEnglish?"Removed lines":"Líneas eliminadas",removed,"#fff0f0"],[isEnglish?"Added lines":"Líneas añadidas",added,"#eafff4"]].forEach(([title,items,color])=>{const h=document.createElement("h3");h.textContent=title;out.appendChild(h);if(!items.length){const q=document.createElement("p");q.textContent=isEnglish?"None":"Ninguna";out.appendChild(q);}items.forEach(line=>{const q=document.createElement("p");q.textContent=line;q.style.cssText="padding:8px;background:"+color+";border-radius:7px";out.appendChild(q);});});p.querySelector("#tc-count").textContent=removed.length+" "+(isEnglish?"removed":"eliminadas")+" · "+added.length+" "+(isEnglish?"added":"añadidas");};
 }
 if (id === "invoice-generator") {
- const p=document.createElement("section");p.className="percentage-calculator invoice-builder";
- const en=isEnglish;
- p.innerHTML=
- '<style>'+
- '.invoice-builder .iv-section{margin:22px 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:#fff}'+
- '.invoice-builder .iv-section h3{margin:0 0 14px;font-size:17px}'+
- '.invoice-builder .iv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}'+
- '.invoice-builder .iv-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}'+
- '.invoice-builder input,.invoice-builder select,.invoice-builder textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--ink);font:inherit}'+
- '.invoice-builder label{display:block;font-size:12px;font-weight:700;margin:0 0 6px}'+
- '.invoice-builder .iv-field{min-width:0}'+
- '.invoice-builder .iv-templates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}'+
- '.invoice-builder .iv-template{border:1px solid var(--border);background:#fff;border-radius:11px;padding:12px 7px;cursor:pointer;font-weight:700;color:var(--ink);font-size:12px}'+
- '.invoice-builder .iv-template.active{border:2px solid var(--purple);background:#f5f1ff;color:var(--purple-dark)}'+
- '.invoice-builder .iv-template i{display:block;height:32px;margin:0 auto 7px;border:1px solid #ddd;border-radius:4px;background:linear-gradient(#eee 0 6px,#fff 6px 100%);max-width:44px}'+
- '.invoice-builder .iv-items-head,.invoice-builder .iv-item{display:grid;grid-template-columns:minmax(0,2fr) 72px minmax(90px,1fr) minmax(90px,1fr) 38px;gap:8px;align-items:end;margin:10px 0}'+
- '.invoice-builder .iv-item .iv-line-total{font-size:12px;font-weight:700;padding:12px 4px;text-align:right}'+
- '.invoice-builder .iv-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}'+
- '.invoice-builder .iv-secondary{border:1px solid var(--border);background:#f7f5fc;color:var(--purple-dark);padding:11px 15px;border-radius:9px;font-weight:700;cursor:pointer}'+
- '.invoice-builder .iv-danger{background:#fff1f1;color:#b42318;border:0;border-radius:8px;padding:10px;cursor:pointer;font-weight:800}'+
- '.invoice-builder .iv-totalbox{max-width:340px;margin:16px 0 0 auto;padding:15px;background:#f8f6ff;border-radius:12px}'+
- '.invoice-builder .iv-totalrow{display:flex;justify-content:space-between;gap:12px;margin:7px 0;font-size:13px}'+
- '.invoice-builder .iv-grand{border-top:1px solid #ded7f5;padding-top:12px;margin-top:12px;font-size:19px;font-weight:800;color:var(--purple-dark)}'+
- '.invoice-builder .iv-logo-preview{display:none;max-width:150px;max-height:75px;object-fit:contain;margin-top:10px;border:1px dashed var(--border);padding:7px;border-radius:8px}'+
- '.invoice-builder .iv-help{font-size:12px;color:var(--muted);line-height:1.6;margin-top:7px}'+
- '@media(max-width:650px){.invoice-builder .iv-grid,.invoice-builder .iv-grid.three{grid-template-columns:1fr}.invoice-builder .iv-templates{grid-template-columns:repeat(2,1fr)}.invoice-builder .iv-items-head{display:none}.invoice-builder .iv-item{grid-template-columns:1fr 1fr}.invoice-builder .iv-item .iv-desc{grid-column:1/-1}.invoice-builder .iv-item .iv-line-total{grid-column:1}.invoice-builder .iv-totalbox{max-width:none}}'+
- '</style>'+
- '<div class="iv-section"><h3>'+(en?"Choose a design":"Elige el diseño de tu factura")+'</h3><div class="iv-templates">'+
- '<button type="button" class="iv-template active" data-style="modern"><i></i>'+(en?"Modern":"Moderna")+'</button>'+
- '<button type="button" class="iv-template" data-style="corporate"><i></i>'+(en?"Corporate":"Corporativa")+'</button>'+
- '<button type="button" class="iv-template" data-style="creative"><i></i>'+(en?"Creative":"Creativa")+'</button>'+
- '<button type="button" class="iv-template" data-style="elegant"><i></i>'+(en?"Elegant":"Elegante")+'</button></div></div>'+
- '<div class="iv-section"><h3>'+(en?"Your business":"Datos de tu negocio")+'</h3><div class="iv-grid">'+
- '<div class="iv-field"><label>'+(en?"Business / seller name":"Nombre del negocio o emisor")+'</label><input id="iv-seller" placeholder="'+(en?"Company name":"Nombre de la empresa")+'"></div>'+
- '<div class="iv-field"><label>'+(en?"Tax ID (optional)":"NIT o identificación (opcional)")+'</label><input id="iv-seller-id"></div>'+
- '<div class="iv-field"><label>'+(en?"Phone":"Teléfono")+'</label><input id="iv-seller-phone" type="tel"></div>'+
- '<div class="iv-field"><label>'+(en?"Email":"Correo electrónico")+'</label><input id="iv-seller-email" type="email"></div>'+
- '<div class="iv-field" style="grid-column:1/-1"><label>'+(en?"Business address":"Dirección del negocio")+'</label><input id="iv-seller-address"></div>'+
- '<div class="iv-field" style="grid-column:1/-1"><label>'+(en?"Company logo (PNG or JPG, max. 2 MB)":"Logo de la empresa (PNG o JPG, máximo 2 MB)")+'</label><input id="iv-logo" type="file" accept="image/png,image/jpeg"><img id="iv-logo-preview" class="iv-logo-preview" alt="Logo de la empresa"><p class="iv-help">'+(en?"The logo stays in your browser and is included in the PDF.":"El logo se procesa en tu navegador y se incorpora al PDF; no se guarda en ÑAPPIX.")+'</p></div>'+
- '</div></div>'+
- '<div class="iv-section"><h3>'+(en?"Invoice details":"Datos de la factura")+'</h3><div class="iv-grid three">'+
- '<div class="iv-field"><label>'+(en?"Invoice number":"Número de factura")+'</label><input id="iv-number" value="001"></div>'+
- '<div class="iv-field"><label>'+(en?"Issue date":"Fecha de emisión")+'</label><input id="iv-date" type="date"></div>'+
- '<div class="iv-field"><label>'+(en?"Due date":"Fecha de vencimiento")+'</label><input id="iv-due" type="date"></div>'+
- '</div></div>'+
- '<div class="iv-section"><h3>'+(en?"Customer details":"Datos del cliente")+'</h3><div class="iv-grid">'+
- '<div class="iv-field"><label>'+(en?"Customer name":"Nombre del cliente")+'</label><input id="iv-customer"></div>'+
- '<div class="iv-field"><label>'+(en?"Tax ID / ID number":"NIT o identificación")+'</label><input id="iv-customer-id"></div>'+
- '<div class="iv-field"><label>'+(en?"Phone":"Teléfono")+'</label><input id="iv-customer-phone" type="tel"></div>'+
- '<div class="iv-field"><label>'+(en?"Email":"Correo electrónico")+'</label><input id="iv-customer-email" type="email"></div>'+
- '<div class="iv-field" style="grid-column:1/-1"><label>'+(en?"Address":"Dirección")+'</label><input id="iv-customer-address"></div>'+
- '</div></div>'+
- '<div class="iv-section"><h3>'+(en?"Products and services":"Productos y servicios")+'</h3>'+
- '<div class="iv-items-head"><label>'+(en?"Description":"Descripción")+'</label><label>'+(en?"Qty.":"Cant.")+'</label><label>'+(en?"Unit price":"Precio unitario")+'</label><label>'+(en?"Amount":"Importe")+'</label><span></span></div>'+
- '<div id="iv-rows"></div><div class="iv-actions"><button type="button" class="iv-secondary" id="iv-add">＋ '+(en?"Add item":"Añadir concepto")+'</button></div>'+
- '<div class="iv-grid" style="margin-top:16px"><div class="iv-field"><label>'+(en?"Currency":"Moneda")+'</label><select id="iv-currency"><option value="COP">COP – Peso colombiano</option><option value="USD">USD – US dollar</option><option value="EUR">EUR – Euro</option></select></div>'+
- '<div class="iv-field"><label>'+(en?"Discount (%)":"Descuento (%)")+'</label><input id="iv-discount" type="number" min="0" max="100" step="0.01" value="0"></div>'+
- '<div class="iv-field"><label>'+(en?"Tax / VAT (%)":"Impuesto / IVA (%)")+'</label><input id="iv-tax" type="number" min="0" max="100" step="0.01" value="0"></div></div>'+
- '<div class="iv-totalbox"><div class="iv-totalrow"><span>'+(en?"Subtotal":"Subtotal")+'</span><strong id="iv-subtotal">—</strong></div><div class="iv-totalrow"><span>'+(en?"Discount":"Descuento")+'</span><strong id="iv-discount-value">—</strong></div><div class="iv-totalrow"><span>'+(en?"Tax":"Impuesto")+'</span><strong id="iv-tax-value">—</strong></div><div class="iv-totalrow iv-grand"><span>'+(en?"TOTAL":"TOTAL")+'</span><strong id="iv-total">—</strong></div></div></div>'+
- '<div class="iv-section"><h3>'+(en?"Payment and notes":"Pago y observaciones")+'</h3><div class="iv-grid">'+
- '<div class="iv-field"><label>'+(en?"Payment method":"Forma de pago")+'</label><select id="iv-payment"><option value="">'+(en?"Select":"Seleccionar")+'</option><option>'+(en?"Cash":"Efectivo")+'</option><option>'+(en?"Bank transfer":"Transferencia bancaria")+'</option><option>'+(en?"Card":"Tarjeta")+'</option><option>'+(en?"Other":"Otro")+'</option></select></div>'+
- '<div class="iv-field"><label>'+(en?"Payment terms":"Condiciones de pago")+'</label><input id="iv-terms"></div>'+
- '<div class="iv-field" style="grid-column:1/-1"><label>'+(en?"Notes / observations":"Notas u observaciones")+'</label><textarea id="iv-notes" rows="3" style="width:100%;padding:11px;border:1px solid var(--border);border-radius:9px"></textarea></div>'+
- '</div></div>'+
- '<div class="iv-actions"><button type="button" class="primary-button" id="iv-pdf">'+(en?"Generate / Save PDF":"Generar / Descargar PDF")+'</button><button type="button" class="iv-secondary" id="iv-reset">'+(en?"Clear form":"Limpiar formulario")+'</button></div>'+
- '<p class="iv-help">'+(en?"Basic commercial document for ordinary transactions. It is not a certified electronic tax invoice.":"Documento comercial básico para cobros y trámites habituales. No es una factura electrónica validada por la DIAN.")+'</p>';
- fields.appendChild(p);
- const rows=p.querySelector("#iv-rows");let logoData="",selectedStyle="modern";
- const val=id=>p.querySelector("#"+id).value.trim();
- const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const currency=()=>p.querySelector("#iv-currency").value;
- const money=n=>new Intl.NumberFormat(en?"en-US":"es-CO",{style:"currency",currency:currency(),maximumFractionDigits:2}).format(n);
- function calculations(){
-  const items=Array.from(rows.children).map(r=>({d:r.querySelector(".iv-d").value.trim(),q:Math.max(0,Number(r.querySelector(".iv-q").value)||0),price:Math.max(0,Number(r.querySelector(".iv-p").value)||0)}));
-  let sub=0;items.forEach((x,i)=>{const amount=x.q*x.price;sub+=amount;const row=rows.children[i];if(row)row.querySelector(".iv-line-total").textContent=money(amount);});
-  const discountRate=Math.min(100,Math.max(0,Number(p.querySelector("#iv-discount").value)||0));
-  const taxRate=Math.min(100,Math.max(0,Number(p.querySelector("#iv-tax").value)||0));
-  const discount=sub*discountRate/100,taxBase=Math.max(0,sub-discount),tax=taxBase*taxRate/100,total=taxBase+tax;
-  p.querySelector("#iv-subtotal").textContent=money(sub);p.querySelector("#iv-discount-value").textContent="- "+money(discount);p.querySelector("#iv-tax-value").textContent=money(tax);p.querySelector("#iv-total").textContent=money(total);
-  return {items,sub,discount,tax,total,discountRate,taxRate};
- }
- function addItem(description="",qty=1,price=0){
-  const r=document.createElement("div");r.className="iv-item";
-  r.innerHTML='<div class="iv-field iv-desc"><label>'+(en?"Description":"Descripción")+'</label><input class="iv-d" placeholder="'+(en?"Product or service":"Producto o servicio")+'"></div>'+
-  '<div class="iv-field"><label>'+(en?"Qty.":"Cant.")+'</label><input class="iv-q" type="number" min="0.01" step="any" value="1"></div>'+
-  '<div class="iv-field"><label>'+(en?"Unit price":"Precio unitario")+'</label><input class="iv-p" type="number" min="0" step="any" value="0"></div>'+
-  '<div class="iv-field"><label>'+(en?"Amount":"Importe")+'</label><div class="iv-line-total">—</div></div>'+
-  '<button type="button" class="iv-danger" aria-label="'+(en?"Remove item":"Eliminar concepto")+'">×</button>';
-  r.querySelector(".iv-d").value=description;r.querySelector(".iv-q").value=qty;r.querySelector(".iv-p").value=price;
-  r.querySelectorAll("input").forEach(x=>x.addEventListener("input",calculations));
-  r.querySelector(".iv-danger").onclick=()=>{r.remove();if(!rows.children.length)addItem();calculations();};
-  rows.appendChild(r);calculations();
- }
- p.querySelector("#iv-add").onclick=()=>addItem();
- ["iv-discount","iv-tax","iv-currency"].forEach(id=>p.querySelector("#"+id).addEventListener("input",calculations));
- p.querySelector("#iv-date").value=new Date().toISOString().slice(0,10);
- p.querySelector("#iv-logo").addEventListener("change",event=>{
-  const file=event.target.files&&event.target.files[0],preview=p.querySelector("#iv-logo-preview");
-  logoData="";preview.style.display="none";
-  if(!file)return;
-  if(!["image/png","image/jpeg"].includes(file.type)||file.size>2*1024*1024){event.target.value="";message.className="message error";message.textContent=en?"Choose a PNG or JPG image up to 2 MB.":"Selecciona una imagen PNG o JPG de máximo 2 MB.";return;}
-  const reader=new FileReader();reader.onload=()=>{logoData=String(reader.result);preview.src=logoData;preview.style.display="block";};reader.readAsDataURL(file);
- });
- p.querySelectorAll(".iv-template").forEach(button=>button.onclick=()=>{p.querySelectorAll(".iv-template").forEach(b=>b.classList.remove("active"));button.classList.add("active");selectedStyle=button.dataset.style;});
- p.querySelector("#iv-reset").onclick=()=>{
-  p.querySelectorAll("input:not([type=file]),textarea").forEach(x=>x.value="");p.querySelector("#iv-number").value="001";p.querySelector("#iv-date").value=new Date().toISOString().slice(0,10);p.querySelector("#iv-tax").value="0";p.querySelector("#iv-discount").value="0";p.querySelector("#iv-currency").value="COP";p.querySelector("#iv-logo").value="";p.querySelector("#iv-logo-preview").style.display="none";logoData="";rows.innerHTML="";addItem();calculations();message.textContent="";
- };
- addItem();
- p.querySelector("#iv-pdf").onclick=()=>{
-  const seller=val("iv-seller"),customer=val("iv-customer"),num=val("iv-number")||"001",date=val("iv-date")||new Date().toISOString().slice(0,10),due=val("iv-due"),data=calculations();
-  if(!seller||!customer){message.className="message error";message.textContent=en?"Enter the business and customer names.":"Completa el nombre del emisor y del cliente.";return;}
-  const items=data.items.filter(x=>x.d&&x.q>0);if(!items.length){message.className="message error";message.textContent=en?"Add at least one item with a description and quantity.":"Añade al menos un concepto con descripción y cantidad.";return;}
-  const styleMap={modern:{accent:"#7046e8",bg:"#f5f2ff",name:"Modern"},corporate:{accent:"#2463a6",bg:"#edf5ff",name:"Corporate"},creative:{accent:"#0c9b8e",bg:"#e9fbf7",name:"Creative"},elegant:{accent:"#34313a",bg:"#f2f0ed",name:"Elegant"}},theme=styleMap[selectedStyle];
-  const details=(label,value)=>value?'<div><b>'+label+':</b> '+esc(value)+'</div>':"";
-  const logo=logoData?'<img class="logo" src="'+logoData+'" alt="Logo">':"";
-  const rowsHtml=items.map(x=>'<tr><td>'+esc(x.d)+'</td><td class="num">'+x.q+'</td><td class="num">'+money(x.price)+'</td><td class="num">'+money(x.q*x.price)+'</td></tr>').join("");
-  const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(en?"Invoice ":"Factura ")+esc(num)+'</title><style>'+
-  '*{box-sizing:border-box}body{font:13px Arial,sans-serif;color:#292638;margin:0;padding:38px;background:#fff}.sheet{max-width:850px;margin:auto}.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;border-bottom:4px solid '+theme.accent+';padding-bottom:22px}.brand{display:flex;gap:16px;align-items:center}.logo{max-width:125px;max-height:75px;object-fit:contain}.brand h1{font-size:28px;margin:0;color:'+theme.accent+'}.brand p{margin:6px 0;color:#666}.invoice-meta{text-align:right}.invoice-meta strong{font-size:22px;color:'+theme.accent+'}.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:25px 0}.panel{padding:15px;background:'+theme.bg+';border-radius:9px;line-height:1.65}.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:'+theme.accent+';margin:0 0 8px}.panel b{font-weight:700}table{width:100%;border-collapse:collapse;margin:22px 0}th{background:'+theme.accent+';color:white;text-align:left;font-size:11px}td,th{padding:12px 10px;border-bottom:1px solid #e7e5eb}.num{text-align:right;white-space:nowrap}.summary{width:min(340px,100%);margin:15px 0 0 auto}.sumrow{display:flex;justify-content:space-between;padding:6px 0}.grand{font-size:20px;font-weight:bold;color:'+theme.accent+';border-top:2px solid '+theme.accent+';margin-top:8px;padding-top:13px}.notes{margin-top:28px;padding:15px;background:#fafafa;border-radius:8px;white-space:pre-wrap}.foot{margin-top:35px;padding-top:12px;border-top:1px solid #ddd;color:#777;font-size:10px;text-align:center}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:'+theme.bg+';color:'+theme.accent+';font-size:10px;font-weight:bold}@media print{body{padding:0}.sheet{max-width:none}}'+
-  '</style></head><body><main class="sheet"><header class="top"><div class="brand">'+logo+'<div><h1>'+(en?"INVOICE":"FACTURA")+'</h1><p>'+esc(seller)+'</p></div></div><div class="invoice-meta"><strong>#'+esc(num)+'</strong><p>'+(en?"Issue date: ":"Fecha de emisión: ")+esc(date)+'</p>'+(due?'<p>'+(en?"Due date: ":"Vencimiento: ")+esc(due)+'</p>':"")+'<span class="tag">'+theme.name+'</span></div></header>'+
-  '<section class="panels"><div class="panel"><h2>'+(en?"Seller":"Emisor")+'</h2><b>'+esc(seller)+'</b>'+details(en?"Tax ID":"NIT",val("iv-seller-id"))+details(en?"Address":"Dirección",val("iv-seller-address"))+details(en?"Phone":"Teléfono",val("iv-seller-phone"))+details(en?"Email":"Correo",val("iv-seller-email"))+'</div><div class="panel"><h2>'+(en?"Bill to":"Cliente")+'</h2><b>'+esc(customer)+'</b>'+details(en?"ID":"Identificación",val("iv-customer-id"))+details(en?"Address":"Dirección",val("iv-customer-address"))+details(en?"Phone":"Teléfono",val("iv-customer-phone"))+details(en?"Email":"Correo",val("iv-customer-email"))+'</div></section>'+
-  '<table><thead><tr><th>'+(en?"Description":"Descripción")+'</th><th class="num">'+(en?"Qty.":"Cant.")+'</th><th class="num">'+(en?"Unit price":"Precio unitario")+'</th><th class="num">'+(en?"Amount":"Importe")+'</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+
-  '<section class="summary"><div class="sumrow"><span>'+(en?"Subtotal":"Subtotal")+'</span><b>'+money(data.sub)+'</b></div><div class="sumrow"><span>'+(en?"Discount":"Descuento")+' ('+data.discountRate+'%)</span><b>- '+money(data.discount)+'</b></div><div class="sumrow"><span>'+(en?"Tax":"Impuesto")+' ('+data.taxRate+'%)</span><b>'+money(data.tax)+'</b></div><div class="sumrow grand"><span>'+(en?"TOTAL":"TOTAL")+'</span><span>'+money(data.total)+'</span></div></section>'+
-  ((val("iv-payment")||val("iv-terms"))?'<section class="panel" style="margin-top:25px"><h2>'+(en?"Payment":"Pago")+'</h2>'+details(en?"Method":"Forma de pago",val("iv-payment"))+details(en?"Terms":"Condiciones",val("iv-terms"))+'</section>':"")+
-  (val("iv-notes")?'<section class="notes"><b>'+(en?"Notes":"Observaciones")+'</b><br>'+esc(val("iv-notes"))+'</section>':"")+
-  '<footer class="foot">'+(en?"Basic commercial document. Not a certified electronic tax invoice.":"Documento comercial básico. No constituye una factura electrónica validada por la DIAN.")+'</footer></main><script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>';
-  const w=window.open("","_blank");if(!w){message.className="message error";message.textContent=en?"Allow pop-ups to print or save the PDF.":"Permite las ventanas emergentes para imprimir o guardar el PDF.";return;}
-  w.document.open();w.document.write(doc);w.document.close();message.className="message success";message.textContent=en?"Invoice prepared. Choose Save as PDF in the print dialog.":"Factura preparada. En la ventana de impresión elige «Guardar como PDF».";
- };
+ const p=document.createElement("section");p.className="percentage-calculator";
+ p.innerHTML='<div class="percentage-inputs"><div><label>'+(isEnglish?"Business / seller":"Negocio / emisor")+'</label><input id="iv-seller"></div><div><label>'+(isEnglish?"Customer":"Cliente")+'</label><input id="iv-customer"></div><div><label>'+(isEnglish?"Invoice number":"Número de factura")+'</label><input id="iv-number" value="001"></div><div><label>'+(isEnglish?"Date":"Fecha")+'</label><input id="iv-date" type="date"></div></div><h3>'+(isEnglish?"Items":"Conceptos")+'</h3><div id="iv-rows"></div><button type="button" class="primary-button" id="iv-add">'+(isEnglish?"+ Add item":"+ Añadir concepto")+'</button><div style="max-width:260px;margin:16px 0 0 auto"><label>'+(isEnglish?"Tax (%)":"Impuesto (%)")+'</label><input id="iv-tax" type="number" min="0" max="100" value="0"><p id="iv-total" style="font-weight:800;text-align:right"></p></div><button type="button" class="primary-button" id="iv-pdf">'+(isEnglish?"Generate / Save PDF":"Generar / Guardar PDF")+'</button><p style="font-size:13px;color:var(--muted)">'+(isEnglish?"Simple printable invoice, not a certified electronic tax invoice.":"Factura sencilla para imprimir o guardar; no es una factura electrónica validada.")+'</p>';
+ fields.appendChild(p);const rows=p.querySelector("#iv-rows"),money=n=>new Intl.NumberFormat(isEnglish?"en-US":"es-CO",{style:"currency",currency:isEnglish?"USD":"COP",maximumFractionDigits:2}).format(n);
+ function total(){const sub=Array.from(rows.children).reduce((sum,r)=>sum+Math.max(0,Number(r.querySelector(".iv-q").value)||0)*Math.max(0,Number(r.querySelector(".iv-p").value)||0),0),tax=Math.max(0,Math.min(100,Number(p.querySelector("#iv-tax").value)||0));p.querySelector("#iv-total").textContent="Total: "+money(sub*(1+tax/100));}
+ function add(){const r=document.createElement("div");r.className="percentage-inputs";r.style.margin="10px 0";r.innerHTML='<div><label>'+(isEnglish?"Description":"Descripción")+'</label><input class="iv-d"></div><div><label>'+(isEnglish?"Qty":"Cant.")+'</label><input class="iv-q" type="number" min="0" value="1"></div><div><label>'+(isEnglish?"Unit price":"Precio unitario")+'</label><input class="iv-p" type="number" min="0" value="0"></div><button type="button" class="iv-remove">×</button>';r.querySelectorAll("input").forEach(x=>x.oninput=total);r.querySelector(".iv-remove").onclick=()=>{r.remove();total();};rows.appendChild(r);total();}
+ p.querySelector("#iv-add").onclick=add;p.querySelector("#iv-tax").oninput=total;add();
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ p.querySelector("#iv-pdf").onclick=()=>{const seller=p.querySelector("#iv-seller").value.trim(),customer=p.querySelector("#iv-customer").value.trim();if(!seller||!customer){message.className="message error";message.textContent=isEnglish?"Enter seller and customer details.":"Completa los datos del emisor y del cliente.";return;}const items=Array.from(rows.children).map(r=>({d:r.querySelector(".iv-d").value.trim(),q:Number(r.querySelector(".iv-q").value)||0,p:Number(r.querySelector(".iv-p").value)||0})).filter(x=>x.d&&x.q>0);if(!items.length){message.className="message error";message.textContent=isEnglish?"Add at least one item.":"Añade al menos un concepto.";return;}const sub=items.reduce((sum,x)=>sum+x.q*x.p,0),tax=Math.max(0,Math.min(100,Number(p.querySelector("#iv-tax").value)||0)),date=p.querySelector("#iv-date").value||new Date().toISOString().slice(0,10),num=p.querySelector("#iv-number").value||"001",w=window.open("","_blank");if(!w){message.className="message error";message.textContent=isEnglish?"Allow pop-ups to create the PDF.":"Permite ventanas emergentes para generar el PDF.";return;}w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Invoice '+esc(num)+'</title><style>body{font:14px Arial;padding:40px;color:#222}h1{color:#4321a5}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;font-size:20px;font-weight:bold}</style></head><body><h1>'+ (isEnglish?"INVOICE":"FACTURA") +'</h1><p><b>'+(isEnglish?"Seller: ":"Emisor: ")+'</b>'+esc(seller)+'<br><b>'+(isEnglish?"Customer: ":"Cliente: ")+'</b>'+esc(customer)+'<br><b>'+(isEnglish?"Number: ":"Número: ")+'</b>'+esc(num)+'<br><b>'+(isEnglish?"Date: ":"Fecha: ")+'</b>'+esc(date)+'</p><table><tr><th>'+(isEnglish?"Description":"Descripción")+'</th><th>'+(isEnglish?"Qty":"Cant.")+'</th><th>'+(isEnglish?"Unit price":"Precio unitario")+'</th><th>'+(isEnglish?"Amount":"Importe")+'</th></tr>'+items.map(x=>'<tr><td>'+esc(x.d)+'</td><td>'+x.q+'</td><td>'+money(x.p)+'</td><td>'+money(x.q*x.p)+'</td></tr>').join("")+'</table><p>Subtotal: '+money(sub)+'</p><p>'+(isEnglish?"Tax: ":"Impuesto: ")+tax+'%</p><p class="total">Total: '+money(sub*(1+tax/100))+'</p></body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),400);message.className="message success";message.textContent=isEnglish?"Invoice ready. Choose Save as PDF.":"Factura lista. Elige Guardar como PDF en la ventana de impresión.";};
 }
 if (id === "percentage-calculator") {
   const panel = document.createElement("section");
