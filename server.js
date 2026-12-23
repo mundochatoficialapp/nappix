@@ -1248,6 +1248,11 @@ const toolPages = {
     title: "Desbloquear PDF con contraseña online | ÑAPPIX",
     description: "Quita la protección de un PDF utilizando la contraseña que conoces y descarga una copia sin contraseña."
   },
+  "/ocr-pdf-imagenes": {
+    tool: "pdf-ocr",
+    title: "OCR online: extraer texto de PDF e imágenes | ÑAPPIX",
+    description: "Reconoce texto en documentos PDF escaneados e imágenes JPG, PNG y WEBP. Copia el resultado o descárgalo como TXT."
+  },
   "/rotar-pdf": {
     tool: "pdf-rotate",
     title: "Rotar y girar páginas de un PDF online | ÑAPPIX",
@@ -1357,6 +1362,7 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Split PDF", "/en/split-pdf", "Extract the pages you need.", "✂️"],
       ["Delete PDF pages", "/en/delete-pdf-pages", "Remove or rearrange PDF pages.", "🗑️"],
       ["Remove blank PDF pages", "/en/remove-blank-pdf-pages", "Find, review and remove pages that appear blank.", "🧹"],
+      ["OCR: extract text", "/en/ocr-pdf-images", "Recognize text in scanned PDFs and images.", "🔎"],
       ["Rotate PDF", "/en/rotate-pdf", "Rotate PDF pages.", "🔃"],
       ["Compress PDF", "/en/compress-pdf", "Try to reduce PDF file size.", "🗜️"],
       ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX.", "📝"],
@@ -1857,6 +1863,7 @@ const englishToolRoutes = {
   "/en/invoice-generator": "/generador-facturas",
   "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
   "/en/remove-blank-pdf-pages": "/quitar-paginas-en-blanco-pdf", "/en/unlock-pdf": "/desbloquear-pdf",
+  "/en/ocr-pdf-images": "/ocr-pdf-imagenes",
   "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
   "/en/convert-audio": "/convertir-audio", "/en/convert-media": "/convertir-audio-video", "/en/trim-video": "/recortar-video",
@@ -2275,7 +2282,7 @@ const currentDefinition = currentPage
 // Agrupación de herramientas para crear enlaces internos relevantes.
 const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
-  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
+  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-ocr", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"],
   utilities: ["qr", "zip", "percentage-calculator", "word-counter"]
 };
@@ -3047,6 +3054,12 @@ footer{
       <small>Quita la contraseña de apertura de un PDF utilizando la contraseña que conoces.</small>
     </button>
 
+    <button class="tool" data-tool="pdf-ocr">
+      <div class="emoji">🔎</div>
+      <strong>OCR: Extraer texto de PDF e imágenes</strong>
+      <small>Reconoce texto de documentos escaneados e imágenes y permite copiarlo o descargarlo.</small>
+    </button>
+
     <button class="tool" data-tool="pdf-rotate">
       <div class="emoji">🔃</div>
       <strong>Rotar PDF</strong>
@@ -3682,6 +3695,11 @@ title:"Quitar páginas en blanco de PDF",description:"ÑAPPIX analiza las miniat
 endpoint:"/api/pdf/delete-pages",fields:[
 {type:"file",name:"file",label:"Selecciona un PDF (máximo 25 MB)",accept:"application/pdf",required:true}
 ]},
+"pdf-ocr": {
+title:"OCR: Extraer texto de PDF e imágenes",description:"Reconoce texto en documentos PDF escaneados e imágenes JPG, PNG y WEBP. El procesamiento se realiza en tu navegador.",clientOnly:true,ocr:true,fields:[
+{type:"file",name:"file",label:"Selecciona un PDF o imagen JPG, PNG o WEBP (máximo 15 MB; PDF de hasta 10 páginas)",accept:"application/pdf,image/jpeg,image/png,image/webp",required:true},
+{type:"select",name:"language",label:"Idioma del documento",options:["spa","eng","spa+eng"]}
+]},
 "pdf-rotate": {
 title:"Rotar PDF",description:"Gira todas las páginas del documento.",
 endpoint:"/api/pdf/rotate",fields:[
@@ -3854,7 +3872,8 @@ if (isEnglish) {
     "image-compress": { title: "Compress images", description: "Reduce the size of your image files.", endpoint: "/api/compress/image", fields: [{ type: "file", name: "file", label: "Choose an image", accept: "image/jpeg,image/png,image/webp", required: true }] },
     "image-resize": { title: "Resize and crop images", description: "Crop photos to exact dimensions for documents, printing and social media. Drag the image to adjust the frame and download a JPG.", endpoint: "/api/resize/crop", cropper: true, fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }] },
     "image-crop": { title: "Crop images", description: "Crop your photos into square, portrait and landscape formats.", endpoint: "/api/image/crop", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "ratio", label: "Crop ratio", options: ["1:1","4:5","9:16","16:9","3:2"] }, { type: "select", name: "position", label: "Crop position", options: ["centre","north","south","west","east"] }] },
-    "image-transform": { title: "Rotate and flip images", description: "Rotate your photos and flip them horizontally or vertically.", endpoint: "/api/image/transform", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "degrees", label: "Rotate image", options: ["0","90","180","270"] }, { type: "select", name: "flip", label: "Flip image", options: ["none","horizontal","vertical","both"] }] }
+    "image-transform": { title: "Rotate and flip images", description: "Rotate your photos and flip them horizontally or vertically.", endpoint: "/api/image/transform", fields: [{ type: "file", name: "file", label: "Choose an image (JPG, PNG or WEBP; up to 15 MB)", accept: "image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "degrees", label: "Rotate image", options: ["0","90","180","270"] }, { type: "select", name: "flip", label: "Flip image", options: ["none","horizontal","vertical","both"] }] },
+    "pdf-ocr": { title: "OCR: Extract text from PDF and images", description: "Recognize text in scanned PDF documents and images. Processing runs in your browser.", clientOnly: true, ocr: true, fields: [{ type: "file", name: "file", label: "Choose a PDF or JPG, PNG or WEBP image (up to 15 MB; PDF up to 10 pages)", accept: "application/pdf,image/jpeg,image/png,image/webp", required: true }, { type: "select", name: "language", label: "Document language", options: ["spa","eng","spa+eng"] }] }
   });
 }
 
@@ -3874,6 +3893,7 @@ const englishToolCopy = {
   "pdf-compress": ["Compress PDF", "Try to reduce the size of your PDF file.", ["Choose a PDF file"]],
   "jpg-pdf": ["JPG to PDF", "Convert multiple JPG images into a single PDF file.", ["Choose JPG images (up to 10)"]],
   "pdf-unlock": ["Unlock PDF", "Remove opening-password protection using a password you know.", ["Choose a PDF file (up to 25 MB)", "Enter the current PDF password"]],
+  "pdf-ocr": ["OCR: Extract text from PDF and images", "Recognize text in scanned PDF documents and images. Processing runs in your browser.", ["Choose a PDF or JPG, PNG or WEBP image (up to 15 MB; PDF up to 10 pages)", "Document language"]],
   "pdf-protect": ["Protect PDF", "Protect your PDF document with a password.", ["Choose a PDF file", "Enter password", "Confirm password"]],
   "qr": ["Create a QR code", "Generate a QR code from a link or text.", ["Enter a link or text"]],
   "zip": ["Create ZIP files", "Bundle up to five files into a single ZIP archive.", ["Choose your files"]],
@@ -4147,6 +4167,42 @@ card.addEventListener("drop", event => {
     }
   });
 
+if (id === "pdf-ocr") {
+  const panel = document.createElement("section");
+  panel.className = "pdf-ocr-panel";
+  panel.innerHTML =
+    '<p class="pdf-preview-status">' + (isEnglish ? "Your file is processed locally in this browser. Scanned PDFs are converted page by page." : "Tu archivo se procesa localmente en este navegador. Los PDF escaneados se revisan página por página.") + '</p>' +
+    '<p class="pdf-ocr-status" aria-live="polite"></p>' +
+    '<label for="pdfOcrResult">' + (isEnglish ? "Recognized text" : "Texto reconocido") + '</label>' +
+    '<textarea id="pdfOcrResult" rows="12" style="width:100%;min-height:240px" placeholder="' + (isEnglish ? "The recognized text will appear here..." : "Aquí aparecerá el texto reconocido...") + '"></textarea>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">' +
+      '<button type="button" class="primary pdf-ocr-copy">' + (isEnglish ? "Copy text" : "Copiar texto") + '</button>' +
+      '<button type="button" class="primary pdf-ocr-download">' + (isEnglish ? "Download TXT" : "Descargar TXT") + '</button>' +
+    '</div>';
+  fields.appendChild(panel);
+  const result = panel.querySelector("#pdfOcrResult");
+  panel.querySelector(".pdf-ocr-copy").addEventListener("click", async () => {
+    if (!result.value.trim()) return;
+    try {
+      await navigator.clipboard.writeText(result.value);
+      panel.querySelector(".pdf-ocr-status").textContent = isEnglish ? "Text copied." : "Texto copiado.";
+    } catch {
+      result.select();
+      document.execCommand("copy");
+      panel.querySelector(".pdf-ocr-status").textContent = isEnglish ? "Select and copy the text if automatic copying is unavailable." : "Selecciona y copia el texto si la copia automática no está disponible.";
+    }
+  });
+  panel.querySelector(".pdf-ocr-download").addEventListener("click", () => {
+    if (!result.value.trim()) return;
+    const blob = new Blob([result.value], {type:"text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "texto-extraido-nappix.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+}
 
 if (id === "video-merge") {
   const sourceInput = fields.querySelector('input[type="file"][name="files"]');
@@ -5194,6 +5250,89 @@ form.addEventListener("submit", async event => {
     } finally {
       button.disabled = false;
       button.textContent = isEnglish ? "Calculate" : "Calcular";
+    }
+    return;
+  }
+
+  if (currentTool.clientOnly && currentTool.ocr) {
+    try {
+      const fileInput = form.querySelector('input[type="file"][name="file"]');
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) throw new Error(isEnglish ? "Choose a PDF or image first." : "Selecciona primero un PDF o una imagen.");
+      if (file.size > 15 * 1024 * 1024) throw new Error(isEnglish ? "The file exceeds 15 MB." : "El archivo supera los 15 MB.");
+      const panel = fields.querySelector(".pdf-ocr-panel");
+      const status = panel.querySelector(".pdf-ocr-status");
+      const output = panel.querySelector("#pdfOcrResult");
+      output.value = "";
+      const language = fields.querySelector('select[name="language"]').value;
+      status.textContent = isEnglish ? "Loading OCR engine..." : "Cargando motor de reconocimiento...";
+      if (!window.Tesseract) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          script.onload = resolve;
+          script.onerror = () => reject(new Error(isEnglish ? "Could not load the OCR engine. Check your internet connection and try again." : "No se pudo cargar el motor OCR. Comprueba tu conexión a internet e inténtalo de nuevo."));
+          document.head.appendChild(script);
+        });
+      }
+      const worker = await Tesseract.createWorker(language, 1, {
+        logger: info => {
+          if (info.status === "recognizing text") status.textContent = (isEnglish ? "Recognizing text: " : "Reconociendo texto: ") + Math.round((info.progress || 0) * 100) + "%";
+          else if (info.status) status.textContent = isEnglish ? info.status : "Preparando reconocimiento...";
+        }
+      });
+      try {
+        const canvases = [];
+        if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+          const pdfjsLib = await import("/pdfjs/pdf.mjs");
+          pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.mjs";
+          const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer(), isEvalSupported:false}).promise;
+          if (pdf.numPages > 10) throw new Error(isEnglish ? "This tool supports PDFs with up to 10 pages per operation." : "Esta herramienta admite PDF de máximo 10 páginas por operación.");
+          for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+            status.textContent = (isEnglish ? "Preparing page " : "Preparando página ") + pageNumber + "/" + pdf.numPages;
+            const page = await pdf.getPage(pageNumber);
+            const viewport = page.getViewport({scale:1.8});
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.ceil(viewport.width);
+            canvas.height = Math.ceil(viewport.height);
+            await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+            canvases.push(canvas);
+          }
+        } else {
+          const image = new Image();
+          const imageUrl = URL.createObjectURL(file);
+          try {
+            await new Promise((resolve,reject) => { image.onload=resolve; image.onerror=reject; image.src=imageUrl; });
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, 3000 / Math.max(image.naturalWidth,image.naturalHeight));
+            canvas.width = Math.round(image.naturalWidth * scale);
+            canvas.height = Math.round(image.naturalHeight * scale);
+            canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+            canvases.push(canvas);
+          } finally { URL.revokeObjectURL(imageUrl); }
+        }
+        const recognized = [];
+        for (let i=0;i<canvases.length;i++) {
+          status.textContent = (isEnglish ? "Recognizing page/image " : "Reconociendo página/imagen ") + (i+1) + "/" + canvases.length;
+          const result = await worker.recognize(canvases[i]);
+          recognized.push(result.data.text.trim());
+          canvases[i].width = 0;
+          canvases[i].height = 0;
+        }
+        output.value = recognized.map((text,index) => (recognized.length > 1 ? (isEnglish ? "--- Page " : "--- Página ") + (index+1) + " ---\n" : "") + text).join("\n\n");
+        if (!output.value.trim()) throw new Error(isEnglish ? "No readable text was detected. Try a clearer image." : "No se detectó texto legible. Prueba con una imagen más nítida.");
+        status.textContent = isEnglish ? "Recognition complete. Review the text and copy or download it." : "Reconocimiento terminado. Revisa el texto, cópialo o descárgalo.";
+        message.className = "message success";
+        message.textContent = isEnglish ? "Text extracted successfully." : "¡Texto extraído correctamente!";
+      } finally { await worker.terminate(); }
+    } catch (error) {
+      const status = fields.querySelector(".pdf-ocr-status");
+      if (status) status.textContent = error.message || (isEnglish ? "OCR failed." : "No se pudo reconocer el texto.");
+      message.className = "message error";
+      message.textContent = error.message || (isEnglish ? "OCR failed." : "No se pudo reconocer el texto.");
+    } finally {
+      button.disabled = false;
+      button.textContent = isEnglish ? "Extract text" : "Extraer texto";
     }
     return;
   }
