@@ -4995,7 +4995,7 @@ if (id === "pdf-merge" || id === "pdf-delete" || id === "pdf-blank") {
   message.className = "message";
   message.textContent = "";
   document.getElementById("submit").disabled = false;
-  document.getElementById("submit").textContent = isEnglish ? (currentTool.calculator ? "Calculate" : (currentTool.cropper ? "Crop and download JPG" : (currentTool.clientOnly ? "Remove background" : "Process file"))) : (currentTool.calculator ? "Calcular" : (currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo"))));
+  document.getElementById("submit").textContent = isEnglish ? (currentTool.calculator ? "Calculate" : (currentTool.cropper ? "Crop and download JPG" : (currentTool.ocr ? "Extract text" : (currentTool.clientOnly ? "Remove background" : "Process file")))) : (currentTool.calculator ? "Calcular" : (currentTool.aiClipper ? "Analizar video con IA" : (currentTool.cropper ? "Recortar y descargar JPG" : (currentTool.ocr ? "Extraer texto" : (currentTool.clientOnly ? "Quitar fondo" : "Procesar archivo")))));
   catalog.style.display = "none";
   document.querySelector(".hero").style.display = "none";
   document.querySelector(".search").style.display = "none";
