@@ -4208,7 +4208,7 @@ if (id === "text-compare") {
  const p=document.createElement("section");p.className="percentage-calculator";
  p.innerHTML='<div class="percentage-inputs"><div><label>'+(isEnglish?"Original text":"Texto original")+'</label><textarea id="tc-a" rows="9" style="width:100%;padding:12px"></textarea></div><div><label>'+(isEnglish?"New text":"Texto nuevo")+'</label><textarea id="tc-b" rows="9" style="width:100%;padding:12px"></textarea></div></div><button type="button" class="primary-button" id="tc-go">'+(isEnglish?"Compare texts":"Comparar textos")+'</button><p id="tc-count" aria-live="polite"></p><div id="tc-out"></div><p style="font-size:13px;color:var(--muted)">'+(isEnglish?"Text stays in your browser.":"El texto permanece en tu navegador.")+'</p>';
  fields.appendChild(p);
- p.querySelector("#tc-go").onclick=()=>{const a=p.querySelector("#tc-a").value.split(/\r?\n/),b=p.querySelector("#tc-b").value.split(/\r?\n/),as=new Set(a),bs=new Set(b),removed=a.filter(x=>!bs.has(x)),added=b.filter(x=>!as.has(x)),out=p.querySelector("#tc-out");out.innerHTML="";[[isEnglish?"Removed lines":"Líneas eliminadas",removed,"#fff0f0"],[isEnglish?"Added lines":"Líneas añadidas",added,"#eafff4"]].forEach(([title,items,color])=>{const h=document.createElement("h3");h.textContent=title;out.appendChild(h);if(!items.length){const q=document.createElement("p");q.textContent=isEnglish?"None":"Ninguna";out.appendChild(q);}items.forEach(line=>{const q=document.createElement("p");q.textContent=line;q.style.cssText="padding:8px;background:"+color+";border-radius:7px";out.appendChild(q);});});p.querySelector("#tc-count").textContent=removed.length+" "+(isEnglish?"removed":"eliminadas")+" · "+added.length+" "+(isEnglish?"added":"añadidas");};
+ p.querySelector("#tc-go").onclick=()=>{const a=p.querySelector("#tc-a").value.split(/\\r?\\n/),b=p.querySelector("#tc-b").value.split(/\r?\n/),as=new Set(a),bs=new Set(b),removed=a.filter(x=>!bs.has(x)),added=b.filter(x=>!as.has(x)),out=p.querySelector("#tc-out");out.innerHTML="";[[isEnglish?"Removed lines":"Líneas eliminadas",removed,"#fff0f0"],[isEnglish?"Added lines":"Líneas añadidas",added,"#eafff4"]].forEach(([title,items,color])=>{const h=document.createElement("h3");h.textContent=title;out.appendChild(h);if(!items.length){const q=document.createElement("p");q.textContent=isEnglish?"None":"Ninguna";out.appendChild(q);}items.forEach(line=>{const q=document.createElement("p");q.textContent=line;q.style.cssText="padding:8px;background:"+color+";border-radius:7px";out.appendChild(q);});});p.querySelector("#tc-count").textContent=removed.length+" "+(isEnglish?"removed":"eliminadas")+" · "+added.length+" "+(isEnglish?"added":"añadidas");};
 }
 if (id === "invoice-generator") {
  const p=document.createElement("section");p.className="percentage-calculator";
@@ -4707,7 +4707,7 @@ if (id === "media-cut" || id === "audio-cut") {
   fileInput.addEventListener("change", () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
-    const videoExtensions = /\.(mp4|webm|mov|m4v|avi|mkv|mpeg|mpg|3gp|ogv)$/i;
+    const videoExtensions = /\\.(mp4|webm|mov|m4v|avi|mkv|mpeg|mpg|3gp|ogv)$/i;
     const isValidVideo = file.type.startsWith("video/") || videoExtensions.test(file.name);
     if (isVideo && !isValidVideo) {
       fileInput.value = "";
