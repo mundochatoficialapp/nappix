@@ -1895,16 +1895,6 @@ const englishPageMeta = {
   "pdf-images": { title: "Convert PDF to JPG or PNG Images | ÑAPPIX", description: "Export PDF pages as JPG or PNG images in a ZIP file." },
   "pdf-compress": { title: "Compress PDF Online Free | ÑAPPIX", description: "Try to reduce the file size of your PDF documents." },
   "jpg-pdf": { title: "Convert JPG Images to PDF Online | ÑAPPIX", description: "Combine multiple JPG images into a single PDF document." },
-  "pdf-unlock": {
-  title: "Desbloquear PDF",
-  description: "Quita la contraseña de apertura de un PDF utilizando una clave que conoces.",
-  endpoint: "/api/pdf/unlock",
-  fields: [
-    { type: "file", name: "file", label: "Selecciona un PDF (máximo 25 MB)", accept: "application/pdf", required: true },
-    { type: "password", name: "password", label: "Escribe la contraseña actual del PDF", required: true }
-  ]
-},
-
 "pdf-protect": { title: "Protect PDF with a Password Online | ÑAPPIX", description: "Add password protection to your PDF documents." },
   "qr": { title: "Create QR Codes Online Free | ÑAPPIX", description: "Generate QR codes from links and text online." },
   "zip": { title: "Create ZIP Files Online | ÑAPPIX", description: "Bundle multiple files into one ZIP archive." },
@@ -3731,6 +3721,16 @@ endpoint:"/api/pdf/to-images",fields:[
       multiple: true,
       required: true
     }
+  ]
+},
+
+"pdf-unlock": {
+  title: "Desbloquear PDF",
+  description: "Quita la contraseña de apertura de un PDF utilizando una clave que conoces.",
+  endpoint: "/api/pdf/unlock",
+  fields: [
+    { type: "file", name: "file", label: "Selecciona un PDF (máximo 25 MB)", accept: "application/pdf", required: true },
+    { type: "password", name: "password", label: "Escribe la contraseña actual del PDF", required: true }
   ]
 },
 
