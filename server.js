@@ -5319,7 +5319,7 @@ form.addEventListener("submit", async event => {
           canvases[i].width = 0;
           canvases[i].height = 0;
         }
-        output.value = recognized.map((text,index) => (recognized.length > 1 ? (isEnglish ? "--- Page " : "--- Página ") + (index+1) + " ---\n" : "") + text).join("\n\n");
+        output.value = recognized.map((text,index) => (recognized.length > 1 ? (isEnglish ? "--- Page " : "--- Página ") + (index+1) + " ---\\n" : "") + text).join("\\n\\n");
         if (!output.value.trim()) throw new Error(isEnglish ? "No readable text was detected. Try a clearer image." : "No se detectó texto legible. Prueba con una imagen más nítida.");
         status.textContent = isEnglish ? "Recognition complete. Review the text and copy or download it." : "Reconocimiento terminado. Revisa el texto, cópialo o descárgalo.";
         message.className = "message success";
