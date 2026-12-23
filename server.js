@@ -3044,33 +3044,6 @@ footer{
 </div>
 
 <div class="section">
-  <h2>🧰 Herramientas adicionales</h2>
-  <div class="tools">
-    <button class="tool" data-tool="qr">
-      <div class="emoji">🔳</div>
-      <strong>Crear código QR</strong>
-      <small>Crea códigos QR gratis online para enlaces, textos y compartir información fácilmente.</small>
-    </button>
-
-    <button class="tool" data-tool="zip">
-      <div class="emoji">🗜️</div>
-      <strong>Comprimir archivos ZIP</strong>
-      <small>Comprime varios archivos en un archivo ZIP para almacenarlos y compartirlos fácilmente.</small>
-    </button>
-    <button class="tool" data-tool="percentage-calculator">
-      <div class="emoji">％</div>
-      <strong>Calculadora de porcentajes</strong>
-      <small>Calcula porcentajes, descuentos, aumentos y disminuciones de forma rápida y gratuita.</small>
-    </button>
-    <button class="tool" data-tool="word-counter"><div class="emoji">📝</div><strong>Contador de palabras y caracteres</strong><small>Cuenta palabras, caracteres, frases y párrafos al instante.</small></button>
-    <button class="tool" data-tool="password-generator"><div class="emoji">🔐</div><strong>Generador de contraseñas</strong><small>Crea contraseñas aleatorias con letras, números y símbolos.</small></button>
-    <button class="tool" data-tool="unit-converter"><div class="emoji">📏</div><strong>Conversor de unidades</strong><small>Convierte medidas de longitud, peso y temperatura.</small></button>
-    <button class="tool" data-tool="text-compare"><div class="emoji">📝</div><strong>Comparar textos</strong><small>Encuentra diferencias entre dos textos.</small></button>
-    <button class="tool" data-tool="invoice-generator"><div class="emoji">🧾</div><strong>Generador de facturas PDF</strong><small>Prepara facturas con conceptos, cantidades e importes y guárdalas como PDF.</small></button>
-  </div>
-</div>
-
-<div class="section">
   <h2>🎬 Herramientas de audio y video</h2>
   <div class="tools">
     <button class="tool" data-tool="audio-convert">
@@ -3126,6 +3099,33 @@ footer{
       <strong>Unir videos</strong>
       <small>Combina de 2 a 5 clips en un solo video MP4, gratis y online.</small>
     </button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🧰 Herramientas adicionales</h2>
+  <div class="tools">
+    <button class="tool" data-tool="qr">
+      <div class="emoji">🔳</div>
+      <strong>Crear código QR</strong>
+      <small>Crea códigos QR gratis online para enlaces, textos y compartir información fácilmente.</small>
+    </button>
+
+    <button class="tool" data-tool="zip">
+      <div class="emoji">🗜️</div>
+      <strong>Comprimir archivos ZIP</strong>
+      <small>Comprime varios archivos en un archivo ZIP para almacenarlos y compartirlos fácilmente.</small>
+    </button>
+    <button class="tool" data-tool="percentage-calculator">
+      <div class="emoji">％</div>
+      <strong>Calculadora de porcentajes</strong>
+      <small>Calcula porcentajes, descuentos, aumentos y disminuciones de forma rápida y gratuita.</small>
+    </button>
+    <button class="tool" data-tool="word-counter"><div class="emoji">📝</div><strong>Contador de palabras y caracteres</strong><small>Cuenta palabras, caracteres, frases y párrafos al instante.</small></button>
+    <button class="tool" data-tool="password-generator"><div class="emoji">🔐</div><strong>Generador de contraseñas</strong><small>Crea contraseñas aleatorias con letras, números y símbolos.</small></button>
+    <button class="tool" data-tool="unit-converter"><div class="emoji">📏</div><strong>Conversor de unidades</strong><small>Convierte medidas de longitud, peso y temperatura.</small></button>
+    <button class="tool" data-tool="text-compare"><div class="emoji">📝</div><strong>Comparar textos</strong><small>Encuentra diferencias entre dos textos.</small></button>
+    <button class="tool" data-tool="invoice-generator"><div class="emoji">🧾</div><strong>Generador de facturas PDF</strong><small>Prepara facturas con conceptos, cantidades e importes y guárdalas como PDF.</small></button>
   </div>
 </div>
 <div class="empty" id="empty">No encontramos herramientas con esa búsqueda.</div>
