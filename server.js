@@ -4489,7 +4489,7 @@ if (id === "invoice-generator") {
  const money=n=>new Intl.NumberFormat(en?"en-US":"es-CO",{style:"currency",currency:currency(),maximumFractionDigits:2}).format(n);
  function calculations(){
   const items=Array.from(rows.children).map(r=>({d:r.querySelector(".iv-d").value.trim(),q:Math.max(0,Number(r.querySelector(".iv-q").value)||0),price:Math.max(0,Number(r.querySelector(".iv-p").value)||0)}));
-  let sub=0;items.forEach((x,i)=>{const amount=x.q*x.price;sub+=amount;r.querySelectorAll(".iv-line-total")[0].textContent=money(amount);});
+  let sub=0;items.forEach((x,i)=>{const amount=x.q*x.price;sub+=amount;const row=rows.children[i];if(row)row.querySelector(".iv-line-total").textContent=money(amount);});
   const discountRate=Math.min(100,Math.max(0,Number(p.querySelector("#iv-discount").value)||0));
   const taxRate=Math.min(100,Math.max(0,Number(p.querySelector("#iv-tax").value)||0));
   const discount=sub*discountRate/100,taxBase=Math.max(0,sub-discount),tax=taxBase*taxRate/100,total=taxBase+tax;
