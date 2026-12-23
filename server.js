@@ -3943,7 +3943,7 @@ card.addEventListener("drop", event => {
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
       let markedPixels = 0;
       for (let p = 0; p < pixels.length; p += 16) {
-        if (pixels[p] < 245 || pixels[p + 1] < 245 || pixels[p + 2] < 245) markedPixels++;
+        if (pixels[p + 3] > 16 && (pixels[p] < 245 || pixels[p + 1] < 245 || pixels[p + 2] < 245)) markedPixels++;
       }
       const sampledPixels = Math.ceil((pixels.length / 4) / 4);
       const inkRatio = markedPixels / Math.max(1, sampledPixels);
