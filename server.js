@@ -4067,6 +4067,7 @@ card.addEventListener("drop", event => {
   document.getElementById("submit").hidden = Boolean(tool.interactiveTool);
   document.getElementById("toolTitle").textContent = tool.title;
   document.getElementById("toolDescription").textContent = tool.description;
+  fields.parentElement.appendChild(document.getElementById("submit"));
   fields.innerHTML = "";
 
   tool.fields.forEach(field => {
@@ -4180,6 +4181,7 @@ if (id === "pdf-ocr") {
       '<button type="button" class="primary pdf-ocr-download">' + (isEnglish ? "Download TXT" : "Descargar TXT") + '</button>' +
     '</div>';
   fields.appendChild(panel);
+  fields.insertBefore(document.getElementById("submit"), panel);
   const result = panel.querySelector("#pdfOcrResult");
   panel.querySelector(".pdf-ocr-copy").addEventListener("click", async () => {
     if (!result.value.trim()) return;
