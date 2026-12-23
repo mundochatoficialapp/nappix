@@ -4112,7 +4112,9 @@ card.addEventListener("drop", event => {
                     ? (isEnglish ? {"0":"No rotation","90":"90° clockwise","180":"180°","270":"90° counterclockwise"} : {"0":"Sin giro","90":"90° a la derecha","180":"180°","270":"90° a la izquierda"})[option] || option
                     : id === "image-transform" && field.name === "flip"
                       ? (isEnglish ? {none:"No flip",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal and vertical"} : {none:"Sin volteo",horizontal:"Horizontal",vertical:"Vertical",both:"Horizontal y vertical"})[option] || option
-                      : option.toUpperCase();
+                      : id === "pdf-ocr" && field.name === "language"
+                        ? (isEnglish ? {spa:"Spanish",eng:"English","spa+eng":"Spanish and English"} : {spa:"Español",eng:"Inglés","spa+eng":"Español e inglés"})[option] || option
+                        : option.toUpperCase();
         input.appendChild(opt);
       });
 
