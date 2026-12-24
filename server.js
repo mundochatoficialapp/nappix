@@ -1450,7 +1450,9 @@ app.get(["/en", "/en/"], (req, res) => {
       ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX.", "📝"],
       ["PDF to images", "/en/pdf-to-images", "Convert PDF pages to JPG or PNG.", "🖼️"],
       ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into one PDF.", "📸"],
-      ["Protect PDF", "/en/protect-pdf", "Add password protection to a PDF.", "🔒"]
+      ["Protect PDF", "/en/protect-pdf", "Add password protection to a PDF.", "🔒"],
+      ["PDF to Excel", "/en/pdf-to-excel", "Extract PDF content into an Excel spreadsheet.", "📊"],
+      ["Edit PDF", "/en/edit-pdf", "Add text and images to PDF pages.", "🖊️"]
     ]},
     { title: "Audio and video tools", items: [
       ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and more.", "🎧"],
@@ -4013,6 +4015,8 @@ const englishToolCopy = {
   "pdf-delete": ["Delete and rearrange PDF pages", "Remove pages and rearrange your PDF using page previews.", ["Choose a PDF file"]],
   "pdf-rotate": ["Rotate PDF", "Rotate all pages in your PDF document.", ["Choose a PDF file", "Rotation"]],
   "pdf-sign": ["Sign PDF", "Add signatures, initials, dates, text and logos to your PDF document.", ["Choose a PDF file"]],
+  "pdf-edit": ["Edit PDF", "Add text and images over PDF pages, position them and download an edited copy.", ["Choose a PDF file"]],
+  "pdf-excel": ["PDF to Excel", "Extract selectable text from a PDF and organize it in an Excel spreadsheet.", ["Choose a PDF file"]],
   "pdf-word": ["Convert PDF to Word", "Convert PDF files into editable Word documents.", ["Choose a PDF (up to 30 pages)"]],
   "pdf-images": ["Convert PDF to images", "Convert each PDF page to JPG or PNG and download them in a ZIP file.", ["Choose a PDF (up to 30 pages)", "Image format"]],
   "pdf-compress": ["Compress PDF", "Try to reduce the size of your PDF file.", ["Choose a PDF file"]],
@@ -4524,6 +4528,19 @@ if (id === "pdf-sign" || id === "pdf-edit") {
     '<div class="pdf-sign-draw"><strong>' + (isEnglish ? "Create your signature" : "Crea tu firma") + '</strong><p class="pdf-sign-help">' + (isEnglish ? "Draw with your mouse or finger, or type your name to create a signature." : "Dibuja con el mouse o el dedo, o escribe tu nombre para crear una firma.") + '</p><canvas class="pdf-sign-pad" width="900" height="220"></canvas><div class="pdf-sign-fields"><input class="pdf-sign-name" type="text" maxlength="80" placeholder="' + (isEnglish ? "Type your name" : "Escribe tu nombre") + '"><button type="button" class="pdf-sign-btn" data-create="typed">' + (isEnglish ? "Create typed signature" : "Crear firma escrita") + '</button><button type="button" class="pdf-sign-btn" data-create="drawn">' + (isEnglish ? "Use drawing" : "Usar dibujo") + '</button><button type="button" class="pdf-sign-btn" data-clear>' + (isEnglish ? "Clear" : "Limpiar") + '</button></div></div>' +
     '<div class="pdf-sign-itembar"><label>' + (isEnglish ? "Page:" : "Página:") + '</label><select class="pdf-sign-page-select" disabled><option>1</option></select><button type="button" class="pdf-sign-btn" data-remove disabled>' + (isEnglish ? "Remove selected" : "Eliminar elemento seleccionado") + '</button><span class="pdf-sign-help">' + (isEnglish ? "Drag an element to move it; use the turquoise handle to resize." : "Arrastra un elemento para moverlo; usa el punto turquesa para cambiar su tamaño.") + '</span></div>' +
     '<div class="pdf-sign-pages"></div><p class="pdf-sign-status" role="status">' + (isEnglish ? "Choose a PDF to start." : "Selecciona un PDF para comenzar.") + '</p><button type="button" class="pdf-sign-btn primary pdf-sign-download" disabled>' + (isEnglish ? "Download signed PDF" : "Descargar PDF firmado") + '</button>';
+  if (id === "pdf-edit") {
+    panel.querySelector(".pdf-sign-draw").style.display = "none";
+    ["[data-add=initials]", "[data-add=date]", "[data-upload=signature]"].forEach(selector => {
+      const button = panel.querySelector(selector);
+      if (button) button.style.display = "none";
+    });
+    const logoButton = panel.querySelector("[data-upload=logo]");
+    if (logoButton) logoButton.textContent = isEnglish ? "Add image" : "Añadir imagen";
+    const download = panel.querySelector(".pdf-sign-download");
+    if (download) download.textContent = isEnglish ? "Download edited PDF" : "Descargar PDF editado";
+    const heading = panel.querySelector(".pdf-sign-drop strong");
+    if (heading) heading.textContent = isEnglish ? "Upload a PDF to edit" : "Sube un PDF para editar";
+  }
   fields.appendChild(panel);
   const fileInput = panel.querySelector(".pdf-sign-file"), pagesHost = panel.querySelector(".pdf-sign-pages"), status = panel.querySelector(".pdf-sign-status");
   const pageSelect = panel.querySelector(".pdf-sign-page-select"), removeButton = panel.querySelector("[data-remove]"), downloadButton = panel.querySelector(".pdf-sign-download"), pad = panel.querySelector(".pdf-sign-pad"), padCtx = pad.getContext("2d");
