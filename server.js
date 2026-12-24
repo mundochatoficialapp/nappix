@@ -1398,48 +1398,49 @@ const toolPages = {
 // ENGLISH LANDING PAGE — first international release
 app.get(["/en", "/en/"], (req, res) => {
   const groups = [
+    { title: "PDF tools", items: [
+      ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents into one file.", "📚"],
+      ["Split PDF", "/en/split-pdf", "Extract the pages or page range you need.", "✂️"],
+      ["Delete PDF pages", "/en/delete-pdf-pages", "Remove pages and rearrange your PDF.", "🗑️"],
+      ["Remove blank PDF pages", "/en/remove-blank-pdf-pages", "Find, review and remove blank pages.", "🧹"],
+      ["Unlock PDF", "/en/unlock-pdf", "Remove opening-password protection using a password you know.", "🔓"],
+      ["OCR: extract text from PDF and images", "/en/ocr-pdf-images", "Recognize text in scanned PDF documents and images.", "🔎"],
+      ["Rotate PDF", "/en/rotate-pdf", "Correct the orientation of PDF pages.", "🔃"],
+      ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to editable Word files.", "📝"],
+      ["PDF to images", "/en/pdf-to-images", "Convert PDF pages to JPG or PNG images.", "🖼️"],
+      ["Compress PDF", "/en/compress-pdf", "Try to reduce the size of your PDF files.", "🗜️"],
+      ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into a single PDF.", "📸"],
+      ["Sign PDF", "/en/sign-pdf", "Add signatures, initials, dates, text and logos to PDF documents.", "✍️"],
+      ["Protect PDF", "/en/protect-pdf", "Protect your PDF documents with a password.", "🔒"]
+    ]},
     { title: "Image tools", items: [
       ["Remove image background", "/en/remove-background", "Create transparent PNG images.", "✂️"],
       ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files.", "🔄"],
       ["Compress images", "/en/compress-images", "Reduce image file sizes.", "📉"],
-      ["Resize and crop images", "/en/resize-images", "Prepare photos for documents and social media.", "📐"],
+      ["Resize images", "/en/resize-images", "Resize photos for documents, printing and social media.", "📐"],
       ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats.", "✂️"],
       ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos.", "🔄"]
     ]},
-    { title: "PDF tools", items: [
-      ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents.", "📚"],
-      ["Split PDF", "/en/split-pdf", "Extract the pages you need.", "✂️"],
-      ["Delete PDF pages", "/en/delete-pdf-pages", "Remove or rearrange PDF pages.", "🗑️"],
-      ["Remove blank PDF pages", "/en/remove-blank-pdf-pages", "Find, review and remove pages that appear blank.", "🧹"],
-      ["OCR: extract text", "/en/ocr-pdf-images", "Recognize text in scanned PDFs and images.", "🔎"],
-      ["Rotate PDF", "/en/rotate-pdf", "Rotate PDF pages.", "🔃"],
-      ["Compress PDF", "/en/compress-pdf", "Try to reduce PDF file size.", "🗜️"],
-      ["PDF to Word", "/en/pdf-to-word", "Convert PDF documents to DOCX.", "📝"],
-      ["PDF to images", "/en/pdf-to-images", "Convert PDF pages to JPG or PNG.", "🖼️"],
-      ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into one PDF.", "📸"],
-      ["Protect PDF", "/en/protect-pdf", "Add password protection to a PDF.", "🔒"]
-    ]},
     { title: "Audio and video tools", items: [
-      ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and more.", "🎧"],
-      ["Convert audio and video", "/en/convert-media", "Convert media files to supported formats.", "🔄"],
+      ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and other audio formats.", "🎧"],
+      ["Convert audio and video", "/en/convert-media", "Convert audio and video files between supported formats.", "🔄"],
       ["Trim video", "/en/trim-video", "Save only the video segment you need.", "🎞️"],
-      ["Extract audio", "/en/extract-audio", "Get an MP3 audio track from a video.", "🎵"],
+      ["Extract audio", "/en/extract-audio", "Extract an audio track from a video.", "🎵"],
       ["Trim audio", "/en/trim-audio", "Select and save an audio segment.", "✂️"],
       ["Compress audio", "/en/compress-audio", "Reduce the size of audio files.", "📉"],
       ["Compress video", "/en/compress-video", "Reduce the size of video files.", "📦"],
       ["Resize video", "/en/resize-video", "Prepare videos for Reels, TikTok and YouTube.", "📐"],
-      ["Merge videos", "/en/merge-videos", "Combine multiple video clips into one MP4 file.", "🎬"],
+      ["Merge videos", "/en/merge-videos", "Combine video clips into one MP4 file.", "🎬"]
     ]},
-    { title: "Other free tools", items: [
+    { title: "Additional tools", items: [
       ["Create a QR code", "/en/create-qr-code", "Generate QR codes from links and text.", "🔳"],
-      ["Create ZIP files", "/en/create-zip", "Bundle files into one ZIP archive.", "🗜️"],
-      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts and increases.", "％"],
-      ["Word counter", "/en/word-counter", "Count words, characters, sentences and paragraphs.", "📝"],
+      ["Create ZIP files", "/en/create-zip", "Bundle multiple files into one ZIP archive.", "🗜️"],
+      ["Percentage calculator", "/en/percentage-calculator", "Calculate percentages, discounts, increases and decreases.", "％"],
+      ["Word and character counter", "/en/word-counter", "Count words, characters, sentences and paragraphs.", "📝"],
       ["Password generator", "/en/password-generator", "Create strong random passwords.", "🔐"],
       ["Unit converter", "/en/unit-converter", "Convert length, weight and temperature.", "📏"],
-      ["Text comparison", "/en/text-compare", "Find differences between two texts.", "📝"],
-      ["Invoice generator", "/en/invoice-generator", "Create simple invoices and save them as PDF.", "🧾"],
-      ["Sign PDF", "/en/sign-pdf", "Add signatures, initials, dates and text to PDF files.", "✍️"]
+      ["Compare texts", "/en/text-compare", "Find differences between two texts.", "📝"],
+      ["Invoice generator", "/en/invoice-generator", "Create invoices and save them as PDF.", "🧾"]
     ]}
   ];
   const cards = groups.map(group => `
