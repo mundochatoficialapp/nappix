@@ -4477,6 +4477,7 @@ if (id === "invoice-generator") {
       </style>
       <div class="iv-grid">
         <div class="iv-field"><label for="iv-template">\${t("Diseño de factura","Invoice design")}</label><select id="iv-template"><option value="modern">\${t("Moderno","Modern")}</option><option value="corporate">\${t("Corporativo","Corporate")}</option><option value="creative">\${t("Creativo","Creative")}</option><option value="elegant">\${t("Elegante","Elegant")}</option></select></div>
+        <div class="iv-field"><label for="iv-document-type">\${t("Tipo de documento","Document type")}</label><select id="iv-document-type"><option value="invoice">\${t("Factura","Invoice")}</option><option value="quote">\${t("Cotización","Quotation")}</option></select></div>
         <div class="iv-field"><label for="iv-currency">\${t("Moneda","Currency")}</label><select id="iv-currency"><option value="COP">COP · Peso colombiano</option><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option></select></div>
         <div class="iv-field"><label for="iv-logo">\${t("Logo (PNG o JPG)","Logo (PNG or JPG)")}</label><input id="iv-logo" type="file" accept="image/png,image/jpeg"><img class="iv-logo-preview" id="iv-logo-preview" alt="Logo preview"><p class="iv-hint">\${t("La imagen se procesa localmente en tu navegador.","The image is processed locally in your browser.")}</p></div>
         <div class="iv-field"><label for="iv-number">\${t("Número de factura","Invoice number")}</label><input id="iv-number" value="001" maxlength="40"></div>
@@ -4598,7 +4599,7 @@ if (id === "invoice-generator") {
       if (!items.length) throw new Error(t("Añade al menos un concepto válido con cantidad y precio.","Add at least one valid item with quantity and price."));
       const totals = calculate();
       return {
-        template:$("#iv-template").value, currency:$("#iv-currency").value, logo:logoData,
+        template:$("#iv-template").value, documentType:$("#iv-document-type").value, currency:$("#iv-currency").value, logo:logoData,
         number:$("#iv-number").value.trim() || "001", date:$("#iv-date").value, due:$("#iv-due").value,
         seller, sellerId:$("#iv-nit").value.trim(), sellerAddress:$("#iv-seller-address").value.trim(),
         sellerPhone:$("#iv-seller-phone").value.trim(), sellerEmail:$("#iv-seller-email").value.trim(),
@@ -4615,7 +4616,7 @@ if (id === "invoice-generator") {
       const template = "iv-template-" + data.template;
       return \`
         <article class="iv-preview-paper \${template}">
-          <div class="iv-head"><div><h2>\${t("FACTURA","INVOICE")}</h2><p><b>#\${esc(data.number)}</b></p></div>\${data.logo ? \`<img src="\${data.logo}" alt="Logo">\` : ""}</div>
+          <div class="iv-head"><div><h2>\${data.documentType === "quote" ? t("COTIZACIÓN","QUOTATION") : t("FACTURA","INVOICE")}</h2><p><b>#\${esc(data.number)}</b></p></div>\${data.logo ? \`<img src="\${data.logo}" alt="Logo">\` : ""}</div>
           <div class="iv-parties">
             <div><b>\${t("EMISOR","FROM")}</b><p><strong>\${esc(data.seller)}</strong></p><p>\${sellerExtra}</p></div>
             <div><b>\${t("CLIENTE","BILL TO")}</b><p><strong>\${esc(data.customer)}</strong></p><p>\${customerExtra}</p></div>
@@ -4680,7 +4681,7 @@ if (id === "invoice-generator") {
         return;
       }
       popup.document.open();
-      popup.document.write(\`<!doctype html><html lang="\${en ? "en" : "es"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>\${t("Factura","Invoice")} \${esc(data.number)}</title><style>
+      popup.document.write(\`<!doctype html><html lang="\${en ? "en" : "es"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>\${data.documentType === "quote" ? t("Cotización","Quotation") : t("Factura","Invoice")} \${esc(data.number)}</title><style>
         *{box-sizing:border-box}body{margin:0;padding:35px;color:#25213a;font:13px Arial,sans-serif}
         .iv-preview-paper{max-width:800px;margin:auto}.iv-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #7046e8;padding-bottom:18px}
         .iv-head h2{margin:0;color:#4321a5;font-size:26px}.iv-head img{max-width:120px;max-height:65px;object-fit:contain}
@@ -4706,6 +4707,7 @@ if (id === "invoice-generator") {
         else input.value = "";
       });
       $("#iv-template").value = "modern";
+      $("#iv-document-type").value = "invoice";
       $("#iv-currency").value = "COP";
       $("#iv-payment").value = "";
       logoData = "";
