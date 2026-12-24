@@ -4,7 +4,7 @@ const multer = require("multer");
 const sharp = require("sharp");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
-const { PDFDocument } = require("pdf-lib");
+const { PDFDocument, StandardFonts } = require("pdf-lib");
 const { PDFDocument: SecurePDFDocument } = require("@carboneio/pdf-lib");
 const pdfParse = require("pdf-parse");
 const { Document, Paragraph, TextRun, ImageRun, Packer } = require("docx");
@@ -388,6 +388,54 @@ app.post("/api/resize/crop", imageUpload.single("file"), async (req, res) => {
 // ==========================================
 // PDF
 // ==========================================
+
+app.post("/api/pdf/sign", multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 25 * 1024 * 1024, files: 6, fieldSize: 2 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const ok = file.fieldname === "file" ? (file.mimetype === "application/pdf" || file.originalname.toLowerCase().endsWith(".pdf")) : (file.fieldname === "assets" && ["image/png", "image/jpeg"].includes(file.mimetype));
+    cb(null, ok);
+  }
+}).fields([{ name: "file", maxCount: 1 }, { name: "assets", maxCount: 5 }]), async (req, res) => {
+  try {
+    const source = req.files && req.files.file && req.files.file[0];
+    if (!source) return res.status(400).json({ error: "Selecciona un archivo PDF válido." });
+    const pdf = await PDFDocument.load(source.buffer);
+    const pages = pdf.getPages();
+    if (!pages.length || pages.length > 100) return res.status(400).json({ error: "El PDF debe tener entre 1 y 100 páginas." });
+    let elements;
+    try { elements = JSON.parse(req.body.elements || "[]"); } catch { return res.status(400).json({ error: "La información de las firmas no es válida." }); }
+    if (!Array.isArray(elements) || elements.length < 1 || elements.length > 100) return res.status(400).json({ error: "Añade al menos un elemento y no superes 100 elementos." });
+    const embedded = [];
+    for (const asset of (req.files.assets || [])) {
+      if (asset.mimetype === "image/png") embedded.push(await pdf.embedPng(asset.buffer));
+      else if (asset.mimetype === "image/jpeg") embedded.push(await pdf.embedJpg(asset.buffer));
+      else throw new Error("Solo se admiten imágenes PNG o JPG.");
+    }
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    for (const item of elements) {
+      const pageIndex = Number(item.page), x = Number(item.x), y = Number(item.y), w = Number(item.w), h = Number(item.h);
+      if (!Number.isInteger(pageIndex) || pageIndex < 0 || pageIndex >= pages.length || ![x,y,w,h].every(Number.isFinite) || x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 1.001 || y + h > 1.001) throw new Error("La posición de uno de los elementos no es válida.");
+      const page = pages[pageIndex], pageWidth = page.getWidth(), pageHeight = page.getHeight();
+      const box = { x: x * pageWidth, y: pageHeight - (y + h) * pageHeight, width: w * pageWidth, height: h * pageHeight };
+      if (item.kind === "image") {
+        const image = embedded[Number(item.asset)];
+        if (!image) throw new Error("No se encontró una imagen de firma.");
+        const fit = image.scaleToFit(box.width, box.height);
+        page.drawImage(image, { x: box.x + (box.width - fit.width) / 2, y: box.y + (box.height - fit.height) / 2, width: fit.width, height: fit.height });
+      } else if (item.kind === "text") {
+        const value = String(item.text || "").trim().slice(0, 250);
+        if (!value) continue;
+        const size = Math.max(6, Math.min(48, Number(item.fontSize) || 14));
+        page.drawText(value, { x: box.x, y: box.y + Math.max(0, (box.height - size) / 2), size, font, maxWidth: box.width });
+      } else throw new Error("Tipo de elemento no admitido.");
+    }
+    sendBuffer(res, Buffer.from(await pdf.save()), safeName(source.originalname) + "-firmado.pdf", "application/pdf");
+  } catch (error) {
+    console.error("Firmar PDF:", error.message);
+    res.status(400).json({ error: "No se pudo firmar el PDF. Comprueba que no esté dañado o protegido y vuelve a intentarlo." });
+  }
+});
 
 app.post("/api/pdf/merge", pdfUpload.array("files", 10), async (req, res) => {
   try {
@@ -1223,6 +1271,7 @@ const toolPages = {
   "/conversor-unidades": { tool: "unit-converter", title: "Conversor de unidades online gratis | ÑAPPIX", description: "Convierte unidades de longitud, peso y temperatura directamente en tu navegador." },
   "/comparar-textos": { tool: "text-compare", title: "Comparar textos online y encontrar diferencias | ÑAPPIX", description: "Compara dos textos y encuentra líneas añadidas o eliminadas directamente en tu navegador." },
   "/generador-facturas": { tool: "invoice-generator", title: "Generador de facturas PDF online gratis | ÑAPPIX", description: "Crea una factura sencilla y guárdala como PDF desde tu navegador." },
+  "/firmar-pdf": { tool: "pdf-sign", title: "Firmar PDF online gratis | ÑAPPIX", description: "Añade firmas, iniciales, fechas, textos y logos a tus documentos PDF y descarga el resultado." },
   "/unir-pdf": {
     tool: "pdf-merge",
     title: "Unir varios archivos PDF en un solo documento | ÑAPPIX",
@@ -1389,7 +1438,8 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Password generator", "/en/password-generator", "Create strong random passwords.", "🔐"],
       ["Unit converter", "/en/unit-converter", "Convert length, weight and temperature.", "📏"],
       ["Text comparison", "/en/text-compare", "Find differences between two texts.", "📝"],
-      ["Invoice generator", "/en/invoice-generator", "Create simple invoices and save them as PDF.", "🧾"]
+      ["Invoice generator", "/en/invoice-generator", "Create simple invoices and save them as PDF.", "🧾"],
+      ["Sign PDF", "/en/sign-pdf", "Add signatures, initials, dates and text to PDF files.", "✍️"]
     ]}
   ];
   const cards = groups.map(group => `
@@ -1572,6 +1622,13 @@ const toolFaqs = {
     ["¿Qué ocurre si no selecciono ninguna página?", "La herramienta te pedirá que selecciones al menos una página para eliminar antes de continuar."],
     ["¿Puedo usar la herramienta desde el celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona el PDF y toca las miniaturas para marcar las páginas que deseas quitar. Arrastrar y ordenar puede resultar más cómodo en una pantalla grande."],
     ["¿Puedo eliminar páginas de un PDF protegido con contraseña?", "Los PDF cifrados o protegidos pueden no abrirse para su edición. Si el documento no se puede procesar, comprueba sus permisos y utiliza una copia que puedas abrir y editar."]
+  ],
+  "pdf-sign": [
+    ["¿Cómo firmar un PDF con ÑAPPIX?", "Sube tu documento, crea una firma dibujándola, escribiendo tu nombre o cargando una imagen. Colócala en la página que necesites y descarga el PDF firmado."],
+    ["¿Puedo añadir más de una firma?", "Sí. Puedes colocar varias firmas, iniciales, fechas, textos y logos en distintas páginas."],
+    ["¿Puedo mover o cambiar el tamaño de la firma?", "Sí. Selecciona el elemento en la vista previa para moverlo o ajustar su tamaño antes de descargar."],
+    ["¿Se modifica el PDF original?", "No. ÑAPPIX genera una copia firmada y deja intacto el archivo original."],
+    ["¿La firma es una firma digital certificada?", "No. Esta herramienta inserta una representación visual de tu firma en el PDF; no aplica un certificado digital ni sustituye una firma electrónica cualificada."]
   ],
   "pdf-rotate": [
     ["¿Cómo puedo girar un PDF online?", "Selecciona tu documento PDF, elige el ángulo de giro disponible y pulsa Procesar archivo. Cuando termine, podrás descargar una copia con la orientación corregida."],
@@ -1872,7 +1929,7 @@ const englishToolRoutes = {
   "/en/password-generator": "/generador-contrasenas",
   "/en/unit-converter": "/conversor-unidades",
   "/en/text-compare": "/comparar-textos",
-  "/en/invoice-generator": "/generador-facturas",
+  "/en/invoice-generator": "/generador-facturas", "/en/sign-pdf": "/firmar-pdf",
   "/en/merge-pdf": "/unir-pdf", "/en/split-pdf": "/dividir-pdf", "/en/delete-pdf-pages": "/eliminar-paginas-pdf",
   "/en/remove-blank-pdf-pages": "/quitar-paginas-en-blanco-pdf", "/en/unlock-pdf": "/desbloquear-pdf",
   "/en/ocr-pdf-images": "/ocr-pdf-imagenes",
@@ -2306,7 +2363,7 @@ const currentDefinition = currentPage
 // Agrupación de herramientas para crear enlaces internos relevantes.
 const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
-  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-ocr", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect"],
+  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-ocr", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect", "pdf-sign"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"],
   utilities: ["qr", "zip", "percentage-calculator", "word-counter"]
 };
@@ -3114,6 +3171,8 @@ footer{
       <small>Convierte varias imágenes JPG en un solo archivo PDF gratis y online.</small>
     </button>
 
+    <button class="tool" data-tool="pdf-sign"><div class="emoji">✍️</div><strong>Firmar PDF</strong><small>Añade firmas, iniciales, fechas, textos y logos a tus documentos PDF.</small></button>
+
     <button class="tool" data-tool="pdf-protect">
       <div class="emoji">🔒</div>
       <strong>Proteger PDF</strong>
@@ -3782,6 +3841,8 @@ endpoint:"/api/pdf/to-images",fields:[
   ]
 },
 
+"pdf-sign": { title: "Firmar PDF", description: "Añade firmas, iniciales, fechas, textos y logos y descarga una copia del PDF.", interactiveTool: true, fields: [] },
+
 "pdf-protect": {
   title: "Proteger PDF",
   description: "Protege tu documento PDF con una contraseña.",
@@ -3912,6 +3973,7 @@ const englishToolCopy = {
   "pdf-split": ["Split PDF", "Extract a page range from a PDF document.", ["Choose a PDF file", "First page", "Last page"]],
   "pdf-delete": ["Delete and rearrange PDF pages", "Remove pages and rearrange your PDF using page previews.", ["Choose a PDF file"]],
   "pdf-rotate": ["Rotate PDF", "Rotate all pages in your PDF document.", ["Choose a PDF file", "Rotation"]],
+  "pdf-sign": ["Sign PDF", "Add signatures, initials, dates, text and logos to your PDF document.", ["Choose a PDF file"]],
   "pdf-word": ["Convert PDF to Word", "Convert PDF files into editable Word documents.", ["Choose a PDF (up to 30 pages)"]],
   "pdf-images": ["Convert PDF to images", "Convert each PDF page to JPG or PNG and download them in a ZIP file.", ["Choose a PDF (up to 30 pages)", "Image format"]],
   "pdf-compress": ["Compress PDF", "Try to reduce the size of your PDF file.", ["Choose a PDF file"]],
