@@ -7,6 +7,7 @@ const rateLimit = require("express-rate-limit");
 const { PDFDocument, StandardFonts } = require("pdf-lib");
 const { PDFDocument: SecurePDFDocument } = require("@carboneio/pdf-lib");
 const pdfParse = require("pdf-parse");
+const ExcelJS = require("exceljs");
 const { Document, Paragraph, TextRun, ImageRun, Packer } = require("docx");
 const QRCode = require("qrcode");
 const archiver = require("archiver");
@@ -434,6 +435,36 @@ app.post(["/api/pdf/sign", "/api/pdf/edit"], multer({
   } catch (error) {
     console.error("Firmar PDF:", error.message);
     res.status(400).json({ error: "No se pudo firmar el PDF. Comprueba que no esté dañado o protegido y vuelve a intentarlo." });
+  }
+});
+
+app.post("/api/pdf/to-excel", pdfUpload.single("file"), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: "Selecciona un archivo PDF válido." });
+    const parsed = await pdfParse(req.file.buffer);
+    const sourceText = String(parsed.text || "").trim();
+    if (!sourceText) return res.status(422).json({ error: "No se encontró texto seleccionable. Si es un PDF escaneado, utiliza primero la herramienta OCR." });
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "ÑAPPIX";
+    const sheet = workbook.addWorksheet("Contenido del PDF");
+    let rows = 0;
+    for (const rawLine of sourceText.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      const cells = line.split(/\t+| {2,}/).map(value => value.trim()).filter(Boolean);
+      sheet.addRow(cells.length > 1 ? cells : [line]);
+      rows++;
+      if (rows >= 10000) break;
+    }
+    if (!rows) return res.status(422).json({ error: "No se encontró contenido para convertir." });
+    sheet.getRow(1).font = { bold: true };
+    sheet.columns = Array.from({ length: Math.max(1, sheet.columnCount) }, (_, index) => ({ key: "c" + index, width: 28 }));
+    sheet.views = [{ state: "frozen", ySplit: 1 }];
+    const output = Buffer.from(await workbook.xlsx.writeBuffer());
+    sendBuffer(res, output, safeName(req.file.originalname) + "-excel.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  } catch (error) {
+    console.error("PDF a Excel:", error.message);
+    res.status(400).json({ error: "No se pudo convertir el PDF. Comprueba que no esté dañado o protegido." });
   }
 });
 
