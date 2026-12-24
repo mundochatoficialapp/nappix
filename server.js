@@ -4626,7 +4626,7 @@ if (id === "invoice-generator") {
           <p><b>\${t("Fecha de emisión","Issue date")}:</b> \${esc(data.date || "—")} &nbsp; <b>\${t("Vencimiento","Due date")}:</b> \${esc(data.due || "—")}</p>
           <table><thead><tr><th>\${t("Descripción","Description")}</th><th>\${t("Cant.","Qty")}</th><th>\${t("Precio unitario","Unit price")}</th><th>\${t("Importe","Amount")}</th></tr></thead><tbody>\${rows}</tbody></table>
           <div class="iv-totals"><div><span>\${t("Subtotal","Subtotal")}</span><b>\${money(data.subtotal)}</b></div><div><span>\${t("Descuento","Discount")} (\${data.discountRate}%)</span><b>− \${money(data.discount)}</b></div><div><span>\${t("Impuesto","Tax")} (\${data.taxRate}%)</span><b>\${money(data.tax)}</b></div><div class="grand"><span>Total</span><b>\${money(data.total)}</b></div></div>
-          \\${paymentStatusBlock}\n          \${data.payment || data.terms ? \`<p><b>\${t("Pago","Payment")}:</b> \${esc(data.payment)} \${data.terms ? " · " + esc(data.terms) : ""}</p>\` : ""}
+          \${paymentStatusBlock}\n          \${data.payment || data.terms ? \`<p><b>\${t("Pago","Payment")}:</b> \${esc(data.payment)} \${data.terms ? " · " + esc(data.terms) : ""}</p>\` : ""}
           \${data.notes ? \`<div class="iv-notes"><b>\${t("Notas","Notes")}:</b><br>\${esc(data.notes)}</div>\` : ""}
           <p class="iv-disclaimer">\${t("Documento comercial básico. No es una factura electrónica validada ni certificada por la DIAN.","Basic commercial document. Not a DIAN-validated or certified electronic invoice.")}</p>
         </article>\`;
