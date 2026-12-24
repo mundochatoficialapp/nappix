@@ -7,6 +7,7 @@ const rateLimit = require("express-rate-limit");
 const { PDFDocument, StandardFonts } = require("pdf-lib");
 const { PDFDocument: SecurePDFDocument } = require("@carboneio/pdf-lib");
 const pdfParse = require("pdf-parse");
+const ExcelJS = require("exceljs");
 const { Document, Paragraph, TextRun, ImageRun, Packer } = require("docx");
 const QRCode = require("qrcode");
 const archiver = require("archiver");
@@ -235,7 +236,7 @@ app.get("/api/health", (req, res) => {
    tools: [
   "remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform",
   "pdf-merge", "pdf-split", "pdf-delete-pages", "pdf-rotate",
-  "pdf-to-word", "pdf-to-images", "pdf-compress", "pdf-unlock", "pdf-sign", "jpg-pdf",
+  "pdf-to-word", "pdf-to-images", "pdf-compress", "pdf-unlock", "pdf-sign", "pdf-edit", "pdf-excel", "jpg-pdf",
   "qr", "zip", "percentage-calculator",
   "media-convert", "audio-convert", "media-cut", "media-audio",
   "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"
@@ -389,7 +390,7 @@ app.post("/api/resize/crop", imageUpload.single("file"), async (req, res) => {
 // PDF
 // ==========================================
 
-app.post("/api/pdf/sign", multer({
+app.post(["/api/pdf/sign", "/api/pdf/edit"], multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 25 * 1024 * 1024, files: 6, fieldSize: 2 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
@@ -430,10 +431,40 @@ app.post("/api/pdf/sign", multer({
         page.drawText(value, { x: box.x, y: box.y + Math.max(0, (box.height - size) / 2), size, font, maxWidth: box.width });
       } else throw new Error("Tipo de elemento no admitido.");
     }
-    sendBuffer(res, Buffer.from(await pdf.save()), safeName(source.originalname) + "-firmado.pdf", "application/pdf");
+    sendBuffer(res, Buffer.from(await pdf.save()), safeName(source.originalname) + (req.path === "/api/pdf/edit" ? "-editado.pdf" : "-firmado.pdf"), "application/pdf");
   } catch (error) {
     console.error("Firmar PDF:", error.message);
     res.status(400).json({ error: "No se pudo firmar el PDF. Comprueba que no esté dañado o protegido y vuelve a intentarlo." });
+  }
+});
+
+app.post("/api/pdf/to-excel", pdfUpload.single("file"), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: "Selecciona un archivo PDF válido." });
+    const parsed = await pdfParse(req.file.buffer);
+    const sourceText = String(parsed.text || "").trim();
+    if (!sourceText) return res.status(422).json({ error: "No se encontró texto seleccionable. Si es un PDF escaneado, utiliza primero la herramienta OCR." });
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "ÑAPPIX";
+    const sheet = workbook.addWorksheet("Contenido del PDF");
+    let rows = 0;
+    for (const rawLine of sourceText.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      const cells = line.split(/\t+| {2,}/).map(value => value.trim()).filter(Boolean);
+      sheet.addRow(cells.length > 1 ? cells : [line]);
+      rows++;
+      if (rows >= 10000) break;
+    }
+    if (!rows) return res.status(422).json({ error: "No se encontró contenido para convertir." });
+    sheet.getRow(1).font = { bold: true };
+    sheet.columns = Array.from({ length: Math.max(1, sheet.columnCount) }, (_, index) => ({ key: "c" + index, width: 28 }));
+    sheet.views = [{ state: "frozen", ySplit: 1 }];
+    const output = Buffer.from(await workbook.xlsx.writeBuffer());
+    sendBuffer(res, output, safeName(req.file.originalname) + "-excel.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  } catch (error) {
+    console.error("PDF a Excel:", error.message);
+    res.status(400).json({ error: "No se pudo convertir el PDF. Comprueba que no esté dañado o protegido." });
   }
 });
 
@@ -1332,6 +1363,8 @@ const toolPages = {
     title: "Proteger PDF con contraseña online | ÑAPPIX",
     description: "Añade una contraseña a tus documentos PDF con ÑAPPIX. Escribe y confirma la clave antes de procesar el archivo."
   },
+  "/editar-pdf": { tool: "pdf-edit", title: "Editar PDF online: añadir texto e imágenes | ÑAPPIX", description: "Añade textos e imágenes sobre las páginas de tus documentos PDF y descarga una copia editada." },
+  "/pdf-a-excel": { tool: "pdf-excel", title: "Convertir PDF a Excel online gratis | ÑAPPIX", description: "Extrae texto y contenido tabular de un PDF y organízalo en una hoja de cálculo Excel XLSX." },
   "/crear-codigo-qr": {
     tool: "qr",
     title: "Crear códigos QR para enlaces y textos | ÑAPPIX",
@@ -1643,6 +1676,16 @@ const toolFaqs = {
     ["¿Qué ocurre si no selecciono ninguna página?", "La herramienta te pedirá que selecciones al menos una página para eliminar antes de continuar."],
     ["¿Puedo usar la herramienta desde el celular?", "Sí. Abre ÑAPPIX en el navegador de tu celular, selecciona el PDF y toca las miniaturas para marcar las páginas que deseas quitar. Arrastrar y ordenar puede resultar más cómodo en una pantalla grande."],
     ["¿Puedo eliminar páginas de un PDF protegido con contraseña?", "Los PDF cifrados o protegidos pueden no abrirse para su edición. Si el documento no se puede procesar, comprueba sus permisos y utiliza una copia que puedas abrir y editar."]
+  ],
+  "pdf-edit": [
+    ["¿Qué puedo añadir al PDF?", "Puedes colocar textos e imágenes sobre las páginas, moverlos y ajustar su tamaño."],
+    ["¿Puedo modificar el texto original?", "No. Esta herramienta añade elementos encima del documento; no reescribe ni elimina el texto original."],
+    ["¿Se conserva el PDF original?", "Sí. Se genera una copia editada independiente."]
+  ],
+  "pdf-excel": [
+    ["¿Cómo convertir PDF a Excel?", "Sube un PDF con texto seleccionable y ÑAPPIX organizará el contenido extraído en una hoja XLSX."],
+    ["¿Convierte tablas complejas exactamente?", "La distribución depende de cómo esté creado el PDF; puede ser necesario revisar las columnas en Excel."],
+    ["¿Puedo convertir un PDF escaneado?", "Primero utiliza OCR para reconocer el texto del documento y después conviértelo a Excel."]
   ],
   "pdf-sign": [
     ["¿Cómo firmar un PDF con ÑAPPIX?", "Sube tu documento, crea una firma dibujándola, escribiendo tu nombre o cargando una imagen. Colócala en la página que necesites y descarga el PDF firmado."],
@@ -1956,6 +1999,7 @@ const englishToolRoutes = {
   "/en/ocr-pdf-images": "/ocr-pdf-imagenes",
   "/en/rotate-pdf": "/rotar-pdf", "/en/pdf-to-word": "/pdf-a-word", "/en/pdf-to-images": "/pdf-a-imagenes",
   "/en/compress-pdf": "/comprimir-pdf", "/en/jpg-to-pdf": "/jpg-a-pdf", "/en/protect-pdf": "/proteger-pdf",
+  "/en/edit-pdf": "/editar-pdf", "/en/pdf-to-excel": "/pdf-a-excel",
   "/en/convert-audio": "/convertir-audio", "/en/convert-media": "/convertir-audio-video", "/en/trim-video": "/recortar-video",
   "/en/extract-audio": "/extraer-audio", "/en/trim-audio": "/cortar-audio", "/en/compress-audio": "/comprimir-audio",
   "/en/compress-video": "/comprimir-video", "/en/resize-video": "/redimensionar-video", "/en/merge-videos": "/unir-videos",
@@ -2384,7 +2428,7 @@ const currentDefinition = currentPage
 // Agrupación de herramientas para crear enlaces internos relevantes.
 const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
-  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-ocr", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect", "pdf-sign"],
+  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-ocr", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect", "pdf-sign", "pdf-excel", "pdf-edit"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"],
   utilities: ["qr", "zip", "percentage-calculator", "word-counter"]
 };
@@ -3199,6 +3243,8 @@ footer{
       <strong>Proteger PDF</strong>
       <small>Protege tus documentos PDF con contraseña.</small>
     </button>
+    <button class="tool" data-tool="pdf-excel"><div class="emoji">📊</div><strong>PDF a Excel</strong><small>Extrae contenido de un PDF y organízalo en una hoja de cálculo Excel.</small></button>
+    <button class="tool" data-tool="pdf-edit"><div class="emoji">🖊️</div><strong>Editar PDF</strong><small>Añade textos e imágenes sobre las páginas de tu PDF.</small></button>
   </div>
 </div>
 
@@ -3863,6 +3909,8 @@ endpoint:"/api/pdf/to-images",fields:[
 },
 
 "pdf-sign": { title: "Firmar PDF", description: "Añade firmas, iniciales, fechas, textos y logos y descarga una copia del PDF.", interactiveTool: true, fields: [] },
+"pdf-edit": { title: "Editar PDF", description: "Añade textos e imágenes sobre las páginas de un PDF.", interactiveTool: true, fields: [] },
+"pdf-excel": { title: "Convertir PDF a Excel", description: "Extrae texto de un PDF y lo organiza en una hoja de cálculo Excel.", endpoint: "/api/pdf/to-excel", fields: [{ type: "file", name: "file", label: "Selecciona un PDF (máximo 25 MB)", accept: "application/pdf", required: true }] },
 
 "pdf-protect": {
   title: "Proteger PDF",
@@ -4497,7 +4545,7 @@ if (id === "text-compare") {
  fields.appendChild(p);
  p.querySelector("#tc-go").onclick=()=>{const a=p.querySelector("#tc-a").value.split(/\\r?\\n/),b=p.querySelector("#tc-b").value.split(/\\r?\\n/),as=new Set(a),bs=new Set(b),removed=a.filter(x=>!bs.has(x)),added=b.filter(x=>!as.has(x)),out=p.querySelector("#tc-out");out.innerHTML="";[[isEnglish?"Removed lines":"Líneas eliminadas",removed,"#fff0f0"],[isEnglish?"Added lines":"Líneas añadidas",added,"#eafff4"]].forEach(([title,items,color])=>{const h=document.createElement("h3");h.textContent=title;out.appendChild(h);if(!items.length){const q=document.createElement("p");q.textContent=isEnglish?"None":"Ninguna";out.appendChild(q);}items.forEach(line=>{const q=document.createElement("p");q.textContent=line;q.style.cssText="padding:8px;background:"+color+";border-radius:7px";out.appendChild(q);});});p.querySelector("#tc-count").textContent=removed.length+" "+(isEnglish?"removed":"eliminadas")+" · "+added.length+" "+(isEnglish?"added":"añadidas");};
 }
-if (id === "pdf-sign") {
+if (id === "pdf-sign" || id === "pdf-edit") {
   const panel = document.createElement("section");
   panel.className = "pdf-sign-editor";
   panel.innerHTML = '<style>.pdf-sign-editor{color:#25213a}.pdf-sign-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pdf-sign-btn{border:0;border-radius:9px;padding:10px 13px;background:#eee9fb;color:#4321a5;font-weight:700;cursor:pointer}.pdf-sign-btn.primary{background:#7046e8;color:#fff}.pdf-sign-btn:disabled{opacity:.5;cursor:not-allowed}.pdf-sign-drop{border:2px dashed #c9b9f3;border-radius:14px;padding:22px;text-align:center;background:#faf9ff}.pdf-sign-drop input{max-width:100%}.pdf-sign-help{font-size:13px;color:#716b82;line-height:1.55}.pdf-sign-pages{display:grid;gap:18px;margin-top:18px}.pdf-sign-page{position:relative;margin:auto;width:min(100%,760px);background:#fff;border:1px solid #ded8ed;box-shadow:0 4px 18px #35205b14;line-height:0}.pdf-sign-page canvas{display:block;width:100%;height:auto}.pdf-sign-overlay{position:absolute;box-sizing:border-box;border:1px dashed #7046e8;background:#7046e814;display:flex;align-items:center;justify-content:center;cursor:move;touch-action:none;min-width:34px;min-height:24px;line-height:1.1}.pdf-sign-overlay img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}.pdf-sign-overlay span{font:14px Arial,sans-serif;color:#17132a;overflow:hidden;pointer-events:none}.pdf-sign-overlay.selected{border:2px solid #23bfb2;background:#23bfb214}.pdf-sign-resize{position:absolute;right:-7px;bottom:-7px;width:15px;height:15px;border-radius:50%;background:#23bfb2;border:2px solid white;cursor:nwse-resize}.pdf-sign-page-label{position:absolute;top:7px;left:8px;background:#4321a5;color:#fff;border-radius:6px;padding:5px 8px;font:12px Arial,sans-serif}.pdf-sign-draw{display:grid;gap:8px;padding:14px;margin-top:12px;background:#faf9fd;border:1px solid #e9e4f2;border-radius:12px}.pdf-sign-draw canvas{width:100%;max-width:520px;height:130px;background:#fff;border:1px solid #dcd5eb;border-radius:8px;touch-action:none}.pdf-sign-fields{display:flex;gap:8px;flex-wrap:wrap}.pdf-sign-fields input{flex:1;min-width:150px;padding:10px;border:1px solid #ddd6eb;border-radius:8px}.pdf-sign-status{font-size:13px;color:#625d73;margin-top:10px}.pdf-sign-itembar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.pdf-sign-itembar select{padding:9px;border:1px solid #ddd6eb;border-radius:8px}.pdf-sign-editor .pdf-sign-download{margin-top:16px}@media(max-width:600px){.pdf-sign-toolbar .pdf-sign-btn{flex:1 1 42%}.pdf-sign-page{width:100%}}</style>' +
@@ -4506,7 +4554,20 @@ if (id === "pdf-sign") {
     '<div class="pdf-sign-draw"><strong>' + (isEnglish ? "Create your signature" : "Crea tu firma") + '</strong><p class="pdf-sign-help">' + (isEnglish ? "Draw with your mouse or finger, or type your name to create a signature." : "Dibuja con el mouse o el dedo, o escribe tu nombre para crear una firma.") + '</p><canvas class="pdf-sign-pad" width="900" height="220"></canvas><div class="pdf-sign-fields"><input class="pdf-sign-name" type="text" maxlength="80" placeholder="' + (isEnglish ? "Type your name" : "Escribe tu nombre") + '"><button type="button" class="pdf-sign-btn" data-create="typed">' + (isEnglish ? "Create typed signature" : "Crear firma escrita") + '</button><button type="button" class="pdf-sign-btn" data-create="drawn">' + (isEnglish ? "Use drawing" : "Usar dibujo") + '</button><button type="button" class="pdf-sign-btn" data-clear>' + (isEnglish ? "Clear" : "Limpiar") + '</button></div></div>' +
     '<div class="pdf-sign-itembar"><label>' + (isEnglish ? "Page:" : "Página:") + '</label><select class="pdf-sign-page-select" disabled><option>1</option></select><button type="button" class="pdf-sign-btn" data-remove disabled>' + (isEnglish ? "Remove selected" : "Eliminar elemento seleccionado") + '</button><span class="pdf-sign-help">' + (isEnglish ? "Drag an element to move it; use the turquoise handle to resize." : "Arrastra un elemento para moverlo; usa el punto turquesa para cambiar su tamaño.") + '</span></div>' +
     '<div class="pdf-sign-pages"></div><p class="pdf-sign-status" role="status">' + (isEnglish ? "Choose a PDF to start." : "Selecciona un PDF para comenzar.") + '</p><button type="button" class="pdf-sign-btn primary pdf-sign-download" disabled>' + (isEnglish ? "Download signed PDF" : "Descargar PDF firmado") + '</button>';
-  fields.appendChild(panel);
+  if (id === "pdf-edit") {
+    panel.querySelector(".pdf-sign-draw").style.display = "none";
+    ["[data-add=initials]", "[data-add=date]", "[data-upload=signature]"].forEach(selector => {
+      const button = panel.querySelector(selector);
+      if (button) button.style.display = "none";
+    });
+    const logoButton = panel.querySelector("[data-upload=logo]");
+    if (logoButton) logoButton.textContent = isEnglish ? "Add image" : "Añadir imagen";
+    const download = panel.querySelector(".pdf-sign-download");
+    if (download) download.textContent = isEnglish ? "Download edited PDF" : "Descargar PDF editado";
+    const heading = panel.querySelector(".pdf-sign-drop strong");
+    if (heading) heading.textContent = isEnglish ? "Upload a PDF to edit" : "Sube un PDF para editar";
+  }
+  fields.appendChild(panel);  fields.appendChild(panel);
   const fileInput = panel.querySelector(".pdf-sign-file"), pagesHost = panel.querySelector(".pdf-sign-pages"), status = panel.querySelector(".pdf-sign-status");
   const pageSelect = panel.querySelector(".pdf-sign-page-select"), removeButton = panel.querySelector("[data-remove]"), downloadButton = panel.querySelector(".pdf-sign-download"), pad = panel.querySelector(".pdf-sign-pad"), padCtx = pad.getContext("2d");
   let sourceFile = null, pdfPageCount = 0, activePage = 0, selected = null, elements = [], assets = [], drawing = false, lastPoint = null;
@@ -4540,7 +4601,7 @@ if (id === "pdf-sign") {
   removeButton.addEventListener("click",()=>{if(selected===null)return;elements.splice(selected,1);selected=null;renderElements();});
   pageSelect.addEventListener("change",()=>{activePage=Number(pageSelect.value)-1;selected=null;renderElements();});
   fileInput.addEventListener("change",async()=>{const file=fileInput.files&&fileInput.files[0];if(!file)return;if(file.size>25*1024*1024){fileInput.value="";setStatus(isEnglish?"PDF limit: 25 MB.":"El PDF no puede superar 25 MB.");return;}sourceFile=file;elements=[];assets.forEach(x=>x&&URL.revokeObjectURL(x.url));assets=[];selected=null;pagesHost.innerHTML="";downloadButton.disabled=true;setStatus(isEnglish?"Loading PDF pages...":"Cargando páginas del PDF...");try{const lib=await import("/pdfjs/pdf.mjs");lib.GlobalWorkerOptions.workerSrc="/pdfjs/pdf.worker.mjs";const pdf=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;if(pdf.numPages>100)throw new Error(isEnglish?"The PDF has more than 100 pages.":"El PDF supera el límite de 100 páginas.");pdfPageCount=pdf.numPages;pageSelect.innerHTML="";for(let n=1;n<=pdf.numPages;n++){const opt=document.createElement("option");opt.value=String(n);opt.textContent=String(n);pageSelect.appendChild(opt);}pageSelect.disabled=false;for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n);const scale=Math.min(1.15,720/page.getViewport({scale:1}).width);const viewport=page.getViewport({scale});const wrap=document.createElement("div");wrap.className="pdf-sign-page";wrap.dataset.page=String(n-1);wrap.style.width=viewport.width+"px";const canvas=document.createElement("canvas");canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);wrap.appendChild(canvas);const label=document.createElement("div");label.className="pdf-sign-page-label";label.textContent=(isEnglish?"Page ":"Página ")+n;wrap.appendChild(label);pagesHost.appendChild(wrap);await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;}activePage=0;pageSelect.value="1";setStatus((isEnglish?"PDF ready · ":"PDF listo · ")+pdf.numPages+(isEnglish?" pages. Add your signature and position it on the page.":" páginas. Añade tu firma y colócala en la página."));renderElements();}catch(error){sourceFile=null;pagesHost.innerHTML="";setStatus(error.message|| (isEnglish?"Could not load the PDF.":"No se pudo cargar el PDF."));}});
-  downloadButton.addEventListener("click",async()=>{if(!sourceFile||!elements.length)return;downloadButton.disabled=true;downloadButton.textContent=isEnglish?"Preparing PDF...":"Preparando PDF...";setStatus(isEnglish?"Applying signatures and text...":"Aplicando firmas y textos...");try{const data=new FormData();data.append("file",sourceFile);data.append("elements",JSON.stringify(elements.map(item=>({page:item.page,kind:item.kind,x:item.x,y:item.y,w:item.w,h:item.h,asset:item.asset,text:item.text,fontSize:item.fontSize}))));assets.forEach(item=>{if(item)data.append("assets",item.blob,"firma.png");});const response=await fetch("/api/pdf/sign",{method:"POST",body:data});if(!response.ok){let error={};try{error=await response.json();}catch{}throw new Error(error.error||(isEnglish?"Could not sign the PDF.":"No se pudo firmar el PDF."));}const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=(sourceFile.name.replace(/\.pdf$/i,"")||"documento")+"-firmado-nappix.pdf";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);setStatus(isEnglish?"Signed PDF downloaded.":"¡PDF firmado descargado correctamente!");}catch(error){setStatus(error.message);}finally{downloadButton.disabled=false;downloadButton.textContent=isEnglish?"Download signed PDF":"Descargar PDF firmado";}});
+  downloadButton.addEventListener("click",async()=>{if(!sourceFile||!elements.length)return;downloadButton.disabled=true;downloadButton.textContent=isEnglish?"Preparing PDF...":"Preparando PDF...";setStatus(isEnglish?"Applying signatures and text...":"Aplicando firmas y textos...");try{const data=new FormData();data.append("file",sourceFile);data.append("elements",JSON.stringify(elements.map(item=>({page:item.page,kind:item.kind,x:item.x,y:item.y,w:item.w,h:item.h,asset:item.asset,text:item.text,fontSize:item.fontSize}))));assets.forEach(item=>{if(item)data.append("assets",item.blob,"firma.png");});const response=await fetch(id === "pdf-edit" ? "/api/pdf/edit" : "/api/pdf/sign",{method:"POST",body:data});if(!response.ok){let error={};try{error=await response.json();}catch{}throw new Error(error.error||(isEnglish?"Could not sign the PDF.":"No se pudo firmar el PDF."));}const blob=await response.blob(),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=(sourceFile.name.replace(/\.pdf$/i,"")||"documento")+"-firmado-nappix.pdf";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);setStatus(isEnglish?"Signed PDF downloaded.":"¡PDF firmado descargado correctamente!");}catch(error){setStatus(error.message);}finally{downloadButton.disabled=false;downloadButton.textContent=isEnglish?"Download signed PDF":"Descargar PDF firmado";}});
 }
 if (id === "invoice-generator") {
   // Generador de facturas integrado directamente en server.js.
