@@ -1363,6 +1363,8 @@ const toolPages = {
     title: "Proteger PDF con contraseña online | ÑAPPIX",
     description: "Añade una contraseña a tus documentos PDF con ÑAPPIX. Escribe y confirma la clave antes de procesar el archivo."
   },
+  "/editar-pdf": { tool: "pdf-edit", title: "Editar PDF online: añadir texto e imágenes | ÑAPPIX", description: "Añade textos e imágenes sobre las páginas de tus documentos PDF y descarga una copia editada." },
+  "/pdf-a-excel": { tool: "pdf-excel", title: "Convertir PDF a Excel online gratis | ÑAPPIX", description: "Extrae texto y contenido tabular de un PDF y organízalo en una hoja de cálculo Excel XLSX." },
   "/crear-codigo-qr": {
     tool: "qr",
     title: "Crear códigos QR para enlaces y textos | ÑAPPIX",
@@ -1757,6 +1759,8 @@ const toolFaqs = {
     ["¿Qué hago si el PDF no se puede desbloquear?", "Comprueba que la contraseña sea correcta, que el archivo sea un PDF válido y que no esté dañado. Algunos tipos de cifrado o documentos especiales pueden no ser compatibles."],
     ["¿ÑAPPIX guarda mi contraseña?", "La contraseña se utiliza para procesar el archivo durante la solicitud. No la compartas con nadie y utiliza únicamente documentos que tengas autorización para desbloquear."]
   ],
+  "pdf-edit": [ ["¿Qué puedo añadir al PDF?", "Puedes colocar textos e imágenes sobre las páginas, moverlos y ajustar su tamaño."], ["¿Puedo modificar el texto original?", "No. Esta herramienta añade elementos encima del documento; no reescribe ni elimina el texto original."], ["¿Se conserva el PDF original?", "Sí. Se genera una copia editada independiente."] ],
+  "pdf-excel": [ ["¿Cómo convertir PDF a Excel?", "Sube un PDF con texto seleccionable y ÑAPPIX organizará el contenido extraído en una hoja XLSX."], ["¿Convierte tablas complejas exactamente?", "La distribución depende de cómo esté creado el PDF; puede ser necesario revisar las columnas en Excel."], ["¿Puedo convertir un PDF escaneado?", "Primero utiliza OCR para reconocer el texto y luego vuelve a convertirlo."] ],
   "pdf-protect": [
     ["¿Cómo proteger un PDF con contraseña en ÑAPPIX?", "Selecciona un archivo PDF, escribe una contraseña de al menos 4 caracteres y repítela en el campo de confirmación. Pulsa Procesar archivo y descarga el PDF protegido cuando termine."],
     ["¿Qué tamaño de PDF puedo subir?", "La herramienta admite un archivo PDF de hasta 25 MB por operación. Si el documento supera ese límite, reduce su tamaño con una herramienta adecuada e inténtalo de nuevo."],
@@ -2394,7 +2398,7 @@ const currentDefinition = currentPage
 // Agrupación de herramientas para crear enlaces internos relevantes.
 const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
-  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-ocr", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect", "pdf-sign"],
+  pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-ocr", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect", "pdf-sign", "pdf-excel", "pdf-edit"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"],
   utilities: ["qr", "zip", "percentage-calculator", "word-counter"]
 };
@@ -3209,6 +3213,8 @@ footer{
       <strong>Proteger PDF</strong>
       <small>Protege tus documentos PDF con contraseña.</small>
     </button>
+    <button class="tool" data-tool="pdf-excel"><div class="emoji">📊</div><strong>PDF a Excel</strong><small>Extrae contenido de un PDF y organízalo en una hoja de cálculo Excel.</small></button>
+    <button class="tool" data-tool="pdf-edit"><div class="emoji">🖊️</div><strong>Editar PDF</strong><small>Añade textos e imágenes sobre las páginas de tu PDF.</small></button>
   </div>
 </div>
 
@@ -3873,6 +3879,8 @@ endpoint:"/api/pdf/to-images",fields:[
 },
 
 "pdf-sign": { title: "Firmar PDF", description: "Añade firmas, iniciales, fechas, textos y logos y descarga una copia del PDF.", interactiveTool: true, fields: [] },
+"pdf-edit": { title: "Editar PDF", description: "Añade textos e imágenes sobre las páginas de un PDF.", interactiveTool: true, fields: [] },
+"pdf-excel": { title: "Convertir PDF a Excel", description: "Extrae texto de un PDF y lo organiza en una hoja de cálculo Excel.", endpoint: "/api/pdf/to-excel", fields: [{ type: "file", name: "file", label: "Selecciona un PDF (máximo 25 MB)", accept: "application/pdf", required: true }] },
 
 "pdf-protect": {
   title: "Proteger PDF",
