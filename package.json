@@ -1,4 +1,3 @@
-
 {
   "name": "nappix",
   "version": "2.1.0",
@@ -26,6 +25,7 @@
     "pdfjs-dist": "^5.4.394",
     "qrcode": "^1.5.4",
     "sharp": "^0.34.3",
-    "unzipper": "^0.12.3"
+    "unzipper": "^0.12.3",
+    "exceljs": "^4.4.0"
   }
 }
