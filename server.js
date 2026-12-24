@@ -4446,6 +4446,7 @@ if (id === "invoice-generator") {
         .nappix-invoice .iv-summary{margin:16px 0 0 auto;max-width:310px;background:#faf9fd;border-radius:12px;padding:14px}
         .nappix-invoice .iv-summary div{display:flex;justify-content:space-between;gap:15px;margin:7px 0;font-size:14px}
         .nappix-invoice .iv-summary .iv-grand{border-top:1px solid #ded8ed;padding-top:11px;font-size:19px;font-weight:800}
+        .nappix-invoice .iv-payment-status{margin-top:12px;padding:12px;border:1px solid #e8e3f0;border-radius:10px;background:#faf9fd}
         .nappix-invoice .iv-logo-preview{display:none;max-width:150px;max-height:80px;object-fit:contain;margin-top:9px}
         .nappix-invoice .iv-hint{font-size:12px;color:#77738a;margin:6px 0}
         .nappix-invoice .iv-preview{margin-top:20px;border:1px solid #e8e3f0;border-radius:12px;padding:14px;background:#fff;overflow:auto}
@@ -4462,6 +4463,7 @@ if (id === "invoice-generator") {
         .nappix-invoice .iv-preview-paper .iv-totals{width:260px;margin-left:auto}
         .nappix-invoice .iv-preview-paper .iv-totals div{display:flex;justify-content:space-between;padding:5px 0}
         .nappix-invoice .iv-preview-paper .iv-totals .grand{font-size:18px;font-weight:bold;border-top:2px solid #7046e8;padding-top:10px}
+        .nappix-invoice .iv-preview-paper .iv-payment-status{margin:16px 0;padding:11px 13px;border:1px solid #e8e3f0;border-left:4px solid var(--iv-accent,#7046e8);border-radius:8px;background:#faf9fd}
         .nappix-invoice .iv-preview-paper .iv-notes{margin-top:24px;padding:12px;background:#faf9fd;white-space:pre-line}
         .nappix-invoice .iv-disclaimer{font-size:11px;color:#77738a;margin-top:20px}
         .nappix-invoice .iv-template-modern{--iv-accent:#7046e8}
@@ -4507,6 +4509,8 @@ if (id === "invoice-generator") {
         <div class="iv-field"><label for="iv-discount">\${t("Descuento (%)","Discount (%)")}</label><input id="iv-discount" type="number" min="0" max="100" step="0.01" value="0"></div>
         <div class="iv-field"><label for="iv-tax">\${t("Impuesto / IVA (%)","Tax / VAT (%)")}</label><input id="iv-tax" type="number" min="0" max="100" step="0.01" value="0"></div>
         <div class="iv-field"><label for="iv-payment">\${t("Método de pago","Payment method")}</label><select id="iv-payment"><option value="">\${t("Seleccionar","Select")}</option><option>\${t("Efectivo","Cash")}</option><option>Transferencia</option><option>Tarjeta</option><option>Nequi</option><option>Daviplata</option><option>PayPal</option><option>\${t("Otro","Other")}</option></select></div>
+        <div class="iv-field" id="iv-status-wrap"><label for="iv-payment-status">\${t("Estado de pago","Payment status")}</label><select id="iv-payment-status"><option value="pending">\${t("Pendiente de pago","Payment pending")}</option><option value="paid">\${t("Pagada","Paid")}</option><option value="partial">\${t("Abono parcial","Partially paid")}</option><option value="overdue">\${t("Vencida","Overdue")}</option></select></div>
+        <div class="iv-field" id="iv-paid-wrap" hidden><label for="iv-paid">\${t("Valor abonado","Amount paid")}</label><input id="iv-paid" type="number" min="0" step="0.01" value="0"></div>
         <div class="iv-field"><label for="iv-terms">\${t("Condiciones de pago","Payment terms")}</label><input id="iv-terms" maxlength="160" placeholder="\${t("Ej. Pago a 15 días","e.g. Due in 15 days")}"></div>
       </div>
       <div class="iv-summary" aria-live="polite"><div><span>\${t("Subtotal","Subtotal")}</span><strong id="iv-subtotal">—</strong></div><div><span>\${t("Descuento","Discount")}</span><strong id="iv-discount-value">—</strong></div><div><span>\${t("Impuesto","Tax")}</span><strong id="iv-tax-value">—</strong></div><div class="iv-grand"><span>Total</span><strong id="iv-total">—</strong></div></div>
@@ -4605,7 +4609,7 @@ if (id === "invoice-generator") {
         sellerPhone:$("#iv-seller-phone").value.trim(), sellerEmail:$("#iv-seller-email").value.trim(),
         customer, customerId:$("#iv-customer-id").value.trim(), customerAddress:$("#iv-customer-address").value.trim(),
         customerPhone:$("#iv-customer-phone").value.trim(), customerEmail:$("#iv-customer-email").value.trim(),
-        items, payment:$("#iv-payment").value, terms:$("#iv-terms").value.trim(), notes:$("#iv-notes").value.trim(), ...totals
+        items, payment:$("#iv-payment").value, paymentStatus:$("#iv-payment-status").value, paid:Math.min(totals.total, number("#iv-paid")), balance:Math.max(0, totals.total - Math.min(totals.total, number("#iv-paid"))), terms:$("#iv-terms").value.trim(), notes:$("#iv-notes").value.trim(), ...totals
       };
     }
 
@@ -4614,6 +4618,8 @@ if (id === "invoice-generator") {
       const customerExtra = [data.customerId, data.customerAddress, data.customerPhone, data.customerEmail].filter(Boolean).map(esc).join("<br>");
       const rows = data.items.map(item => \`<tr><td>\${esc(item.description)}</td><td>\${item.quantity}</td><td>\${money(item.price)}</td><td>\${money(item.quantity * item.price)}</td></tr>\`).join("");
       const template = "iv-template-" + data.template;
+      const statusLabels = {pending:t("PENDIENTE DE PAGO","PAYMENT PENDING"),paid:t("PAGADA","PAID"),partial:t("ABONO PARCIAL","PARTIALLY PAID"),overdue:t("VENCIDA","OVERDUE")};
+      const paymentStatusBlock = data.documentType === "quote" ? "" : `<div class="iv-payment-status"><b>${t("Estado de pago","Payment status")}:</b> ${statusLabels[data.paymentStatus] || statusLabels.pending}${data.paymentStatus === "partial" ? `<br>${t("Abonado","Paid")}: ${money(data.paid)} · ${t("Saldo pendiente","Balance due")}: ${money(data.balance)}` : (data.paymentStatus === "pending" || data.paymentStatus === "overdue" ? `<br>${t("Saldo pendiente","Balance due")}: ${money(data.total)}` : "")}</div>`;
       return \`
         <article class="iv-preview-paper \${template}">
           <div class="iv-head"><div><h2>\${data.documentType === "quote" ? t("COTIZACIÓN","QUOTATION") : t("FACTURA","INVOICE")}</h2><p><b>#\${esc(data.number)}</b></p></div>\${data.logo ? \`<img src="\${data.logo}" alt="Logo">\` : ""}</div>
@@ -4624,6 +4630,7 @@ if (id === "invoice-generator") {
           <p><b>\${t("Fecha de emisión","Issue date")}:</b> \${esc(data.date || "—")} &nbsp; <b>\${t("Vencimiento","Due date")}:</b> \${esc(data.due || "—")}</p>
           <table><thead><tr><th>\${t("Descripción","Description")}</th><th>\${t("Cant.","Qty")}</th><th>\${t("Precio unitario","Unit price")}</th><th>\${t("Importe","Amount")}</th></tr></thead><tbody>\${rows}</tbody></table>
           <div class="iv-totals"><div><span>\${t("Subtotal","Subtotal")}</span><b>\${money(data.subtotal)}</b></div><div><span>\${t("Descuento","Discount")} (\${data.discountRate}%)</span><b>− \${money(data.discount)}</b></div><div><span>\${t("Impuesto","Tax")} (\${data.taxRate}%)</span><b>\${money(data.tax)}</b></div><div class="grand"><span>Total</span><b>\${money(data.total)}</b></div></div>
+          \${paymentStatusBlock}
           \${data.payment || data.terms ? \`<p><b>\${t("Pago","Payment")}:</b> \${esc(data.payment)} \${data.terms ? " · " + esc(data.terms) : ""}</p>\` : ""}
           \${data.notes ? \`<div class="iv-notes"><b>\${t("Notas","Notes")}:</b><br>\${esc(data.notes)}</div>\` : ""}
           <p class="iv-disclaimer">\${t("Documento comercial básico. No es una factura electrónica validada ni certificada por la DIAN.","Basic commercial document. Not a DIAN-validated or certified electronic invoice.")}</p>
@@ -4645,6 +4652,9 @@ if (id === "invoice-generator") {
     }
 
     $("#iv-add").addEventListener("click", () => addItem());
+    $("#iv-document-type").addEventListener("change", () => { $("#iv-status-wrap").hidden = $("#iv-document-type").value === "quote"; $("#iv-paid-wrap").hidden = $("#iv-document-type").value === "quote" || $("#iv-payment-status").value !== "partial"; preview(); });
+    $("#iv-payment-status").addEventListener("change", () => { const status = $("#iv-payment-status").value; $("#iv-paid-wrap").hidden = status !== "partial" || $("#iv-document-type").value === "quote"; if (status === "paid") $("#iv-paid").value = String(calculate().total); else if (status !== "partial") $("#iv-paid").value = "0"; preview(); });
+    $("#iv-paid").addEventListener("input", () => { const total = calculate().total; if (number("#iv-paid") > total) $("#iv-paid").value = String(total); preview(); });
     ["#iv-discount","#iv-tax","#iv-currency"].forEach(selector => $(selector).addEventListener("input", calculate));
     $("#iv-logo").addEventListener("change", event => {
       const file = event.target.files && event.target.files[0];
@@ -4688,7 +4698,7 @@ if (id === "invoice-generator") {
         .iv-parties{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:22px 0}.iv-parties p{margin:5px 0;white-space:pre-line}
         table{width:100%;border-collapse:collapse;margin:20px 0}th{background:#f0edfc;color:#4321a5}th,td{padding:10px;text-align:left;border-bottom:1px solid #e8e3f0}
         .iv-totals{width:260px;margin-left:auto}.iv-totals div{display:flex;justify-content:space-between;padding:5px 0}.iv-totals .grand{font-size:18px;font-weight:bold;border-top:2px solid #7046e8;padding-top:10px}
-        .iv-notes{margin-top:24px;padding:12px;background:#faf9fd;white-space:pre-line}.iv-disclaimer{font-size:11px;color:#777;margin-top:20px}
+        .iv-notes{margin-top:24px;padding:12px;background:#faf9fd;white-space:pre-line}.iv-payment-status{margin:16px 0;padding:11px 13px;border:1px solid #e8e3f0;border-left:4px solid #7046e8;border-radius:8px;background:#faf9fd}.iv-disclaimer{font-size:11px;color:#777;margin-top:20px}
         .iv-template-corporate h2{color:#263b59}.iv-template-corporate .iv-head{border-color:#263b59}.iv-template-creative h2{color:#078b83}.iv-template-creative .iv-head{border-color:#078b83}.iv-template-elegant h2{color:#9a7444}.iv-template-elegant .iv-head{border-color:#9a7444}
         @page{size:A4;margin:16mm}@media print{body{padding:0}}
       </style></head><body>\${buildDocument(data)}</body></html>\`);
@@ -4710,6 +4720,10 @@ if (id === "invoice-generator") {
       $("#iv-document-type").value = "invoice";
       $("#iv-currency").value = "COP";
       $("#iv-payment").value = "";
+      $("#iv-payment-status").value = "pending";
+      $("#iv-paid").value = "0";
+      $("#iv-paid-wrap").hidden = true;
+      $("#iv-status-wrap").hidden = false;
       logoData = "";
       $("#iv-logo-preview").removeAttribute("src");
       $("#iv-logo-preview").style.display = "none";
