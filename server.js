@@ -280,14 +280,20 @@ app.post("/api/compress/image", imageUpload.single("file"), async (req, res) => 
     let image = sharp(req.file.buffer).rotate();
     let output, ext, mime;
 
+    const requestedQuality = Number(req.body.quality);
+    const quality = [90, 70, 45].includes(requestedQuality)
+      ? requestedQuality
+      : 70;
+
     if (meta.format === "png") {
+      // PNG usa compresión sin pérdida; el selector de calidad no aplica.
       output = await image.png({ compressionLevel: 9, effort: 8 }).toBuffer();
       ext = "png"; mime = "image/png";
     } else if (meta.format === "webp") {
-      output = await image.webp({ quality: 65 }).toBuffer();
+      output = await image.webp({ quality }).toBuffer();
       ext = "webp"; mime = "image/webp";
     } else {
-      output = await image.jpeg({ quality: 65, mozjpeg: true }).toBuffer();
+      output = await image.jpeg({ quality, mozjpeg: true }).toBuffer();
       ext = "jpg"; mime = "image/jpeg";
     }
     sendBuffer(res, output, safeName(req.file.originalname) + "-comprimida." + ext, mime);
