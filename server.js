@@ -3402,6 +3402,63 @@ ${currentPage && currentDefinition ? `
     <li>${isEnglishPage ? "Download the result and open it to check that it is correct." : "Descarga el resultado y ábrelo para comprobar que sea correcto."}</li>
   </ol>
 
+  ${currentPage.tool === "pdf-merge" ? `
+    <h2>${isEnglishPage ? "Build a custom PDF from multiple documents" : "Crea un PDF personalizado a partir de varios documentos"}</h2>
+    <p>${isEnglishPage ? "The merge tool combines the pages of the PDF files you select into one new document. It is useful when you need to bring together a contract and its attachments, collect class notes, or organize several related reports before sharing them. You can select between 2 and 10 PDF files, with a maximum of 25 MB per file." : "La herramienta de unión reúne en un solo documento las páginas de los archivos PDF que selecciones. Puede servirte para juntar un contrato con sus anexos, reunir apuntes de clase u organizar varios informes relacionados antes de compartirlos. Puedes seleccionar entre 2 y 10 archivos PDF, con un máximo de 25 MB por archivo."}</p>
+    <h2>${isEnglishPage ? "Reorder individual pages before merging" : "Organiza las páginas antes de unir los documentos"}</h2>
+    <p>${isEnglishPage ? "After selecting the files, ÑAPPIX displays page thumbnails in a preview. Drag a page to change its position. You can move pages across the selected documents, so the final PDF does not have to follow the original file-by-file order. Review the sequence from beginning to end before processing." : "Después de seleccionar los archivos, ÑAPPIX muestra miniaturas de sus páginas. Arrastra una miniatura para cambiar su posición. Puedes mover páginas entre los distintos documentos seleccionados, así que el PDF final no tiene que conservar el orden original de cada archivo. Revisa la secuencia completa antes de procesar."}</p>
+    <h2>${isEnglishPage ? "Steps to merge PDF files" : "Pasos para unir archivos PDF"}</h2>
+    <ol>
+      <li>${isEnglishPage ? "Select at least two and no more than ten PDF files. Each file can be up to 25 MB." : "Selecciona como mínimo dos y como máximo diez archivos PDF. Cada archivo puede pesar hasta 25 MB."}</li>
+      <li>${isEnglishPage ? "Wait for the page thumbnails to appear in the preview." : "Espera a que aparezcan las miniaturas de las páginas en la vista previa."}</li>
+      <li>${isEnglishPage ? "Drag the thumbnails into the exact order you want in the new document." : "Arrastra las miniaturas hasta dejarlas en el orden que deseas para el nuevo documento."}</li>
+      <li>${isEnglishPage ? "Select Process file and open the downloaded PDF to verify its page order and content." : "Pulsa Procesar archivo y abre el PDF descargado para comprobar el orden y el contenido de las páginas."}</li>
+    </ol>
+    <h2>${isEnglishPage ? "Before you merge" : "Antes de unir los PDF"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "Make sure each PDF opens correctly and is not damaged or encrypted with an opening password." : "Comprueba que cada PDF se abra correctamente y que no esté dañado ni cifrado con una contraseña de apertura."}</li>
+      <li>${isEnglishPage ? "Use clear file names to identify documents while selecting them." : "Utiliza nombres de archivo claros para identificar los documentos al seleccionarlos."}</li>
+      <li>${isEnglishPage ? "Remember that this tool combines pages; it does not remove unwanted pages. Use the PDF page removal tool first if needed." : "Recuerda que esta herramienta combina páginas, pero no elimina las que no necesitas. Si hace falta, utiliza primero la herramienta para eliminar páginas de PDF."}</li>
+      <li>${isEnglishPage ? "Keep the original documents until you have checked the merged copy." : "Conserva los documentos originales hasta comprobar que la copia unida quedó como esperabas."}</li>
+    </ul>
+  ` : ""}
+  
+  ${currentPage.tool === "pdf-split" ? `
+    <h2>${isEnglishPage ? "Extract a page or a continuous page range" : "Extrae una página o un rango continuo de páginas"}</h2>
+    <p>${isEnglishPage ? "The PDF splitter creates a new document from the page interval you enter. For example, entering 8 as the start and 12 as the end creates a PDF containing pages 8, 9, 10, 11 and 12. To extract only page 8, enter 8 in both fields. The original PDF is not overwritten." : "El divisor de PDF crea un documento nuevo a partir del intervalo de páginas que indiques. Por ejemplo, si escribes 8 como página inicial y 12 como página final, obtendrás un PDF con las páginas 8, 9, 10, 11 y 12. Para extraer únicamente la página 8, escribe 8 en ambos campos. El PDF original no se sobrescribe."}</p>
+    <h2>${isEnglishPage ? "How to split a PDF" : "Cómo dividir un PDF"}</h2>
+    <ol>
+      <li>${isEnglishPage ? "Select one PDF file. The maximum file size is 25 MB." : "Selecciona un archivo PDF. El tamaño máximo es de 25 MB."}</li>
+      <li>${isEnglishPage ? "Enter the number of the first page you want to keep in Start page." : "Escribe en Página inicial el número de la primera página que deseas conservar."}</li>
+      <li>${isEnglishPage ? "Enter the number of the last page you want to keep in End page." : "Escribe en Página final el número de la última página que deseas conservar."}</li>
+      <li>${isEnglishPage ? "Select Process file and check the downloaded PDF to make sure it contains the intended pages." : "Pulsa Procesar archivo y revisa el PDF descargado para confirmar que contiene las páginas deseadas."}</li>
+    </ol>
+    <h2>${isEnglishPage ? "Choose the right page range" : "Elige correctamente el rango de páginas"}</h2>
+    <ul>
+      <li>${isEnglishPage ? "To extract one page, use the same number for the start and end." : "Para extraer una sola página, utiliza el mismo número como inicio y final."}</li>
+      <li>${isEnglishPage ? "To extract consecutive pages, enter the first and last page; every page between them will be included." : "Para extraer páginas consecutivas, indica la primera y la última; se incluirán todas las páginas intermedias."}</li>
+      <li>${isEnglishPage ? "This tool does not select separate, non-consecutive pages such as 1, 3 and 5 in one operation." : "Esta herramienta no permite seleccionar en una sola operación páginas separadas y no consecutivas, como la 1, la 3 y la 5."}</li>
+      <li>${isEnglishPage ? "Count pages as they appear in the PDF and make sure the start number is not greater than the end number." : "Cuenta las páginas tal como aparecen en el PDF y verifica que el número inicial no sea mayor que el final."}</li>
+    </ul>
+    <p>${isEnglishPage ? "Splitting is useful when you need to send only a chapter, share selected consecutive pages, or separate an attachment from a longer document. If you need to remove scattered pages or rearrange the remaining pages, use ÑAPPIX's page removal and organization tool instead." : "Dividir un PDF resulta útil cuando necesitas enviar solo un capítulo, compartir varias páginas consecutivas o separar un anexo de un documento extenso. Si necesitas quitar páginas dispersas o reorganizar las restantes, utiliza en su lugar la herramienta de ÑAPPIX para eliminar y ordenar páginas."}</p>
+  ` : ""}
+  
+  ${currentPage.tool === "pdf-compress" ? `
+    <h2>${isEnglishPage ? "What PDF compression does in ÑAPPIX" : "Qué hace la compresión de PDF en ÑAPPIX"}</h2>
+    <p>${isEnglishPage ? "ÑAPPIX re-saves the PDF using object streams to optimize parts of the document's internal structure. This is a structural optimization, not an image compressor: it does not lower image resolution or re-encode embedded photographs to a smaller quality setting. The tool applies its process automatically and does not provide a compression-level selector." : "ÑAPPIX vuelve a guardar el PDF utilizando flujos de objetos para optimizar partes de la estructura interna del documento. Es una optimización estructural, no un compresor de imágenes: no reduce la resolución ni vuelve a codificar las fotografías incrustadas con un ajuste de menor calidad. El proceso es automático y no incluye un selector de nivel de compresión."}</p>
+    <h2>${isEnglishPage ? "How to optimize a PDF" : "Cómo optimizar un PDF"}</h2>
+    <ol>
+      <li>${isEnglishPage ? "Select one PDF file up to 25 MB." : "Selecciona un archivo PDF de hasta 25 MB."}</li>
+      <li>${isEnglishPage ? "Click Process file and wait while ÑAPPIX creates an optimized copy." : "Pulsa Procesar archivo y espera mientras ÑAPPIX genera una copia optimizada."}</li>
+      <li>${isEnglishPage ? "Compare the downloaded file size with the original before replacing or sharing it." : "Compara el peso del archivo descargado con el original antes de reemplazarlo o compartirlo."}</li>
+      <li>${isEnglishPage ? "Open the new PDF and check that its pages, text and images display as expected." : "Abre el nuevo PDF y comprueba que las páginas, los textos y las imágenes se vean correctamente."}</li>
+    </ol>
+    <h2>${isEnglishPage ? "Why might the PDF not become smaller?" : "¿Por qué el PDF puede no quedar más pequeño?"}</h2>
+    <p>${isEnglishPage ? "The result depends on how the original document is built. A PDF that is already optimized, or whose size mainly comes from embedded photographs and scanned pages, may show little reduction. The output can also remain almost the same size or become slightly larger. ÑAPPIX does not guarantee a specific percentage of savings." : "El resultado depende de cómo esté construido el documento original. Un PDF que ya está optimizado, o cuyo peso proviene principalmente de fotografías y páginas escaneadas, puede reducirse muy poco. El archivo resultante también puede conservar casi el mismo tamaño o aumentar ligeramente. ÑAPPIX no garantiza un porcentaje específico de ahorro."}</p>
+    <h2>${isEnglishPage ? "When to use this tool" : "Cuándo conviene utilizar esta herramienta"}</h2>
+    <p>${isEnglishPage ? "Try this option when you want ÑAPPIX to optimize the PDF's internal structure without deliberately reducing the visual quality of its images. If the document is still too large, consider resizing or compressing the source images before creating the PDF, then export a new document. Keep the original until you have checked the result." : "Prueba esta opción cuando quieras que ÑAPPIX optimice la estructura interna del PDF sin reducir deliberadamente la calidad visual de sus imágenes. Si el documento sigue pesando demasiado, considera redimensionar o comprimir las imágenes originales antes de crear el PDF y luego exportar un documento nuevo. Conserva el original hasta revisar el resultado."}</p>
+  ` : ""}
+  
   ${currentPage.tool === "qr" ? `
     <h2>${isEnglishPage ? "How QR codes store information" : "Cómo almacenan información los códigos QR"}</h2>
     <p>${isEnglishPage ? "A QR code is a two-dimensional pattern that stores text. When someone scans it with a compatible camera or reader, the device decodes the pattern and displays the stored content. For a website QR code, the scanner can offer to open the address; users should check the destination before following it." : "Un código QR es un patrón bidimensional que almacena texto. Cuando alguien lo escanea con una cámara o lector compatible, el dispositivo interpreta el patrón y muestra el contenido guardado. Si contiene una dirección web, el lector puede ofrecer abrirla; conviene comprobar el destino antes de continuar."}</p>
