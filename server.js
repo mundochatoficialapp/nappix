@@ -1509,22 +1509,28 @@ app.get(["/en", "/en/"], (req, res) => {
 ${cards}
 <div class="note"><strong>English version:</strong> Use ÑAPPIX tools in English. You can switch to the Spanish version at any time.</div>
 <section class="seo-content">
+  <h2>How to prepare files before using an online tool</h2>
+  <p>Start by checking the file format and the result you need. Image tools accept JPG, PNG and WEBP files up to 15 MB. PDF tools accept files up to 25 MB each; the number of files depends on the operation. Always check the limit shown beside the upload control.</p>
+  <p>Keep an original copy before editing. When the download is ready, open it and verify that the pages, order, orientation and quality meet your needs.</p>
+  <p>File handling depends on the selected tool: some operations run in your browser, while others use temporary server-side processing. Read our <a href="/en/privacidad.html">Privacy Policy</a> and avoid uploading confidential or sensitive information.</p>
+</section>
+<section class="seo-content faq">
   <h2>Frequently asked questions about ÑAPPIX</h2>
-  <div class="faq">
-    <details><summary>Is ÑAPPIX free?</summary><p>Yes. You can use the available tools without paying or installing any software.</p></details>
-    <details><summary>Do I need to install an app?</summary><p>No. The tools work directly in your device's web browser.</p></details>
-    <details><summary>Can I use ÑAPPIX on my phone?</summary><p>Yes. You can access ÑAPPIX from a browser on your phone, tablet or computer.</p></details>
-    <details><summary>What happens to the files I upload?</summary><p>Files are processed temporarily to generate the result. Avoid uploading confidential documents or sensitive information.</p></details>
-  </div>
+  <details><summary>Is ÑAPPIX free?</summary><p>The available tools can be used without creating an account or installing desktop software. An internet connection and a compatible browser are required.</p></details>
+  <details><summary>Can I use ÑAPPIX on my phone?</summary><p>Yes. You can open the tools in an up-to-date browser on a phone, tablet or computer. Processing large files also depends on your device's memory and performance.</p></details>
+  <details><summary>Which image formats are supported?</summary><p>Image tools support JPG, PNG and WEBP, although available input and output formats can vary by tool. PNG supports transparency; JPG does not.</p></details>
+  <details><summary>What can I do with PDF files?</summary><p>You can merge, split, rotate, compress, sign and convert PDF files using the relevant tools. Each tool has its own file-size, page and feature limits.</p></details>
+  <details><summary>Are my files processed in the browser?</summary><p>It depends on the tool. Some operations run locally in your browser, while others use temporary server processing. See the <a href="/en/privacidad.html">Privacy Policy</a> for details.</p></details>
+  <details><summary>What should I do if a file does not process?</summary><p>Check that the file is not damaged, uses a supported format and stays within the stated limit. Keep your original and <a href="/en/contacto.html">contact us</a> with the tool name and error message. Do not send confidential files.</p></details>
 </section>
 <section class="seo-content">
-  <h2>Using ÑAPPIX responsibly</h2>
-  <p>Only use ÑAPPIX tools with files you have the right to modify and share. Before processing a document, keep a copy of the original and make sure you have selected the correct file.</p>
+  <h2>Use online file tools carefully</h2>
+  <p>Only process files you have the right to use. Keep a backup before making changes and check every downloaded result before sharing or replacing the original.</p>
   <ul>
-    <li>Do not upload passwords, banking details or confidential documents unless necessary.</li>
-    <li>Check downloaded files to make sure they open correctly and contain the expected information.</li>
-    <li>Respect copyright and people's privacy when using images, audio, video and documents.</li>
-    <li>Results may vary depending on the format, size and structure of the original file.</li>
+    <li>Avoid uploading passwords, banking details or confidential documents.</li>
+    <li>Review converted documents because complex layouts may not be preserved exactly.</li>
+    <li>Respect copyright and other people's privacy when editing images, audio, video and documents.</li>
+    <li>Results can vary with the file format, size, quality and structure.</li>
   </ul>
 </section>
 </main>
@@ -1543,7 +1549,7 @@ ${cards}
       </a>
     </div>
     <a class="footer-domain" href="${SITE_URL}/">ñappix.com</a>
-    <div class="footer-bottom">© ${new Date().getFullYear()} ÑAPPIX. All rights reserved. · <a href="/" style="color:#fff">Spanish version</a></div>
+    <div class="footer-bottom"><div style="display:flex;justify-content:center;gap:12px 20px;flex-wrap:wrap;margin:0 0 14px"><a href="/en/nosotros.html" style="color:#fff">About us</a><a href="/en/contacto.html" style="color:#fff">Contact</a><a href="/en/privacidad.html" style="color:#fff">Privacy</a><a href="/en/blog.html" style="color:#fff">Blog</a></div>© ${new Date().getFullYear()} ÑAPPIX. All rights reserved. · <a href="/" style="color:#fff">Spanish version</a></div>
   </div>
 </footer>
 </body></html>`);
