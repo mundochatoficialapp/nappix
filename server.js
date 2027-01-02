@@ -1377,7 +1377,7 @@ const toolPages = {
   },
   "/convertir-audio": {
     tool: "audio-convert",
-    title: "Convertir audio a MP3, WAV, OGG, AAC, M4A y FLAC online | ÑAPPIX",
+    title: "Convertir audio online a MP3, WAV y otros formatos | ÑAPPIX",
     description: "Convierte archivos de audio entre MP3, WAV, OGG, AAC, M4A y FLAC gratis online. Cambia el formato de tus canciones y grabaciones con ÑAPPIX."
   },
   "/convertir-audio-video": {
@@ -1407,7 +1407,7 @@ const toolPages = {
   },
   "/redimensionar-video": {
     tool: "video-resize",
-    title: "Redimensionar videos online gratis para TikTok, Reels y YouTube | ÑAPPIX",
+    title: "Redimensionar videos online para redes sociales | ÑAPPIX",
     description: "Cambia el tamaño de tus videos a formato vertical, cuadrado u horizontal para redes sociales. Conserva las proporciones o recorta el encuadre y descarga en MP4 gratis."
   },
   "/unir-videos": {
