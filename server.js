@@ -2110,7 +2110,11 @@ const englishPageMeta = {
   "audio-compress": { title: "Compress Audio Online and Reduce File Size | ÑAPPIX", description: "Reduce audio file size and export it as MP3." },
   "video-compress": { title: "Compress Video Online and Reduce File Size | ÑAPPIX", description: "Reduce video file size and export your video as MP4." },
   "video-resize": { title: "Resize Videos for Social Media Online | ÑAPPIX", description: "Resize videos for TikTok, Reels, Shorts and other platforms." },
-  "video-merge": { title: "Merge Videos Online Free: Combine Video Clips | ÑAPPIX", description: "Combine two to five video clips into one MP4 file online for free. Merge videos without installing software with ÑAPPIX." }
+  "video-merge": { title: "Merge Videos Online Free: Combine Video Clips | ÑAPPIX", description: "Combine two to five video clips into one MP4 file online for free. Merge videos without installing software with ÑAPPIX." },
+  "pdf-sign": { title: "Sign PDF Online: Add a Signature | ÑAPPIX", description: "Add a signature, initials, date, text or logo to a PDF and download the edited document." },
+  "pdf-ocr": { title: "Extract Text from PDF and Images with OCR | ÑAPPIX", description: "Recognize text in scanned PDF files and JPG, PNG or WEBP images. Copy the extracted text or download it as TXT." },
+  "pdf-edit": { title: "Edit PDF Online: Add Text and Images | ÑAPPIX", description: "Add text and images over PDF pages, then download a copy of your edited document." },
+  "pdf-excel": { title: "Convert PDF to Excel Online | ÑAPPIX", description: "Extract text and table content from a PDF and organize it in an Excel XLSX spreadsheet." }
 };
 const pageTitle = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.title || "Free Online Tool | ÑAPPIX") : currentPage?.title;
 const pageDescription = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.description || "Use this free online tool with ÑAPPIX.") : currentPage?.description;
