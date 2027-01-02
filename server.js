@@ -1438,7 +1438,9 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Compress PDF", "/en/compress-pdf", "Try to reduce the size of your PDF files.", "🗜️"],
       ["JPG to PDF", "/en/jpg-to-pdf", "Combine JPG images into a single PDF.", "📸"],
       ["Sign PDF", "/en/sign-pdf", "Add signatures, initials, dates, text and logos to PDF documents.", "✍️"],
-      ["Protect PDF", "/en/protect-pdf", "Protect your PDF documents with a password.", "🔒"]
+      ["Protect PDF", "/en/protect-pdf", "Protect your PDF documents with a password.", "🔒"],
+      ["Edit PDF", "/en/edit-pdf", "Add text and make supported edits to PDF documents.", "✏️"],
+      ["PDF to Excel", "/en/pdf-to-excel", "Convert supported PDF tables into Excel spreadsheets.", "📊"]
     ]},
     { title: "Image tools", items: [
       ["Remove image background", "/en/remove-background", "Create transparent PNG images.", "✂️"],
