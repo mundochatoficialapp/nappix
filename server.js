@@ -3477,7 +3477,7 @@ footer{
 
 ${currentPage && currentDefinition ? `
 <section class="section seo-content">
-  <h1>${(isEnglishPage ? (pageTitle || currentPage.title) : currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "")}</h1>
+  <h2>${(isEnglishPage ? (pageTitle || currentPage.title) : currentPage.title).replace(/\s*\|\s*ÑAPPIX$/, "")}</h2>
   <p>${currentDefinition.description}</p>
 
   <h2>${isEnglishPage ? "What is this tool for?" : "¿Para qué sirve esta herramienta?"}</h2>
