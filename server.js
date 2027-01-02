@@ -1316,7 +1316,7 @@ const toolPages = {
   "/eliminar-paginas-pdf": {
     tool: "pdf-delete",
     title: "Eliminar páginas de un PDF online | ÑAPPIX",
-    description: "Elimina páginas de un PDF y cambia su orden fácilmente: selecciona las páginas que deseas quitar y arrastra las demás para organizarlas antes de descargar el documento."
+    description: "Elimina páginas de un PDF y reorganiza las restantes antes de descargar el documento."
   },
   "/quitar-paginas-en-blanco-pdf": {
     tool: "pdf-blank",
@@ -1377,7 +1377,7 @@ const toolPages = {
   },
   "/convertir-audio": {
     tool: "audio-convert",
-    title: "Convertir audio a MP3, WAV, OGG, AAC, M4A y FLAC online | ÑAPPIX",
+    title: "Convertir audio online a MP3, WAV y otros formatos | ÑAPPIX",
     description: "Convierte archivos de audio entre MP3, WAV, OGG, AAC, M4A y FLAC gratis online. Cambia el formato de tus canciones y grabaciones con ÑAPPIX."
   },
   "/convertir-audio-video": {
@@ -1407,8 +1407,8 @@ const toolPages = {
   },
   "/redimensionar-video": {
     tool: "video-resize",
-    title: "Redimensionar videos online gratis para TikTok, Reels y YouTube | ÑAPPIX",
-    description: "Cambia el tamaño de tus videos a formato vertical, cuadrado u horizontal para redes sociales. Conserva las proporciones o recorta el encuadre y descarga en MP4 gratis."
+    title: "Redimensionar videos para TikTok, Reels y YouTube | ÑAPPIX",
+    description: "Adapta tus videos a formatos verticales, cuadrados u horizontales para redes sociales. Ajusta el encuadre y descarga el resultado en MP4."
   },
   "/unir-videos": {
     tool: "video-merge",
@@ -2110,7 +2110,11 @@ const englishPageMeta = {
   "audio-compress": { title: "Compress Audio Online and Reduce File Size | ÑAPPIX", description: "Reduce audio file size and export it as MP3." },
   "video-compress": { title: "Compress Video Online and Reduce File Size | ÑAPPIX", description: "Reduce video file size and export your video as MP4." },
   "video-resize": { title: "Resize Videos for Social Media Online | ÑAPPIX", description: "Resize videos for TikTok, Reels, Shorts and other platforms." },
-  "video-merge": { title: "Merge Videos Online Free: Combine Video Clips | ÑAPPIX", description: "Combine two to five video clips into one MP4 file online for free. Merge videos without installing software with ÑAPPIX." }
+  "video-merge": { title: "Merge Videos Online Free: Combine Video Clips | ÑAPPIX", description: "Combine two to five video clips into one MP4 file online for free. Merge videos without installing software with ÑAPPIX." },
+  "pdf-sign": { title: "Sign PDF Online: Add a Signature | ÑAPPIX", description: "Add a signature, initials, date, text or logo to a PDF and download the edited document." },
+  "pdf-ocr": { title: "Extract Text from PDF and Images with OCR | ÑAPPIX", description: "Recognize text in scanned PDF files and JPG, PNG or WEBP images. Copy the extracted text or download it as TXT." },
+  "pdf-edit": { title: "Edit PDF Online: Add Text and Images | ÑAPPIX", description: "Add text and images over PDF pages, then download a copy of your edited document." },
+  "pdf-excel": { title: "Convert PDF to Excel Online | ÑAPPIX", description: "Extract text and table content from a PDF and organize the results in an Excel XLSX spreadsheet." }
 };
 const pageTitle = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.title || "Free Online Tool | ÑAPPIX") : currentPage?.title;
 const pageDescription = isEnglishPage ? (englishPageMeta[currentPage?.tool]?.description || "Use this free online tool with ÑAPPIX.") : currentPage?.description;
