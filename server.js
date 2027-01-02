@@ -1419,13 +1419,7 @@ const toolPages = {
     tool: "video-compress",
     title: "Comprimir videos MP4 y reducir su tamaño | ÑAPPIX",
     description: "Reduce el tamaño de tus videos con ÑAPPIX. Selecciona el nivel de compresión para generar un archivo MP4 más ligero."
-  },
-  "/unir-videos": {
-    tool: "video-merge",
-    title: "Unir videos online gratis y combinar varios clips | ÑAPPIX",
-    description: "Une varios videos en un solo archivo MP4 gratis y online. Combina clips en el orden que elijas, sin instalar programas, con ÑAPPIX."
-  },
-};
+  },};
 
 
 // ENGLISH LANDING PAGE — first international release
@@ -2421,6 +2415,30 @@ const currentDefinition = currentPage
   "unit-converter": [["Which units can I convert?", "Convert common length, weight and temperature units, including metres, kilometres, centimetres, kilograms, grams, pounds, Celsius, Fahrenheit and Kelvin."], ["How does the converter work?", "Choose a category, enter a value and select the source and destination units. The result updates automatically."]],
   "text-compare": [["How do I compare two texts?", "Paste the original and updated versions, then select Compare texts to identify lines that were added or removed."], ["Are my texts uploaded?", "No. Text comparison runs locally in your browser."]],
   "invoice-generator": [["How do I create an invoice PDF?", "Enter seller and customer details, add items and amounts, then select Generate / Save PDF. Choose Save as PDF in your browser's print dialog."], ["Is this a certified electronic tax invoice?", "No. This tool creates a simple printable PDF and does not replace an authorized electronic invoicing system."]],
+  "pdf-blank": [
+    ["How are blank PDF pages detected?", "The tool checks a preview of each page and marks pages that appear to have no visible content. Detection is automatic and may not be perfect."],
+    ["Should I review the suggested pages?", "Yes. Check the thumbnails before processing. A page with very light text or graphics may look blank."],
+    ["Can I keep a page marked by mistake?", "Yes. Select the marked thumbnail to remove it from the deletion selection and keep that page."],
+    ["Is my original PDF changed?", "No. ÑAPPIX creates a separate PDF and leaves the selected original file unchanged."],
+    ["What is the maximum file size?", "You can upload one PDF file up to 25 MB per operation."]
+  ],
+  "pdf-edit": [
+    ["What can I add to a PDF?", "You can place text and images over PDF pages, then move and resize those added elements."],
+    ["Can I edit or replace the original PDF text?", "No. This tool overlays new elements on the document; it does not rewrite or remove the original text."],
+    ["Will my original PDF be preserved?", "Yes. ÑAPPIX creates a separate edited copy."]
+  ],
+  "pdf-excel": [
+    ["How do I convert a PDF to Excel?", "Upload a PDF with selectable text. ÑAPPIX extracts the content and organizes it in an XLSX spreadsheet."],
+    ["Will complex tables keep their exact layout?", "Not always. The result depends on how the PDF was created, so you may need to review and adjust columns in Excel."],
+    ["Can I convert a scanned PDF?", "Use OCR first to recognize text in the scanned document, then convert the recognized content to Excel."]
+  ],
+  "pdf-sign": [
+    ["How do I sign a PDF with ÑAPPIX?", "Upload your PDF, create a signature by drawing or typing your name, place it on the required page and download the signed copy."],
+    ["Can I add initials, dates or text as well?", "Yes. You can place signatures, initials, dates and text on different pages."],
+    ["Can I move or resize a signature?", "Yes. Select an element in the preview to move or resize it before downloading."],
+    ["Is the original PDF changed?", "No. ÑAPPIX creates a separate signed copy and leaves the selected original file unchanged."],
+    ["Is this a certified digital signature?", "No. The tool inserts a visual representation of your signature. It does not apply a digital certificate or replace a qualified electronic signature."]
+  ],
 })[currentPage.tool] || [["How do I use this tool?", "Choose a supported file, review the available options and select Process file to download your result."]] : (toolFaqs[currentPage.tool] || [])
     }
   : null;
