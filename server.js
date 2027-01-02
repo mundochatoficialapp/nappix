@@ -2517,7 +2517,7 @@ const toolGroups = {
   images: ["remove-bg", "image-convert", "image-compress", "image-resize", "image-crop", "image-transform", "jpg-pdf"],
   pdf: ["pdf-merge", "pdf-split", "pdf-delete", "pdf-blank", "pdf-unlock", "pdf-ocr", "pdf-rotate", "pdf-word", "pdf-images", "pdf-compress", "jpg-pdf", "pdf-protect", "pdf-sign", "pdf-excel", "pdf-edit"],
   media: ["audio-convert", "media-convert", "media-cut", "media-audio", "audio-cut", "audio-compress", "video-compress", "video-resize", "video-merge"],
-  utilities: ["qr", "zip", "percentage-calculator", "word-counter"]
+  utilities: ["qr", "zip", "percentage-calculator", "word-counter", "password-generator", "unit-converter", "text-compare", "invoice-generator"]
 };
 
 const currentToolGroup = currentPage
