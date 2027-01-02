@@ -1680,12 +1680,26 @@ const toolFaqs = {
   "pdf-edit": [
     ["¿Qué puedo añadir al PDF?", "Puedes colocar textos e imágenes sobre las páginas, moverlos y ajustar su tamaño."],
     ["¿Puedo modificar el texto original?", "No. Esta herramienta añade elementos encima del documento; no reescribe ni elimina el texto original."],
-    ["¿Se conserva el PDF original?", "Sí. Se genera una copia editada independiente."]
+    ["¿Se conserva el PDF original?", "Sí. Se genera una copia editada independiente."],
+    ["¿Cómo añadir texto a un PDF?", "Abre el documento, selecciona la opción de texto, escribe el contenido y colócalo en la página. Ajusta su posición y tamaño antes de procesar el archivo."],
+    ["¿Cómo insertar una imagen o un logo?", "Selecciona una imagen desde tu dispositivo y colócala sobre la página del PDF. Revisa el tamaño y la ubicación en la vista previa."],
+    ["¿Puedo mover o cambiar el tamaño de los elementos?", "Sí. Selecciona el texto o la imagen añadida y utiliza los controles disponibles para ajustar su posición y tamaño."],
+    ["¿Puedo editar todas las páginas?", "Puedes añadir elementos a las páginas que necesites desde la vista previa. Comprueba cada página antes de descargar el documento."],
+    ["¿El contenido añadido queda integrado en el PDF?", "Los elementos se incorporan al archivo de salida como contenido visible del documento. No equivale a editar el texto original."],
+    ["¿Puedo usar esta herramienta para corregir un error del texto original?", "No directamente. Como el texto original no se reemplaza, puedes cubrir una zona y añadir texto encima, pero el resultado puede no ser adecuado para documentos formales."],
+    ["¿La herramienta modifica el archivo de mi dispositivo?", "No. ÑAPPIX genera una copia editada para descargar y no sobrescribe el PDF que seleccionaste."]
   ],
   "pdf-excel": [
     ["¿Cómo convertir PDF a Excel?", "Sube un PDF con texto seleccionable y ÑAPPIX organizará el contenido extraído en una hoja XLSX."],
     ["¿Convierte tablas complejas exactamente?", "La distribución depende de cómo esté creado el PDF; puede ser necesario revisar las columnas en Excel."],
-    ["¿Puedo convertir un PDF escaneado?", "Primero utiliza OCR para reconocer el texto del documento y después conviértelo a Excel."]
+    ["¿Puedo convertir un PDF escaneado?", "Primero utiliza OCR para reconocer el texto del documento y después conviértelo a Excel."],
+    ["¿Qué tipo de PDF ofrece mejores resultados?", "Los documentos digitales con texto seleccionable suelen ser más adecuados que los escaneos. La estructura del archivo influye en cómo se distribuyen los datos."],
+    ["¿Se conservan las filas y columnas?", "La herramienta intenta organizar el contenido tabular, pero no garantiza que todas las filas, columnas o celdas queden exactamente como en el PDF original."],
+    ["¿Puedo convertir varias páginas?", "Sí, puedes procesar el contenido del documento seleccionado. Revisa las hojas generadas para comprobar que la información de las páginas se haya organizado correctamente."],
+    ["¿Qué archivo se descarga?", "El resultado se genera como un libro de Excel en formato XLSX, que puedes abrir con Microsoft Excel y programas compatibles."],
+    ["¿Puedo convertir varios PDF a la vez?", "La herramienta procesa un documento por operación. Repite el procedimiento para cada archivo adicional."],
+    ["¿Se modifica el PDF original?", "No. Se genera un archivo XLSX independiente y el PDF seleccionado permanece sin cambios."],
+    ["¿Qué hago si faltan datos en la hoja?", "Comprueba si el PDF contiene texto seleccionable y si sus tablas tienen una estructura clara. En documentos escaneados, ejecuta OCR antes de convertir y revisa el resultado."]
   ],
   "pdf-sign": [
     ["¿Cómo firmar un PDF con ÑAPPIX?", "Sube tu documento, crea una firma dibujándola, escribiendo tu nombre o cargando una imagen. Colócala en la página que necesites y descarga el PDF firmado."],
@@ -1835,7 +1849,14 @@ const toolFaqs = {
   "percentage-calculator": [
     ["¿Cómo calcular un porcentaje de una cantidad?", "Selecciona la opción correspondiente, escribe el porcentaje y la cantidad base. ÑAPPIX mostrará el resultado."],
     ["¿Puedo calcular un descuento?", "Sí. Elige la opción de disminución porcentual e introduce el precio inicial y el porcentaje de descuento."],
-    ["¿Cómo saber qué porcentaje representa una cantidad de otra?", "Selecciona qué porcentaje representa y escribe la parte y el total para obtener el resultado."]
+    ["¿Cómo saber qué porcentaje representa una cantidad de otra?", "Selecciona qué porcentaje representa y escribe la parte y el total para obtener el resultado."],
+    ["¿Cómo calcular el  porcentaje de un número?", "Multiplica el número por el porcentaje y divide el resultado entre 100. También puedes introducir ambos valores en la calculadora para obtenerlo automáticamente."],
+    ["¿Cómo calcular cuánto ahorro con un descuento?", "Introduce el precio original y el porcentaje de descuento en la opción de disminución. El resultado permite conocer el valor descontado y el precio final."],
+    ["¿Cómo calcular un aumento porcentual?", "Selecciona la opción de aumento, escribe el valor inicial y el porcentaje que deseas incrementar. La calculadora mostrará el nuevo valor."],
+    ["¿Cómo calcular la diferencia porcentual entre dos valores?", "Utiliza la opción de aumento o disminución e introduce el valor inicial y el valor porcentual que corresponda según el cálculo disponible."],
+    ["¿Puedo calcular porcentajes con decimales?", "Sí. Puedes introducir valores decimales cuando el cálculo lo requiera. Utiliza el separador decimal que acepte el campo numérico de tu dispositivo."],
+    ["¿La calculadora sirve para precios e impuestos?", "Puede ayudarte con operaciones matemáticas de porcentajes, descuentos y aumentos. No determina por sí sola qué impuestos o tarifas legales debes aplicar."],
+    ["¿Necesito registrarme o instalar un programa?", "No. La calculadora funciona directamente desde el navegador y no requiere crear una cuenta."]
   ],
   "word-counter": [
     ["¿Cómo contar palabras y caracteres online?", "Escribe o pega tu texto en el cuadro. El contador actualiza automáticamente las palabras, los caracteres, las frases y los párrafos."],
@@ -1850,22 +1871,52 @@ const toolFaqs = {
   "password-generator": [
     ["¿Cómo generar una contraseña segura?", "Elige la longitud y los tipos de caracteres y pulsa Generar contraseña. Utiliza una clave larga y diferente para cada cuenta."],
     ["¿Puedo incluir números y símbolos?", "Sí. Puedes activar letras mayúsculas, minúsculas, números y símbolos."],
-    ["¿Mi contraseña se envía a ÑAPPIX?", "No. La contraseña se genera en tu navegador y no se envía ni se guarda en nuestros servidores."]
+    ["¿Mi contraseña se envía a ÑAPPIX?", "No. La contraseña se genera en tu navegador y no se envía ni se guarda en nuestros servidores."],
+    ["¿Qué longitud debería tener una contraseña?", "Utiliza una contraseña larga y única para cada cuenta. Cuando el servicio lo permita, una longitud de 14 a 16 caracteres o más ofrece más combinaciones posibles."],
+    ["¿Es mejor usar una contraseña diferente en cada sitio?", "Sí. Reutilizar contraseñas aumenta el riesgo: si una cuenta queda expuesta, otras cuentas que usen la misma clave también pueden verse comprometidas."],
+    ["¿Debo activar todos los tipos de caracteres?", "Incluir mayúsculas, minúsculas, números y símbolos amplía las combinaciones posibles. Comprueba que el sitio donde usarás la clave acepte esos caracteres."],
+    ["¿Puedo guardar la contraseña en el navegador?", "Puedes utilizar un gestor de contraseñas confiable para guardar claves únicas. Evita enviarlas por mensajes o almacenarlas en documentos sin protección."],
+    ["¿ÑAPPIX guarda las contraseñas generadas?", "No. La generación ocurre en el navegador y la contraseña no se transmite a los servidores de ÑAPPIX."],
+    ["¿Una contraseña generada garantiza que mi cuenta sea segura?", "No por sí sola. Activa la verificación en dos pasos cuando esté disponible, protege tu correo de recuperación y no compartas la contraseña."],
+    ["¿Qué hago si un sitio no acepta la contraseña?", "Revisa sus requisitos de longitud y caracteres permitidos. Ajusta las opciones del generador para cumplir las reglas de ese servicio."]
   ],
   "unit-converter": [
     ["¿Qué unidades puedo convertir?", "Puedes convertir unidades de longitud, peso y temperatura, como metros, kilómetros, centímetros, kilogramos, gramos, libras y grados Celsius, Fahrenheit o Kelvin."],
     ["¿Cómo funciona el conversor?", "Selecciona una categoría, introduce un valor y elige las unidades de origen y destino. El resultado se actualiza automáticamente."],
-    ["¿Necesito instalar algo?", "No. El conversor funciona directamente en tu navegador."]
+    ["¿Necesito instalar algo?", "No. El conversor funciona directamente en tu navegador."],
+    ["¿Puedo convertir kilómetros a metros?", "Sí. Selecciona longitud, elige kilómetros como unidad de origen y metros como destino. Introduce el valor que deseas convertir."],
+    ["¿Cómo convertir kilogramos a libras?", "Selecciona la categoría de peso, elige kilogramos y libras y escribe la cantidad. El conversor calcula el equivalente."],
+    ["¿Cómo pasar de Celsius a Fahrenheit?", "Selecciona temperatura, elige Celsius como unidad inicial y Fahrenheit como unidad de destino. El resultado se actualiza con la conversión correspondiente."],
+    ["¿Qué diferencia hay entre masa y peso?", "En el uso cotidiano suelen confundirse, pero físicamente son magnitudes distintas. Este conversor realiza conversiones entre las unidades de masa que ofrece, no cálculos de fuerza gravitatoria."],
+    ["¿Puedo convertir valores decimales?", "Sí. Introduce el valor decimal en el campo numérico y selecciona las unidades que necesitas."],
+    ["¿El conversor sirve para cualquier unidad?", "No. Actualmente se centra en categorías de longitud, peso y temperatura. No convierte monedas, volumen, velocidad ni otras magnitudes que no aparezcan en el selector."],
+    ["¿Necesito conexión a Internet?", "Sí, debes abrir la página desde un navegador con conexión. Una vez cargada, las operaciones se realizan en la interfaz del conversor."]
   ],
   "text-compare": [
     ["¿Cómo comparar dos textos?", "Pega el texto original y la nueva versión y pulsa Comparar textos para identificar líneas añadidas y eliminadas."],
     ["¿Mis textos se envían a ÑAPPIX?", "No. La comparación se realiza localmente en tu navegador."],
-    ["¿Puedo comparar textos en distintos idiomas?", "Sí. Puedes comparar textos en español, inglés y otros idiomas."]
+    ["¿Puedo comparar textos en distintos idiomas?", "Sí. Puedes comparar textos en español, inglés y otros idiomas."],
+    ["¿Qué debo pegar en cada cuadro?", "Coloca la versión anterior en el primer campo y la versión nueva en el segundo. Así podrás identificar qué líneas se añadieron o eliminaron."],
+    ["¿La herramienta compara palabra por palabra?", "La comparación está orientada a detectar diferencias entre líneas. Si una frase cambia dentro de una línea, revisa el contexto para identificar el cambio exacto."],
+    ["¿Cómo identificar el contenido añadido?", "Después de comparar, revisa las líneas marcadas como nuevas o añadidas en el resultado."],
+    ["¿Cómo identificar el contenido eliminado?", "El resultado señala las líneas que estaban en el texto original y ya no aparecen en la nueva versión."],
+    ["¿Puedo comparar documentos completos?", "Puedes copiar y pegar el texto de los documentos en los campos de comparación. El resultado depende de la cantidad de texto que el navegador pueda manejar con fluidez."],
+    ["¿Se conserva el formato del documento?", "La herramienta compara texto, no reproduce el diseño original de un archivo. Formatos como tablas, imágenes, fuentes y márgenes no se conservan como en el documento de origen."],
+    ["¿Puedo comparar textos en español e inglés?", "Sí. Puedes comparar contenido en distintos idiomas siempre que lo pegues como texto en los campos."],
+    ["¿Puedo usar el comparador para revisar cambios en un contrato?", "Puede ayudar a localizar diferencias entre dos versiones, pero no sustituye una revisión jurídica. Comprueba manualmente cada cambio importante antes de aceptar un documento."],
+    ["¿Necesito instalar un programa?", "No. El comparador funciona desde el navegador y no requiere instalar un editor de texto."]
   ],
   "invoice-generator": [
     ["¿Cómo crear una factura en PDF?", "Completa los datos del emisor y del cliente, añade conceptos e importes y pulsa Generar / Guardar PDF. En la ventana de impresión elige Guardar como PDF."],
     ["¿Puedo añadir varios productos o servicios?", "Sí. Puedes añadir tantas líneas de conceptos como necesites."],
-    ["¿Esta herramienta genera una factura electrónica validada?", "No. Crea un documento PDF sencillo y no sustituye un sistema de facturación electrónica autorizado ni garantiza el cumplimiento de requisitos fiscales."]
+    ["¿Esta herramienta genera una factura electrónica validada?", "No. Crea un documento PDF sencillo y no sustituye un sistema de facturación electrónica autorizado ni garantiza el cumplimiento de requisitos fiscales."],
+    ["¿Puedo crear una cotización o presupuesto?", "Puedes utilizar el documento como una cotización si adaptas el título y los conceptos antes de guardarlo. Verifica que el contenido corresponda al propósito del documento."],
+    ["¿Puedo incluir los datos del cliente y del vendedor?", "Sí. Completa los campos disponibles para identificar al emisor y al cliente antes de generar el PDF."],
+    ["¿Puedo agregar varios productos o servicios?", "Sí. Añade una línea por cada concepto e introduce su descripción, cantidad y valor según los campos de la herramienta."],
+    ["¿La herramienta calcula automáticamente el total?", "El documento calcula los importes a partir de los conceptos que ingreses. Revisa cantidades, valores y total antes de guardar o enviar el archivo."],
+    ["¿Puedo descargar el documento como PDF?", "Sí. Selecciona Generar / Guardar PDF y utiliza la opción Guardar como PDF en el diálogo de impresión del navegador."],
+    ["¿La factura cumple por sí sola los requisitos tributarios de Colombia?", "No. Es un formato sencillo para generar un documento imprimible; no es un sistema autorizado de facturación electrónica DIAN ni certifica el cumplimiento tributario."],
+    ["¿Se guardan los datos de mis clientes?", "No introduzcas información que no quieras incluir en el documento. Consulta la política de privacidad para conocer el tratamiento técnico de los datos y evita compartir el PDF con personas no autorizadas."]
   ],
   "audio-convert": [
     ["¿Qué formatos de audio puedo convertir?", "Puedes elegir MP3, WAV, OGG, AAC, M4A o FLAC como formato de salida."],
@@ -1883,7 +1934,17 @@ const toolFaqs = {
   ],
   "media-convert": [
     ["¿Qué formatos puedo convertir?", "Puedes elegir entre MP4, WEBM, MP3, WAV y OGG como formatos de salida."],
-    ["¿Necesito instalar un convertidor?", "No. Puedes convertir archivos multimedia desde tu navegador."]
+    ["¿Necesito instalar un convertidor?", "No. Puedes convertir archivos multimedia desde tu navegador."],
+    ["¿Cómo convertir un video a MP4?", "Selecciona un archivo de video compatible, elige MP4 como formato de salida y pulsa Procesar archivo. Descarga el resultado cuando termine."],
+    ["¿Puedo convertir un video a WEBM?", "Sí. Si WEBM aparece entre las opciones de salida para el archivo seleccionado, elige ese formato antes de procesar."],
+    ["¿Puedo extraer el audio de un video?", "Sí. Puedes elegir un formato de audio disponible como MP3, WAV u OGG cuando el archivo de origen contiene una pista de sonido."],
+    ["¿Puedo convertir un archivo de audio a video?", "No se crea una composición de video con imágenes. La herramienta convierte los flujos multimedia compatibles y las opciones disponibles dependen del archivo de origen."],
+    ["¿Qué ocurre con la calidad durante la conversión?", "La conversión puede recodificar el audio o el video y modificar la calidad, el tamaño o algunas características del archivo. Conserva el original y revisa el resultado."],
+    ["¿Se mantienen los subtítulos?", "No des por hecho que los subtítulos o pistas adicionales se conservarán. Comprueba el archivo final y utiliza una herramienta especializada si necesitas conservar pistas específicas."],
+    ["¿Por qué no aparece un formato de salida?", "Las opciones dependen del tipo de archivo y de las pistas que el sistema pueda reconocer. Prueba con un archivo compatible o selecciona una salida adecuada al contenido."],
+    ["¿Puedo convertir varios archivos a la vez?", "La herramienta procesa un archivo por operación. Repite el procedimiento para cada archivo adicional."],
+    ["¿La conversión modifica el archivo original?", "No. El resultado se descarga como un archivo nuevo y el original de tu dispositivo permanece separado."],
+    ["¿Qué hago si la conversión falla?", "Comprueba que el archivo no esté dañado, que el formato sea compatible y que la conexión se mantenga estable durante la carga y el procesamiento."]
   ],
   "media-cut": [
     ["¿Cómo recortar un video online con ÑAPPIX?", "Selecciona un video y espera a que aparezca la vista previa. Reprodúcelo para ubicar el fragmento, mueve los marcadores de inicio y final en la línea de tiempo y pulsa Procesar archivo para descargar el recorte."],
