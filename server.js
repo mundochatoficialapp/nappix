@@ -1316,7 +1316,7 @@ const toolPages = {
   "/eliminar-paginas-pdf": {
     tool: "pdf-delete",
     title: "Eliminar páginas de un PDF online | ÑAPPIX",
-    description: "Elimina páginas de un PDF y cambia su orden fácilmente: selecciona las páginas que deseas quitar y arrastra las demás para organizarlas antes de descargar el documento."
+    description: "Elimina páginas de un PDF y reorganiza las restantes antes de descargar el documento."
   },
   "/quitar-paginas-en-blanco-pdf": {
     tool: "pdf-blank",
@@ -1407,8 +1407,8 @@ const toolPages = {
   },
   "/redimensionar-video": {
     tool: "video-resize",
-    title: "Redimensionar videos online gratis para TikTok, Reels y YouTube | ÑAPPIX",
-    description: "Cambia el tamaño de tus videos a formato vertical, cuadrado u horizontal para redes sociales. Conserva las proporciones o recorta el encuadre y descarga en MP4 gratis."
+    title: "Redimensionar videos para TikTok, Reels y YouTube | ÑAPPIX",
+    description: "Adapta tus videos a formatos verticales, cuadrados u horizontales para redes sociales. Ajusta el encuadre y descarga el resultado en MP4."
   },
   "/unir-videos": {
     tool: "video-merge",
