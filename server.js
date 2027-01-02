@@ -1425,6 +1425,14 @@ const toolPages = {
 // ENGLISH LANDING PAGE — first international release
 app.get(["/en", "/en/"], (req, res) => {
   const groups = [
+    { title: "Image tools", items: [
+      ["Remove image background", "/en/remove-background", "Create transparent PNG images.", "✂️"],
+      ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files.", "🔄"],
+      ["Compress images", "/en/compress-images", "Reduce image file sizes.", "📉"],
+      ["Resize images", "/en/resize-images", "Resize photos for documents, printing and social media.", "📐"],
+      ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats.", "✂️"],
+      ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos.", "🔄"]
+    ]},
     { title: "PDF tools", items: [
       ["Merge PDF files", "/en/merge-pdf", "Combine multiple PDF documents into one file.", "📚"],
       ["Split PDF", "/en/split-pdf", "Extract the pages or page range you need.", "✂️"],
@@ -1441,14 +1449,6 @@ app.get(["/en", "/en/"], (req, res) => {
       ["Protect PDF", "/en/protect-pdf", "Protect your PDF documents with a password.", "🔒"],
       ["Edit PDF", "/en/edit-pdf", "Add text and make supported edits to PDF documents.", "✏️"],
       ["PDF to Excel", "/en/pdf-to-excel", "Convert supported PDF tables into Excel spreadsheets.", "📊"]
-    ]},
-    { title: "Image tools", items: [
-      ["Remove image background", "/en/remove-background", "Create transparent PNG images.", "✂️"],
-      ["Convert images", "/en/convert-images", "Convert JPG, PNG and WEBP files.", "🔄"],
-      ["Compress images", "/en/compress-images", "Reduce image file sizes.", "📉"],
-      ["Resize images", "/en/resize-images", "Resize photos for documents, printing and social media.", "📐"],
-      ["Crop images", "/en/crop-images", "Crop images into square, portrait and landscape formats.", "✂️"],
-      ["Rotate and flip images", "/en/rotate-flip-images", "Correct image orientation and flip photos.", "🔄"]
     ]},
     { title: "Audio and video tools", items: [
       ["Convert audio", "/en/convert-audio", "Convert MP3, WAV, OGG and other audio formats.", "🎧"],
